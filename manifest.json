@@ -1,0 +1,18 @@
+{
+  "name": "DUELIT - Build it. Win it.",
+  "short_name": "DUELIT",
+  "description": "Create Your World",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#100f17",
+  "theme_color": "#100f17",
+  "icons": [
+    {
+      "src": "./duelit-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
