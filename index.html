@@ -92,10 +92,10 @@ input:focus,select:focus{border-color:#9c80f7;box-shadow:0 0 0 4px #a88cf522}
 .choice.selected{border-color:#8b70f7;background:var(--surface-soft);color:#8b70f7;box-shadow:0 0 0 3px #8b70f71a}
 .setup-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:20px}
 .secondary{border:0;border-radius:15px;padding:14px;background:var(--surface-soft);color:#6b55b5;font-weight:900}
-.players-preview{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.players-preview{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;align-items:stretch}
 .player-chip{padding:12px;border-radius:14px;background:var(--surface-soft);font-size:12px;font-weight:900;color:var(--text-main);min-width:0;overflow-wrap:anywhere}
 .player-chip small{display:block;font-size:10px;font-weight:600;margin-top:5px;color:var(--text-muted)}
-.player-chip.current-player{border:1.5px solid #8b70f7}
+.player-chip.current-player{grid-column:1 / -1;order:-1;padding:19px 16px;border:2px solid #8b70f7;background:linear-gradient(135deg,#f0eaff,#fff);box-shadow:0 10px 24px #8b70f72b;transform:scale(1.015);font-size:17px;text-align:center;z-index:1}.player-chip.current-player strong{font-size:20px;display:block}.player-chip:not(.current-player){transform:scale(.96);opacity:.72;transition:opacity .2s,transform .2s}
 .player-chip.leading-player{border:1.5px solid #f3c65d;background:#fff7dc}
 .player-chip.eliminated-player{opacity:.42;text-decoration:line-through}
 .player-name-field{width:100%;margin-top:9px;padding:11px 12px;border:1.5px solid var(--border);border-radius:11px;background:var(--surface-card);color:var(--text-main);font-size:13px;font-weight:700;outline:none}
@@ -113,19 +113,22 @@ input:focus,select:focus{border-color:#9c80f7;box-shadow:0 0 0 4px #a88cf522}
 .auction-price{font-size:48px;font-weight:1000;letter-spacing:-2px;color:#8059ee;margin:4px 0 17px}
 .leader-box,.turn-box{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;margin-top:9px;border-radius:13px;background:var(--surface-soft);color:var(--text-muted);font-size:11px;text-align:left}
 .leader-box strong,.turn-box strong{color:var(--text-main);text-align:right}
-.bid-buttons{display:grid;grid-template-columns:1fr;gap:9px;margin-top:19px}
-.bid-one{border:0;border-radius:15px;padding:16px;background:linear-gradient(100deg,#8b70f7,#b17cf5);color:white;font-size:20px;font-weight:1000;box-shadow:0 7px 17px #8b70f733;transition:transform .15s,filter .15s}
-.bid-one:active{transform:scale(.97);filter:brightness(1.1)}
-.custom-bid{display:flex;gap:8px}
-.custom-bid input{flex:1;min-width:0;margin:0}
-.custom-bid button{border:0;border-radius:13px;padding:0 16px;background:#ff8dc5;color:white;font-size:11px;font-weight:1000}
+.bid-controls{display:flex;align-items:stretch;gap:8px;margin-top:19px;width:100%}
+.bid-stepper{display:flex;align-items:center;justify-content:space-between;gap:5px;flex:1;min-width:0;padding:5px;border:1px solid var(--border);border-radius:15px;background:var(--surface-soft)}
+.bid-stepper button{width:38px;min-width:38px;height:42px;border:0;border-radius:11px;background:#eee8ff;color:#7654e8;font-size:24px;font-weight:1000;line-height:1}
+.bid-stepper button:disabled{opacity:.28}
+.bid-stepper strong{flex:1;text-align:center;font-size:18px;font-weight:1000;color:var(--text-main);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bid-submit{flex:0 0 auto;min-width:104px;border:0;border-radius:15px;padding:0 14px;background:linear-gradient(100deg,#8b70f7,#b17cf5);color:white;font-size:11px;font-weight:1000;box-shadow:0 7px 17px #8b70f733}
+.bid-submit:active,.bid-stepper button:active{transform:scale(.97)}
+.bid-submit:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:360px){.bid-stepper button{width:32px;min-width:32px}.bid-submit{min-width:88px;padding:0 9px;font-size:10px}}
 .skip-button{width:100%;margin-top:12px;padding:14px;border:1px solid #f1dce9;border-radius:14px;background:#fff5fa;color:#d45e9c;font-size:11px;font-weight:1000}
 .auction-message{font-size:11px;color:var(--text-muted);min-height:18px;margin:14px 0 0}
 .players-box,.results-card{background:var(--surface-card);border:1px solid var(--border);border-radius:23px;padding:17px;margin-top:15px;box-shadow:0 8px 20px #55458a0c}
 .players-box h3,.content-card h3{font-size:15px;margin:0 0 12px;color:var(--text-main)}
 .result-item{padding:12px;border-radius:13px;background:var(--surface-soft);margin:8px 0;font-size:12px;color:var(--text-main);animation:tileEnter .35s ease both}
 .result-item strong{display:block;margin-bottom:4px}
-.bid-one:disabled,.custom-bid button:disabled,.skip-button:disabled{opacity:.4;cursor:not-allowed}
+.skip-button:disabled{opacity:.4;cursor:not-allowed}
 .bottom-nav{position:fixed;z-index:50;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,520px);display:flex;justify-content:space-around;padding:10px 7px calc(10px + env(safe-area-inset-bottom));background:var(--surface-card);border-top:1px solid var(--border);box-shadow:0 -8px 25px #55458a12;backdrop-filter:blur(16px)}
 .nav-button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 0;border:0;background:transparent;color:var(--text-muted);font-size:10px;font-weight:800}
 .nav-button span{font-size:21px;line-height:1}
@@ -179,7 +182,7 @@ body.dark-mode .choice{background:#211f30;border-color:#39334f;color:#c1b9d5}
 body.dark-mode .choice.selected{background:#352b53;border-color:#9678ff;color:#c5b4ff}
 body.dark-mode .player-chip{background:linear-gradient(130deg,#29253a,#302536);color:#f1edff}
 body.dark-mode .player-chip small{color:#aaa2c1}
-body.dark-mode .player-chip.current-player{border-color:#9678ff;background:#302a46}
+body.dark-mode .player-chip.current-player{border-color:#9678ff;background:linear-gradient(135deg,#302a46,#282238);box-shadow:0 10px 24px #0005}
 body.dark-mode .player-chip.leading-player{border-color:#a78643;background:#39301e}
 body.dark-mode .money-input,body.dark-mode .limit-input,body.dark-mode input,body.dark-mode select,body.dark-mode .player-name-field{background:#171622;color:#f1edff;border-color:#49405e}
 body.dark-mode input::placeholder{color:#827995}
@@ -251,6 +254,7 @@ body.dark-mode .splash-subtitle{color:#aaa2c1}
   *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
 }
 
+.item-name-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 12px}.item-name-row h2{margin:0}.speak-item-button{border:1px solid rgba(126,103,190,.25);background:rgba(255,255,255,.82);color:#59458b;border-radius:999px;padding:9px 13px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(70,50,110,.08)}.speak-item-button:active{transform:scale(.97)}.speak-item-button:disabled{opacity:.55;cursor:wait}
 </style>
 </head>
 <body>
@@ -353,6 +357,7 @@ body.dark-mode .splash-subtitle{color:#aaa2c1}
           <option value="en">🇬🇧 English</option>
           <option value="de">🇩🇪 Deutsch</option>
           <option value="es">🇪🇸 Español</option>
+          <option value="lb">🇱🇺 Lëtzebuergesch</option>
         </select>
       </div>
       <div class="setting-row">
@@ -449,14 +454,12 @@ body.dark-mode .splash-subtitle{color:#aaa2c1}
     <div id="auctionPanel" class="auction-card">
       <div class="item-art" id="itemArt">🛋️</div>
       <div class="eyebrow" data-i18n="itemToWin">OBJET À REMPORTER</div>
-      <h2 id="itemName">Objet mystère</h2>
+      <div class="item-name-row"><h2 id="itemName">Objet mystère</h2><button type="button" id="speakItemButton" class="speak-item-button" onclick="speakCurrentItem()" aria-label="Écouter la prononciation">🔊 <span data-i18n="listen">Écouter</span></button></div>
       <div class="price-label" data-i18n="currentBid">ENCHÈRE ACTUELLE</div>
       <div class="auction-price" id="currentPrice">0 €</div>
       <div class="leader-box"><span data-i18n="lastBidder">🏆 Dernier enchérisseur</span><strong id="currentLeader">Personne pour le moment</strong></div>
       <div class="turn-box"><span data-i18n="yourTurn">🎯 Au tour de</span><strong id="currentTurn">Joueur 1</strong></div>
-      <div class="bid-buttons"><button class="bid-one" id="bidOne" onclick="placeBid(1)">+ 1 €</button></div>
-      <label class="field-label" data-i18n="customIncrease">Augmentation personnalisée</label>
-      <div class="custom-bid"><input id="customIncrement" type="number" min="1" step="1" value="5"><button id="customBidButton" onclick="bidCustom()" data-i18n="bid">ENCHÉRIR</button></div>
+      <div class="bid-controls"><div class="bid-stepper"><button type="button" id="bidMinus" onclick="adjustBidIncrement(-1)" aria-label="Diminuer l’enchère" disabled>−</button><strong id="bidIncrementDisplay">+ 1 €</strong><button type="button" id="bidPlus" onclick="adjustBidIncrement(1)" aria-label="Augmenter l’enchère">+</button></div><button type="button" class="bid-submit" id="bidSubmit" onclick="submitSelectedBid()" data-i18n="bid">ENCHÉRIR</button></div>
       <button class="skip-button" id="skipButton" onclick="skipTurn()" data-i18n="skipTurn">SKIP — PASSER MON TOUR</button>
       <p id="auctionMessage" class="auction-message">À toi de jouer !</p>
     </div>
@@ -490,7 +493,7 @@ body.dark-mode .splash-subtitle{color:#aaa2c1}
 ===================================== */
 
 let selectedPlayers=2,limitMode="manual",selectedTheme="",selectedThemeArt="🎮",timerEnabled=true;
-let gamePlayers=[],auctionItems=[],auctionIndex=0,currentPrice=0,currentLeader=null,currentTurnIndex=0,nextStartingPlayerIndex=0;
+let gamePlayers=[],auctionItems=[],auctionIndex=0,currentPrice=0,currentLeader=null,currentTurnIndex=0,nextStartingPlayerIndex=0,selectedBidIncrement=1;
 let passedPlayers=new Set(),auctionHistory=[],gameTimerInterval=null,gameEndTime=0;
 let auctionTransitionTimeout=null,gameFinished=false,gameSaved=false,lastGameSettings=null;
 let playerNameValues=["Joueur 1","Joueur 2"];
@@ -501,21 +504,28 @@ const systemThemeQuery=window.matchMedia?window.matchMedia("(prefers-color-schem
 const LANG={
 fr:{
 ultimateGame:"✦ LE JEU D'ENCHÈRES ULTIME",letsPlay:"✦ JOUONS",popular:"POPULAIRE",interior:"INTÉRIEUR",foodChallenge:"DÉFI CULINAIRE",creative:"CRÉATIF",exploreWorlds:"✦ EXPLORE LES UNIVERS",topPlayers:"✦ MEILLEURS JOUEURS",personalSpace:"✦ TON ESPACE PERSONNEL",personalizeExperience:"✦ PERSONNALISE TON EXPÉRIENCE",getGameReady:"✦ PRÉPARE TA PARTIE",duelitAuction:"✦ ENCHÈRES DUELIT",gameOver:"✦ PARTIE TERMINÉE",
-heroDesc:"Enchérissez pour vos objets préférés et créez le meilleur univers.",createGame:"CRÉER UNE PARTIE　→",heroNote:"✦ À deux, tout devient un défi !",chooseUniverse:"Choisis ton univers",chooseUniverseSub:"Quel monde allez-vous créer aujourd’hui ?",garden:"Jardin de rêve",bedroom:"Chambre ultime",burger:"Burger parfait",house:"Maison de rêve",back:"← Retour",discover:"Découvrir",discoverSub:"Choisis un univers pour préparer ta prochaine partie.",ranking:"Classement 🏆",rankingSub:"Les performances des joueurs sur cet appareil.",completedGames:"Parties terminées",rankedPlayers:"Joueurs classés",generalRanking:"🏆 Classement général",rankingEmpty:"Termine une partie pour commencer le classement.",profile:"Profil",profileName:"Joueur DUELIT",profileSub:"Tes statistiques et tes dernières parties.",gamesPlayed:"Parties jouées",itemsWon:"Objets remportés",totalSpent:"Total dépensé",victories:"Victoires",recentGames:"Dernières parties",profileEmpty:"Tes parties terminées apparaîtront ici.",backHome:"← Retour à l'accueil",settings:"Paramètres ⚙️",language:"Langue",languageHint:"Choisis la langue de l'application.",appearance:"Apparence",appearanceHint:"Choisis ton thème préféré.",light:"Clair",dark:"Sombre",system:"Identique au téléphone",history:"Historique des parties",historyHint:"Effacer les résultats enregistrés.",clear:"Effacer",application:"Application",backMenu:"← Retour au menu",setupSub:"Définissez les règles avant de commencer.",chooseGameUniverse:"🎮 Choisis ton univers",gardenShort:"🌴 Jardin",bedroomShort:"🛏️ Chambre",burgerShort:"🍔 Burger",houseShort:"🏡 Maison",universeReady:"Votre univers est prêt !",numberPlayers:"👥 Nombre de joueurs",players:"joueurs",playersHint:"De 2 à 6 joueurs.",startingBudget:"💰 Budget de départ par joueur (€)",budgetHint:"Chaque joueur commence avec ce même montant.",maxItems:"🛍️ Nombre maximum d’articles par joueur",exactNumber:"Nombre précis",unlimited:"♾️ Illimité",maxItemsHint:"Maximum d'articles que chaque joueur pourra gagner.",unlimitedHint:"♾️ Pas de limite d’articles, jusqu'à épuisement du budget.",gameTimer:"⏱️ Minuteur de la partie",withTimer:"⏱️ Avec minuteur",withoutTimer:"∞ Sans minuteur",timerHint:"Sans minuteur, la partie se termine lorsque tous les objets ont été proposés.",gameDuration:"⏳ Durée de la partie",randomObjects:"🎁 Nombre d'objets aléatoires",randomObjectsHint:"Choisis entre 1 et 30 objets. Les objets sont sélectionnés aléatoirement.",launchGame:"LANCER LA PARTIE　→",changeUniverse:"Modifier mon univers",leaveGame:"← Quitter la partie",timeRemaining:"TEMPS RESTANT",itemToWin:"OBJET À REMPORTER",currentBid:"ENCHÈRE ACTUELLE",lastBidder:"🏆 Dernier enchérisseur",yourTurn:"🎯 Au tour de",customIncrease:"Augmentation personnalisée",bid:"ENCHÉRIR",skipTurn:"SKIP — PASSER MON TOUR",playersBudgets:"👥 Joueurs et budgets",auctionResults:"Résultats des enchères",gameSummary:"Voici le bilan de votre partie !",gameRanking:"Classement de la partie",itemsHistory:"Historique des objets",backToMenu:"RETOUR AU MENU",playAgain:"REJOUER",navHome:"Accueil",navDiscover:"Découvrir",navRanking:"Classement",navProfile:"Profil",configure:"Configure ta partie",chooseFirst:"Choisis d’abord un univers : Jardin, Chambre, Burger ou Maison.",budgetError:"Choisis un budget supérieur à 0 €.",limitError:"Choisis une limite d’au moins 1 article.",itemCountError:"Choisis entre 1 et 30 objets.",durationError:"Vérifie la durée de la partie.",incrementError:"Entre une augmentation entière d’au moins 1 €.",insufficient:"Budget insuffisant pour cette enchère.",newItem:"Nouvel objet ! Qui va remporter cette enchère ?",nobody:"Personne pour le moment",auctionEnd:"Fin de l’enchère",available:"Disponible",passed:"A passé son tour",leading:"En tête de l’enchère",turn:"À son tour",budgetEmpty:"Budget épuisé",limitReached:"Limite atteinte",yourMove:"À toi de jouer !",unsold:"Personne n’a remporté cet objet.",exitConfirm:"Veux-tu vraiment quitter cette partie ?",clearConfirm:"Veux-tu vraiment effacer tout l'historique et le classement ?",historyCleared:"Historique effacé.",noItems:"Aucun objet proposé.",won:"remporte",remaining:"Budget restant :",spent:"Total dépensé :",notWon:"Non remporté",player:"Joueur",item:"Objet",minutes:"minutes",games:"partie(s)",objects:"objet(s)",victoriesLabel:"victoire(s)"
+heroDesc:"Enchérissez pour vos objets préférés et créez le meilleur univers.",createGame:"CRÉER UNE PARTIE　→",heroNote:"✦ À deux, tout devient un défi !",chooseUniverse:"Choisis ton univers",chooseUniverseSub:"Quel monde allez-vous créer aujourd’hui ?",garden:"Jardin de rêve",bedroom:"Chambre ultime",burger:"Burger parfait",house:"Maison de rêve",back:"← Retour",discover:"Découvrir",discoverSub:"Choisis un univers pour préparer ta prochaine partie.",ranking:"Classement 🏆",rankingSub:"Les performances des joueurs sur cet appareil.",completedGames:"Parties terminées",rankedPlayers:"Joueurs classés",generalRanking:"🏆 Classement général",rankingEmpty:"Termine une partie pour commencer le classement.",profile:"Profil",profileName:"Joueur DUELIT",profileSub:"Tes statistiques et tes dernières parties.",gamesPlayed:"Parties jouées",itemsWon:"Objets remportés",totalSpent:"Total dépensé",victories:"Victoires",recentGames:"Dernières parties",profileEmpty:"Tes parties terminées apparaîtront ici.",backHome:"← Retour à l'accueil",settings:"Paramètres ⚙️",language:"Langue",languageHint:"Choisis la langue de l'application.",appearance:"Apparence",appearanceHint:"Choisis ton thème préféré.",light:"Clair",dark:"Sombre",system:"Identique au téléphone",history:"Historique des parties",historyHint:"Effacer les résultats enregistrés.",clear:"Effacer",application:"Application",backMenu:"← Retour au menu",setupSub:"Définissez les règles avant de commencer.",chooseGameUniverse:"🎮 Choisis ton univers",gardenShort:"🌴 Jardin",bedroomShort:"🛏️ Chambre",burgerShort:"🍔 Burger",houseShort:"🏡 Maison",universeReady:"Votre univers est prêt !",numberPlayers:"👥 Nombre de joueurs",players:"joueurs",playersHint:"De 2 à 6 joueurs.",startingBudget:"💰 Budget de départ par joueur (€)",budgetHint:"Chaque joueur commence avec ce même montant.",maxItems:"🛍️ Nombre maximum d’articles par joueur",exactNumber:"Nombre précis",unlimited:"♾️ Illimité",maxItemsHint:"Maximum d'articles que chaque joueur pourra gagner.",unlimitedHint:"♾️ Pas de limite d’articles, jusqu'à épuisement du budget.",gameTimer:"⏱️ Minuteur de la partie",withTimer:"⏱️ Avec minuteur",withoutTimer:"∞ Sans minuteur",timerHint:"Sans minuteur, la partie se termine lorsque tous les objets ont été proposés.",gameDuration:"⏳ Durée de la partie",randomObjects:"🎁 Nombre d'objets aléatoires",randomObjectsHint:"Choisis entre 1 et 30 objets. Les objets sont sélectionnés aléatoirement.",launchGame:"LANCER LA PARTIE　→",changeUniverse:"Modifier mon univers",leaveGame:"← Quitter la partie",timeRemaining:"TEMPS RESTANT",itemToWin:"OBJET À REMPORTER",currentBid:"ENCHÈRE ACTUELLE",lastBidder:"🏆 Dernier enchérisseur",yourTurn:"🎯 C’est au tour de",customIncrease:"Augmentation personnalisée",bid:"ENCHÉRIR",skipTurn:"SKIP — PASSER MON TOUR",playersBudgets:"👥 Joueurs et budgets",auctionResults:"Résultats des enchères",gameSummary:"Voici le bilan de votre partie !",gameRanking:"Classement de la partie",itemsHistory:"Historique des objets",backToMenu:"RETOUR AU MENU",playAgain:"REJOUER",navHome:"Accueil",navDiscover:"Découvrir",navRanking:"Classement",navProfile:"Profil",configure:"Configure ta partie",chooseFirst:"Choisis d’abord un univers : Jardin, Chambre, Burger ou Maison.",budgetError:"Choisis un budget supérieur à 0 €.",limitError:"Choisis une limite d’au moins 1 article.",itemCountError:"Choisis entre 1 et 30 objets.",durationError:"Vérifie la durée de la partie.",incrementError:"Entre une augmentation entière d’au moins 1 €.",insufficient:"Budget insuffisant pour cette enchère.",newItem:"Nouvel objet ! Qui va remporter cette enchère ?",nobody:"Personne pour le moment",auctionEnd:"Fin de l’enchère",available:"Disponible",passed:"A passé son tour",leading:"En tête de l’enchère",turn:"À son tour",budgetEmpty:"Budget épuisé",limitReached:"Limite atteinte",yourMove:"À toi de jouer !",unsold:"Personne n’a remporté cet objet.",exitConfirm:"Veux-tu vraiment quitter cette partie ?",clearConfirm:"Veux-tu vraiment effacer tout l'historique et le classement ?",historyCleared:"Historique effacé.",noItems:"Aucun objet proposé.",won:"remporte",remaining:"Budget restant :",spent:"Total dépensé :",notWon:"Non remporté",player:"Joueur",item:"Objet",minutes:"minutes",games:"partie(s)",objects:"objet(s)",victoriesLabel:"victoire(s)"
 },
 en:{
 ultimateGame:"✦ THE ULTIMATE BIDDING GAME",letsPlay:"✦ LET'S PLAY",popular:"POPULAR",interior:"INTERIOR",foodChallenge:"FOOD CHALLENGE",creative:"CREATIVE",exploreWorlds:"✦ EXPLORE THE WORLDS",topPlayers:"✦ TOP PLAYERS",personalSpace:"✦ YOUR PERSONAL SPACE",personalizeExperience:"✦ PERSONALIZE YOUR EXPERIENCE",getGameReady:"✦ GET YOUR GAME READY",duelitAuction:"✦ DUELIT AUCTION",gameOver:"✦ GAME OVER",
-heroDesc:"Bid on your favourite items and create the best world.",createGame:"CREATE A GAME →",heroNote:"✦ With two players, everything becomes a challenge!",chooseUniverse:"Choose your world",chooseUniverseSub:"What world will you create today?",garden:"Dream Garden",bedroom:"Ultimate Bedroom",burger:"Perfect Burger",house:"Dream House",back:"← Back",discover:"Discover",discoverSub:"Choose a world for your next game.",ranking:"Leaderboard 🏆",rankingSub:"Player performances on this device.",completedGames:"Completed games",rankedPlayers:"Ranked players",generalRanking:"🏆 Overall leaderboard",rankingEmpty:"Finish a game to start the leaderboard.",profile:"Profile",profileName:"DUELIT Player",profileSub:"Your statistics and recent games.",gamesPlayed:"Games played",itemsWon:"Items won",totalSpent:"Total spent",victories:"Victories",recentGames:"Recent games",profileEmpty:"Your completed games will appear here.",backHome:"← Back to home",settings:"Settings ⚙️",language:"Language",languageHint:"Choose the app language.",appearance:"Appearance",appearanceHint:"Choose your preferred theme.",light:"Light",dark:"Dark",system:"Match phone settings",history:"Game history",historyHint:"Delete saved results.",clear:"Clear",application:"Application",backMenu:"← Back to menu",setupSub:"Set the rules before starting.",chooseGameUniverse:"🎮 Choose your world",gardenShort:"🌴 Garden",bedroomShort:"🛏️ Bedroom",burgerShort:"🍔 Burger",houseShort:"🏡 House",universeReady:"Your world is ready!",numberPlayers:"👥 Number of players",players:"players",playersHint:"From 2 to 6 players.",startingBudget:"💰 Starting budget per player (€)",budgetHint:"Every player starts with the same amount.",maxItems:"🛍️ Maximum items per player",exactNumber:"Exact number",unlimited:"♾️ Unlimited",maxItemsHint:"Maximum number of items each player can win.",unlimitedHint:"♾️ No item limit, until the budget runs out.",gameTimer:"⏱️ Game timer",withTimer:"⏱️ With timer",withoutTimer:"∞ No timer",timerHint:"Without a timer, the game ends when all items have been presented.",gameDuration:"⏳ Game duration",randomObjects:"🎁 Number of random items",randomObjectsHint:"Choose between 1 and 30 items. Items are selected randomly.",launchGame:"START GAME →",changeUniverse:"Change my world",leaveGame:"← Leave game",timeRemaining:"TIME LEFT",itemToWin:"ITEM TO WIN",currentBid:"CURRENT BID",lastBidder:"🏆 Last bidder",yourTurn:"🎯 Turn of",customIncrease:"Custom bid increase",bid:"BID",skipTurn:"SKIP — PASS MY TURN",playersBudgets:"👥 Players and budgets",auctionResults:"Auction results",gameSummary:"Here is your game summary!",gameRanking:"Game leaderboard",itemsHistory:"Item history",backToMenu:"BACK TO MENU",playAgain:"PLAY AGAIN",navHome:"Home",navDiscover:"Discover",navRanking:"Leaderboard",navProfile:"Profile",configure:"Configure your game",chooseFirst:"Choose a world first: Garden, Bedroom, Burger or House.",budgetError:"Choose a budget greater than €0.",limitError:"Choose a limit of at least 1 item.",itemCountError:"Choose between 1 and 30 items.",durationError:"Check the game duration.",incrementError:"Enter a whole number increase of at least €1.",insufficient:"Not enough budget for this bid.",newItem:"New item! Who will win this auction?",nobody:"Nobody so far",auctionEnd:"Auction ended",available:"Available",passed:"Passed",leading:"Leading the auction",turn:"Their turn",budgetEmpty:"Budget exhausted",limitReached:"Limit reached",yourMove:"Your turn!",unsold:"Nobody won this item.",exitConfirm:"Do you really want to leave this game?",clearConfirm:"Do you really want to delete all history and rankings?",historyCleared:"History deleted.",noItems:"No items were presented.",won:"wins",remaining:"Remaining budget:",spent:"Total spent:",notWon:"Not won",player:"Player",item:"Item",minutes:"minutes",games:"game(s)",objects:"item(s)",victoriesLabel:"win(s)"
+heroDesc:"Bid on your favourite items and create the best world.",createGame:"CREATE A GAME →",heroNote:"✦ With two players, everything becomes a challenge!",chooseUniverse:"Choose your world",chooseUniverseSub:"What world will you create today?",garden:"Dream Garden",bedroom:"Ultimate Bedroom",burger:"Perfect Burger",house:"Dream House",back:"← Back",discover:"Discover",discoverSub:"Choose a world for your next game.",ranking:"Leaderboard 🏆",rankingSub:"Player performances on this device.",completedGames:"Completed games",rankedPlayers:"Ranked players",generalRanking:"🏆 Overall leaderboard",rankingEmpty:"Finish a game to start the leaderboard.",profile:"Profile",profileName:"DUELIT Player",profileSub:"Your statistics and recent games.",gamesPlayed:"Games played",itemsWon:"Items won",totalSpent:"Total spent",victories:"Victories",recentGames:"Recent games",profileEmpty:"Your completed games will appear here.",backHome:"← Back to home",settings:"Settings ⚙️",language:"Language",languageHint:"Choose the app language.",appearance:"Appearance",appearanceHint:"Choose your preferred theme.",light:"Light",dark:"Dark",system:"Match phone settings",history:"Game history",historyHint:"Delete saved results.",clear:"Clear",application:"Application",backMenu:"← Back to menu",setupSub:"Set the rules before starting.",chooseGameUniverse:"🎮 Choose your world",gardenShort:"🌴 Garden",bedroomShort:"🛏️ Bedroom",burgerShort:"🍔 Burger",houseShort:"🏡 House",universeReady:"Your world is ready!",numberPlayers:"👥 Number of players",players:"players",playersHint:"From 2 to 6 players.",startingBudget:"💰 Starting budget per player (€)",budgetHint:"Every player starts with the same amount.",maxItems:"🛍️ Maximum items per player",exactNumber:"Exact number",unlimited:"♾️ Unlimited",maxItemsHint:"Maximum number of items each player can win.",unlimitedHint:"♾️ No item limit, until the budget runs out.",gameTimer:"⏱️ Game timer",withTimer:"⏱️ With timer",withoutTimer:"∞ No timer",timerHint:"Without a timer, the game ends when all items have been presented.",gameDuration:"⏳ Game duration",randomObjects:"🎁 Number of random items",randomObjectsHint:"Choose between 1 and 30 items. Items are selected randomly.",launchGame:"START GAME →",changeUniverse:"Change my world",leaveGame:"← Leave game",timeRemaining:"TIME LEFT",itemToWin:"ITEM TO WIN",currentBid:"CURRENT BID",lastBidder:"🏆 Last bidder",yourTurn:"🎯 It’s the turn of",customIncrease:"Custom bid increase",bid:"BID",skipTurn:"SKIP — PASS MY TURN",playersBudgets:"👥 Players and budgets",auctionResults:"Auction results",gameSummary:"Here is your game summary!",gameRanking:"Game leaderboard",itemsHistory:"Item history",backToMenu:"BACK TO MENU",playAgain:"PLAY AGAIN",navHome:"Home",navDiscover:"Discover",navRanking:"Leaderboard",navProfile:"Profile",configure:"Configure your game",chooseFirst:"Choose a world first: Garden, Bedroom, Burger or House.",budgetError:"Choose a budget greater than €0.",limitError:"Choose a limit of at least 1 item.",itemCountError:"Choose between 1 and 30 items.",durationError:"Check the game duration.",incrementError:"Enter a whole number increase of at least €1.",insufficient:"Not enough budget for this bid.",newItem:"New item! Who will win this auction?",nobody:"Nobody so far",auctionEnd:"Auction ended",available:"Available",passed:"Passed",leading:"Leading the auction",turn:"Their turn",budgetEmpty:"Budget exhausted",limitReached:"Limit reached",yourMove:"Your turn!",unsold:"Nobody won this item.",exitConfirm:"Do you really want to leave this game?",clearConfirm:"Do you really want to delete all history and rankings?",historyCleared:"History deleted.",noItems:"No items were presented.",won:"wins",remaining:"Remaining budget:",spent:"Total spent:",notWon:"Not won",player:"Player",item:"Item",minutes:"minutes",games:"game(s)",objects:"item(s)",victoriesLabel:"win(s)"
 },
 de:{
 ultimateGame:"✦ DAS ULTIMATIVE BIET-SPIEL",letsPlay:"✦ LOS GEHT'S",popular:"BELIEBT",interior:"INNENBEREICH",foodChallenge:"KULINARISCHE HERAUSFORDERUNG",creative:"KREATIV",exploreWorlds:"✦ ENTDECKE DIE WELTEN",topPlayers:"✦ TOP-SPIELER",personalSpace:"✦ DEIN PERSÖNLICHER BEREICH",personalizeExperience:"✦ GESTALTE DEIN ERLEBNIS",getGameReady:"✦ BEREITE DEIN SPIEL VOR",duelitAuction:"✦ DUELIT-VERSTEIGERUNG",gameOver:"✦ SPIEL BEENDET",
-heroDesc:"Biete auf deine Lieblingsgegenstände und erschaffe deine eigene Welt.",createGame:"SPIEL ERSTELLEN →",heroNote:"✦ Zu zweit wird alles zur Herausforderung!",chooseUniverse:"Wähle deine Welt",chooseUniverseSub:"Welche Welt möchtet ihr heute erschaffen?",garden:"Traumgarten",bedroom:"Traumschlafzimmer",burger:"Perfekter Burger",house:"Traumhaus",back:"← Zurück",discover:"Entdecken",discoverSub:"Wähle eine Welt für dein nächstes Spiel.",ranking:"Bestenliste 🏆",rankingSub:"Spielerleistungen auf diesem Gerät.",completedGames:"Abgeschlossene Spiele",rankedPlayers:"Spieler in der Rangliste",generalRanking:"🏆 Gesamtwertung",rankingEmpty:"Beende ein Spiel, um die Rangliste zu starten.",profile:"Profil",profileName:"DUELIT-Spieler",profileSub:"Deine Statistiken und letzten Spiele.",gamesPlayed:"Gespielte Spiele",itemsWon:"Gewonnene Gegenstände",totalSpent:"Insgesamt ausgegeben",victories:"Siege",recentGames:"Letzte Spiele",profileEmpty:"Deine abgeschlossenen Spiele erscheinen hier.",backHome:"← Zurück zur Startseite",settings:"Einstellungen ⚙️",language:"Sprache",languageHint:"Wähle die Sprache der App.",appearance:"Darstellung",appearanceHint:"Wähle dein bevorzugtes Design.",light:"Hell",dark:"Dunkel",system:"Wie auf dem Telefon",history:"Spielverlauf",historyHint:"Gespeicherte Ergebnisse löschen.",clear:"Löschen",application:"Anwendung",backMenu:"← Zurück zum Menü",setupSub:"Lege die Regeln vor dem Start fest.",chooseGameUniverse:"🎮 Wähle deine Welt",gardenShort:"🌴 Garten",bedroomShort:"🛏️ Schlafzimmer",burgerShort:"🍔 Burger",houseShort:"🏡 Haus",universeReady:"Deine Welt ist bereit!",numberPlayers:"👥 Anzahl der Spieler",players:"Spieler",playersHint:"Von 2 bis 6 Spieler.",startingBudget:"💰 Startbudget pro Spieler (€)",budgetHint:"Jeder Spieler beginnt mit demselben Betrag.",maxItems:"🛍️ Maximale Gegenstände pro Spieler",exactNumber:"Feste Anzahl",unlimited:"♾️ Unbegrenzt",maxItemsHint:"Maximale Anzahl an Gegenständen pro Spieler.",unlimitedHint:"♾️ Keine Begrenzung, bis das Budget aufgebraucht ist.",gameTimer:"⏱️ Spielzeit",withTimer:"⏱️ Mit Timer",withoutTimer:"∞ Ohne Timer",timerHint:"Ohne Timer endet das Spiel, wenn alle Gegenstände angeboten wurden.",gameDuration:"⏳ Spieldauer",randomObjects:"🎁 Anzahl zufälliger Gegenstände",randomObjectsHint:"Wähle zwischen 1 und 30 Gegenständen.",launchGame:"SPIEL STARTEN →",changeUniverse:"Welt ändern",leaveGame:"← Spiel verlassen",timeRemaining:"VERBLEIBENDE ZEIT",itemToWin:"GEGENSTAND ZU GEWINNEN",currentBid:"AKTUELLES GEBOT",lastBidder:"🏆 Letzter Bieter",yourTurn:"🎯 Am Zug:",customIncrease:"Benutzerdefinierter Gebotsschritt",bid:"BIETEN",skipTurn:"ÜBERSPRINGEN — AUSSETZEN",playersBudgets:"👥 Spieler und Budgets",auctionResults:"Auktionsergebnisse",gameSummary:"Hier ist die Zusammenfassung eures Spiels!",gameRanking:"Spielwertung",itemsHistory:"Gegenstandsverlauf",backToMenu:"ZURÜCK ZUM MENÜ",playAgain:"NOCHMAL SPIELEN",navHome:"Start",navDiscover:"Entdecken",navRanking:"Rangliste",navProfile:"Profil",configure:"Spiel konfigurieren",chooseFirst:"Wähle zuerst eine Welt: Garten, Schlafzimmer, Burger oder Haus.",budgetError:"Wähle ein Budget über 0 €.",limitError:"Wähle mindestens 1 Gegenstand.",itemCountError:"Wähle zwischen 1 und 30 Gegenständen.",durationError:"Überprüfe die Spieldauer.",incrementError:"Gib eine ganze Erhöhung von mindestens 1 € ein.",insufficient:"Nicht genug Budget für dieses Gebot.",newItem:"Neuer Gegenstand! Wer gewinnt diese Auktion?",nobody:"Noch niemand",auctionEnd:"Auktion beendet",available:"Verfügbar",passed:"Ausgesetzt",leading:"Führt die Auktion an",turn:"Am Zug",budgetEmpty:"Budget aufgebraucht",limitReached:"Limit erreicht",yourMove:"Du bist dran!",unsold:"Niemand hat diesen Gegenstand gewonnen.",exitConfirm:"Möchtest du dieses Spiel wirklich verlassen?",clearConfirm:"Möchtest du den gesamten Verlauf und die Rangliste löschen?",historyCleared:"Verlauf gelöscht.",noItems:"Es wurden keine Gegenstände angeboten.",won:"gewinnt",remaining:"Restbudget:",spent:"Insgesamt ausgegeben:",notWon:"Nicht gewonnen",player:"Spieler",item:"Gegenstand",minutes:"Minuten",games:"Spiel(e)",objects:"Gegenstand(e)",victoriesLabel:"Sieg(e)"
+heroDesc:"Biete auf deine Lieblingsgegenstände und erschaffe deine eigene Welt.",createGame:"SPIEL ERSTELLEN →",heroNote:"✦ Zu zweit wird alles zur Herausforderung!",chooseUniverse:"Wähle deine Welt",chooseUniverseSub:"Welche Welt möchtet ihr heute erschaffen?",garden:"Traumgarten",bedroom:"Traumschlafzimmer",burger:"Perfekter Burger",house:"Traumhaus",back:"← Zurück",discover:"Entdecken",discoverSub:"Wähle eine Welt für dein nächstes Spiel.",ranking:"Bestenliste 🏆",rankingSub:"Spielerleistungen auf diesem Gerät.",completedGames:"Abgeschlossene Spiele",rankedPlayers:"Spieler in der Rangliste",generalRanking:"🏆 Gesamtwertung",rankingEmpty:"Beende ein Spiel, um die Rangliste zu starten.",profile:"Profil",profileName:"DUELIT-Spieler",profileSub:"Deine Statistiken und letzten Spiele.",gamesPlayed:"Gespielte Spiele",itemsWon:"Gewonnene Gegenstände",totalSpent:"Insgesamt ausgegeben",victories:"Siege",recentGames:"Letzte Spiele",profileEmpty:"Deine abgeschlossenen Spiele erscheinen hier.",backHome:"← Zurück zur Startseite",settings:"Einstellungen ⚙️",language:"Sprache",languageHint:"Wähle die Sprache der App.",appearance:"Darstellung",appearanceHint:"Wähle dein bevorzugtes Design.",light:"Hell",dark:"Dunkel",system:"Wie auf dem Telefon",history:"Spielverlauf",historyHint:"Gespeicherte Ergebnisse löschen.",clear:"Löschen",application:"Anwendung",backMenu:"← Zurück zum Menü",setupSub:"Lege die Regeln vor dem Start fest.",chooseGameUniverse:"🎮 Wähle deine Welt",gardenShort:"🌴 Garten",bedroomShort:"🛏️ Schlafzimmer",burgerShort:"🍔 Burger",houseShort:"🏡 Haus",universeReady:"Deine Welt ist bereit!",numberPlayers:"👥 Anzahl der Spieler",players:"Spieler",playersHint:"Von 2 bis 6 Spieler.",startingBudget:"💰 Startbudget pro Spieler (€)",budgetHint:"Jeder Spieler beginnt mit demselben Betrag.",maxItems:"🛍️ Maximale Gegenstände pro Spieler",exactNumber:"Feste Anzahl",unlimited:"♾️ Unbegrenzt",maxItemsHint:"Maximale Anzahl an Gegenständen pro Spieler.",unlimitedHint:"♾️ Keine Begrenzung, bis das Budget aufgebraucht ist.",gameTimer:"⏱️ Spielzeit",withTimer:"⏱️ Mit Timer",withoutTimer:"∞ Ohne Timer",timerHint:"Ohne Timer endet das Spiel, wenn alle Gegenstände angeboten wurden.",gameDuration:"⏳ Spieldauer",randomObjects:"🎁 Anzahl zufälliger Gegenstände",randomObjectsHint:"Wähle zwischen 1 und 30 Gegenständen.",launchGame:"SPIEL STARTEN →",changeUniverse:"Welt ändern",leaveGame:"← Spiel verlassen",timeRemaining:"VERBLEIBENDE ZEIT",itemToWin:"GEGENSTAND ZU GEWINNEN",currentBid:"AKTUELLES GEBOT",lastBidder:"🏆 Letzter Bieter",yourTurn:"🎯 Jetzt ist dran:",customIncrease:"Benutzerdefinierter Gebotsschritt",bid:"BIETEN",skipTurn:"ÜBERSPRINGEN — AUSSETZEN",playersBudgets:"👥 Spieler und Budgets",auctionResults:"Auktionsergebnisse",gameSummary:"Hier ist die Zusammenfassung eures Spiels!",gameRanking:"Spielwertung",itemsHistory:"Gegenstandsverlauf",backToMenu:"ZURÜCK ZUM MENÜ",playAgain:"NOCHMAL SPIELEN",navHome:"Start",navDiscover:"Entdecken",navRanking:"Rangliste",navProfile:"Profil",configure:"Spiel konfigurieren",chooseFirst:"Wähle zuerst eine Welt: Garten, Schlafzimmer, Burger oder Haus.",budgetError:"Wähle ein Budget über 0 €.",limitError:"Wähle mindestens 1 Gegenstand.",itemCountError:"Wähle zwischen 1 und 30 Gegenständen.",durationError:"Überprüfe die Spieldauer.",incrementError:"Gib eine ganze Erhöhung von mindestens 1 € ein.",insufficient:"Nicht genug Budget für dieses Gebot.",newItem:"Neuer Gegenstand! Wer gewinnt diese Auktion?",nobody:"Noch niemand",auctionEnd:"Auktion beendet",available:"Verfügbar",passed:"Ausgesetzt",leading:"Führt die Auktion an",turn:"Am Zug",budgetEmpty:"Budget aufgebraucht",limitReached:"Limit erreicht",yourMove:"Du bist dran!",unsold:"Niemand hat diesen Gegenstand gewonnen.",exitConfirm:"Möchtest du dieses Spiel wirklich verlassen?",clearConfirm:"Möchtest du den gesamten Verlauf und die Rangliste löschen?",historyCleared:"Verlauf gelöscht.",noItems:"Es wurden keine Gegenstände angeboten.",won:"gewinnt",remaining:"Restbudget:",spent:"Insgesamt ausgegeben:",notWon:"Nicht gewonnen",player:"Spieler",item:"Gegenstand",minutes:"Minuten",games:"Spiel(e)",objects:"Gegenstand(e)",victoriesLabel:"Sieg(e)"
 },
 es:{
 ultimateGame:"✦ EL JUEGO DE SUBASTAS DEFINITIVO",letsPlay:"✦ ¡A JUGAR!",popular:"POPULAR",interior:"INTERIOR",foodChallenge:"DESAFÍO CULINARIO",creative:"CREATIVO",exploreWorlds:"✦ EXPLORA LOS MUNDOS",topPlayers:"✦ MEJORES JUGADORES",personalSpace:"✦ TU ESPACIO PERSONAL",personalizeExperience:"✦ PERSONALIZA TU EXPERIENCIA",getGameReady:"✦ PREPARA TU PARTIDA",duelitAuction:"✦ SUBASTA DUELIT",gameOver:"✦ PARTIDA TERMINADA",
-heroDesc:"Puja por tus objetos favoritos y crea el mejor mundo.",createGame:"CREAR PARTIDA →",heroNote:"✦ ¡Entre dos, todo se convierte en un desafío!",chooseUniverse:"Elige tu mundo",chooseUniverseSub:"¿Qué mundo vais a crear hoy?",garden:"Jardín de ensueño",bedroom:"Dormitorio definitivo",burger:"Hamburguesa perfecta",house:"Casa de ensueño",back:"← Volver",discover:"Descubrir",discoverSub:"Elige un mundo para tu próxima partida.",ranking:"Clasificación 🏆",rankingSub:"Rendimiento de los jugadores en este dispositivo.",completedGames:"Partidas completadas",rankedPlayers:"Jugadores clasificados",generalRanking:"🏆 Clasificación general",rankingEmpty:"Termina una partida para iniciar la clasificación.",profile:"Perfil",profileName:"Jugador DUELIT",profileSub:"Tus estadísticas y tus últimas partidas.",gamesPlayed:"Partidas jugadas",itemsWon:"Objetos ganados",totalSpent:"Total gastado",victories:"Victorias",recentGames:"Partidas recientes",profileEmpty:"Tus partidas completadas aparecerán aquí.",backHome:"← Volver al inicio",settings:"Ajustes ⚙️",language:"Idioma",languageHint:"Elige el idioma de la aplicación.",appearance:"Apariencia",appearanceHint:"Elige tu tema preferido.",light:"Claro",dark:"Oscuro",system:"Igual que el teléfono",history:"Historial de partidas",historyHint:"Borrar los resultados guardados.",clear:"Borrar",application:"Aplicación",backMenu:"← Volver al menú",setupSub:"Define las reglas antes de empezar.",chooseGameUniverse:"🎮 Elige tu mundo",gardenShort:"🌴 Jardín",bedroomShort:"🛏️ Dormitorio",burgerShort:"🍔 Hamburguesa",houseShort:"🏡 Casa",universeReady:"¡Tu mundo está listo!",numberPlayers:"👥 Número de jugadores",players:"jugadores",playersHint:"De 2 a 6 jugadores.",startingBudget:"💰 Presupuesto inicial por jugador (€)",budgetHint:"Todos los jugadores empiezan con la misma cantidad.",maxItems:"🛍️ Número máximo de artículos por jugador",exactNumber:"Número exacto",unlimited:"♾️ Ilimitado",maxItemsHint:"Máximo de artículos que puede ganar cada jugador.",unlimitedHint:"♾️ Sin límite de artículos, hasta agotar el presupuesto.",gameTimer:"⏱️ Temporizador de la partida",withTimer:"⏱️ Con temporizador",withoutTimer:"∞ Sin temporizador",timerHint:"Sin temporizador, la partida termina cuando se hayan presentado todos los objetos.",gameDuration:"⏳ Duración de la partida",randomObjects:"🎁 Número de objetos aleatorios",randomObjectsHint:"Elige entre 1 y 30 objetos. Se seleccionarán al azar.",launchGame:"INICIAR PARTIDA →",changeUniverse:"Cambiar mi mundo",leaveGame:"← Salir de la partida",timeRemaining:"TIEMPO RESTANTE",itemToWin:"OBJETO EN SUBASTA",currentBid:"PUJA ACTUAL",lastBidder:"🏆 Último postor",yourTurn:"🎯 Turno de",customIncrease:"Incremento personalizado",bid:"PUJAR",skipTurn:"SALTAR — PASAR MI TURNO",playersBudgets:"👥 Jugadores y presupuestos",auctionResults:"Resultados de la subasta",gameSummary:"¡Aquí está el resumen de vuestra partida!",gameRanking:"Clasificación de la partida",itemsHistory:"Historial de objetos",backToMenu:"VOLVER AL MENÚ",playAgain:"JUGAR OTRA VEZ",navHome:"Inicio",navDiscover:"Descubrir",navRanking:"Clasificación",navProfile:"Perfil",configure:"Configura tu partida",chooseFirst:"Primero elige un mundo: Jardín, Dormitorio, Hamburguesa o Casa.",budgetError:"Elige un presupuesto superior a 0 €.",limitError:"Elige un límite de al menos 1 artículo.",itemCountError:"Elige entre 1 y 30 objetos.",durationError:"Comprueba la duración de la partida.",incrementError:"Introduce un incremento entero de al menos 1 €.",insufficient:"Presupuesto insuficiente para esta puja.",newItem:"¡Nuevo objeto! ¿Quién ganará esta subasta?",nobody:"Nadie por ahora",auctionEnd:"Subasta terminada",available:"Disponible",passed:"Ha pasado",leading:"Va ganando la subasta",turn:"Su turno",budgetEmpty:"Presupuesto agotado",limitReached:"Límite alcanzado",yourMove:"¡Te toca jugar!",unsold:"Nadie ha ganado este objeto.",exitConfirm:"¿Seguro que quieres salir de esta partida?",clearConfirm:"¿Seguro que quieres borrar todo el historial y la clasificación?",historyCleared:"Historial borrado.",noItems:"No se ha presentado ningún objeto.",won:"gana",remaining:"Presupuesto restante:",spent:"Total gastado:",notWon:"No adjudicado",player:"Jugador",item:"Objeto",minutes:"minutos",games:"partida(s)",objects:"objeto(s)",victoriesLabel:"victoria(s)"
+heroDesc:"Puja por tus objetos favoritos y crea el mejor mundo.",createGame:"CREAR PARTIDA →",heroNote:"✦ ¡Entre dos, todo se convierte en un desafío!",chooseUniverse:"Elige tu mundo",chooseUniverseSub:"¿Qué mundo vais a crear hoy?",garden:"Jardín de ensueño",bedroom:"Dormitorio definitivo",burger:"Hamburguesa perfecta",house:"Casa de ensueño",back:"← Volver",discover:"Descubrir",discoverSub:"Elige un mundo para tu próxima partida.",ranking:"Clasificación 🏆",rankingSub:"Rendimiento de los jugadores en este dispositivo.",completedGames:"Partidas completadas",rankedPlayers:"Jugadores clasificados",generalRanking:"🏆 Clasificación general",rankingEmpty:"Termina una partida para iniciar la clasificación.",profile:"Perfil",profileName:"Jugador DUELIT",profileSub:"Tus estadísticas y tus últimas partidas.",gamesPlayed:"Partidas jugadas",itemsWon:"Objetos ganados",totalSpent:"Total gastado",victories:"Victorias",recentGames:"Partidas recientes",profileEmpty:"Tus partidas completadas aparecerán aquí.",backHome:"← Volver al inicio",settings:"Ajustes ⚙️",language:"Idioma",languageHint:"Elige el idioma de la aplicación.",appearance:"Apariencia",appearanceHint:"Elige tu tema preferido.",light:"Claro",dark:"Oscuro",system:"Igual que el teléfono",history:"Historial de partidas",historyHint:"Borrar los resultados guardados.",clear:"Borrar",application:"Aplicación",backMenu:"← Volver al menú",setupSub:"Define las reglas antes de empezar.",chooseGameUniverse:"🎮 Elige tu mundo",gardenShort:"🌴 Jardín",bedroomShort:"🛏️ Dormitorio",burgerShort:"🍔 Hamburguesa",houseShort:"🏡 Casa",universeReady:"¡Tu mundo está listo!",numberPlayers:"👥 Número de jugadores",players:"jugadores",playersHint:"De 2 a 6 jugadores.",startingBudget:"💰 Presupuesto inicial por jugador (€)",budgetHint:"Todos los jugadores empiezan con la misma cantidad.",maxItems:"🛍️ Número máximo de artículos por jugador",exactNumber:"Número exacto",unlimited:"♾️ Ilimitado",maxItemsHint:"Máximo de artículos que puede ganar cada jugador.",unlimitedHint:"♾️ Sin límite de artículos, hasta agotar el presupuesto.",gameTimer:"⏱️ Temporizador de la partida",withTimer:"⏱️ Con temporizador",withoutTimer:"∞ Sin temporizador",timerHint:"Sin temporizador, la partida termina cuando se hayan presentado todos los objetos.",gameDuration:"⏳ Duración de la partida",randomObjects:"🎁 Número de objetos aleatorios",randomObjectsHint:"Elige entre 1 y 30 objetos. Se seleccionarán al azar.",launchGame:"INICIAR PARTIDA →",changeUniverse:"Cambiar mi mundo",leaveGame:"← Salir de la partida",timeRemaining:"TIEMPO RESTANTE",itemToWin:"OBJETO EN SUBASTA",currentBid:"PUJA ACTUAL",lastBidder:"🏆 Último postor",yourTurn:"🎯 Es el turno de",customIncrease:"Incremento personalizado",bid:"PUJAR",skipTurn:"SALTAR — PASAR MI TURNO",playersBudgets:"👥 Jugadores y presupuestos",auctionResults:"Resultados de la subasta",gameSummary:"¡Aquí está el resumen de vuestra partida!",gameRanking:"Clasificación de la partida",itemsHistory:"Historial de objetos",backToMenu:"VOLVER AL MENÚ",playAgain:"JUGAR OTRA VEZ",navHome:"Inicio",navDiscover:"Descubrir",navRanking:"Clasificación",navProfile:"Perfil",configure:"Configura tu partida",chooseFirst:"Primero elige un mundo: Jardín, Dormitorio, Hamburguesa o Casa.",budgetError:"Elige un presupuesto superior a 0 €.",limitError:"Elige un límite de al menos 1 artículo.",itemCountError:"Elige entre 1 y 30 objetos.",durationError:"Comprueba la duración de la partida.",incrementError:"Introduce un incremento entero de al menos 1 €.",insufficient:"Presupuesto insuficiente para esta puja.",newItem:"¡Nuevo objeto! ¿Quién ganará esta subasta?",nobody:"Nadie por ahora",auctionEnd:"Subasta terminada",available:"Disponible",passed:"Ha pasado",leading:"Va ganando la subasta",turn:"Su turno",budgetEmpty:"Presupuesto agotado",limitReached:"Límite alcanzado",yourMove:"¡Te toca jugar!",unsold:"Nadie ha ganado este objeto.",exitConfirm:"¿Seguro que quieres salir de esta partida?",clearConfirm:"¿Seguro que quieres borrar todo el historial y la clasificación?",historyCleared:"Historial borrado.",noItems:"No se ha presentado ningún objeto.",won:"gana",remaining:"Presupuesto restante:",spent:"Total gastado:",notWon:"No adjudicado",player:"Jugador",item:"Objeto",minutes:"minutos",games:"partida(s)",objects:"objeto(s)",victoriesLabel:"victoria(s)"
 }
 };
+
+// Lëtzebuergesch: kompletter Fallback op Franséisch fir nach net iwwerpréifte Formuléierungen.
+LANG.lb={...LANG.fr,
+ultimateGame:"✦ DAT ULTIMATIVT Auktiounsspill",letsPlay:"✦ LOOSSE MER SPILLEN",popular:"BELÉIFT",interior:"INTERIEUR",foodChallenge:"KULINARESCH ERAUSFUERDERUNG",creative:"KREATIV",exploreWorlds:"✦ ENTDECKT D'WELTEN",topPlayers:"✦ BESCHT SPILLER",personalSpace:"✦ ÄRE PERSÉINLECHE BERÄICH",personalizeExperience:"✦ PASST ÄR ERLIEFNES UN",
+heroDesc:"Bitt op Är Liiblingsartikelen a kreéiert Är eege Welt.",createGame:"SPILL ERSTELLEN →",heroNote:"✦ Zu zwee gëtt alles eng Erausfuerderung!",chooseUniverse:"Wielt Är Welt",chooseUniverseSub:"Wéi eng Welt wëllt Dir haut kreéieren?",garden:"Dramgaart",bedroom:"Dram-Schlofkummer",burger:"Perfekte Burger",house:"Dramhaus",back:"← Zréck",discover:"Entdecken",discoverSub:"Wielt eng Welt fir Äert nächst Spill.",ranking:"Ranglëscht 🏆",profile:"Profil",backHome:"← Zréck op d'Haaptsäit",settings:"Astellungen ⚙️",language:"Sprooch",languageHint:"Wielt d'Sprooch vun der App.",appearance:"Erscheinungsbild",appearanceHint:"Wielt Äert gewënschten Thema.",light:"Hell",dark:"Däischter",system:"Wéi um Telefon",history:"Spillverlaf",historyHint:"Gespäichert Resultater läschen.",clear:"Läschen",application:"Applikatioun",backMenu:"← Zréck an de Menü",setupSub:"Setzt d'Reegelen fest, ier Dir ufänkt.",chooseGameUniverse:"🎮 Wielt Är Welt",gardenShort:"🌴 Gaart",bedroomShort:"🛏️ Schlofkummer",burgerShort:"🍔 Burger",houseShort:"🏡 Haus",universeReady:"Är Welt ass prett!",numberPlayers:"👥 Zuel vun de Spiller",players:"Spiller",playersHint:"Vun 2 bis 6 Spiller.",startingBudget:"💰 Startbudget pro Spiller (€)",budgetHint:"All Spiller fänkt mam selwechte Betrag un.",maxItems:"🛍️ Maximal Unzuel vun Artikelen pro Spiller",exactNumber:"Genee Unzuel",unlimited:"♾️ Onlimitéiert",maxItemsHint:"Maximal Unzuel vun Artikelen, déi all Spiller gewanne kann.",gameTimer:"⏱️ Spillzäit",withTimer:"⏱️ Mat Timer",withoutTimer:"∞ Ouni Timer",timerHint:"Ouni Timer geet d'Spill op en Enn, wann all Objete gewise goufen.",gameDuration:"⏳ Dauer vum Spill",randomObjects:"🎁 Zuel vun zoufällegen Artikelen",randomObjectsHint:"Wielt tëscht 1 an 30 Artikelen.",launchGame:"SPILL STARTEN →",changeUniverse:"Meng Welt änneren",leaveGame:"← Spill verloossen",timeRemaining:"RESCHTZÄIT",itemToWin:"ARTIKEL ZE GEWANNE",currentBid:"AKTUELL GEBOT",lastBidder:"🏆 Leschte Bieter",yourTurn:"🎯 Elo ass",customIncrease:"Individuell Erhéijung",bid:"BIDDEN",skipTurn:"SKIP — MENG RONN IWWERSPRANGEN",playersBudgets:"👥 Spiller a Budgeten",auctionResults:"Auktiounsresultater",gameSummary:"Hei ass de Resumé vun Ärem Spill!",gameRanking:"Spill-Ranglëscht",itemsHistory:"Verlaf vun den Artikelen",backToMenu:"ZRÉCK AN DE MENU",playAgain:"NACH ENG KÉIER SPILLEN",navHome:"Startsäit",navDiscover:"Entdecken",navRanking:"Ranglëscht",navProfile:"Profil",configure:"Konfiguréier däi Spill",chooseFirst:"Wielt fir d'éischt eng Welt: Gaart, Schlofkummer, Burger oder Haus.",budgetError:"Wielt e Budget iwwer 0 €.",limitError:"Wielt eng Limit vun op d'mannst 1 Artikel.",itemCountError:"Wielt tëscht 1 an 30 Artikelen.",durationError:"Kontrolléiert d'Dauer vum Spill.",incrementError:"Gitt eng ganz Zuel vun op d'mannst 1 € an.",insufficient:"Net genuch Budget fir dëst Gebot.",newItem:"Neien Artikel! Wien gewënnt dës Auktioun?",nobody:"Bis elo keen",auctionEnd:"Auktioun eriwwer",available:"Verfügbar",passed:"Huet gepasst",leading:"Féiert d'Auktioun",turn:"Ass un der Rei",budgetEmpty:"Budget opgebraucht",limitReached:"Limit erreecht",yourMove:"Du bass un der Rei!",unsold:"Keen huet dësen Artikel gewonnen.",exitConfirm:"Wëllt Dir dëst Spill wierklech verloossen?",clearConfirm:"Wëllt Dir de ganze Verlaf an d'Ranglëscht läschen?",historyCleared:"Verlaf geläscht.",noItems:"Et goufe keng Artikele gewisen.",won:"gewënnt",remaining:"Reschtbudget:",spent:"Insgesamt ausginn:",notWon:"Net versteet",player:"Spiller",item:"Artikel",minutes:"Minutten",games:"Spill(er)",objects:"Artikel",victoriesLabel:"Victoire(n)",listen:"Lauschteren"
+};
+LANG.fr.listen="Écouter";LANG.en.listen="Listen";LANG.de.listen="Anhören";LANG.es.listen="Escuchar";
 
 function tr(key){return LANG[currentLanguage]?.[key]??LANG.fr[key]??key}
 function storageGet(key,fallback){try{const v=localStorage.getItem(key);return v===null?fallback:v}catch(e){return fallback}}
@@ -529,7 +539,7 @@ function shuffleArray(a){const c=[...a];for(let i=c.length-1;i>0;i--){const j=Ma
 const itemCatalog={
 "Jardin de rêve":[["🪴","Grande plante décorative"],["🪑","Petite chaise de jardin"],["🪑","Fauteuil de jardin classique"],["🪑","Fauteuil de jardin premium"],["🏊","Piscine gonflable"],["🌳","Arbre décoratif"],["☂️","Parasol extérieur"],["🛋️","Petit canapé de jardin"],["🛋️","Grand canapé de jardin"],["🛋️","Canapé d’angle extérieur"],["🔥","Brasero"],["💡","Guirlande lumineuse"],["⛲","Fontaine de jardin"],["🪵","Petite table en bois"],["🪵","Grande table en bois"],["🌺","Massif de fleurs"],["🏡","Petit abri de jardin"],["🧺","Panier de pique-nique"],["🛝","Toboggan extérieur"],["🪴","Jardinière moderne"],["🪷","Bassin décoratif"],["🪨","Rochers décoratifs"],["🌴","Palmier"],["🪻","Parterre de lavande"],["🍃","Mur végétal"],["🪑","Banc simple de jardin"],["🪑","Banc design de jardin"],["🍖","Barbecue"],["🏖️","Petit transat"],["🏖️","Grand transat premium"]],
 "Chambre ultime":[["🛏️","Lit simple"],["🛏️","Grand lit double"],["🛏️","Lit king size premium"],["🛋️","Petit canapé de chambre"],["🛋️","Grand canapé de chambre"],["🪞","Grand miroir"],["💡","Lampe design"],["🧸","Gros coussin décoratif"],["🖥️","Bureau gaming compact"],["🖥️","Grand bureau gaming"],["🪑","Petite chaise de bureau"],["🪑","Chaise gaming confortable"],["🪑","Fauteuil gaming premium"],["🗄️","Petite commode"],["🗄️","Grande commode moderne"],["🖼️","Tableau mural"],["🧺","Panier à linge"],["🪟","Rideaux élégants"],["🕯️","Lampe d’ambiance"],["📺","Télévision"],["🪴","Plante intérieure"],["🧥","Grande armoire"],["🎮","Console de jeux"],["🎧","Casque audio"],["🖱️","Souris gaming"],["⌨️","Clavier mécanique"],["🧸","Peluche géante"],["🪞","Miroir lumineux"],["🧶","Grand tapis"],["🧊","Mini-frigo"]],
-"Burger parfait":[["🍔","Mini burger classique"],["🍔","Burger classique"],["🍔","Double burger"],["🍔","Burger XXL"],["🍔","Burger premium au steak"],["🍟","Petite portion de frites"],["🍟","Grande portion de frites"],["🥓","Bacon croustillant"],["🥓","Double bacon"],["🧀","Fromage classique"],["🧀","Double fromage"],["🥤","Petite boisson"],["🥤","Grande boisson"],["🍗","Poulet croustillant"],["🍗","Double poulet croustillant"],["🥗","Salade fraîche"],["🍅","Tomates fraîches"],["🥒","Cornichons"],["🧅","Oignons caramélisés"],["🍦","Petite glace dessert"],["🍦","Grande glace dessert"],["🍩","Donut"],["🥪","Sandwich spécial"],["🍪","Cookie géant"],["🍰","Gâteau dessert"],["🌭","Hot-dog"],["🥩","Steak premium"],["🧄","Sauce à l’ail"],["🌶️","Sauce épicée"],["🧋","Milkshake premium"]],
+"Burger parfait":[["🍞","Pain brioché"],["🍞","Pain classique au sésame"],["🍞","Pain aux graines"],["🍞","Pain complet"],["🍞","Pain de mie toasté"],["🥩","Steak haché"],["🥩","Double steak smash"],["🍗","Poulet pané croustillant"],["🍗","Poulet grillé"],["🥬","Steak végétal"],["🥓","Bacon croustillant"],["🧀","Cheddar"],["🧀","Cheddar fondu"],["🧀","Emmental"],["🧀","Gouda"],["🧀","Mozzarella"],["🧀","Fromage à raclette"],["🥬","Salade croquante"],["🍅","Tomate fraîche"],["🧅","Oignons rouges"],["🧅","Oignons grillés"],["🧅","Oignons caramélisés"],["🧅","Oignons frits croustillants"],["🥒","Cornichons"],["🌶️","Jalapeños"],["🥑","Avocat"],["🍄","Champignons grillés"],["🥚","Œuf au plat"],["🥫","Sauce burger"],["🥫","Mayonnaise"],["🥫","Ketchup"],["🥫","Moutarde"],["🥫","Sauce barbecue"],["🥫","Sauce à l’ail"],["🥫","Sauce épicée"],["🥔","Galette de pommes de terre"],["🍞","Deuxième étage de pain"]],
 "Maison de rêve":[["🛋️","Petit canapé deux places"],["🛋️","Grand canapé familial"],["🛋️","Canapé d’angle"],["🛋️","Canapé de luxe premium"],["📺","Petite télévision"],["📺","Télévision géante"],["🛏️","Lit simple"],["🛏️","Lit king size"],["🪴","Grande plante"],["🪞","Miroir design"],["🪑","Petite chaise"],["🪑","Fauteuil classique"],["🪑","Fauteuil de luxe"],["🖼️","Tableau artistique"],["🧊","Réfrigérateur compact"],["🧊","Grand réfrigérateur américain"],["🍽️","Petite table à manger"],["🍽️","Grande table familiale"],["💡","Suspension design"],["🛁","Baignoire"],["🚿","Douche moderne"],["🧺","Lave-linge"],["🪟","Grande baie vitrée"],["🏡","Terrasse aménagée"],["🔥","Cheminée"],["🍷","Cave à vin"],["🖥️","Salle de cinéma"],["🏊","Piscine intérieure"],["🧖","Sauna"],["💎","Décoration de luxe"]]
 };
 
@@ -541,20 +551,138 @@ en:{
 "Grande plante décorative":"Large decorative plant","Petite chaise de jardin":"Small garden chair","Fauteuil de jardin classique":"Classic garden armchair","Fauteuil de jardin premium":"Premium garden armchair","Piscine gonflable":"Inflatable pool","Arbre décoratif":"Decorative tree","Parasol extérieur":"Outdoor umbrella","Petit canapé de jardin":"Small garden sofa","Grand canapé de jardin":"Large garden sofa","Canapé d’angle extérieur":"Outdoor corner sofa","Brasero":"Fire pit","Guirlande lumineuse":"String lights","Fontaine de jardin":"Garden fountain","Petite table en bois":"Small wooden table","Grande table en bois":"Large wooden table","Massif de fleurs":"Flower bed","Petit abri de jardin":"Small garden shed","Panier de pique-nique":"Picnic basket","Toboggan extérieur":"Outdoor slide","Jardinière moderne":"Modern planter","Bassin décoratif":"Decorative pond","Rochers décoratifs":"Decorative rocks","Palmier":"Palm tree","Parterre de lavande":"Lavender flower bed","Mur végétal":"Green wall","Banc simple de jardin":"Simple garden bench","Banc design de jardin":"Designer garden bench","Barbecue":"Barbecue","Petit transat":"Small sun lounger","Grand transat premium":"Large premium sun lounger",
 "Lit simple":"Single bed","Grand lit double":"Large double bed","Lit king size premium":"Premium king-size bed","Petit canapé de chambre":"Small bedroom sofa","Grand canapé de chambre":"Large bedroom sofa","Grand miroir":"Large mirror","Lampe design":"Designer lamp","Gros coussin décoratif":"Large decorative cushion","Bureau gaming compact":"Compact gaming desk","Grand bureau gaming":"Large gaming desk","Petite chaise de bureau":"Small office chair","Chaise gaming confortable":"Comfortable gaming chair","Fauteuil gaming premium":"Premium gaming chair","Petite commode":"Small dresser","Grande commode moderne":"Large modern dresser","Tableau mural":"Wall painting","Panier à linge":"Laundry basket","Rideaux élégants":"Elegant curtains","Lampe d’ambiance":"Mood lamp","Télévision":"Television","Plante intérieure":"Indoor plant","Grande armoire":"Large wardrobe","Console de jeux":"Game console","Casque audio":"Headset","Souris gaming":"Gaming mouse","Clavier mécanique":"Mechanical keyboard","Peluche géante":"Giant stuffed toy","Miroir lumineux":"Lighted mirror","Grand tapis":"Large rug","Mini-frigo":"Mini fridge",
 "Mini burger classique":"Mini classic burger","Burger classique":"Classic burger","Double burger":"Double burger","Burger XXL":"XXL burger","Burger premium au steak":"Premium steak burger","Petite portion de frites":"Small fries","Grande portion de frites":"Large fries","Bacon croustillant":"Crispy bacon","Double bacon":"Double bacon","Fromage classique":"Classic cheese","Double fromage":"Double cheese","Petite boisson":"Small drink","Grande boisson":"Large drink","Poulet croustillant":"Crispy chicken","Double poulet croustillant":"Double crispy chicken","Salade fraîche":"Fresh salad","Tomates fraîches":"Fresh tomatoes","Cornichons":"Pickles","Oignons caramélisés":"Caramelized onions","Petite glace dessert":"Small ice cream","Grande glace dessert":"Large ice cream","Donut":"Donut","Sandwich spécial":"Special sandwich","Cookie géant":"Giant cookie","Gâteau dessert":"Dessert cake","Hot-dog":"Hot dog","Steak premium":"Premium steak","Sauce à l’ail":"Garlic sauce","Sauce épicée":"Spicy sauce","Milkshake premium":"Premium milkshake",
+
+"Pain brioché":"Brioche bun",
+"Pain classique au sésame":"Classic sesame bun",
+"Pain aux graines":"Seeded bun",
+"Pain complet":"Wholemeal bun",
+"Pain de mie toasté":"Toasted sandwich bread",
+"Steak haché":"Beef patty",
+"Double steak smash":"Double smash patties",
+"Poulet pané croustillant":"Crispy breaded chicken",
+"Poulet grillé":"Grilled chicken",
+"Steak végétal":"Plant-based patty",
+"Bacon croustillant":"Crispy bacon",
+"Cheddar":"Cheddar",
+"Cheddar fondu":"Melted cheddar",
+"Emmental":"Emmental",
+"Gouda":"Gouda",
+"Mozzarella":"Mozzarella",
+"Fromage à raclette":"Raclette cheese",
+"Salade croquante":"Crisp lettuce",
+"Tomate fraîche":"Fresh tomato",
+"Oignons rouges":"Red onions",
+"Oignons grillés":"Grilled onions",
+"Oignons caramélisés":"Caramelized onions",
+"Oignons frits croustillants":"Crispy fried onions",
+"Cornichons":"Pickles",
+"Jalapeños":"Jalapeños",
+"Avocat":"Avocado",
+"Champignons grillés":"Grilled mushrooms",
+"Œuf au plat":"Fried egg",
+"Sauce burger":"Burger sauce",
+"Mayonnaise":"Mayonnaise",
+"Ketchup":"Ketchup",
+"Moutarde":"Mustard",
+"Sauce barbecue":"Barbecue sauce",
+"Sauce à l’ail":"Garlic sauce",
+"Sauce épicée":"Spicy sauce",
+"Galette de pommes de terre":"Hash brown",
+"Deuxième étage de pain":"Extra middle bun",
 "Petit canapé deux places":"Small two-seat sofa","Grand canapé familial":"Large family sofa","Canapé d’angle":"Corner sofa","Canapé de luxe premium":"Premium luxury sofa","Petite télévision":"Small television","Télévision géante":"Giant television","Lit king size":"King-size bed","Grande plante":"Large plant","Miroir design":"Designer mirror","Petite chaise":"Small chair","Fauteuil classique":"Classic armchair","Fauteuil de luxe":"Luxury armchair","Tableau artistique":"Art painting","Réfrigérateur compact":"Compact refrigerator","Grand réfrigérateur américain":"Large American refrigerator","Petite table à manger":"Small dining table","Grande table familiale":"Large family dining table","Suspension design":"Designer pendant light","Baignoire":"Bathtub","Douche moderne":"Modern shower","Lave-linge":"Washing machine","Grande baie vitrée":"Large glass window","Terrasse aménagée":"Furnished terrace","Cheminée":"Fireplace","Cave à vin":"Wine cellar","Salle de cinéma":"Home cinema room","Piscine intérieure":"Indoor swimming pool","Sauna":"Sauna","Décoration de luxe":"Luxury decoration"
 },
 de:{
 "Grande plante décorative":"Große Dekopflanze","Petite chaise de jardin":"Kleiner Gartenstuhl","Fauteuil de jardin classique":"Klassischer Gartensessel","Fauteuil de jardin premium":"Premium-Gartensessel","Piscine gonflable":"Aufblasbarer Pool","Arbre décoratif":"Dekobaum","Parasol extérieur":"Sonnenschirm für draußen","Petit canapé de jardin":"Kleines Gartensofa","Grand canapé de jardin":"Großes Gartensofa","Canapé d’angle extérieur":"Outdoor-Ecksofa","Brasero":"Feuerschale","Guirlande lumineuse":"Lichterkette","Fontaine de jardin":"Gartenbrunnen","Petite table en bois":"Kleiner Holztisch","Grande table en bois":"Großer Holztisch","Massif de fleurs":"Blumenbeet","Petit abri de jardin":"Kleiner Gartenschuppen","Panier de pique-nique":"Picknickkorb","Toboggan extérieur":"Außenrutsche","Jardinière moderne":"Moderner Pflanzkübel","Bassin décoratif":"Dekoteich","Rochers décoratifs":"Dekosteine","Palmier":"Palme","Parterre de lavande":"Lavendelbeet","Mur végétal":"Grüne Wand","Banc simple de jardin":"Einfache Gartenbank","Banc design de jardin":"Design-Gartenbank","Barbecue":"Grill","Petit transat":"Kleiner Liegestuhl","Grand transat premium":"Großer Premium-Liegestuhl",
 "Lit simple":"Einzelbett","Grand lit double":"Großes Doppelbett","Lit king size premium":"Premium-Kingsize-Bett","Petit canapé de chambre":"Kleines Schlafzimmersofa","Grand canapé de chambre":"Großes Schlafzimmersofa","Grand miroir":"Großer Spiegel","Lampe design":"Designlampe","Gros coussin décoratif":"Großes Dekokissen","Bureau gaming compact":"Kompakter Gaming-Schreibtisch","Grand bureau gaming":"Großer Gaming-Schreibtisch","Petite chaise de bureau":"Kleiner Bürostuhl","Chaise gaming confortable":"Bequemer Gaming-Stuhl","Fauteuil gaming premium":"Premium-Gaming-Sessel","Petite commode":"Kleine Kommode","Grande commode moderne":"Große moderne Kommode","Tableau mural":"Wandbild","Panier à linge":"Wäschekorb","Rideaux élégants":"Elegante Vorhänge","Lampe d’ambiance":"Stimmungsleuchte","Télévision":"Fernseher","Plante intérieure":"Zimmerpflanze","Grande armoire":"Großer Kleiderschrank","Console de jeux":"Spielkonsole","Casque audio":"Kopfhörer","Souris gaming":"Gaming-Maus","Clavier mécanique":"Mechanische Tastatur","Peluche géante":"Riesiges Plüschtier","Miroir lumineux":"Beleuchteter Spiegel","Grand tapis":"Großer Teppich","Mini-frigo":"Mini-Kühlschrank",
 "Mini burger classique":"Kleiner klassischer Burger","Burger classique":"Klassischer Burger","Double burger":"Doppelburger","Burger XXL":"XXL-Burger","Burger premium au steak":"Premium-Steakburger","Petite portion de frites":"Kleine Pommesportion","Grande portion de frites":"Große Pommesportion","Bacon croustillant":"Knuspriger Speck","Double bacon":"Doppelter Speck","Fromage classique":"Klassischer Käse","Double fromage":"Doppelter Käse","Petite boisson":"Kleines Getränk","Grande boisson":"Großes Getränk","Poulet croustillant":"Knuspriges Hähnchen","Double poulet croustillant":"Doppeltes knuspriges Hähnchen","Salade fraîche":"Frischer Salat","Tomates fraîches":"Frische Tomaten","Cornichons":"Gewürzgurken","Oignons caramélisés":"Karamellisierte Zwiebeln","Petite glace dessert":"Kleines Eis","Grande glace dessert":"Großes Eis","Donut":"Donut","Sandwich spécial":"Spezial-Sandwich","Cookie géant":"Riesiger Keks","Gâteau dessert":"Dessertkuchen","Hot-dog":"Hotdog","Steak premium":"Premium-Steak","Sauce à l’ail":"Knoblauchsoße","Sauce épicée":"Scharfe Soße","Milkshake premium":"Premium-Milchshake",
+
+"Pain brioché":"Brioche-Brötchen",
+"Pain classique au sésame":"Klassisches Sesambrötchen",
+"Pain aux graines":"Mehrkornbrötchen",
+"Pain complet":"Vollkornbrötchen",
+"Pain de mie toasté":"Getoastetes Toastbrot",
+"Steak haché":"Rindfleisch-Patty",
+"Double steak smash":"Doppeltes Smash-Patty",
+"Poulet pané croustillant":"Knusprig paniertes Hähnchen",
+"Poulet grillé":"Gegrilltes Hähnchen",
+"Steak végétal":"Pflanzliches Patty",
+"Bacon croustillant":"Knuspriger Bacon",
+"Cheddar":"Cheddar",
+"Cheddar fondu":"Geschmolzener Cheddar",
+"Emmental":"Emmentaler",
+"Gouda":"Gouda",
+"Mozzarella":"Mozzarella",
+"Fromage à raclette":"Raclettekäse",
+"Salade croquante":"Knackiger Salat",
+"Tomate fraîche":"Frische Tomate",
+"Oignons rouges":"Rote Zwiebeln",
+"Oignons grillés":"Gegrillte Zwiebeln",
+"Oignons caramélisés":"Karamellisierte Zwiebeln",
+"Oignons frits croustillants":"Knusprig frittierte Zwiebeln",
+"Cornichons":"Gewürzgurken",
+"Jalapeños":"Jalapeños",
+"Avocat":"Avocado",
+"Champignons grillés":"Gegrillte Champignons",
+"Œuf au plat":"Spiegelei",
+"Sauce burger":"Burgersauce",
+"Mayonnaise":"Mayonnaise",
+"Ketchup":"Ketchup",
+"Moutarde":"Senf",
+"Sauce barbecue":"Barbecue-Sauce",
+"Sauce à l’ail":"Knoblauchsauce",
+"Sauce épicée":"Scharfe Sauce",
+"Galette de pommes de terre":"Kartoffelrösti",
+"Deuxième étage de pain":"Zusätzliches mittleres Brötchen",
 "Petit canapé deux places":"Kleines Zweisitzer-Sofa","Grand canapé familial":"Großes Familiensofa","Canapé d’angle":"Ecksofa","Canapé de luxe premium":"Luxus-Premiumsofa","Petite télévision":"Kleiner Fernseher","Télévision géante":"Riesiger Fernseher","Lit king size":"Kingsize-Bett","Grande plante":"Große Pflanze","Miroir design":"Designspiegel","Petite chaise":"Kleiner Stuhl","Fauteuil classique":"Klassischer Sessel","Fauteuil de luxe":"Luxussessel","Tableau artistique":"Kunstbild","Réfrigérateur compact":"Kompakter Kühlschrank","Grand réfrigérateur américain":"Großer amerikanischer Kühlschrank","Petite table à manger":"Kleiner Esstisch","Grande table familiale":"Großer Familientisch","Suspension design":"Design-Pendelleuchte","Baignoire":"Badewanne","Douche moderne":"Moderne Dusche","Lave-linge":"Waschmaschine","Grande baie vitrée":"Große Glasfront","Terrasse aménagée":"Eingerichtete Terrasse","Cheminée":"Kamin","Cave à vin":"Weinkeller","Salle de cinéma":"Heimkino","Piscine intérieure":"Innenpool","Sauna":"Sauna","Décoration de luxe":"Luxusdekoration"
 },
 es:{
 "Grande plante décorative":"Planta decorativa grande","Petite chaise de jardin":"Silla de jardín pequeña","Fauteuil de jardin classique":"Sillón de jardín clásico","Fauteuil de jardin premium":"Sillón de jardín prémium","Piscine gonflable":"Piscina hinchable","Arbre décoratif":"Árbol decorativo","Parasol extérieur":"Sombrilla exterior","Petit canapé de jardin":"Sofá de jardín pequeño","Grand canapé de jardin":"Sofá de jardín grande","Canapé d’angle extérieur":"Sofá esquinero exterior","Brasero":"Brasero","Guirlande lumineuse":"Guirnalda luminosa","Fontaine de jardin":"Fuente de jardín","Petite table en bois":"Mesa pequeña de madera","Grande table en bois":"Mesa grande de madera","Massif de fleurs":"Macizo de flores","Petit abri de jardin":"Caseta de jardín pequeña","Panier de pique-nique":"Cesta de pícnic","Toboggan extérieur":"Tobogán exterior","Jardinière moderne":"Jardinera moderna","Bassin décoratif":"Estanque decorativo","Rochers décoratifs":"Rocas decorativas","Palmier":"Palmera","Parterre de lavande":"Parterre de lavanda","Mur végétal":"Muro vegetal","Banc simple de jardin":"Banco de jardín sencillo","Banc design de jardin":"Banco de jardín de diseño","Barbecue":"Barbacoa","Petit transat":"Tumbona pequeña","Grand transat premium":"Tumbona prémium grande",
 "Lit simple":"Cama individual","Grand lit double":"Cama doble grande","Lit king size premium":"Cama king size prémium","Petit canapé de chambre":"Sofá pequeño de dormitorio","Grand canapé de chambre":"Sofá grande de dormitorio","Grand miroir":"Espejo grande","Lampe design":"Lámpara de diseño","Gros coussin décoratif":"Cojín decorativo grande","Bureau gaming compact":"Escritorio gaming compacto","Grand bureau gaming":"Escritorio gaming grande","Petite chaise de bureau":"Silla de escritorio pequeña","Chaise gaming confortable":"Silla gaming cómoda","Fauteuil gaming premium":"Sillón gaming prémium","Petite commode":"Cómoda pequeña","Grande commode moderne":"Cómoda moderna grande","Tableau mural":"Cuadro de pared","Panier à linge":"Cesto para ropa","Rideaux élégants":"Cortinas elegantes","Lampe d’ambiance":"Lámpara ambiental","Télévision":"Televisión","Plante intérieure":"Planta de interior","Grande armoire":"Armario grande","Console de jeux":"Consola de videojuegos","Casque audio":"Auriculares","Souris gaming":"Ratón gaming","Clavier mécanique":"Teclado mecánico","Peluche géante":"Peluche gigante","Miroir lumineux":"Espejo iluminado","Grand tapis":"Alfombra grande","Mini-frigo":"Mininevera",
 "Mini burger classique":"Mini hamburguesa clásica","Burger classique":"Hamburguesa clásica","Double burger":"Hamburguesa doble","Burger XXL":"Hamburguesa XXL","Burger premium au steak":"Hamburguesa prémium de ternera","Petite portion de frites":"Ración pequeña de patatas","Grande portion de frites":"Ración grande de patatas","Bacon croustillant":"Beicon crujiente","Double bacon":"Doble beicon","Fromage classique":"Queso clásico","Double fromage":"Doble queso","Petite boisson":"Bebida pequeña","Grande boisson":"Bebida grande","Poulet croustillant":"Pollo crujiente","Double poulet croustillant":"Doble pollo crujiente","Salade fraîche":"Ensalada fresca","Tomates fraîches":"Tomates frescas","Cornichons":"Pepinillos","Oignons caramélisés":"Cebollas caramelizadas","Petite glace dessert":"Helado pequeño","Grande glace dessert":"Helado grande","Donut":"Dónut","Sandwich spécial":"Sándwich especial","Cookie géant":"Galleta gigante","Gâteau dessert":"Pastel de postre","Hot-dog":"Perrito caliente","Steak premium":"Filete prémium","Sauce à l’ail":"Salsa de ajo","Sauce épicée":"Salsa picante","Milkshake premium":"Batido prémium",
+
+"Pain brioché":"Pan brioche",
+"Pain classique au sésame":"Pan clásico con sésamo",
+"Pain aux graines":"Pan con semillas",
+"Pain complet":"Pan integral",
+"Pain de mie toasté":"Pan de molde tostado",
+"Steak haché":"Hamburguesa de ternera",
+"Double steak smash":"Doble carne smash",
+"Poulet pané croustillant":"Pollo empanado crujiente",
+"Poulet grillé":"Pollo a la parrilla",
+"Steak végétal":"Hamburguesa vegetal",
+"Bacon croustillant":"Beicon crujiente",
+"Cheddar":"Cheddar",
+"Cheddar fondu":"Cheddar fundido",
+"Emmental":"Emmental",
+"Gouda":"Gouda",
+"Mozzarella":"Mozzarella",
+"Fromage à raclette":"Queso raclette",
+"Salade croquante":"Lechuga crujiente",
+"Tomate fraîche":"Tomate fresca",
+"Oignons rouges":"Cebolla morada",
+"Oignons grillés":"Cebolla a la plancha",
+"Oignons caramélisés":"Cebolla caramelizada",
+"Oignons frits croustillants":"Cebolla frita crujiente",
+"Cornichons":"Pepinillos",
+"Jalapeños":"Jalapeños",
+"Avocat":"Aguacate",
+"Champignons grillés":"Champiñones a la parrilla",
+"Œuf au plat":"Huevo frito",
+"Sauce burger":"Salsa burger",
+"Mayonnaise":"Mayonesa",
+"Ketchup":"Kétchup",
+"Moutarde":"Mostaza",
+"Sauce barbecue":"Salsa barbacoa",
+"Sauce à l’ail":"Salsa de ajo",
+"Sauce épicée":"Salsa picante",
+"Galette de pommes de terre":"Tortita de patata",
+"Deuxième étage de pain":"Pan adicional intermedio",
 "Petit canapé deux places":"Sofá pequeño de dos plazas","Grand canapé familial":"Sofá familiar grande","Canapé d’angle":"Sofá esquinero","Canapé de luxe premium":"Sofá de lujo prémium","Petite télévision":"Televisión pequeña","Télévision géante":"Televisión gigante","Lit king size":"Cama king size","Grande plante":"Planta grande","Miroir design":"Espejo de diseño","Petite chaise":"Silla pequeña","Fauteuil classique":"Sillón clásico","Fauteuil de luxe":"Sillón de lujo","Tableau artistique":"Cuadro artístico","Réfrigérateur compact":"Nevera compacta","Grand réfrigérateur américain":"Nevera americana grande","Petite table à manger":"Mesa de comedor pequeña","Grande table familiale":"Mesa familiar grande","Suspension design":"Lámpara colgante de diseño","Baignoire":"Bañera","Douche moderne":"Ducha moderna","Lave-linge":"Lavadora","Grande baie vitrée":"Ventanal grande","Terrasse aménagée":"Terraza equipada","Cheminée":"Chimenea","Cave à vin":"Bodega","Salle de cinéma":"Sala de cine","Piscine intérieure":"Piscina interior","Sauna":"Sauna","Décoration de luxe":"Decoración de lujo"
 }
+};
+
+OBJECT_TRANSLATIONS.lb={
+"Pain brioché":"Brioche-Brout", "Pain classique au sésame":"Sesam-Brout", "Pain aux graines":"Kären-Brout", "Pain complet":"Vollkornbrout", "Pain de mie toasté":"Getoastent Toastbrout", "Steak haché":"Gehacktes Fleesch", "Double steak smash":"Duebele Smash-Burger", "Poulet pané croustillant":"Knusprech panéierte Poulet", "Poulet grillé":"Gegrillte Poulet", "Steak végétal":"Vegetaresche Burger", "Bacon croustillant":"Knusprech Bacon", "Cheddar":"Cheddar", "Cheddar fondu":"Geschmolzene Cheddar", "Emmental":"Emmentaler", "Gouda":"Gouda", "Mozzarella":"Mozzarella", "Fromage à raclette":"Raclette-Kéis", "Salade croquante":"Knackegen Zalot", "Tomate fraîche":"Frësch Tomat", "Oignons rouges":"Rout Ënnen", "Oignons grillés":"Gegrillten Ënnen", "Oignons caramélisés":"Karamelliséiert Ënnen", "Oignons frits croustillants":"Knusprech frittéiert Ënnen", "Cornichons":"Cornichonen", "Jalapeños":"Jalapeños", "Avocat":"Avocado", "Champignons grillés":"Gegrillte Champignonen", "Œuf au plat":"Spigelee", "Sauce burger":"Burger-Zooss", "Mayonnaise":"Mayonnaise", "Ketchup":"Ketchup", "Moutarde":"Moschter", "Sauce barbecue":"Barbecue-Zooss", "Sauce à l’ail":"Knuewelek-Zooss", "Sauce épicée":"Schaarf Zooss", "Galette de pommes de terre":"Gromperentaart", "Deuxième étage de pain":"Zweet Broutschicht"
 };
 
 const UNIVERSE_TRANSLATIONS={
@@ -873,13 +1001,13 @@ function beginAuction(){
 
   currentPrice=0;
   currentLeader=null;
+  selectedBidIncrement=1;
   passedPlayers=new Set();
 
   const firstEligible=findNextEligiblePlayer(nextStartingPlayerIndex,null);
   if(firstEligible===null){endGame();return}
 
   currentTurnIndex=firstEligible;
-  nextStartingPlayerIndex=(currentTurnIndex+1)%gamePlayers.length;
   const item=auctionItems[auctionIndex];
 
   document.getElementById("itemArt").textContent=item[0];
@@ -891,19 +1019,42 @@ function beginAuction(){
   renderAuction();
 }
 
+function speakCurrentItem(){
+  const item=auctionItems[auctionIndex];
+  if(!item)return;
+  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
+    alert(currentLanguage==="lb"?"Dës Funktioun gëtt vun dësem Browser net ënnerstëtzt.":"La lecture vocale n’est pas prise en charge par ce navigateur.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(tObject(item[1]));
+  const locales={fr:"fr-FR",en:"en-GB",de:"de-DE",es:"es-ES",lb:"lb-LU"};
+  utterance.lang=locales[currentLanguage]||"fr-FR";
+  const voices=window.speechSynthesis.getVoices();
+  const wanted=utterance.lang.toLowerCase();
+  const voice=voices.find(v=>v.lang.toLowerCase()===wanted)||voices.find(v=>v.lang.toLowerCase().startsWith(currentLanguage+"-"));
+  if(currentLanguage==="lb"&&!voice){
+    alert("Keng lëtzebuergesch Stëmm ass op dësem Apparat disponibel. Installéiert eng Lëtzebuergesch Stëmm, wann Ären Apparat dat erlaabt.");
+    return;
+  }
+  if(voice)utterance.voice=voice;
+  window.speechSynthesis.speak(utterance);
+}
+
 function renderAuction(){
   const player=gamePlayers[currentTurnIndex];
-  const locale={de:"de-DE",es:"es-ES",en:"en-GB",fr:"fr-FR"}[currentLanguage];
+  const locale={de:"de-DE",es:"es-ES",en:"en-GB",lb:"lb-LU",fr:"fr-FR"}[currentLanguage];
 
   document.getElementById("currentPrice").textContent=new Intl.NumberFormat(locale).format(currentPrice)+" €";
   document.getElementById("currentLeader").textContent=currentLeader===null?tr("nobody"):gamePlayers[currentLeader].name;
   document.getElementById("currentTurn").textContent=player?player.name+" ("+player.budget+" €)":tr("auctionEnd");
 
   const canPlay=player&&playerCanBid(currentTurnIndex);
-  document.getElementById("bidOne").disabled=!canPlay||player.budget<currentPrice+1;
-  document.getElementById("customBidButton").disabled=!canPlay;
+  document.getElementById("bidIncrementDisplay").textContent="+ "+selectedBidIncrement+" €";
+  document.getElementById("bidMinus").disabled=!canPlay||selectedBidIncrement<=1;
+  document.getElementById("bidPlus").disabled=!canPlay||!player||player.budget<currentPrice+selectedBidIncrement+1;
+  document.getElementById("bidSubmit").disabled=!canPlay||!player||player.budget<currentPrice+selectedBidIncrement;
   document.getElementById("skipButton").disabled=!canPlay;
-  document.getElementById("customIncrement").disabled=!canPlay;
 
   renderAuctionPlayers();
 }
@@ -940,7 +1091,8 @@ function renderAuctionPlayers(){
     itemsLine.textContent="🏆 "+player.items.length+" "+tr("objects");
 
     chip.append(name,budget,statusLine,itemsLine);
-    box.appendChild(chip);
+    if(index===currentTurnIndex)box.insertBefore(chip,box.firstChild);
+    else box.appendChild(chip);
   });
 }
 
@@ -964,13 +1116,17 @@ function placeBid(increment){
   moveToNextBidder();
 }
 
-function bidCustom(){
-  const increment=Number(document.getElementById("customIncrement").value);
-  if(!Number.isInteger(increment)||increment<1){
-    alert(tr("incrementError"));
-    return;
-  }
-  placeBid(increment);
+function adjustBidIncrement(change){
+  const player=gamePlayers[currentTurnIndex];
+  if(!player||!playerCanBid(currentTurnIndex))return;
+  const next=Math.max(1,selectedBidIncrement+change);
+  if(currentPrice+next>player.budget)return;
+  selectedBidIncrement=next;
+  renderAuction();
+}
+
+function submitSelectedBid(){
+  placeBid(selectedBidIncrement);
 }
 
 function skipTurn(){
@@ -994,9 +1150,9 @@ function findNextEligiblePlayer(startIndex,excludedIndex){
 function moveToNextBidder(){
   if(gameFinished)return;
 
-  // Le prochain passage repart toujours du joueur suivant dans l'ordre circulaire.
-  nextStartingPlayerIndex=(currentTurnIndex+1)%gamePlayers.length;
-  const next=findNextEligiblePlayer(nextStartingPlayerIndex,currentLeader);
+  // Les tours d’enchères avancent dans l’ordre des joueurs, sans modifier
+  // le joueur qui commencera le prochain objet.
+  const next=findNextEligiblePlayer((currentTurnIndex+1)%gamePlayers.length,currentLeader);
 
   if(next===null){
     if(currentLeader!==null)awardItem();
@@ -1005,7 +1161,6 @@ function moveToNextBidder(){
   }
 
   currentTurnIndex=next;
-  nextStartingPlayerIndex=(currentTurnIndex+1)%gamePlayers.length;
   renderAuction();
 }
 
@@ -1042,6 +1197,7 @@ function unsoldItem(){
 }
 
 function scheduleNextAuction(){
+  if(gamePlayers.length)nextStartingPlayerIndex=(nextStartingPlayerIndex+1)%gamePlayers.length;
   if(auctionTransitionTimeout)clearTimeout(auctionTransitionTimeout);
 
   auctionTransitionTimeout=setTimeout(()=>{
@@ -1090,7 +1246,7 @@ function endGame(){
 
   const record={
     id:Date.now(),
-    date:new Date().toLocaleDateString({de:"de-DE",es:"es-ES",en:"en-GB",fr:"fr-FR"}[currentLanguage]),
+    date:new Date().toLocaleDateString({de:"de-DE",es:"es-ES",en:"en-GB",lb:"lb-LU",fr:"fr-FR"}[currentLanguage]),
     universe:selectedTheme,
     players:gamePlayers.map(p=>({name:p.name,budget:p.budget,startingBudget:p.startingBudget,spent:p.spent,items:p.items.length,wonItems:p.items.map(i=>({...i}))})),
     winners:winners.map(p=>p.name),
