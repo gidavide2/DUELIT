@@ -1,0 +1,1465 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" id="duelitThemeColor" content="#f9f6ff">
+<title>DUELIT — Build it. Win it.</title>
+<style>
+
+:root{
+  --ink:#252044;--muted:#6d6688;--violet:#7654f6;--pink:#ff70bd;
+  --cyan:#54d9e8;--yellow:#ffd66e;
+  --page-bg:radial-gradient(circle at 8% 8%,#fff0c9 0,transparent 28%),radial-gradient(circle at 92% 18%,#d9faff 0,transparent 30%),linear-gradient(160deg,#f9f6ff 0%,#f2f8ff 48%,#fff5f9 100%);
+  --surface:#ffffffed;--surface-soft:#f7f3ff;--surface-card:#fff;
+  --text-main:#30294f;--text-muted:#827b9a;--border:#e4dcfa;
+  --shadow:0 12px 28px #55458a12;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#f9f6ff;touch-action:pan-y;overscroll-behavior-x:none}
+body{margin:0;min-height:100vh;background:var(--page-bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;overflow-x:hidden;touch-action:pan-y;overscroll-behavior-x:none;transition:background .3s,color .3s}
+button,input,select{font:inherit;touch-action:manipulation}
+button{cursor:pointer}
+.app{max-width:520px;margin:auto;padding:17px 17px 105px;position:relative}
+.app:before,.app:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none;animation:drift 9s ease-in-out infinite alternate}
+.app:before{width:180px;height:180px;background:#ffd6ed;top:22%;left:-100px}
+.app:after{width:210px;height:210px;background:#baf5f5;right:-130px;bottom:8%;animation-delay:-4s}
+@keyframes drift{to{transform:translate(24px,-30px) scale(1.12)}}
+.top{display:flex;align-items:center;gap:12px;padding:5px 2px 20px}
+.logo{width:54px;height:54px;border-radius:19px;background:linear-gradient(135deg,#ff8bc8,#8a70ff 58%,#5bd9e8);display:grid;place-items:center;font-size:30px;box-shadow:0 9px 22px #8e71ed40;animation:logoPop 3s ease-in-out infinite}
+.brand{font-size:26px;font-weight:1000;letter-spacing:-1.3px;color:var(--ink)}
+.sub{font-size:9px;letter-spacing:3.3px;color:var(--text-muted);font-weight:900}
+.theme-toggle{margin-left:auto;width:43px;height:43px;flex-shrink:0;border:1px solid var(--border);background:var(--surface-card);color:var(--text-main);border-radius:15px;display:grid;place-items:center;font-size:20px;box-shadow:0 6px 18px #50418a12;transition:transform .2s,background .3s,color .3s,border .3s}
+.settings-icon{margin-left:0}
+.theme-toggle:active{transform:scale(.9)}
+.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid #fff;border-radius:32px;padding:25px 22px 22px;background:linear-gradient(135deg,#7863f5 0%,#a36bf5 48%,#fa86c5 100%);box-shadow:0 18px 38px #8065e638,inset 0 1px 0 #ffffff8c;min-height:330px;animation:heroEnter .8s ease-out both}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;animation:heroGlow 7s ease-in-out infinite alternate}
+.hero:before{width:245px;height:245px;background:#fff3;right:-74px;top:-75px}
+.hero:after{width:170px;height:170px;background:#72eff055;right:35px;bottom:-112px;animation-duration:6s}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#ffffff30;border:1px solid #ffffff55;border-radius:30px;padding:9px 13px;font-size:10px;letter-spacing:1px;color:#fff;font-weight:900;backdrop-filter:blur(8px)}
+h1{font-size:clamp(47px,13vw,66px);line-height:.91;letter-spacing:-3.8px;margin:27px 0 15px;font-weight:1000;color:white;text-shadow:0 4px 16px #47338b25}
+.gradient{color:#fff3a8;text-shadow:0 3px 15px #8b4e9a30}
+.desc{color:#fff;font-weight:600;line-height:1.45;font-size:14px;max-width:245px;margin:0 0 19px}
+.cta{border:0;border-radius:17px;padding:16px 18px;background:linear-gradient(100deg,#fff1a8,#fff);color:#55428e;font-size:13px;letter-spacing:.3px;font-weight:1000;margin-top:8px;width:100%;box-shadow:0 8px 18px #543a9a28;transition:transform .2s,box-shadow .2s,filter .2s}
+.cta:hover{box-shadow:0 12px 24px #543a9a40;filter:brightness(1.03)}
+.cta:active,.tile:active{transform:scale(.97)}
+.cup{position:absolute;right:17px;top:100px;font-size:88px;filter:drop-shadow(0 13px 10px #51378a45);animation:float 3s ease-in-out infinite}
+.spark{position:absolute;color:#fff7b2;font-size:23px;animation:twinkle 2s ease-in-out infinite}
+.spark.one{right:33px;top:47px}
+.spark.two{right:120px;top:145px;font-size:15px;animation-delay:.7s}
+.hero-note{display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:10px;font-weight:800;margin-top:12px;opacity:.95}
+.section{margin:30px 2px 15px}
+.eyebrow{font-size:10px;letter-spacing:2.7px;color:#8b6ee7;font-weight:1000}
+h2{font-size:25px;margin:6px 0;font-weight:1000;letter-spacing:-1px;color:var(--ink)}
+.section-sub{font-size:12px;color:var(--text-muted);margin:5px 0 0;font-weight:600;line-height:1.5}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.tile{height:174px;border:2px solid #fff;border-radius:25px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:#fff;overflow:hidden;position:relative;box-shadow:0 10px 22px #55458a15;transition:transform .22s,box-shadow .22s;isolation:isolate;animation:tileEnter .65s ease both}
+.tile:before{content:"";position:absolute;z-index:-1;width:130px;height:130px;border-radius:50%;background:#ffffff27;right:-35px;top:-45px}
+.tile:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 16px 27px #55458a28}
+.tile:nth-child(2){animation-delay:.08s}
+.tile:nth-child(3){animation-delay:.16s}
+.tile:nth-child(4){animation-delay:.24s}
+.art{font-size:61px;text-align:center;filter:drop-shadow(0 9px 7px #30204b30);margin:auto;animation:float 3.8s ease-in-out infinite}
+.tile:nth-child(2) .art{animation-delay:-.8s}
+.tile:nth-child(3) .art{animation-delay:-1.5s}
+.tile:nth-child(4) .art{animation-delay:-2.2s}
+.tile small{font-size:9px;letter-spacing:1.6px;font-weight:1000;color:#ffffffdf}
+.tile strong{font-size:16px;margin-top:5px;display:block;text-shadow:0 2px 8px #2c245633}
+.garden{background:linear-gradient(145deg,#59d8ad,#16a88f 60%,#087e83)}
+.bed{background:linear-gradient(145deg,#d99cff,#a37cf5 58%,#7768d9)}
+.burger{background:linear-gradient(145deg,#ffd47b,#ff9a62 58%,#f16b79)}
+.house{background:linear-gradient(145deg,#79d9f4,#5a9df4 58%,#6577df)}
+.screen{display:none}
+.screen.active{display:block;animation:screenIn .48s cubic-bezier(.2,.8,.2,1) both}
+.back{border:0;background:var(--surface-soft);color:#6750b5;border-radius:12px;padding:11px 14px;margin:8px 0 20px;font-weight:800}
+.page-title{font-size:31px;margin:8px 0 5px}
+.centered{text-align:center}
+.chosen{padding:18px;border-radius:24px;background:linear-gradient(130deg,#f5f0ff,#fff2f8);border:1px solid var(--border);text-align:center;margin:15px 0}
+.chosen .art{font-size:55px}
+.setup-card,.content-card{padding:21px;border-radius:25px;background:var(--surface);border:1px solid var(--surface-card);box-shadow:var(--shadow);margin:14px 0}
+.field-label{display:block;font-size:13px;font-weight:900;color:var(--text-main);margin:17px 0 8px}
+.hint{font-size:11px;color:var(--text-muted);margin:6px 0 0}
+.info-note{padding:12px;border-radius:12px;margin-top:10px;background:var(--surface-soft)}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface-soft);border:1px solid var(--border);border-radius:16px;padding:10px}
+.stepper button{width:42px;height:42px;border:0;border-radius:13px;background:var(--surface-card);color:#7654f6;font-size:23px;font-weight:900;box-shadow:0 4px 10px #5940a014}
+.stepper strong{font-size:23px;color:var(--text-main)}
+.money-input,.limit-input,input,select{width:100%;padding:14px 15px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface-card);color:var(--text-main);font-size:14px;margin-top:10px;outline:none}
+input:focus,select:focus{border-color:#9c80f7;box-shadow:0 0 0 4px #a88cf522}
+.choice-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.setup-universes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.choice{border:1.5px solid var(--border);border-radius:14px;padding:13px 10px;background:var(--surface-card);color:var(--text-muted);font-weight:900}
+.choice.selected{border-color:#8b70f7;background:var(--surface-soft);color:#8b70f7;box-shadow:0 0 0 3px #8b70f71a}
+.setup-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:20px}
+.secondary{border:0;border-radius:15px;padding:14px;background:var(--surface-soft);color:#6b55b5;font-weight:900}
+.players-preview{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;align-items:stretch}
+.player-chip{padding:12px;border-radius:14px;background:var(--surface-soft);font-size:12px;font-weight:900;color:var(--text-main);min-width:0;overflow-wrap:anywhere}
+.player-chip small{display:block;font-size:10px;font-weight:600;margin-top:5px;color:var(--text-muted)}
+.player-chip.current-player{grid-column:1 / -1;order:-1;padding:19px 16px;border:2px solid #8b70f7;background:linear-gradient(135deg,#f0eaff,#fff);box-shadow:0 10px 24px #8b70f72b;transform:scale(1.015);font-size:17px;text-align:center;z-index:1}.player-chip.current-player strong{font-size:20px;display:block}.player-chip:not(.current-player){transform:scale(.96);opacity:.72;transition:opacity .2s,transform .2s}
+.player-chip.leading-player{border:1.5px solid #f3c65d;background:#fff7dc}
+.player-chip.eliminated-player{opacity:.42;text-decoration:line-through}
+.player-name-field{width:100%;margin-top:9px;padding:11px 12px;border:1.5px solid var(--border);border-radius:11px;background:var(--surface-card);color:var(--text-main);font-size:13px;font-weight:700;outline:none}
+.player-name-field:focus{border-color:#9c80f7;box-shadow:0 0 0 3px #a88cf522}
+.player-name-field::placeholder{color:var(--text-muted);font-weight:500}
+.auction-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 20px}
+.timer-box{background:var(--surface-card);border:1px solid var(--border);border-radius:15px;padding:10px 13px;text-align:center;box-shadow:0 5px 15px #55458a12}
+.timer-box small{display:block;font-size:8px;letter-spacing:1px;color:var(--text-muted);font-weight:900}
+.timer-box strong{font-size:21px;color:#7654f6;font-variant-numeric:tabular-nums}
+.auction-progress{display:flex;justify-content:space-between;gap:8px;color:var(--text-muted);font-size:11px;font-weight:900;margin:12px 3px}
+.auction-card{background:var(--surface-card);border:1px solid var(--border);border-radius:27px;padding:20px;text-align:center;box-shadow:var(--shadow)}
+.item-art{height:150px;display:grid;place-items:center;font-size:100px;background:var(--surface-soft);border-radius:22px;margin-bottom:20px;animation:float 3s ease-in-out infinite}
+.auction-card h2{margin:8px 0 18px}
+.price-label{font-size:9px;font-weight:1000;letter-spacing:2px;color:var(--text-muted)}
+.auction-price{font-size:48px;font-weight:1000;letter-spacing:-2px;color:#8059ee;margin:4px 0 17px}
+.leader-box,.turn-box{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;margin-top:9px;border-radius:13px;background:var(--surface-soft);color:var(--text-muted);font-size:11px;text-align:left}
+.leader-box strong,.turn-box strong{color:var(--text-main);text-align:right}
+.bid-controls{display:flex;align-items:stretch;gap:8px;margin-top:19px;width:100%}
+.bid-stepper{display:flex;align-items:center;justify-content:space-between;gap:5px;flex:1;min-width:0;padding:5px;border:1px solid var(--border);border-radius:15px;background:var(--surface-soft)}
+.bid-stepper button{width:38px;min-width:38px;height:42px;border:0;border-radius:11px;background:#eee8ff;color:#7654e8;font-size:24px;font-weight:1000;line-height:1}
+.bid-stepper button:disabled{opacity:.28}
+.bid-stepper strong{flex:1;text-align:center;font-size:18px;font-weight:1000;color:var(--text-main);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bid-submit{flex:0 0 auto;min-width:104px;border:0;border-radius:15px;padding:0 14px;background:linear-gradient(100deg,#8b70f7,#b17cf5);color:white;font-size:11px;font-weight:1000;box-shadow:0 7px 17px #8b70f733}
+.bid-submit:active,.bid-stepper button:active{transform:scale(.97)}
+.bid-submit:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:360px){.bid-stepper button{width:32px;min-width:32px}.bid-submit{min-width:88px;padding:0 9px;font-size:10px}}
+.skip-button{width:100%;margin-top:12px;padding:14px;border:1px solid #f1dce9;border-radius:14px;background:#fff5fa;color:#d45e9c;font-size:11px;font-weight:1000}
+.auction-message{font-size:11px;color:var(--text-muted);min-height:18px;margin:14px 0 0}
+.players-box,.results-card{background:var(--surface-card);border:1px solid var(--border);border-radius:23px;padding:17px;margin-top:15px;box-shadow:0 8px 20px #55458a0c}
+.players-box h3,.content-card h3{font-size:15px;margin:0 0 12px;color:var(--text-main)}
+.result-item{padding:12px;border-radius:13px;background:var(--surface-soft);margin:8px 0;font-size:12px;color:var(--text-main);animation:tileEnter .35s ease both}
+.result-item strong{display:block;margin-bottom:4px}
+.skip-button:disabled{opacity:.4;cursor:not-allowed}
+.bottom-nav{position:fixed;z-index:50;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,520px);display:flex;justify-content:space-around;padding:10px 7px calc(10px + env(safe-area-inset-bottom));background:var(--surface-card);border-top:1px solid var(--border);box-shadow:0 -8px 25px #55458a12;backdrop-filter:blur(16px)}
+.nav-button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 0;border:0;background:transparent;color:var(--text-muted);font-size:10px;font-weight:800}
+.nav-button span{font-size:21px;line-height:1}
+.nav-button span+span{font-size:10px;line-height:normal}
+.nav-button.active{color:#8565ed}
+.nav-button:active{transform:scale(.94)}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:18px 0}
+.stat-card{padding:18px 12px;text-align:center;background:var(--surface-card);border:1px solid var(--border);border-radius:19px;box-shadow:var(--shadow)}
+.stat-card strong{display:block;font-size:26px;font-weight:1000;color:#8059ee;overflow-wrap:anywhere}
+.stat-card span{display:block;font-size:10px;color:var(--text-muted);margin-top:5px;font-weight:700}
+.profile-avatar{width:86px;height:86px;display:grid;place-items:center;margin:22px auto 8px;border-radius:28px;background:linear-gradient(135deg,#ff8bc8,#8a70ff 58%,#5bd9e8);box-shadow:0 10px 24px #8e71ed40;font-size:42px;animation:float 3s ease-in-out infinite}
+.profile-name{text-align:center;color:var(--text-main);margin:8px 0 0;font-size:19px;font-weight:1000}
+.empty-state{color:var(--text-muted);font-size:12px;line-height:1.5;padding:8px 0}
+.rank-row,.history-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 2px;border-bottom:1px solid var(--border);font-size:12px}
+.rank-row:last-child,.history-row:last-child{border-bottom:0}
+.rank-position{font-size:17px;min-width:27px}
+.rank-person{flex:1;min-width:0}
+.rank-person strong{display:block;color:var(--text-main);overflow-wrap:anywhere}
+.rank-person small,.history-row small{display:block;color:var(--text-muted);margin-top:4px;font-size:10px}
+.rank-score{text-align:right;color:#8059ee;font-weight:900;white-space:nowrap}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--border)}
+.setting-row:last-child{border-bottom:0}
+.setting-row strong{display:block;color:var(--text-main);font-size:13px}
+.setting-row small{display:block;color:var(--text-muted);font-size:10px;margin-top:4px}
+.setting-row select{width:auto;min-width:105px;max-width:145px;margin:0;padding:9px;font-size:12px}
+.text-button{border:0;border-radius:10px;padding:9px 12px;background:#fff0f4;color:#d45e9c;font-size:11px;font-weight:900}
+.version-label{color:var(--text-muted);font-size:11px}
+.full-width{width:100%;margin-top:12px}
+.results-hero{text-align:center;padding:20px 0 10px}
+.results-hero .cup{position:static;display:block;font-size:65px}
+.results-hero h2{font-size:28px}
+
+/* MODE SOMBRE */
+body.dark-mode{
+  --page-bg:radial-gradient(circle at 8% 8%,#342348 0,transparent 30%),radial-gradient(circle at 92% 18%,#142e3b 0,transparent 30%),linear-gradient(160deg,#101018 0%,#171522 50%,#11121d 100%);
+  --surface:#1d1b2bed;--surface-soft:#29253a;--surface-card:#211f30;
+  --text-main:#f1edff;--text-muted:#aaa2c1;--border:#39334f;
+  --shadow:0 12px 28px #00000038;--ink:#f1edff;color:#f1edff
+}
+body.dark-mode .app:before{background:#623b75;opacity:.25}
+body.dark-mode .app:after{background:#1b6270;opacity:.25}
+body.dark-mode .brand{color:#fff}
+body.dark-mode .sub{color:#b4aacd}
+body.dark-mode .theme-toggle{background:#29253a;color:#ffe08b;border-color:#49405e;box-shadow:0 6px 18px #0005}
+body.dark-mode .back{background:#302a46;color:#c5b4ff}
+body.dark-mode .chosen{background:linear-gradient(130deg,#29243b,#302334);border-color:#39334f}
+body.dark-mode .stepper{background:#29253a;border-color:#39334f}
+body.dark-mode .stepper button{background:#37314c;color:#c5b4ff}
+body.dark-mode .stepper strong{color:#f1edff}
+body.dark-mode .choice{background:#211f30;border-color:#39334f;color:#c1b9d5}
+body.dark-mode .choice.selected{background:#352b53;border-color:#9678ff;color:#c5b4ff}
+body.dark-mode .player-chip{background:linear-gradient(130deg,#29253a,#302536);color:#f1edff}
+body.dark-mode .player-chip small{color:#aaa2c1}
+body.dark-mode .player-chip.current-player{border-color:#9678ff;background:linear-gradient(135deg,#302a46,#282238);box-shadow:0 10px 24px #0005}
+body.dark-mode .player-chip.leading-player{border-color:#a78643;background:#39301e}
+body.dark-mode .money-input,body.dark-mode .limit-input,body.dark-mode input,body.dark-mode select,body.dark-mode .player-name-field{background:#171622;color:#f1edff;border-color:#49405e}
+body.dark-mode input::placeholder{color:#827995}
+body.dark-mode .timer-box{background:#211f30;border-color:#39334f}
+body.dark-mode .timer-box strong{color:#c0aaff}
+body.dark-mode .auction-card,body.dark-mode .players-box,body.dark-mode .results-card,body.dark-mode .content-card,body.dark-mode .stat-card{background:#211f30;border-color:#39334f}
+body.dark-mode .item-art{background:linear-gradient(140deg,#302942,#302333)}
+body.dark-mode .leader-box,body.dark-mode .turn-box{background:#302a43;color:#b9b0d0}
+body.dark-mode .leader-box strong,body.dark-mode .turn-box strong{color:#f1edff}
+body.dark-mode .auction-price{color:#b49aff}
+body.dark-mode .price-label,body.dark-mode .auction-progress{color:#aaa2c1}
+body.dark-mode .auction-message{color:#b9b0d0}
+body.dark-mode .players-box h3,body.dark-mode .content-card h3{color:#f1edff}
+body.dark-mode .result-item{background:#302a43;color:#f1edff}
+body.dark-mode .secondary{background:#352b53;color:#d0c4ff}
+body.dark-mode .skip-button{background:#382536;border-color:#57354b;color:#ff9acb}
+body.dark-mode .custom-bid button{background:#a84e87;color:#fff}
+body.dark-mode .hero{border-color:#5b4b83}
+body.dark-mode .tile{border-color:#443a62}
+body.dark-mode .eyebrow{color:#b49aff}
+body.dark-mode .bottom-nav{background:#1d1b2bed;border-color:#39334f;box-shadow:0 -8px 25px #0005}
+body.dark-mode .nav-button{color:#aaa2c1}
+body.dark-mode .nav-button.active{color:#c0aaff}
+body.dark-mode .text-button{background:#382536;color:#ff9acb}
+body.dark-mode .rank-row,body.dark-mode .history-row,body.dark-mode .setting-row{border-color:#39334f}
+body.dark-mode .rank-person strong,body.dark-mode .setting-row strong{color:#f1edff}
+body.dark-mode .rank-score{color:#c0aaff}
+
+/* ECRAN DE DEMARRAGE */
+.splash-screen{
+  position:fixed;inset:0;z-index:9999;display:flex;align-items:center;
+  justify-content:center;background:#fff;color:#252044;opacity:1;
+  visibility:visible;transition:opacity .55s ease,visibility .55s ease,
+  background .3s ease,color .3s ease
+}
+.splash-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-content{display:flex;flex-direction:column;align-items:center;animation:splashEnter .8s cubic-bezier(.2,.8,.2,1) both}
+.splash-logo{
+  width:100px;height:100px;display:grid;place-items:center;border-radius:32px;
+  background:linear-gradient(135deg,#ff8bc8,#8a70ff 58%,#5bd9e8);
+  color:#fff;font-size:55px;box-shadow:0 15px 35px #8e71ed40;
+  animation:splashLogo 1.8s ease-in-out infinite
+}
+.splash-brand{margin-top:24px;font-size:38px;font-weight:1000;letter-spacing:-2px;color:#252044}
+.splash-brand span{color:#a76aff}
+.splash-subtitle{margin-top:5px;font-size:10px;letter-spacing:4px;font-weight:900;color:#827b9a}
+body.dark-mode .splash-screen{background:#111018;color:#f1edff}
+body.dark-mode .splash-brand{color:#fff}
+body.dark-mode .splash-subtitle{color:#aaa2c1}
+@keyframes splashEnter{from{opacity:0;transform:translateY(15px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes splashLogo{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+@keyframes screenIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroEnter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes tileEnter{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes heroGlow{from{transform:translate(0,0) scale(1);opacity:.65}to{transform:translate(-12px,12px) scale(1.12);opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes twinkle{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(18deg)}}
+@keyframes logoPop{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg) translateY(-2px)}}
+@media(max-width:370px){
+  .app{padding-left:13px;padding-right:13px}
+  .hero{padding:22px 17px}
+  .cup{font-size:70px;right:12px}
+  .tile{height:158px;padding:11px}
+  .tile strong{font-size:14px}
+  .nav-button{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+}
+
+.item-name-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 12px}.item-name-row h2{margin:0}.speak-item-button{border:1px solid rgba(126,103,190,.25);background:rgba(255,255,255,.82);color:#59458b;border-radius:999px;padding:9px 13px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(70,50,110,.08)}.speak-item-button:active{transform:scale(.97)}.speak-item-button:disabled{opacity:.55;cursor:wait}
+</style>
+</head>
+<body>
+
+<div id="splashScreen" class="splash-screen">
+  <div class="splash-content">
+    <div class="splash-logo">⚡</div>
+    <div class="splash-brand">DUEL<span>IT</span></div>
+    <div class="splash-subtitle">BUILD IT. WIN IT.</div>
+  </div>
+</div>
+
+<main class="app">
+  <section id="home" class="screen active">
+    <header class="top">
+      <div class="logo">⚡</div>
+      <div>
+        <div class="brand">DUEL<span style="color:#a76aff">IT</span></div>
+        <div class="sub">CREATE YOUR WORLD</div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</button>
+      <button class="theme-toggle settings-icon" onclick="navigateTo('settings')" aria-label="Settings">⚙️</button>
+    </header>
+    <section class="hero">
+      <span class="pill" data-i18n="ultimateGame">✦ THE ULTIMATE BIDDING GAME</span>
+      <span class="spark one">✦</span><span class="spark two">✧</span>
+      <h1>BUILD IT.<br><span class="gradient">WIN IT.</span></h1>
+      <p class="desc" data-i18n="heroDesc">Enchérissez pour vos objets préférés et créez le meilleur univers.</p>
+      <div class="cup">🏆</div>
+      <button class="cta" onclick="createGame()" data-i18n="createGame">CRÉER UNE PARTIE　→</button>
+      <div class="hero-note" data-i18n="heroNote">✦ À deux, tout devient un défi !</div>
+    </section>
+    <div class="section">
+      <div class="eyebrow" data-i18n="letsPlay">✦ LET'S PLAY</div>
+      <h2 data-i18n="chooseUniverse">Choisis ton univers</h2>
+      <p class="section-sub" data-i18n="chooseUniverseSub">Quel monde allez-vous créer aujourd’hui ?</p>
+    </div>
+    <div class="cards">
+      <button class="tile garden" onclick="pick('Jardin de rêve','🌴')"><span class="art">🌴</span><span><small data-i18n="popular">POPULAR</small><strong data-i18n="garden">Jardin de rêve</strong></span></button>
+      <button class="tile bed" onclick="pick('Chambre ultime','🛏️')"><span class="art">🛏️</span><span><small data-i18n="interior">INTERIOR</small><strong data-i18n="bedroom">Chambre ultime</strong></span></button>
+      <button class="tile burger" onclick="pick('Burger parfait','🍔')"><span class="art">🍔</span><span><small data-i18n="foodChallenge">FOOD CHALLENGE</small><strong data-i18n="burger">Burger parfait</strong></span></button>
+      <button class="tile house" onclick="pick('Maison de rêve','🏡')"><span class="art">🏡</span><span><small data-i18n="creative">CREATIVE</small><strong data-i18n="house">Maison de rêve</strong></span></button>
+    </div>
+  </section>
+
+  <section id="discover" class="screen">
+    <button class="back" onclick="navigateTo('home')" data-i18n="back">← Retour</button>
+    <div class="eyebrow" data-i18n="exploreWorlds">✦ EXPLORE THE WORLDS</div>
+    <h2 class="page-title" data-i18n="discover">Découvrir</h2>
+    <p class="section-sub" data-i18n="discoverSub">Choisis un univers pour préparer ta prochaine partie.</p>
+    <div class="cards discover-cards">
+      <button class="tile garden" onclick="pick('Jardin de rêve','🌴')"><span class="art">🌴</span><span><small data-i18n="popular">POPULAR</small><strong data-i18n="garden">Jardin de rêve</strong></span></button>
+      <button class="tile bed" onclick="pick('Chambre ultime','🛏️')"><span class="art">🛏️</span><span><small data-i18n="interior">INTERIOR</small><strong data-i18n="bedroom">Chambre ultime</strong></span></button>
+      <button class="tile burger" onclick="pick('Burger parfait','🍔')"><span class="art">🍔</span><span><small data-i18n="foodChallenge">FOOD CHALLENGE</small><strong data-i18n="burger">Burger parfait</strong></span></button>
+      <button class="tile house" onclick="pick('Maison de rêve','🏡')"><span class="art">🏡</span><span><small data-i18n="creative">CREATIVE</small><strong data-i18n="house">Maison de rêve</strong></span></button>
+    </div>
+  </section>
+
+  <section id="ranking" class="screen">
+    <div class="eyebrow" data-i18n="topPlayers">✦ TOP PLAYERS</div>
+    <h2 class="page-title" data-i18n="ranking">Classement 🏆</h2>
+    <p class="section-sub" data-i18n="rankingSub">Les performances des joueurs sur cet appareil.</p>
+    <div class="stats-grid">
+      <div class="stat-card"><strong id="rankingGames">0</strong><span data-i18n="completedGames">Parties terminées</span></div>
+      <div class="stat-card"><strong id="rankingPlayers">0</strong><span data-i18n="rankedPlayers">Joueurs classés</span></div>
+    </div>
+    <div class="content-card">
+      <h3 data-i18n="generalRanking">🏆 Classement général</h3>
+      <div id="rankingList"><p class="empty-state" data-i18n="rankingEmpty">Termine une partie pour commencer le classement.</p></div>
+    </div>
+  </section>
+
+  <section id="profile" class="screen">
+    <div class="eyebrow" data-i18n="personalSpace">✦ YOUR PERSONAL SPACE</div>
+    <h2 class="page-title" data-i18n="profile">Profil</h2>
+    <div class="profile-avatar">⚡</div>
+    <h3 class="profile-name" data-i18n="profileName">Joueur DUELIT</h3>
+    <p class="section-sub centered" data-i18n="profileSub">Tes statistiques et tes dernières parties.</p>
+    <div class="stats-grid">
+      <div class="stat-card"><strong id="profileGames">0</strong><span data-i18n="gamesPlayed">Parties jouées</span></div>
+      <div class="stat-card"><strong id="profileItems">0</strong><span data-i18n="itemsWon">Objets remportés</span></div>
+      <div class="stat-card"><strong id="profileSpent">0 €</strong><span data-i18n="totalSpent">Total dépensé</span></div>
+      <div class="stat-card"><strong id="profileWins">0</strong><span data-i18n="victories">Victoires</span></div>
+    </div>
+    <div class="content-card">
+      <h3 data-i18n="recentGames">Dernières parties</h3>
+      <div id="profileHistory"><p class="empty-state" data-i18n="profileEmpty">Tes parties terminées apparaîtront ici.</p></div>
+    </div>
+  </section>
+
+  <section id="settings" class="screen">
+    <button class="back" onclick="navigateTo('home')" data-i18n="backHome">← Retour à l'accueil</button>
+    <div class="eyebrow" data-i18n="personalizeExperience">✦ PERSONALIZE YOUR EXPERIENCE</div>
+    <h2 class="page-title" data-i18n="settings">Paramètres ⚙️</h2>
+    <div class="content-card">
+      <div class="setting-row">
+        <div><strong data-i18n="language">Langue</strong><small data-i18n="languageHint">Choisis la langue de l'application.</small></div>
+        <select id="languageSelect" onchange="applyLanguage(this.value)">
+          <option value="fr">🇫🇷 Français</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="lb">🇱🇺 Lëtzebuergesch</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <div><strong data-i18n="appearance">Apparence</strong><small data-i18n="appearanceHint">Choisis ton thème préféré.</small></div>
+        <select id="themeSelect" onchange="applyTheme(this.value)">
+          <option value="light" data-i18n="light">Clair</option>
+          <option value="dark" data-i18n="dark">Sombre</option>
+          <option value="system" data-i18n="system">Identique au téléphone</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <div><strong data-i18n="history">Historique des parties</strong><small data-i18n="historyHint">Effacer les résultats enregistrés.</small></div>
+        <button class="text-button" onclick="clearHistory()" data-i18n="clear">Effacer</button>
+      </div>
+      <div class="setting-row">
+        <div><strong data-i18n="application">Application</strong><small>DUELIT — BUILD IT. WIN IT.</small></div>
+        <span class="version-label">v1.0</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="setup" class="screen">
+    <button class="back" onclick="navigateTo('home')" data-i18n="backMenu">← Retour au menu</button>
+    <div class="eyebrow" data-i18n="getGameReady">✦ GET YOUR GAME READY</div>
+    <h2 id="themeTitle" class="setup-title"></h2>
+    <p class="section-sub" data-i18n="setupSub">Définissez les règles avant de commencer.</p>
+    <div class="setup-card">
+      <div id="setupUniversePicker" style="margin-bottom:18px">
+        <label class="field-label" data-i18n="chooseGameUniverse">🎮 Choisis ton univers</label>
+        <div class="setup-universes">
+          <button type="button" class="choice" onclick="pick('Jardin de rêve','🌴')" data-i18n="gardenShort">🌴 Jardin</button>
+          <button type="button" class="choice" onclick="pick('Chambre ultime','🛏️')" data-i18n="bedroomShort">🛏️ Chambre</button>
+          <button type="button" class="choice" onclick="pick('Burger parfait','🍔')" data-i18n="burgerShort">🍔 Burger</button>
+          <button type="button" class="choice" onclick="pick('Maison de rêve','🏡')" data-i18n="houseShort">🏡 Maison</button>
+        </div>
+      </div>
+      <div class="chosen"><div class="art" id="themeArt">🎮</div><strong data-i18n="universeReady">Votre univers est prêt !</strong></div>
+
+      <label class="field-label" data-i18n="numberPlayers">👥 Nombre de joueurs</label>
+      <div class="stepper">
+        <button type="button" onclick="changePlayers(-1)">−</button>
+        <strong><span id="playerCount">2</span> <span data-i18n="players">joueurs</span></strong>
+        <button type="button" onclick="changePlayers(1)">+</button>
+      </div>
+      <p class="hint" data-i18n="playersHint">De 2 à 6 joueurs.</p>
+      <div id="playerNames" class="players-preview"></div>
+
+      <label class="field-label" for="budget" data-i18n="startingBudget">💰 Budget de départ par joueur (€)</label>
+      <input class="money-input" id="budget" type="number" min="1" value="50">
+      <p class="hint" data-i18n="budgetHint">Chaque joueur commence avec ce même montant.</p>
+
+      <label class="field-label" data-i18n="maxItems">🛍️ Nombre maximum d’articles par joueur</label>
+      <div class="choice-row">
+        <button type="button" id="manualChoice" class="choice selected" onclick="setLimitMode('manual')" data-i18n="exactNumber">Nombre précis</button>
+        <button type="button" id="unlimitedChoice" class="choice" onclick="setLimitMode('unlimited')" data-i18n="unlimited">♾️ Illimité</button>
+      </div>
+      <div id="manualLimitWrap">
+        <input class="limit-input" id="itemLimit" type="number" min="1" value="5">
+        <p class="hint" data-i18n="maxItemsHint">Maximum d'articles que chaque joueur pourra gagner.</p>
+      </div>
+      <div id="unlimitedNote" class="hint info-note" style="display:none" data-i18n="unlimitedHint">♾️ Pas de limite d’articles, jusqu'à épuisement du budget.</div>
+
+      <label class="field-label" data-i18n="gameTimer">⏱️ Minuteur de la partie</label>
+      <div class="choice-row">
+        <button type="button" id="timerOnChoice" class="choice selected" onclick="setTimerMode(true)" data-i18n="withTimer">⏱️ Avec minuteur</button>
+        <button type="button" id="timerOffChoice" class="choice" onclick="setTimerMode(false)" data-i18n="withoutTimer">∞ Sans minuteur</button>
+      </div>
+      <p class="hint" data-i18n="timerHint">Sans minuteur, la partie se termine lorsque tous les objets ont été proposés.</p>
+
+      <div id="durationWrap">
+        <label class="field-label" for="gameDuration" data-i18n="gameDuration">⏳ Durée de la partie</label>
+        <select id="gameDuration" class="money-input">
+          <option value="5">5</option><option value="10" selected>10</option>
+          <option value="15">15</option><option value="20">20</option><option value="30">30</option>
+        </select>
+      </div>
+      <label class="field-label" data-i18n="randomObjects">🎁 Nombre d'objets aléatoires</label>
+      <select id="itemCount" class="money-input"></select>
+      <p class="hint" data-i18n="randomObjectsHint">Choisis entre 1 et 30 objets. Les objets sont sélectionnés aléatoirement.</p>
+      <div class="setup-actions">
+        <button class="cta" onclick="startGame()" data-i18n="launchGame">LANCER LA PARTIE　→</button>
+        <button class="secondary" onclick="navigateTo('home')" data-i18n="changeUniverse">Modifier mon univers</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="game" class="screen">
+    <button class="back" onclick="confirmExitGame()" data-i18n="leaveGame">← Quitter la partie</button>
+    <div class="auction-header">
+      <div><div class="eyebrow" data-i18n="duelitAuction">✦ DUELIT AUCTION</div><h2 id="gameTitle">Les enchères</h2></div>
+      <div class="timer-box" id="timerBox"><small data-i18n="timeRemaining">TEMPS RESTANT</small><strong id="gameTimer">10:00</strong></div>
+    </div>
+    <div class="auction-progress"><span id="auctionProgress">Objet 1 / 10</span><span id="auctionTheme"></span></div>
+    <div id="auctionPanel" class="auction-card">
+      <div class="item-art" id="itemArt">🛋️</div>
+      <div class="eyebrow" data-i18n="itemToWin">OBJET À REMPORTER</div>
+      <div class="item-name-row"><h2 id="itemName">Objet mystère</h2><button type="button" id="speakItemButton" class="speak-item-button" onclick="speakCurrentItem()" aria-label="Écouter la prononciation">🔊 <span data-i18n="listen">Écouter</span></button></div>
+      <div class="price-label" data-i18n="currentBid">ENCHÈRE ACTUELLE</div>
+      <div class="auction-price" id="currentPrice">0 €</div>
+      <div class="leader-box"><span data-i18n="lastBidder">🏆 Dernier enchérisseur</span><strong id="currentLeader">Personne pour le moment</strong></div>
+      <div class="turn-box"><span data-i18n="yourTurn">🎯 Au tour de</span><strong id="currentTurn">Joueur 1</strong></div>
+      <div class="bid-controls"><div class="bid-stepper"><button type="button" id="bidMinus" onclick="adjustBidIncrement(-1)" aria-label="Diminuer l’enchère" disabled>−</button><strong id="bidIncrementDisplay">+ 1 €</strong><button type="button" id="bidPlus" onclick="adjustBidIncrement(1)" aria-label="Augmenter l’enchère">+</button></div><button type="button" class="bid-submit" id="bidSubmit" onclick="submitSelectedBid()" data-i18n="bid">ENCHÉRIR</button></div>
+      <button class="skip-button" id="skipButton" onclick="skipTurn()" data-i18n="skipTurn">SKIP — PASSER MON TOUR</button>
+      <p id="auctionMessage" class="auction-message">À toi de jouer !</p>
+    </div>
+    <div class="players-box"><h3 data-i18n="playersBudgets">👥 Joueurs et budgets</h3><div id="auctionPlayers" class="players-preview"></div></div>
+  </section>
+
+  <section id="results" class="screen">
+    <div class="results-hero">
+      <div class="cup">🏆</div><div class="eyebrow" data-i18n="gameOver">✦ GAME OVER</div>
+      <h2 data-i18n="auctionResults">Résultats des enchères</h2>
+      <p class="section-sub" data-i18n="gameSummary">Voici le bilan de votre partie !</p>
+    </div>
+    <div class="content-card"><h3 data-i18n="gameRanking">Classement de la partie</h3><div id="resultsContent"></div></div>
+    <div class="content-card"><h3 data-i18n="itemsHistory">Historique des objets</h3><div id="resultsHistory"></div></div>
+    <button class="cta" onclick="navigateTo('home')" data-i18n="backToMenu">RETOUR AU MENU</button>
+    <button class="secondary full-width" onclick="replayGame()" data-i18n="playAgain">REJOUER</button>
+  </section>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="nav-button active" data-screen="home" onclick="navigateTo('home')"><span>⌂</span><span data-i18n="navHome">Accueil</span></button>
+    <button class="nav-button" data-screen="discover" onclick="navigateTo('discover')"><span>✦</span><span data-i18n="navDiscover">Découvrir</span></button>
+    <button class="nav-button" data-screen="ranking" onclick="navigateTo('ranking')"><span>♛</span><span data-i18n="navRanking">Classement</span></button>
+    <button class="nav-button" data-screen="profile" onclick="navigateTo('profile')"><span>◉</span><span data-i18n="navProfile">Profil</span></button>
+  </nav>
+</main>
+
+<script>
+
+/* =====================================
+   DUELIT — MULTILINGUE
+===================================== */
+
+let selectedPlayers=2,limitMode="manual",selectedTheme="",selectedThemeArt="🎮",timerEnabled=true;
+let gamePlayers=[],auctionItems=[],auctionIndex=0,currentPrice=0,currentLeader=null,currentTurnIndex=0,nextStartingPlayerIndex=0,selectedBidIncrement=1;
+let passedPlayers=new Set(),auctionHistory=[],gameTimerInterval=null,gameEndTime=0;
+let auctionTransitionTimeout=null,gameFinished=false,gameSaved=false,lastGameSettings=null;
+let playerNameValues=["Joueur 1","Joueur 2"];
+let currentLanguage=storageGet("duelit-language","fr");
+let appearanceMode=storageGet("duelit-appearance",storageGet("duelit-theme","system"));
+const systemThemeQuery=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+
+const LANG={
+fr:{
+ultimateGame:"✦ LE JEU D'ENCHÈRES ULTIME",letsPlay:"✦ JOUONS",popular:"POPULAIRE",interior:"INTÉRIEUR",foodChallenge:"DÉFI CULINAIRE",creative:"CRÉATIF",exploreWorlds:"✦ EXPLORE LES UNIVERS",topPlayers:"✦ MEILLEURS JOUEURS",personalSpace:"✦ TON ESPACE PERSONNEL",personalizeExperience:"✦ PERSONNALISE TON EXPÉRIENCE",getGameReady:"✦ PRÉPARE TA PARTIE",duelitAuction:"✦ ENCHÈRES DUELIT",gameOver:"✦ PARTIE TERMINÉE",
+heroDesc:"Enchérissez pour vos objets préférés et créez le meilleur univers.",createGame:"CRÉER UNE PARTIE　→",heroNote:"✦ À deux, tout devient un défi !",chooseUniverse:"Choisis ton univers",chooseUniverseSub:"Quel monde allez-vous créer aujourd’hui ?",garden:"Jardin de rêve",bedroom:"Chambre ultime",burger:"Burger parfait",house:"Maison de rêve",back:"← Retour",discover:"Découvrir",discoverSub:"Choisis un univers pour préparer ta prochaine partie.",ranking:"Classement 🏆",rankingSub:"Les performances des joueurs sur cet appareil.",completedGames:"Parties terminées",rankedPlayers:"Joueurs classés",generalRanking:"🏆 Classement général",rankingEmpty:"Termine une partie pour commencer le classement.",profile:"Profil",profileName:"Joueur DUELIT",profileSub:"Tes statistiques et tes dernières parties.",gamesPlayed:"Parties jouées",itemsWon:"Objets remportés",totalSpent:"Total dépensé",victories:"Victoires",recentGames:"Dernières parties",profileEmpty:"Tes parties terminées apparaîtront ici.",backHome:"← Retour à l'accueil",settings:"Paramètres ⚙️",language:"Langue",languageHint:"Choisis la langue de l'application.",appearance:"Apparence",appearanceHint:"Choisis ton thème préféré.",light:"Clair",dark:"Sombre",system:"Identique au téléphone",history:"Historique des parties",historyHint:"Effacer les résultats enregistrés.",clear:"Effacer",application:"Application",backMenu:"← Retour au menu",setupSub:"Définissez les règles avant de commencer.",chooseGameUniverse:"🎮 Choisis ton univers",gardenShort:"🌴 Jardin",bedroomShort:"🛏️ Chambre",burgerShort:"🍔 Burger",houseShort:"🏡 Maison",universeReady:"Votre univers est prêt !",numberPlayers:"👥 Nombre de joueurs",players:"joueurs",playersHint:"De 2 à 6 joueurs.",startingBudget:"💰 Budget de départ par joueur (€)",budgetHint:"Chaque joueur commence avec ce même montant.",maxItems:"🛍️ Nombre maximum d’articles par joueur",exactNumber:"Nombre précis",unlimited:"♾️ Illimité",maxItemsHint:"Maximum d'articles que chaque joueur pourra gagner.",unlimitedHint:"♾️ Pas de limite d’articles, jusqu'à épuisement du budget.",gameTimer:"⏱️ Minuteur de la partie",withTimer:"⏱️ Avec minuteur",withoutTimer:"∞ Sans minuteur",timerHint:"Sans minuteur, la partie se termine lorsque tous les objets ont été proposés.",gameDuration:"⏳ Durée de la partie",randomObjects:"🎁 Nombre d'objets aléatoires",randomObjectsHint:"Choisis entre 1 et 30 objets. Les objets sont sélectionnés aléatoirement.",launchGame:"LANCER LA PARTIE　→",changeUniverse:"Modifier mon univers",leaveGame:"← Quitter la partie",timeRemaining:"TEMPS RESTANT",itemToWin:"OBJET À REMPORTER",currentBid:"ENCHÈRE ACTUELLE",lastBidder:"🏆 Dernier enchérisseur",yourTurn:"🎯 C’est au tour de",customIncrease:"Augmentation personnalisée",bid:"ENCHÉRIR",skipTurn:"SKIP — PASSER MON TOUR",playersBudgets:"👥 Joueurs et budgets",auctionResults:"Résultats des enchères",gameSummary:"Voici le bilan de votre partie !",gameRanking:"Classement de la partie",itemsHistory:"Historique des objets",backToMenu:"RETOUR AU MENU",playAgain:"REJOUER",navHome:"Accueil",navDiscover:"Découvrir",navRanking:"Classement",navProfile:"Profil",configure:"Configure ta partie",chooseFirst:"Choisis d’abord un univers : Jardin, Chambre, Burger ou Maison.",budgetError:"Choisis un budget supérieur à 0 €.",limitError:"Choisis une limite d’au moins 1 article.",itemCountError:"Choisis entre 1 et 30 objets.",durationError:"Vérifie la durée de la partie.",incrementError:"Entre une augmentation entière d’au moins 1 €.",insufficient:"Budget insuffisant pour cette enchère.",newItem:"Nouvel objet ! Qui va remporter cette enchère ?",nobody:"Personne pour le moment",auctionEnd:"Fin de l’enchère",available:"Disponible",passed:"A passé son tour",leading:"En tête de l’enchère",turn:"À son tour",budgetEmpty:"Budget épuisé",limitReached:"Limite atteinte",yourMove:"À toi de jouer !",unsold:"Personne n’a remporté cet objet.",exitConfirm:"Veux-tu vraiment quitter cette partie ?",clearConfirm:"Veux-tu vraiment effacer tout l'historique et le classement ?",historyCleared:"Historique effacé.",noItems:"Aucun objet proposé.",won:"remporte",remaining:"Budget restant :",spent:"Total dépensé :",notWon:"Non remporté",player:"Joueur",item:"Objet",minutes:"minutes",games:"partie(s)",objects:"objet(s)",victoriesLabel:"victoire(s)"
+},
+en:{
+ultimateGame:"✦ THE ULTIMATE BIDDING GAME",letsPlay:"✦ LET'S PLAY",popular:"POPULAR",interior:"INTERIOR",foodChallenge:"FOOD CHALLENGE",creative:"CREATIVE",exploreWorlds:"✦ EXPLORE THE WORLDS",topPlayers:"✦ TOP PLAYERS",personalSpace:"✦ YOUR PERSONAL SPACE",personalizeExperience:"✦ PERSONALIZE YOUR EXPERIENCE",getGameReady:"✦ GET YOUR GAME READY",duelitAuction:"✦ DUELIT AUCTION",gameOver:"✦ GAME OVER",
+heroDesc:"Bid on your favourite items and create the best world.",createGame:"CREATE A GAME →",heroNote:"✦ With two players, everything becomes a challenge!",chooseUniverse:"Choose your world",chooseUniverseSub:"What world will you create today?",garden:"Dream Garden",bedroom:"Ultimate Bedroom",burger:"Perfect Burger",house:"Dream House",back:"← Back",discover:"Discover",discoverSub:"Choose a world for your next game.",ranking:"Leaderboard 🏆",rankingSub:"Player performances on this device.",completedGames:"Completed games",rankedPlayers:"Ranked players",generalRanking:"🏆 Overall leaderboard",rankingEmpty:"Finish a game to start the leaderboard.",profile:"Profile",profileName:"DUELIT Player",profileSub:"Your statistics and recent games.",gamesPlayed:"Games played",itemsWon:"Items won",totalSpent:"Total spent",victories:"Victories",recentGames:"Recent games",profileEmpty:"Your completed games will appear here.",backHome:"← Back to home",settings:"Settings ⚙️",language:"Language",languageHint:"Choose the app language.",appearance:"Appearance",appearanceHint:"Choose your preferred theme.",light:"Light",dark:"Dark",system:"Match phone settings",history:"Game history",historyHint:"Delete saved results.",clear:"Clear",application:"Application",backMenu:"← Back to menu",setupSub:"Set the rules before starting.",chooseGameUniverse:"🎮 Choose your world",gardenShort:"🌴 Garden",bedroomShort:"🛏️ Bedroom",burgerShort:"🍔 Burger",houseShort:"🏡 House",universeReady:"Your world is ready!",numberPlayers:"👥 Number of players",players:"players",playersHint:"From 2 to 6 players.",startingBudget:"💰 Starting budget per player (€)",budgetHint:"Every player starts with the same amount.",maxItems:"🛍️ Maximum items per player",exactNumber:"Exact number",unlimited:"♾️ Unlimited",maxItemsHint:"Maximum number of items each player can win.",unlimitedHint:"♾️ No item limit, until the budget runs out.",gameTimer:"⏱️ Game timer",withTimer:"⏱️ With timer",withoutTimer:"∞ No timer",timerHint:"Without a timer, the game ends when all items have been presented.",gameDuration:"⏳ Game duration",randomObjects:"🎁 Number of random items",randomObjectsHint:"Choose between 1 and 30 items. Items are selected randomly.",launchGame:"START GAME →",changeUniverse:"Change my world",leaveGame:"← Leave game",timeRemaining:"TIME LEFT",itemToWin:"ITEM TO WIN",currentBid:"CURRENT BID",lastBidder:"🏆 Last bidder",yourTurn:"🎯 It’s the turn of",customIncrease:"Custom bid increase",bid:"BID",skipTurn:"SKIP — PASS MY TURN",playersBudgets:"👥 Players and budgets",auctionResults:"Auction results",gameSummary:"Here is your game summary!",gameRanking:"Game leaderboard",itemsHistory:"Item history",backToMenu:"BACK TO MENU",playAgain:"PLAY AGAIN",navHome:"Home",navDiscover:"Discover",navRanking:"Leaderboard",navProfile:"Profile",configure:"Configure your game",chooseFirst:"Choose a world first: Garden, Bedroom, Burger or House.",budgetError:"Choose a budget greater than €0.",limitError:"Choose a limit of at least 1 item.",itemCountError:"Choose between 1 and 30 items.",durationError:"Check the game duration.",incrementError:"Enter a whole number increase of at least €1.",insufficient:"Not enough budget for this bid.",newItem:"New item! Who will win this auction?",nobody:"Nobody so far",auctionEnd:"Auction ended",available:"Available",passed:"Passed",leading:"Leading the auction",turn:"Their turn",budgetEmpty:"Budget exhausted",limitReached:"Limit reached",yourMove:"Your turn!",unsold:"Nobody won this item.",exitConfirm:"Do you really want to leave this game?",clearConfirm:"Do you really want to delete all history and rankings?",historyCleared:"History deleted.",noItems:"No items were presented.",won:"wins",remaining:"Remaining budget:",spent:"Total spent:",notWon:"Not won",player:"Player",item:"Item",minutes:"minutes",games:"game(s)",objects:"item(s)",victoriesLabel:"win(s)"
+},
+de:{
+ultimateGame:"✦ DAS ULTIMATIVE BIET-SPIEL",letsPlay:"✦ LOS GEHT'S",popular:"BELIEBT",interior:"INNENBEREICH",foodChallenge:"KULINARISCHE HERAUSFORDERUNG",creative:"KREATIV",exploreWorlds:"✦ ENTDECKE DIE WELTEN",topPlayers:"✦ TOP-SPIELER",personalSpace:"✦ DEIN PERSÖNLICHER BEREICH",personalizeExperience:"✦ GESTALTE DEIN ERLEBNIS",getGameReady:"✦ BEREITE DEIN SPIEL VOR",duelitAuction:"✦ DUELIT-VERSTEIGERUNG",gameOver:"✦ SPIEL BEENDET",
+heroDesc:"Biete auf deine Lieblingsgegenstände und erschaffe deine eigene Welt.",createGame:"SPIEL ERSTELLEN →",heroNote:"✦ Zu zweit wird alles zur Herausforderung!",chooseUniverse:"Wähle deine Welt",chooseUniverseSub:"Welche Welt möchtet ihr heute erschaffen?",garden:"Traumgarten",bedroom:"Traumschlafzimmer",burger:"Perfekter Burger",house:"Traumhaus",back:"← Zurück",discover:"Entdecken",discoverSub:"Wähle eine Welt für dein nächstes Spiel.",ranking:"Bestenliste 🏆",rankingSub:"Spielerleistungen auf diesem Gerät.",completedGames:"Abgeschlossene Spiele",rankedPlayers:"Spieler in der Rangliste",generalRanking:"🏆 Gesamtwertung",rankingEmpty:"Beende ein Spiel, um die Rangliste zu starten.",profile:"Profil",profileName:"DUELIT-Spieler",profileSub:"Deine Statistiken und letzten Spiele.",gamesPlayed:"Gespielte Spiele",itemsWon:"Gewonnene Gegenstände",totalSpent:"Insgesamt ausgegeben",victories:"Siege",recentGames:"Letzte Spiele",profileEmpty:"Deine abgeschlossenen Spiele erscheinen hier.",backHome:"← Zurück zur Startseite",settings:"Einstellungen ⚙️",language:"Sprache",languageHint:"Wähle die Sprache der App.",appearance:"Darstellung",appearanceHint:"Wähle dein bevorzugtes Design.",light:"Hell",dark:"Dunkel",system:"Wie auf dem Telefon",history:"Spielverlauf",historyHint:"Gespeicherte Ergebnisse löschen.",clear:"Löschen",application:"Anwendung",backMenu:"← Zurück zum Menü",setupSub:"Lege die Regeln vor dem Start fest.",chooseGameUniverse:"🎮 Wähle deine Welt",gardenShort:"🌴 Garten",bedroomShort:"🛏️ Schlafzimmer",burgerShort:"🍔 Burger",houseShort:"🏡 Haus",universeReady:"Deine Welt ist bereit!",numberPlayers:"👥 Anzahl der Spieler",players:"Spieler",playersHint:"Von 2 bis 6 Spieler.",startingBudget:"💰 Startbudget pro Spieler (€)",budgetHint:"Jeder Spieler beginnt mit demselben Betrag.",maxItems:"🛍️ Maximale Gegenstände pro Spieler",exactNumber:"Feste Anzahl",unlimited:"♾️ Unbegrenzt",maxItemsHint:"Maximale Anzahl an Gegenständen pro Spieler.",unlimitedHint:"♾️ Keine Begrenzung, bis das Budget aufgebraucht ist.",gameTimer:"⏱️ Spielzeit",withTimer:"⏱️ Mit Timer",withoutTimer:"∞ Ohne Timer",timerHint:"Ohne Timer endet das Spiel, wenn alle Gegenstände angeboten wurden.",gameDuration:"⏳ Spieldauer",randomObjects:"🎁 Anzahl zufälliger Gegenstände",randomObjectsHint:"Wähle zwischen 1 und 30 Gegenständen.",launchGame:"SPIEL STARTEN →",changeUniverse:"Welt ändern",leaveGame:"← Spiel verlassen",timeRemaining:"VERBLEIBENDE ZEIT",itemToWin:"GEGENSTAND ZU GEWINNEN",currentBid:"AKTUELLES GEBOT",lastBidder:"🏆 Letzter Bieter",yourTurn:"🎯 Jetzt ist dran:",customIncrease:"Benutzerdefinierter Gebotsschritt",bid:"BIETEN",skipTurn:"ÜBERSPRINGEN — AUSSETZEN",playersBudgets:"👥 Spieler und Budgets",auctionResults:"Auktionsergebnisse",gameSummary:"Hier ist die Zusammenfassung eures Spiels!",gameRanking:"Spielwertung",itemsHistory:"Gegenstandsverlauf",backToMenu:"ZURÜCK ZUM MENÜ",playAgain:"NOCHMAL SPIELEN",navHome:"Start",navDiscover:"Entdecken",navRanking:"Rangliste",navProfile:"Profil",configure:"Spiel konfigurieren",chooseFirst:"Wähle zuerst eine Welt: Garten, Schlafzimmer, Burger oder Haus.",budgetError:"Wähle ein Budget über 0 €.",limitError:"Wähle mindestens 1 Gegenstand.",itemCountError:"Wähle zwischen 1 und 30 Gegenständen.",durationError:"Überprüfe die Spieldauer.",incrementError:"Gib eine ganze Erhöhung von mindestens 1 € ein.",insufficient:"Nicht genug Budget für dieses Gebot.",newItem:"Neuer Gegenstand! Wer gewinnt diese Auktion?",nobody:"Noch niemand",auctionEnd:"Auktion beendet",available:"Verfügbar",passed:"Ausgesetzt",leading:"Führt die Auktion an",turn:"Am Zug",budgetEmpty:"Budget aufgebraucht",limitReached:"Limit erreicht",yourMove:"Du bist dran!",unsold:"Niemand hat diesen Gegenstand gewonnen.",exitConfirm:"Möchtest du dieses Spiel wirklich verlassen?",clearConfirm:"Möchtest du den gesamten Verlauf und die Rangliste löschen?",historyCleared:"Verlauf gelöscht.",noItems:"Es wurden keine Gegenstände angeboten.",won:"gewinnt",remaining:"Restbudget:",spent:"Insgesamt ausgegeben:",notWon:"Nicht gewonnen",player:"Spieler",item:"Gegenstand",minutes:"Minuten",games:"Spiel(e)",objects:"Gegenstand(e)",victoriesLabel:"Sieg(e)"
+},
+es:{
+ultimateGame:"✦ EL JUEGO DE SUBASTAS DEFINITIVO",letsPlay:"✦ ¡A JUGAR!",popular:"POPULAR",interior:"INTERIOR",foodChallenge:"DESAFÍO CULINARIO",creative:"CREATIVO",exploreWorlds:"✦ EXPLORA LOS MUNDOS",topPlayers:"✦ MEJORES JUGADORES",personalSpace:"✦ TU ESPACIO PERSONAL",personalizeExperience:"✦ PERSONALIZA TU EXPERIENCIA",getGameReady:"✦ PREPARA TU PARTIDA",duelitAuction:"✦ SUBASTA DUELIT",gameOver:"✦ PARTIDA TERMINADA",
+heroDesc:"Puja por tus objetos favoritos y crea el mejor mundo.",createGame:"CREAR PARTIDA →",heroNote:"✦ ¡Entre dos, todo se convierte en un desafío!",chooseUniverse:"Elige tu mundo",chooseUniverseSub:"¿Qué mundo vais a crear hoy?",garden:"Jardín de ensueño",bedroom:"Dormitorio definitivo",burger:"Hamburguesa perfecta",house:"Casa de ensueño",back:"← Volver",discover:"Descubrir",discoverSub:"Elige un mundo para tu próxima partida.",ranking:"Clasificación 🏆",rankingSub:"Rendimiento de los jugadores en este dispositivo.",completedGames:"Partidas completadas",rankedPlayers:"Jugadores clasificados",generalRanking:"🏆 Clasificación general",rankingEmpty:"Termina una partida para iniciar la clasificación.",profile:"Perfil",profileName:"Jugador DUELIT",profileSub:"Tus estadísticas y tus últimas partidas.",gamesPlayed:"Partidas jugadas",itemsWon:"Objetos ganados",totalSpent:"Total gastado",victories:"Victorias",recentGames:"Partidas recientes",profileEmpty:"Tus partidas completadas aparecerán aquí.",backHome:"← Volver al inicio",settings:"Ajustes ⚙️",language:"Idioma",languageHint:"Elige el idioma de la aplicación.",appearance:"Apariencia",appearanceHint:"Elige tu tema preferido.",light:"Claro",dark:"Oscuro",system:"Igual que el teléfono",history:"Historial de partidas",historyHint:"Borrar los resultados guardados.",clear:"Borrar",application:"Aplicación",backMenu:"← Volver al menú",setupSub:"Define las reglas antes de empezar.",chooseGameUniverse:"🎮 Elige tu mundo",gardenShort:"🌴 Jardín",bedroomShort:"🛏️ Dormitorio",burgerShort:"🍔 Hamburguesa",houseShort:"🏡 Casa",universeReady:"¡Tu mundo está listo!",numberPlayers:"👥 Número de jugadores",players:"jugadores",playersHint:"De 2 a 6 jugadores.",startingBudget:"💰 Presupuesto inicial por jugador (€)",budgetHint:"Todos los jugadores empiezan con la misma cantidad.",maxItems:"🛍️ Número máximo de artículos por jugador",exactNumber:"Número exacto",unlimited:"♾️ Ilimitado",maxItemsHint:"Máximo de artículos que puede ganar cada jugador.",unlimitedHint:"♾️ Sin límite de artículos, hasta agotar el presupuesto.",gameTimer:"⏱️ Temporizador de la partida",withTimer:"⏱️ Con temporizador",withoutTimer:"∞ Sin temporizador",timerHint:"Sin temporizador, la partida termina cuando se hayan presentado todos los objetos.",gameDuration:"⏳ Duración de la partida",randomObjects:"🎁 Número de objetos aleatorios",randomObjectsHint:"Elige entre 1 y 30 objetos. Se seleccionarán al azar.",launchGame:"INICIAR PARTIDA →",changeUniverse:"Cambiar mi mundo",leaveGame:"← Salir de la partida",timeRemaining:"TIEMPO RESTANTE",itemToWin:"OBJETO EN SUBASTA",currentBid:"PUJA ACTUAL",lastBidder:"🏆 Último postor",yourTurn:"🎯 Es el turno de",customIncrease:"Incremento personalizado",bid:"PUJAR",skipTurn:"SALTAR — PASAR MI TURNO",playersBudgets:"👥 Jugadores y presupuestos",auctionResults:"Resultados de la subasta",gameSummary:"¡Aquí está el resumen de vuestra partida!",gameRanking:"Clasificación de la partida",itemsHistory:"Historial de objetos",backToMenu:"VOLVER AL MENÚ",playAgain:"JUGAR OTRA VEZ",navHome:"Inicio",navDiscover:"Descubrir",navRanking:"Clasificación",navProfile:"Perfil",configure:"Configura tu partida",chooseFirst:"Primero elige un mundo: Jardín, Dormitorio, Hamburguesa o Casa.",budgetError:"Elige un presupuesto superior a 0 €.",limitError:"Elige un límite de al menos 1 artículo.",itemCountError:"Elige entre 1 y 30 objetos.",durationError:"Comprueba la duración de la partida.",incrementError:"Introduce un incremento entero de al menos 1 €.",insufficient:"Presupuesto insuficiente para esta puja.",newItem:"¡Nuevo objeto! ¿Quién ganará esta subasta?",nobody:"Nadie por ahora",auctionEnd:"Subasta terminada",available:"Disponible",passed:"Ha pasado",leading:"Va ganando la subasta",turn:"Su turno",budgetEmpty:"Presupuesto agotado",limitReached:"Límite alcanzado",yourMove:"¡Te toca jugar!",unsold:"Nadie ha ganado este objeto.",exitConfirm:"¿Seguro que quieres salir de esta partida?",clearConfirm:"¿Seguro que quieres borrar todo el historial y la clasificación?",historyCleared:"Historial borrado.",noItems:"No se ha presentado ningún objeto.",won:"gana",remaining:"Presupuesto restante:",spent:"Total gastado:",notWon:"No adjudicado",player:"Jugador",item:"Objeto",minutes:"minutos",games:"partida(s)",objects:"objeto(s)",victoriesLabel:"victoria(s)"
+}
+};
+
+// Lëtzebuergesch: kompletter Fallback op Franséisch fir nach net iwwerpréifte Formuléierungen.
+LANG.lb={...LANG.fr,
+ultimateGame:"✦ DAT ULTIMATIVT Auktiounsspill",letsPlay:"✦ LOOSSE MER SPILLEN",popular:"BELÉIFT",interior:"INTERIEUR",foodChallenge:"KULINARESCH ERAUSFUERDERUNG",creative:"KREATIV",exploreWorlds:"✦ ENTDECKT D'WELTEN",topPlayers:"✦ BESCHT SPILLER",personalSpace:"✦ ÄRE PERSÉINLECHE BERÄICH",personalizeExperience:"✦ PASST ÄR ERLIEFNES UN",
+heroDesc:"Bitt op Är Liiblingsartikelen a kreéiert Är eege Welt.",createGame:"SPILL ERSTELLEN →",heroNote:"✦ Zu zwee gëtt alles eng Erausfuerderung!",chooseUniverse:"Wielt Är Welt",chooseUniverseSub:"Wéi eng Welt wëllt Dir haut kreéieren?",garden:"Dramgaart",bedroom:"Dram-Schlofkummer",burger:"Perfekte Burger",house:"Dramhaus",back:"← Zréck",discover:"Entdecken",discoverSub:"Wielt eng Welt fir Äert nächst Spill.",ranking:"Ranglëscht 🏆",profile:"Profil",backHome:"← Zréck op d'Haaptsäit",settings:"Astellungen ⚙️",language:"Sprooch",languageHint:"Wielt d'Sprooch vun der App.",appearance:"Erscheinungsbild",appearanceHint:"Wielt Äert gewënschten Thema.",light:"Hell",dark:"Däischter",system:"Wéi um Telefon",history:"Spillverlaf",historyHint:"Gespäichert Resultater läschen.",clear:"Läschen",application:"Applikatioun",backMenu:"← Zréck an de Menü",setupSub:"Setzt d'Reegelen fest, ier Dir ufänkt.",chooseGameUniverse:"🎮 Wielt Är Welt",gardenShort:"🌴 Gaart",bedroomShort:"🛏️ Schlofkummer",burgerShort:"🍔 Burger",houseShort:"🏡 Haus",universeReady:"Är Welt ass prett!",numberPlayers:"👥 Zuel vun de Spiller",players:"Spiller",playersHint:"Vun 2 bis 6 Spiller.",startingBudget:"💰 Startbudget pro Spiller (€)",budgetHint:"All Spiller fänkt mam selwechte Betrag un.",maxItems:"🛍️ Maximal Unzuel vun Artikelen pro Spiller",exactNumber:"Genee Unzuel",unlimited:"♾️ Onlimitéiert",maxItemsHint:"Maximal Unzuel vun Artikelen, déi all Spiller gewanne kann.",gameTimer:"⏱️ Spillzäit",withTimer:"⏱️ Mat Timer",withoutTimer:"∞ Ouni Timer",timerHint:"Ouni Timer geet d'Spill op en Enn, wann all Objete gewise goufen.",gameDuration:"⏳ Dauer vum Spill",randomObjects:"🎁 Zuel vun zoufällegen Artikelen",randomObjectsHint:"Wielt tëscht 1 an 30 Artikelen.",launchGame:"SPILL STARTEN →",changeUniverse:"Meng Welt änneren",leaveGame:"← Spill verloossen",timeRemaining:"RESCHTZÄIT",itemToWin:"ARTIKEL ZE GEWANNE",currentBid:"AKTUELL GEBOT",lastBidder:"🏆 Leschte Bieter",yourTurn:"🎯 Elo ass",customIncrease:"Individuell Erhéijung",bid:"BIDDEN",skipTurn:"SKIP — MENG RONN IWWERSPRANGEN",playersBudgets:"👥 Spiller a Budgeten",auctionResults:"Auktiounsresultater",gameSummary:"Hei ass de Resumé vun Ärem Spill!",gameRanking:"Spill-Ranglëscht",itemsHistory:"Verlaf vun den Artikelen",backToMenu:"ZRÉCK AN DE MENU",playAgain:"NACH ENG KÉIER SPILLEN",navHome:"Startsäit",navDiscover:"Entdecken",navRanking:"Ranglëscht",navProfile:"Profil",configure:"Konfiguréier däi Spill",chooseFirst:"Wielt fir d'éischt eng Welt: Gaart, Schlofkummer, Burger oder Haus.",budgetError:"Wielt e Budget iwwer 0 €.",limitError:"Wielt eng Limit vun op d'mannst 1 Artikel.",itemCountError:"Wielt tëscht 1 an 30 Artikelen.",durationError:"Kontrolléiert d'Dauer vum Spill.",incrementError:"Gitt eng ganz Zuel vun op d'mannst 1 € an.",insufficient:"Net genuch Budget fir dëst Gebot.",newItem:"Neien Artikel! Wien gewënnt dës Auktioun?",nobody:"Bis elo keen",auctionEnd:"Auktioun eriwwer",available:"Verfügbar",passed:"Huet gepasst",leading:"Féiert d'Auktioun",turn:"Ass un der Rei",budgetEmpty:"Budget opgebraucht",limitReached:"Limit erreecht",yourMove:"Du bass un der Rei!",unsold:"Keen huet dësen Artikel gewonnen.",exitConfirm:"Wëllt Dir dëst Spill wierklech verloossen?",clearConfirm:"Wëllt Dir de ganze Verlaf an d'Ranglëscht läschen?",historyCleared:"Verlaf geläscht.",noItems:"Et goufe keng Artikele gewisen.",won:"gewënnt",remaining:"Reschtbudget:",spent:"Insgesamt ausginn:",notWon:"Net versteet",player:"Spiller",item:"Artikel",minutes:"Minutten",games:"Spill(er)",objects:"Artikel",victoriesLabel:"Victoire(n)",listen:"Lauschteren"
+};
+LANG.fr.listen="Écouter";LANG.en.listen="Listen";LANG.de.listen="Anhören";LANG.es.listen="Escuchar";
+
+function tr(key){return LANG[currentLanguage]?.[key]??LANG.fr[key]??key}
+function storageGet(key,fallback){try{const v=localStorage.getItem(key);return v===null?fallback:v}catch(e){return fallback}}
+function storageSet(key,value){try{localStorage.setItem(key,value)}catch(e){}}
+function getHistory(){try{const h=JSON.parse(storageGet("duelit-history","[]"));return Array.isArray(h)?h:[]}catch(e){return[]}}
+function saveHistory(h){storageSet("duelit-history",JSON.stringify(h.slice(-100)))}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function shuffleArray(a){const c=[...a];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c}
+
+/* CATALOGUE DES OBJETS */
+const itemCatalog={
+"Jardin de rêve":[["🪴","Grande plante décorative"],["🪑","Petite chaise de jardin"],["🪑","Fauteuil de jardin classique"],["🪑","Fauteuil de jardin premium"],["🏊","Piscine gonflable"],["🌳","Arbre décoratif"],["☂️","Parasol extérieur"],["🛋️","Petit canapé de jardin"],["🛋️","Grand canapé de jardin"],["🛋️","Canapé d’angle extérieur"],["🔥","Brasero"],["💡","Guirlande lumineuse"],["⛲","Fontaine de jardin"],["🪵","Petite table en bois"],["🪵","Grande table en bois"],["🌺","Massif de fleurs"],["🏡","Petit abri de jardin"],["🧺","Panier de pique-nique"],["🛝","Toboggan extérieur"],["🪴","Jardinière moderne"],["🪷","Bassin décoratif"],["🪨","Rochers décoratifs"],["🌴","Palmier"],["🪻","Parterre de lavande"],["🍃","Mur végétal"],["🪑","Banc simple de jardin"],["🪑","Banc design de jardin"],["🍖","Barbecue"],["🏖️","Petit transat"],["🏖️","Grand transat premium"]],
+"Chambre ultime":[["🛏️","Lit simple"],["🛏️","Grand lit double"],["🛏️","Lit king size premium"],["🛋️","Petit canapé de chambre"],["🛋️","Grand canapé de chambre"],["🪞","Grand miroir"],["💡","Lampe design"],["🧸","Gros coussin décoratif"],["🖥️","Bureau gaming compact"],["🖥️","Grand bureau gaming"],["🪑","Petite chaise de bureau"],["🪑","Chaise gaming confortable"],["🪑","Fauteuil gaming premium"],["🗄️","Petite commode"],["🗄️","Grande commode moderne"],["🖼️","Tableau mural"],["🧺","Panier à linge"],["🪟","Rideaux élégants"],["🕯️","Lampe d’ambiance"],["📺","Télévision"],["🪴","Plante intérieure"],["🧥","Grande armoire"],["🎮","Console de jeux"],["🎧","Casque audio"],["🖱️","Souris gaming"],["⌨️","Clavier mécanique"],["🧸","Peluche géante"],["🪞","Miroir lumineux"],["🧶","Grand tapis"],["🧊","Mini-frigo"]],
+"Burger parfait":[["🍞","Pain brioché"],["🍞","Pain classique au sésame"],["🍞","Pain aux graines"],["🍞","Pain complet"],["🍞","Pain de mie toasté"],["🥩","Steak haché"],["🥩","Double steak smash"],["🍗","Poulet pané croustillant"],["🍗","Poulet grillé"],["🥬","Steak végétal"],["🥓","Bacon croustillant"],["🧀","Cheddar"],["🧀","Cheddar fondu"],["🧀","Emmental"],["🧀","Gouda"],["🧀","Mozzarella"],["🧀","Fromage à raclette"],["🥬","Salade croquante"],["🍅","Tomate fraîche"],["🧅","Oignons rouges"],["🧅","Oignons grillés"],["🧅","Oignons caramélisés"],["🧅","Oignons frits croustillants"],["🥒","Cornichons"],["🌶️","Jalapeños"],["🥑","Avocat"],["🍄","Champignons grillés"],["🥚","Œuf au plat"],["🥫","Sauce burger"],["🥫","Mayonnaise"],["🥫","Ketchup"],["🥫","Moutarde"],["🥫","Sauce barbecue"],["🥫","Sauce à l’ail"],["🥫","Sauce épicée"],["🥔","Galette de pommes de terre"],["🍞","Deuxième étage de pain"]],
+"Maison de rêve":[["🛋️","Petit canapé deux places"],["🛋️","Grand canapé familial"],["🛋️","Canapé d’angle"],["🛋️","Canapé de luxe premium"],["📺","Petite télévision"],["📺","Télévision géante"],["🛏️","Lit simple"],["🛏️","Lit king size"],["🪴","Grande plante"],["🪞","Miroir design"],["🪑","Petite chaise"],["🪑","Fauteuil classique"],["🪑","Fauteuil de luxe"],["🖼️","Tableau artistique"],["🧊","Réfrigérateur compact"],["🧊","Grand réfrigérateur américain"],["🍽️","Petite table à manger"],["🍽️","Grande table familiale"],["💡","Suspension design"],["🛁","Baignoire"],["🚿","Douche moderne"],["🧺","Lave-linge"],["🪟","Grande baie vitrée"],["🏡","Terrasse aménagée"],["🔥","Cheminée"],["🍷","Cave à vin"],["🖥️","Salle de cinéma"],["🏊","Piscine intérieure"],["🧖","Sauna"],["💎","Décoration de luxe"]]
+};
+
+const themeIcons={"Jardin de rêve":"🌴","Chambre ultime":"🛏️","Burger parfait":"🍔","Maison de rêve":"🏡"};
+
+/* TRADUCTION DES OBJETS */
+const OBJECT_TRANSLATIONS={
+en:{
+"Grande plante décorative":"Large decorative plant","Petite chaise de jardin":"Small garden chair","Fauteuil de jardin classique":"Classic garden armchair","Fauteuil de jardin premium":"Premium garden armchair","Piscine gonflable":"Inflatable pool","Arbre décoratif":"Decorative tree","Parasol extérieur":"Outdoor umbrella","Petit canapé de jardin":"Small garden sofa","Grand canapé de jardin":"Large garden sofa","Canapé d’angle extérieur":"Outdoor corner sofa","Brasero":"Fire pit","Guirlande lumineuse":"String lights","Fontaine de jardin":"Garden fountain","Petite table en bois":"Small wooden table","Grande table en bois":"Large wooden table","Massif de fleurs":"Flower bed","Petit abri de jardin":"Small garden shed","Panier de pique-nique":"Picnic basket","Toboggan extérieur":"Outdoor slide","Jardinière moderne":"Modern planter","Bassin décoratif":"Decorative pond","Rochers décoratifs":"Decorative rocks","Palmier":"Palm tree","Parterre de lavande":"Lavender flower bed","Mur végétal":"Green wall","Banc simple de jardin":"Simple garden bench","Banc design de jardin":"Designer garden bench","Barbecue":"Barbecue","Petit transat":"Small sun lounger","Grand transat premium":"Large premium sun lounger",
+"Lit simple":"Single bed","Grand lit double":"Large double bed","Lit king size premium":"Premium king-size bed","Petit canapé de chambre":"Small bedroom sofa","Grand canapé de chambre":"Large bedroom sofa","Grand miroir":"Large mirror","Lampe design":"Designer lamp","Gros coussin décoratif":"Large decorative cushion","Bureau gaming compact":"Compact gaming desk","Grand bureau gaming":"Large gaming desk","Petite chaise de bureau":"Small office chair","Chaise gaming confortable":"Comfortable gaming chair","Fauteuil gaming premium":"Premium gaming chair","Petite commode":"Small dresser","Grande commode moderne":"Large modern dresser","Tableau mural":"Wall painting","Panier à linge":"Laundry basket","Rideaux élégants":"Elegant curtains","Lampe d’ambiance":"Mood lamp","Télévision":"Television","Plante intérieure":"Indoor plant","Grande armoire":"Large wardrobe","Console de jeux":"Game console","Casque audio":"Headset","Souris gaming":"Gaming mouse","Clavier mécanique":"Mechanical keyboard","Peluche géante":"Giant stuffed toy","Miroir lumineux":"Lighted mirror","Grand tapis":"Large rug","Mini-frigo":"Mini fridge",
+"Mini burger classique":"Mini classic burger","Burger classique":"Classic burger","Double burger":"Double burger","Burger XXL":"XXL burger","Burger premium au steak":"Premium steak burger","Petite portion de frites":"Small fries","Grande portion de frites":"Large fries","Bacon croustillant":"Crispy bacon","Double bacon":"Double bacon","Fromage classique":"Classic cheese","Double fromage":"Double cheese","Petite boisson":"Small drink","Grande boisson":"Large drink","Poulet croustillant":"Crispy chicken","Double poulet croustillant":"Double crispy chicken","Salade fraîche":"Fresh salad","Tomates fraîches":"Fresh tomatoes","Cornichons":"Pickles","Oignons caramélisés":"Caramelized onions","Petite glace dessert":"Small ice cream","Grande glace dessert":"Large ice cream","Donut":"Donut","Sandwich spécial":"Special sandwich","Cookie géant":"Giant cookie","Gâteau dessert":"Dessert cake","Hot-dog":"Hot dog","Steak premium":"Premium steak","Sauce à l’ail":"Garlic sauce","Sauce épicée":"Spicy sauce","Milkshake premium":"Premium milkshake",
+
+"Pain brioché":"Brioche bun",
+"Pain classique au sésame":"Classic sesame bun",
+"Pain aux graines":"Seeded bun",
+"Pain complet":"Wholemeal bun",
+"Pain de mie toasté":"Toasted sandwich bread",
+"Steak haché":"Beef patty",
+"Double steak smash":"Double smash patties",
+"Poulet pané croustillant":"Crispy breaded chicken",
+"Poulet grillé":"Grilled chicken",
+"Steak végétal":"Plant-based patty",
+"Bacon croustillant":"Crispy bacon",
+"Cheddar":"Cheddar",
+"Cheddar fondu":"Melted cheddar",
+"Emmental":"Emmental",
+"Gouda":"Gouda",
+"Mozzarella":"Mozzarella",
+"Fromage à raclette":"Raclette cheese",
+"Salade croquante":"Crisp lettuce",
+"Tomate fraîche":"Fresh tomato",
+"Oignons rouges":"Red onions",
+"Oignons grillés":"Grilled onions",
+"Oignons caramélisés":"Caramelized onions",
+"Oignons frits croustillants":"Crispy fried onions",
+"Cornichons":"Pickles",
+"Jalapeños":"Jalapeños",
+"Avocat":"Avocado",
+"Champignons grillés":"Grilled mushrooms",
+"Œuf au plat":"Fried egg",
+"Sauce burger":"Burger sauce",
+"Mayonnaise":"Mayonnaise",
+"Ketchup":"Ketchup",
+"Moutarde":"Mustard",
+"Sauce barbecue":"Barbecue sauce",
+"Sauce à l’ail":"Garlic sauce",
+"Sauce épicée":"Spicy sauce",
+"Galette de pommes de terre":"Hash brown",
+"Deuxième étage de pain":"Extra middle bun",
+"Petit canapé deux places":"Small two-seat sofa","Grand canapé familial":"Large family sofa","Canapé d’angle":"Corner sofa","Canapé de luxe premium":"Premium luxury sofa","Petite télévision":"Small television","Télévision géante":"Giant television","Lit king size":"King-size bed","Grande plante":"Large plant","Miroir design":"Designer mirror","Petite chaise":"Small chair","Fauteuil classique":"Classic armchair","Fauteuil de luxe":"Luxury armchair","Tableau artistique":"Art painting","Réfrigérateur compact":"Compact refrigerator","Grand réfrigérateur américain":"Large American refrigerator","Petite table à manger":"Small dining table","Grande table familiale":"Large family dining table","Suspension design":"Designer pendant light","Baignoire":"Bathtub","Douche moderne":"Modern shower","Lave-linge":"Washing machine","Grande baie vitrée":"Large glass window","Terrasse aménagée":"Furnished terrace","Cheminée":"Fireplace","Cave à vin":"Wine cellar","Salle de cinéma":"Home cinema room","Piscine intérieure":"Indoor swimming pool","Sauna":"Sauna","Décoration de luxe":"Luxury decoration"
+},
+de:{
+"Grande plante décorative":"Große Dekopflanze","Petite chaise de jardin":"Kleiner Gartenstuhl","Fauteuil de jardin classique":"Klassischer Gartensessel","Fauteuil de jardin premium":"Premium-Gartensessel","Piscine gonflable":"Aufblasbarer Pool","Arbre décoratif":"Dekobaum","Parasol extérieur":"Sonnenschirm für draußen","Petit canapé de jardin":"Kleines Gartensofa","Grand canapé de jardin":"Großes Gartensofa","Canapé d’angle extérieur":"Outdoor-Ecksofa","Brasero":"Feuerschale","Guirlande lumineuse":"Lichterkette","Fontaine de jardin":"Gartenbrunnen","Petite table en bois":"Kleiner Holztisch","Grande table en bois":"Großer Holztisch","Massif de fleurs":"Blumenbeet","Petit abri de jardin":"Kleiner Gartenschuppen","Panier de pique-nique":"Picknickkorb","Toboggan extérieur":"Außenrutsche","Jardinière moderne":"Moderner Pflanzkübel","Bassin décoratif":"Dekoteich","Rochers décoratifs":"Dekosteine","Palmier":"Palme","Parterre de lavande":"Lavendelbeet","Mur végétal":"Grüne Wand","Banc simple de jardin":"Einfache Gartenbank","Banc design de jardin":"Design-Gartenbank","Barbecue":"Grill","Petit transat":"Kleiner Liegestuhl","Grand transat premium":"Großer Premium-Liegestuhl",
+"Lit simple":"Einzelbett","Grand lit double":"Großes Doppelbett","Lit king size premium":"Premium-Kingsize-Bett","Petit canapé de chambre":"Kleines Schlafzimmersofa","Grand canapé de chambre":"Großes Schlafzimmersofa","Grand miroir":"Großer Spiegel","Lampe design":"Designlampe","Gros coussin décoratif":"Großes Dekokissen","Bureau gaming compact":"Kompakter Gaming-Schreibtisch","Grand bureau gaming":"Großer Gaming-Schreibtisch","Petite chaise de bureau":"Kleiner Bürostuhl","Chaise gaming confortable":"Bequemer Gaming-Stuhl","Fauteuil gaming premium":"Premium-Gaming-Sessel","Petite commode":"Kleine Kommode","Grande commode moderne":"Große moderne Kommode","Tableau mural":"Wandbild","Panier à linge":"Wäschekorb","Rideaux élégants":"Elegante Vorhänge","Lampe d’ambiance":"Stimmungsleuchte","Télévision":"Fernseher","Plante intérieure":"Zimmerpflanze","Grande armoire":"Großer Kleiderschrank","Console de jeux":"Spielkonsole","Casque audio":"Kopfhörer","Souris gaming":"Gaming-Maus","Clavier mécanique":"Mechanische Tastatur","Peluche géante":"Riesiges Plüschtier","Miroir lumineux":"Beleuchteter Spiegel","Grand tapis":"Großer Teppich","Mini-frigo":"Mini-Kühlschrank",
+"Mini burger classique":"Kleiner klassischer Burger","Burger classique":"Klassischer Burger","Double burger":"Doppelburger","Burger XXL":"XXL-Burger","Burger premium au steak":"Premium-Steakburger","Petite portion de frites":"Kleine Pommesportion","Grande portion de frites":"Große Pommesportion","Bacon croustillant":"Knuspriger Speck","Double bacon":"Doppelter Speck","Fromage classique":"Klassischer Käse","Double fromage":"Doppelter Käse","Petite boisson":"Kleines Getränk","Grande boisson":"Großes Getränk","Poulet croustillant":"Knuspriges Hähnchen","Double poulet croustillant":"Doppeltes knuspriges Hähnchen","Salade fraîche":"Frischer Salat","Tomates fraîches":"Frische Tomaten","Cornichons":"Gewürzgurken","Oignons caramélisés":"Karamellisierte Zwiebeln","Petite glace dessert":"Kleines Eis","Grande glace dessert":"Großes Eis","Donut":"Donut","Sandwich spécial":"Spezial-Sandwich","Cookie géant":"Riesiger Keks","Gâteau dessert":"Dessertkuchen","Hot-dog":"Hotdog","Steak premium":"Premium-Steak","Sauce à l’ail":"Knoblauchsoße","Sauce épicée":"Scharfe Soße","Milkshake premium":"Premium-Milchshake",
+
+"Pain brioché":"Brioche-Brötchen",
+"Pain classique au sésame":"Klassisches Sesambrötchen",
+"Pain aux graines":"Mehrkornbrötchen",
+"Pain complet":"Vollkornbrötchen",
+"Pain de mie toasté":"Getoastetes Toastbrot",
+"Steak haché":"Rindfleisch-Patty",
+"Double steak smash":"Doppeltes Smash-Patty",
+"Poulet pané croustillant":"Knusprig paniertes Hähnchen",
+"Poulet grillé":"Gegrilltes Hähnchen",
+"Steak végétal":"Pflanzliches Patty",
+"Bacon croustillant":"Knuspriger Bacon",
+"Cheddar":"Cheddar",
+"Cheddar fondu":"Geschmolzener Cheddar",
+"Emmental":"Emmentaler",
+"Gouda":"Gouda",
+"Mozzarella":"Mozzarella",
+"Fromage à raclette":"Raclettekäse",
+"Salade croquante":"Knackiger Salat",
+"Tomate fraîche":"Frische Tomate",
+"Oignons rouges":"Rote Zwiebeln",
+"Oignons grillés":"Gegrillte Zwiebeln",
+"Oignons caramélisés":"Karamellisierte Zwiebeln",
+"Oignons frits croustillants":"Knusprig frittierte Zwiebeln",
+"Cornichons":"Gewürzgurken",
+"Jalapeños":"Jalapeños",
+"Avocat":"Avocado",
+"Champignons grillés":"Gegrillte Champignons",
+"Œuf au plat":"Spiegelei",
+"Sauce burger":"Burgersauce",
+"Mayonnaise":"Mayonnaise",
+"Ketchup":"Ketchup",
+"Moutarde":"Senf",
+"Sauce barbecue":"Barbecue-Sauce",
+"Sauce à l’ail":"Knoblauchsauce",
+"Sauce épicée":"Scharfe Sauce",
+"Galette de pommes de terre":"Kartoffelrösti",
+"Deuxième étage de pain":"Zusätzliches mittleres Brötchen",
+"Petit canapé deux places":"Kleines Zweisitzer-Sofa","Grand canapé familial":"Großes Familiensofa","Canapé d’angle":"Ecksofa","Canapé de luxe premium":"Luxus-Premiumsofa","Petite télévision":"Kleiner Fernseher","Télévision géante":"Riesiger Fernseher","Lit king size":"Kingsize-Bett","Grande plante":"Große Pflanze","Miroir design":"Designspiegel","Petite chaise":"Kleiner Stuhl","Fauteuil classique":"Klassischer Sessel","Fauteuil de luxe":"Luxussessel","Tableau artistique":"Kunstbild","Réfrigérateur compact":"Kompakter Kühlschrank","Grand réfrigérateur américain":"Großer amerikanischer Kühlschrank","Petite table à manger":"Kleiner Esstisch","Grande table familiale":"Großer Familientisch","Suspension design":"Design-Pendelleuchte","Baignoire":"Badewanne","Douche moderne":"Moderne Dusche","Lave-linge":"Waschmaschine","Grande baie vitrée":"Große Glasfront","Terrasse aménagée":"Eingerichtete Terrasse","Cheminée":"Kamin","Cave à vin":"Weinkeller","Salle de cinéma":"Heimkino","Piscine intérieure":"Innenpool","Sauna":"Sauna","Décoration de luxe":"Luxusdekoration"
+},
+es:{
+"Grande plante décorative":"Planta decorativa grande","Petite chaise de jardin":"Silla de jardín pequeña","Fauteuil de jardin classique":"Sillón de jardín clásico","Fauteuil de jardin premium":"Sillón de jardín prémium","Piscine gonflable":"Piscina hinchable","Arbre décoratif":"Árbol decorativo","Parasol extérieur":"Sombrilla exterior","Petit canapé de jardin":"Sofá de jardín pequeño","Grand canapé de jardin":"Sofá de jardín grande","Canapé d’angle extérieur":"Sofá esquinero exterior","Brasero":"Brasero","Guirlande lumineuse":"Guirnalda luminosa","Fontaine de jardin":"Fuente de jardín","Petite table en bois":"Mesa pequeña de madera","Grande table en bois":"Mesa grande de madera","Massif de fleurs":"Macizo de flores","Petit abri de jardin":"Caseta de jardín pequeña","Panier de pique-nique":"Cesta de pícnic","Toboggan extérieur":"Tobogán exterior","Jardinière moderne":"Jardinera moderna","Bassin décoratif":"Estanque decorativo","Rochers décoratifs":"Rocas decorativas","Palmier":"Palmera","Parterre de lavande":"Parterre de lavanda","Mur végétal":"Muro vegetal","Banc simple de jardin":"Banco de jardín sencillo","Banc design de jardin":"Banco de jardín de diseño","Barbecue":"Barbacoa","Petit transat":"Tumbona pequeña","Grand transat premium":"Tumbona prémium grande",
+"Lit simple":"Cama individual","Grand lit double":"Cama doble grande","Lit king size premium":"Cama king size prémium","Petit canapé de chambre":"Sofá pequeño de dormitorio","Grand canapé de chambre":"Sofá grande de dormitorio","Grand miroir":"Espejo grande","Lampe design":"Lámpara de diseño","Gros coussin décoratif":"Cojín decorativo grande","Bureau gaming compact":"Escritorio gaming compacto","Grand bureau gaming":"Escritorio gaming grande","Petite chaise de bureau":"Silla de escritorio pequeña","Chaise gaming confortable":"Silla gaming cómoda","Fauteuil gaming premium":"Sillón gaming prémium","Petite commode":"Cómoda pequeña","Grande commode moderne":"Cómoda moderna grande","Tableau mural":"Cuadro de pared","Panier à linge":"Cesto para ropa","Rideaux élégants":"Cortinas elegantes","Lampe d’ambiance":"Lámpara ambiental","Télévision":"Televisión","Plante intérieure":"Planta de interior","Grande armoire":"Armario grande","Console de jeux":"Consola de videojuegos","Casque audio":"Auriculares","Souris gaming":"Ratón gaming","Clavier mécanique":"Teclado mecánico","Peluche géante":"Peluche gigante","Miroir lumineux":"Espejo iluminado","Grand tapis":"Alfombra grande","Mini-frigo":"Mininevera",
+"Mini burger classique":"Mini hamburguesa clásica","Burger classique":"Hamburguesa clásica","Double burger":"Hamburguesa doble","Burger XXL":"Hamburguesa XXL","Burger premium au steak":"Hamburguesa prémium de ternera","Petite portion de frites":"Ración pequeña de patatas","Grande portion de frites":"Ración grande de patatas","Bacon croustillant":"Beicon crujiente","Double bacon":"Doble beicon","Fromage classique":"Queso clásico","Double fromage":"Doble queso","Petite boisson":"Bebida pequeña","Grande boisson":"Bebida grande","Poulet croustillant":"Pollo crujiente","Double poulet croustillant":"Doble pollo crujiente","Salade fraîche":"Ensalada fresca","Tomates fraîches":"Tomates frescas","Cornichons":"Pepinillos","Oignons caramélisés":"Cebollas caramelizadas","Petite glace dessert":"Helado pequeño","Grande glace dessert":"Helado grande","Donut":"Dónut","Sandwich spécial":"Sándwich especial","Cookie géant":"Galleta gigante","Gâteau dessert":"Pastel de postre","Hot-dog":"Perrito caliente","Steak premium":"Filete prémium","Sauce à l’ail":"Salsa de ajo","Sauce épicée":"Salsa picante","Milkshake premium":"Batido prémium",
+
+"Pain brioché":"Pan brioche",
+"Pain classique au sésame":"Pan clásico con sésamo",
+"Pain aux graines":"Pan con semillas",
+"Pain complet":"Pan integral",
+"Pain de mie toasté":"Pan de molde tostado",
+"Steak haché":"Hamburguesa de ternera",
+"Double steak smash":"Doble carne smash",
+"Poulet pané croustillant":"Pollo empanado crujiente",
+"Poulet grillé":"Pollo a la parrilla",
+"Steak végétal":"Hamburguesa vegetal",
+"Bacon croustillant":"Beicon crujiente",
+"Cheddar":"Cheddar",
+"Cheddar fondu":"Cheddar fundido",
+"Emmental":"Emmental",
+"Gouda":"Gouda",
+"Mozzarella":"Mozzarella",
+"Fromage à raclette":"Queso raclette",
+"Salade croquante":"Lechuga crujiente",
+"Tomate fraîche":"Tomate fresca",
+"Oignons rouges":"Cebolla morada",
+"Oignons grillés":"Cebolla a la plancha",
+"Oignons caramélisés":"Cebolla caramelizada",
+"Oignons frits croustillants":"Cebolla frita crujiente",
+"Cornichons":"Pepinillos",
+"Jalapeños":"Jalapeños",
+"Avocat":"Aguacate",
+"Champignons grillés":"Champiñones a la parrilla",
+"Œuf au plat":"Huevo frito",
+"Sauce burger":"Salsa burger",
+"Mayonnaise":"Mayonesa",
+"Ketchup":"Kétchup",
+"Moutarde":"Mostaza",
+"Sauce barbecue":"Salsa barbacoa",
+"Sauce à l’ail":"Salsa de ajo",
+"Sauce épicée":"Salsa picante",
+"Galette de pommes de terre":"Tortita de patata",
+"Deuxième étage de pain":"Pan adicional intermedio",
+"Petit canapé deux places":"Sofá pequeño de dos plazas","Grand canapé familial":"Sofá familiar grande","Canapé d’angle":"Sofá esquinero","Canapé de luxe premium":"Sofá de lujo prémium","Petite télévision":"Televisión pequeña","Télévision géante":"Televisión gigante","Lit king size":"Cama king size","Grande plante":"Planta grande","Miroir design":"Espejo de diseño","Petite chaise":"Silla pequeña","Fauteuil classique":"Sillón clásico","Fauteuil de luxe":"Sillón de lujo","Tableau artistique":"Cuadro artístico","Réfrigérateur compact":"Nevera compacta","Grand réfrigérateur américain":"Nevera americana grande","Petite table à manger":"Mesa de comedor pequeña","Grande table familiale":"Mesa familiar grande","Suspension design":"Lámpara colgante de diseño","Baignoire":"Bañera","Douche moderne":"Ducha moderna","Lave-linge":"Lavadora","Grande baie vitrée":"Ventanal grande","Terrasse aménagée":"Terraza equipada","Cheminée":"Chimenea","Cave à vin":"Bodega","Salle de cinéma":"Sala de cine","Piscine intérieure":"Piscina interior","Sauna":"Sauna","Décoration de luxe":"Decoración de lujo"
+}
+};
+
+OBJECT_TRANSLATIONS.lb={
+"Pain brioché":"Brioche-Brout", "Pain classique au sésame":"Sesam-Brout", "Pain aux graines":"Kären-Brout", "Pain complet":"Vollkornbrout", "Pain de mie toasté":"Getoastent Toastbrout", "Steak haché":"Gehacktes Fleesch", "Double steak smash":"Duebele Smash-Burger", "Poulet pané croustillant":"Knusprech panéierte Poulet", "Poulet grillé":"Gegrillte Poulet", "Steak végétal":"Vegetaresche Burger", "Bacon croustillant":"Knusprech Bacon", "Cheddar":"Cheddar", "Cheddar fondu":"Geschmolzene Cheddar", "Emmental":"Emmentaler", "Gouda":"Gouda", "Mozzarella":"Mozzarella", "Fromage à raclette":"Raclette-Kéis", "Salade croquante":"Knackegen Zalot", "Tomate fraîche":"Frësch Tomat", "Oignons rouges":"Rout Ënnen", "Oignons grillés":"Gegrillten Ënnen", "Oignons caramélisés":"Karamelliséiert Ënnen", "Oignons frits croustillants":"Knusprech frittéiert Ënnen", "Cornichons":"Cornichonen", "Jalapeños":"Jalapeños", "Avocat":"Avocado", "Champignons grillés":"Gegrillte Champignonen", "Œuf au plat":"Spigelee", "Sauce burger":"Burger-Zooss", "Mayonnaise":"Mayonnaise", "Ketchup":"Ketchup", "Moutarde":"Moschter", "Sauce barbecue":"Barbecue-Zooss", "Sauce à l’ail":"Knuewelek-Zooss", "Sauce épicée":"Schaarf Zooss", "Galette de pommes de terre":"Gromperentaart", "Deuxième étage de pain":"Zweet Broutschicht"
+};
+
+const UNIVERSE_TRANSLATIONS={
+fr:{"Jardin de rêve":"Jardin de rêve","Chambre ultime":"Chambre ultime","Burger parfait":"Burger parfait","Maison de rêve":"Maison de rêve"},
+en:{"Jardin de rêve":"Dream Garden","Chambre ultime":"Ultimate Bedroom","Burger parfait":"Perfect Burger","Maison de rêve":"Dream House"},
+de:{"Jardin de rêve":"Traumgarten","Chambre ultime":"Traumschlafzimmer","Burger parfait":"Perfekter Burger","Maison de rêve":"Traumhaus"},
+es:{"Jardin de rêve":"Jardín de ensueño","Chambre ultime":"Dormitorio definitivo","Burger parfait":"Hamburguesa perfecta","Maison de rêve":"Casa de ensueño"}
+};
+
+function tUniverse(name){return UNIVERSE_TRANSLATIONS[currentLanguage]?.[name]||name}
+function tObject(name){return OBJECT_TRANSLATIONS[currentLanguage]?.[name]||name}
+
+/* LANGUE */
+function applyLanguage(lang){
+  if(!LANG[lang])lang="fr";
+  currentLanguage=lang;
+  storageSet("duelit-language",lang);
+  document.documentElement.lang=lang;
+
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key=el.dataset.i18n;
+    if(LANG[lang][key])el.textContent=LANG[lang][key];
+  });
+
+  const selector=document.getElementById("languageSelect");
+  if(selector)selector.value=lang;
+
+  const themeSelect=document.getElementById("themeSelect");
+  if(themeSelect){
+    themeSelect.querySelector('[value="light"]').textContent=tr("light");
+    themeSelect.querySelector('[value="dark"]').textContent=tr("dark");
+    themeSelect.querySelector('[value="system"]').textContent=tr("system");
+  }
+
+  updateItemOptions();
+
+  if(selectedTheme){
+    document.getElementById("themeTitle").textContent=tUniverse(selectedTheme);
+    document.getElementById("gameTitle").textContent=tUniverse(selectedTheme);
+    document.getElementById("auctionTheme").textContent=tUniverse(selectedTheme);
+  }else{
+    document.getElementById("themeTitle").textContent=tr("configure");
+  }
+
+  renderPlayers();
+
+  if(document.getElementById("ranking").classList.contains("active"))renderRanking();
+  if(document.getElementById("profile").classList.contains("active"))renderProfile();
+  if(document.getElementById("game").classList.contains("active")&&!gameFinished)renderAuction();
+
+  if(document.getElementById("results").classList.contains("active")&&gameFinished){
+    renderResults([...gamePlayers].sort((a,b)=>b.items.length-a.items.length||b.budget-a.budget));
+  }
+}
+
+function initializeLanguage(){
+  const selector=document.getElementById("languageSelect");
+  if(selector)selector.value=currentLanguage;
+  applyLanguage(currentLanguage);
+}
+
+/* APPARENCE CLAIRE / SOMBRE / TELEPHONE */
+function getEffectiveTheme(mode){
+  if(mode==="system")return systemThemeQuery&&systemThemeQuery.matches?"dark":"light";
+  return mode==="dark"?"dark":"light";
+}
+
+function updateEffectiveTheme(){
+  const dark=getEffectiveTheme(appearanceMode)==="dark";
+  document.body.classList.toggle("dark-mode",dark);
+
+  // Synchronise le fond de la page et la barre supérieure du navigateur iOS.
+  const browserColor=dark?"#111018":"#f9f6ff";
+  document.documentElement.style.backgroundColor=browserColor;
+  document.documentElement.style.colorScheme=dark?"dark":"light";
+  const themeColorMeta=document.getElementById("duelitThemeColor");
+  if(themeColorMeta)themeColorMeta.setAttribute("content",browserColor);
+
+  const button=document.getElementById("themeToggle");
+  if(button){
+    button.textContent=dark?"☀️":"🌙";
+    button.setAttribute("aria-label",dark?"Enable light mode":"Enable dark mode");
+  }
+
+  const select=document.getElementById("themeSelect");
+  if(select)select.value=appearanceMode;
+}
+
+function applyTheme(mode){
+  if(!["light","dark","system"].includes(mode))mode="system";
+  appearanceMode=mode;
+  storageSet("duelit-appearance",mode);
+  if(mode!=="system")storageSet("duelit-theme",mode);
+  updateEffectiveTheme();
+}
+
+function toggleTheme(){
+  const current=getEffectiveTheme(appearanceMode);
+  applyTheme(current==="dark"?"light":"dark");
+}
+
+function initializeTheme(){
+  appearanceMode=storageGet("duelit-appearance",storageGet("duelit-theme","system"));
+  if(!["light","dark","system"].includes(appearanceMode))appearanceMode="system";
+  updateEffectiveTheme();
+
+  if(systemThemeQuery){
+    const handleSystemThemeChange=()=>{
+      if(appearanceMode==="system")updateEffectiveTheme();
+    };
+    if(systemThemeQuery.addEventListener){
+      systemThemeQuery.addEventListener("change",handleSystemThemeChange);
+    }else if(systemThemeQuery.addListener){
+      systemThemeQuery.addListener(handleSystemThemeChange);
+    }
+  }
+}
+
+/* ECRAN DE DEMARRAGE */
+function initializeSplashScreen(){
+  const splash=document.getElementById("splashScreen");
+  if(!splash)return;
+  window.setTimeout(()=>splash.classList.add("hide"),2000);
+}
+
+/* NAVIGATION */
+function showScreen(id){
+  const target=document.getElementById(id);
+  if(!target)return;
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  target.classList.add("active");
+  const nav=document.getElementById("bottomNav");
+  nav.style.display=["home","discover","ranking","profile"].includes(id)?"flex":"none";
+  document.querySelectorAll(".nav-button").forEach(b=>b.classList.toggle("active",b.dataset.screen===id));
+  if(id==="ranking")renderRanking();
+  if(id==="profile")renderProfile();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function navigateTo(id){showScreen(id)}
+
+/* UNIVERS */
+function pick(name,art){
+  if(!itemCatalog[name])return;
+  selectedTheme=name;
+  selectedThemeArt=art||themeIcons[name];
+  document.getElementById("themeTitle").textContent=tUniverse(name);
+  document.getElementById("themeArt").textContent=selectedThemeArt;
+  document.getElementById("setupUniversePicker").style.display="block";
+  renderPlayers();
+  showScreen("setup");
+}
+function createGame(){
+  selectedTheme="";
+  document.getElementById("themeTitle").textContent=tr("configure");
+  document.getElementById("themeArt").textContent="🎮";
+  document.getElementById("setupUniversePicker").style.display="block";
+  renderPlayers();
+  showScreen("setup");
+}
+
+/* JOUEURS */
+function changePlayers(delta){
+  selectedPlayers=Math.max(2,Math.min(6,selectedPlayers+delta));
+  document.getElementById("playerCount").textContent=selectedPlayers;
+  renderPlayers();
+}
+
+function renderPlayers(){
+  const box=document.getElementById("playerNames");
+  if(!box)return;
+
+  box.querySelectorAll(".player-name-field").forEach((input,index)=>{
+    playerNameValues[index]=input.value;
+  });
+
+  while(playerNameValues.length<selectedPlayers){
+    playerNameValues.push(tr("player")+" "+(playerNameValues.length+1));
+  }
+
+  box.innerHTML="";
+  for(let i=0;i<selectedPlayers;i++){
+    if(!playerNameValues[i]||/^Joueur \d+$/.test(playerNameValues[i])||/^Player \d+$/.test(playerNameValues[i])||/^Spieler \d+$/.test(playerNameValues[i])||/^Jugador \d+$/.test(playerNameValues[i])){
+      playerNameValues[i]=tr("player")+" "+(i+1);
+    }
+
+    const chip=document.createElement("div");
+    chip.className="player-chip";
+
+    const label=document.createElement("label");
+    label.textContent="👤 "+tr("player")+" "+(i+1);
+    label.setAttribute("for","playerName"+i);
+
+    const input=document.createElement("input");
+    input.type="text";
+    input.id="playerName"+i;
+    input.className="player-name-field";
+    input.placeholder=tr("player")+" "+(i+1);
+    input.maxLength=20;
+    input.autocomplete="off";
+    input.value=playerNameValues[i];
+
+    input.addEventListener("input",()=>playerNameValues[i]=input.value);
+    chip.append(label,input);
+    box.appendChild(chip);
+  }
+
+  document.getElementById("playerCount").textContent=selectedPlayers;
+}
+
+/* OPTIONS */
+function setLimitMode(mode){
+  limitMode=mode;
+  document.getElementById("manualChoice").classList.toggle("selected",mode==="manual");
+  document.getElementById("unlimitedChoice").classList.toggle("selected",mode==="unlimited");
+  document.getElementById("manualLimitWrap").style.display=mode==="manual"?"block":"none";
+  document.getElementById("unlimitedNote").style.display=mode==="unlimited"?"block":"none";
+}
+
+function setTimerMode(enabled){
+  timerEnabled=enabled;
+  document.getElementById("timerOnChoice").classList.toggle("selected",enabled);
+  document.getElementById("timerOffChoice").classList.toggle("selected",!enabled);
+  document.getElementById("durationWrap").style.display=enabled?"block":"none";
+}
+
+function updateItemOptions(){
+  const select=document.getElementById("itemCount");
+  if(!select)return;
+  const previous=Number(select.value)||10;
+  select.innerHTML="";
+  for(let i=1;i<=30;i++){
+    const option=document.createElement("option");
+    option.value=i;
+    option.textContent=i+" "+tr("objects");
+    select.appendChild(option);
+  }
+  select.value=String(Math.min(30,Math.max(1,previous)));
+}
+
+/* LANCEMENT */
+function startGame(){
+  if(!selectedTheme||!itemCatalog[selectedTheme]){
+    alert(tr("chooseFirst"));
+    return;
+  }
+
+  const budget=Number(document.getElementById("budget").value);
+  const limit=Number(document.getElementById("itemLimit").value);
+  const duration=Number(document.getElementById("gameDuration").value);
+  const itemCount=Number(document.getElementById("itemCount").value);
+
+  if(!Number.isFinite(budget)||budget<=0){alert(tr("budgetError"));return}
+  if(limitMode==="manual"&&(!Number.isInteger(limit)||limit<1)){alert(tr("limitError"));return}
+  if(!Number.isInteger(itemCount)||itemCount<1||itemCount>30){alert(tr("itemCountError"));return}
+  if(timerEnabled&&(!Number.isFinite(duration)||duration<=0)){alert(tr("durationError"));return}
+
+  const names=[];
+  for(let i=0;i<selectedPlayers;i++){
+    const input=document.getElementById("playerName"+i);
+    names.push(input&&input.value.trim()?input.value.trim():tr("player")+" "+(i+1));
+  }
+
+  playerNameValues=[...names];
+  gamePlayers=names.map((name,index)=>({id:index,name,budget,startingBudget:budget,items:[],spent:0}));
+  auctionItems=shuffleArray(itemCatalog[selectedTheme]).slice(0,itemCount);
+  auctionIndex=0;
+  auctionHistory=[];
+  gameFinished=false;
+  gameSaved=false;
+  currentPrice=0;
+  currentLeader=null;
+  passedPlayers=new Set();
+
+  // Tirage au sort du premier joueur, puis rotation continue entre les joueurs.
+  nextStartingPlayerIndex=Math.floor(Math.random()*gamePlayers.length);
+
+  lastGameSettings={budget,limitMode,limit,timerEnabled,duration,itemCount,selectedPlayers};
+  clearGameTimers();
+  gameEndTime=timerEnabled?Date.now()+duration*60000:Infinity;
+
+  document.getElementById("gameTitle").textContent=tUniverse(selectedTheme);
+  document.getElementById("auctionPanel").style.display="block";
+  document.querySelector(".players-box").style.display="block";
+  document.getElementById("timerBox").style.display=timerEnabled?"block":"none";
+
+  showScreen("game");
+
+  if(timerEnabled){
+    gameTimerInterval=setInterval(updateGameTimer,1000);
+    updateGameTimer();
+  }else{
+    document.getElementById("gameTimer").textContent="∞";
+  }
+
+  beginAuction();
+}
+
+function clearGameTimers(){
+  if(gameTimerInterval){clearInterval(gameTimerInterval);gameTimerInterval=null}
+  if(auctionTransitionTimeout){clearTimeout(auctionTransitionTimeout);auctionTransitionTimeout=null}
+}
+
+/* ENCHERES */
+function playerCanBid(index){
+  const player=gamePlayers[index];
+  if(!player||passedPlayers.has(index))return false;
+  if(player.budget<=currentPrice)return false;
+  if(limitMode==="manual"&&player.items.length>=Number(document.getElementById("itemLimit").value))return false;
+  return true;
+}
+
+function beginAuction(){
+  if(gameFinished)return;
+  if(timerEnabled&&Date.now()>=gameEndTime){endGame();return}
+  if(auctionIndex>=auctionItems.length){endGame();return}
+
+  currentPrice=0;
+  currentLeader=null;
+  selectedBidIncrement=1;
+  passedPlayers=new Set();
+
+  const firstEligible=findNextEligiblePlayer(nextStartingPlayerIndex,null);
+  if(firstEligible===null){endGame();return}
+
+  currentTurnIndex=firstEligible;
+  const item=auctionItems[auctionIndex];
+
+  document.getElementById("itemArt").textContent=item[0];
+  document.getElementById("itemName").textContent=tObject(item[1]);
+  document.getElementById("auctionProgress").textContent=tr("item")+" "+(auctionIndex+1)+" / "+auctionItems.length;
+  document.getElementById("auctionTheme").textContent=tUniverse(selectedTheme);
+  document.getElementById("auctionMessage").textContent=tr("newItem");
+
+  renderAuction();
+}
+
+function speakCurrentItem(){
+  const item=auctionItems[auctionIndex];
+  if(!item)return;
+  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
+    alert(currentLanguage==="lb"?"Dës Funktioun gëtt vun dësem Browser net ënnerstëtzt.":"La lecture vocale n’est pas prise en charge par ce navigateur.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(tObject(item[1]));
+  const locales={fr:"fr-FR",en:"en-GB",de:"de-DE",es:"es-ES",lb:"lb-LU"};
+  utterance.lang=locales[currentLanguage]||"fr-FR";
+  const voices=window.speechSynthesis.getVoices();
+  const wanted=utterance.lang.toLowerCase();
+  const voice=voices.find(v=>v.lang.toLowerCase()===wanted)||voices.find(v=>v.lang.toLowerCase().startsWith(currentLanguage+"-"));
+  if(currentLanguage==="lb"&&!voice){
+    alert("Keng lëtzebuergesch Stëmm ass op dësem Apparat disponibel. Installéiert eng Lëtzebuergesch Stëmm, wann Ären Apparat dat erlaabt.");
+    return;
+  }
+  if(voice)utterance.voice=voice;
+  window.speechSynthesis.speak(utterance);
+}
+
+function renderAuction(){
+  const player=gamePlayers[currentTurnIndex];
+  const locale={de:"de-DE",es:"es-ES",en:"en-GB",lb:"lb-LU",fr:"fr-FR"}[currentLanguage];
+
+  document.getElementById("currentPrice").textContent=new Intl.NumberFormat(locale).format(currentPrice)+" €";
+  document.getElementById("currentLeader").textContent=currentLeader===null?tr("nobody"):gamePlayers[currentLeader].name;
+  document.getElementById("currentTurn").textContent=player?player.name+" ("+player.budget+" €)":tr("auctionEnd");
+
+  const canPlay=player&&playerCanBid(currentTurnIndex);
+  document.getElementById("bidIncrementDisplay").textContent="+ "+selectedBidIncrement+" €";
+  document.getElementById("bidMinus").disabled=!canPlay||selectedBidIncrement<=1;
+  document.getElementById("bidPlus").disabled=!canPlay||!player||player.budget<currentPrice+selectedBidIncrement+1;
+  document.getElementById("bidSubmit").disabled=!canPlay||!player||player.budget<currentPrice+selectedBidIncrement;
+  document.getElementById("skipButton").disabled=!canPlay;
+
+  renderAuctionPlayers();
+}
+
+function renderAuctionPlayers(){
+  const box=document.getElementById("auctionPlayers");
+  box.innerHTML="";
+
+  gamePlayers.forEach((player,index)=>{
+    const chip=document.createElement("div");
+    chip.className="player-chip";
+
+    if(index===currentTurnIndex)chip.classList.add("current-player");
+    if(index===currentLeader)chip.classList.add("leading-player");
+    if(passedPlayers.has(index))chip.classList.add("eliminated-player");
+
+    let status=tr("available");
+    if(passedPlayers.has(index))status=tr("passed");
+    else if(index===currentLeader)status=tr("leading");
+    else if(index===currentTurnIndex)status=tr("turn");
+    else if(player.budget<=0)status=tr("budgetEmpty");
+    else if(limitMode==="manual"&&player.items.length>=Number(document.getElementById("itemLimit").value))status=tr("limitReached");
+
+    const name=document.createElement("strong");
+    name.textContent=player.name;
+
+    const budget=document.createElement("small");
+    budget.textContent="💰 "+player.budget.toLocaleString()+" €";
+
+    const statusLine=document.createElement("small");
+    statusLine.textContent=status;
+
+    const itemsLine=document.createElement("small");
+    itemsLine.textContent="🏆 "+player.items.length+" "+tr("objects");
+
+    chip.append(name,budget,statusLine,itemsLine);
+    if(index===currentTurnIndex)box.insertBefore(chip,box.firstChild);
+    else box.appendChild(chip);
+  });
+}
+
+function placeBid(increment){
+  if(gameFinished)return;
+  if(timerEnabled&&Date.now()>=gameEndTime){endGame();return}
+
+  const player=gamePlayers[currentTurnIndex];
+  if(!player||!playerCanBid(currentTurnIndex))return;
+  if(!Number.isInteger(increment)||increment<1)return;
+
+  const newPrice=currentPrice+increment;
+  if(player.budget<newPrice){
+    document.getElementById("auctionMessage").textContent=tr("insufficient");
+    return;
+  }
+
+  currentPrice=newPrice;
+  currentLeader=currentTurnIndex;
+  document.getElementById("auctionMessage").textContent=player.name+" "+tr("won")+" "+currentPrice+" € !";
+  moveToNextBidder();
+}
+
+function adjustBidIncrement(change){
+  const player=gamePlayers[currentTurnIndex];
+  if(!player||!playerCanBid(currentTurnIndex))return;
+  const next=Math.max(1,selectedBidIncrement+change);
+  if(currentPrice+next>player.budget)return;
+  selectedBidIncrement=next;
+  renderAuction();
+}
+
+function submitSelectedBid(){
+  placeBid(selectedBidIncrement);
+}
+
+function skipTurn(){
+  if(gameFinished||!playerCanBid(currentTurnIndex))return;
+  passedPlayers.add(currentTurnIndex);
+  document.getElementById("auctionMessage").textContent=gamePlayers[currentTurnIndex].name+" — "+tr("passed")+".";
+  moveToNextBidder();
+}
+
+function findNextEligiblePlayer(startIndex,excludedIndex){
+  const total=gamePlayers.length;
+  if(!total)return null;
+
+  for(let step=0;step<total;step++){
+    const index=(startIndex+step)%total;
+    if(index!==excludedIndex&&playerCanBid(index))return index;
+  }
+  return null;
+}
+
+function moveToNextBidder(){
+  if(gameFinished)return;
+
+  // Les tours d’enchères avancent dans l’ordre des joueurs, sans modifier
+  // le joueur qui commencera le prochain objet.
+  const next=findNextEligiblePlayer((currentTurnIndex+1)%gamePlayers.length,currentLeader);
+
+  if(next===null){
+    if(currentLeader!==null)awardItem();
+    else unsoldItem();
+    return;
+  }
+
+  currentTurnIndex=next;
+  renderAuction();
+}
+
+/* ATTRIBUTION */
+function awardItem(){
+  if(gameFinished||currentLeader===null)return;
+
+  const winner=gamePlayers[currentLeader];
+  const item=auctionItems[auctionIndex];
+
+  if(!winner||winner.budget<currentPrice){unsoldItem();return}
+  if(limitMode==="manual"&&winner.items.length>=Number(document.getElementById("itemLimit").value)){unsoldItem();return}
+
+  winner.budget-=currentPrice;
+  winner.spent+=currentPrice;
+  winner.items.push({name:item[1],icon:item[0],price:currentPrice});
+
+  auctionHistory.push({item:item[1],icon:item[0],winner:winner.name,price:currentPrice});
+
+  document.getElementById("auctionMessage").textContent="🏆 "+winner.name+" "+tr("won")+" "+tObject(item[1])+" — "+currentPrice+" € !";
+
+  renderAuctionPlayers();
+  auctionIndex++;
+  scheduleNextAuction();
+}
+
+function unsoldItem(){
+  if(gameFinished)return;
+  const item=auctionItems[auctionIndex];
+  auctionHistory.push({item:item[1],icon:item[0],winner:null,price:0});
+  document.getElementById("auctionMessage").textContent=tr("unsold");
+  auctionIndex++;
+  scheduleNextAuction();
+}
+
+function scheduleNextAuction(){
+  if(gamePlayers.length)nextStartingPlayerIndex=(nextStartingPlayerIndex+1)%gamePlayers.length;
+  if(auctionTransitionTimeout)clearTimeout(auctionTransitionTimeout);
+
+  auctionTransitionTimeout=setTimeout(()=>{
+    auctionTransitionTimeout=null;
+    if(gameFinished)return;
+    if(timerEnabled&&Date.now()>=gameEndTime)endGame();
+    else if(auctionIndex>=auctionItems.length)endGame();
+    else beginAuction();
+  },1800);
+}
+
+/* MINUTEUR */
+function updateGameTimer(){
+  if(gameFinished||!timerEnabled)return;
+
+  const remaining=Math.max(0,gameEndTime-Date.now());
+  const totalSeconds=Math.ceil(remaining/1000);
+  const minutes=Math.floor(totalSeconds/60);
+  const seconds=totalSeconds%60;
+
+  document.getElementById("gameTimer").textContent=String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
+  if(remaining<=0)endGame();
+}
+
+/* FIN DE PARTIE */
+function confirmExitGame(){
+  if(confirm(tr("exitConfirm"))){
+    clearGameTimers();
+    gameFinished=true;
+    showScreen("home");
+  }
+}
+
+function endGame(){
+  if(gameFinished)return;
+
+  gameFinished=true;
+  clearGameTimers();
+
+  document.getElementById("auctionPanel").style.display="none";
+  document.querySelector(".players-box").style.display="none";
+
+  const sorted=[...gamePlayers].sort((a,b)=>b.items.length-a.items.length||b.budget-a.budget);
+  const topCount=sorted.length?sorted[0].items.length:0;
+  const winners=sorted.filter(p=>p.items.length===topCount&&topCount>0);
+
+  const record={
+    id:Date.now(),
+    date:new Date().toLocaleDateString({de:"de-DE",es:"es-ES",en:"en-GB",lb:"lb-LU",fr:"fr-FR"}[currentLanguage]),
+    universe:selectedTheme,
+    players:gamePlayers.map(p=>({name:p.name,budget:p.budget,startingBudget:p.startingBudget,spent:p.spent,items:p.items.length,wonItems:p.items.map(i=>({...i}))})),
+    winners:winners.map(p=>p.name),
+    totalItems:gamePlayers.reduce((s,p)=>s+p.items.length,0)
+  };
+
+  if(!gameSaved){
+    const history=getHistory();
+    history.push(record);
+    saveHistory(history);
+    gameSaved=true;
+  }
+
+  renderResults(sorted);
+  showScreen("results");
+}
+
+function renderResults(sortedPlayers){
+  const results=document.getElementById("resultsContent");
+  const historyBox=document.getElementById("resultsHistory");
+
+  results.innerHTML="";
+  historyBox.innerHTML="";
+
+  sortedPlayers.forEach((player,index)=>{
+    const card=document.createElement("div");
+    card.className="result-item";
+
+    const title=document.createElement("strong");
+    title.textContent=(index===0?"🏆 ":(index+1)+". ")+player.name;
+
+    const items=document.createElement("div");
+    items.textContent=player.items.length+" "+tr("objects")+" "+tr("won");
+
+    const budget=document.createElement("div");
+    budget.textContent=tr("remaining")+" "+player.budget.toLocaleString()+" €";
+
+    const spent=document.createElement("div");
+    spent.textContent=tr("spent")+" "+player.spent.toLocaleString()+" €";
+
+    card.append(title,items,budget,spent);
+    results.appendChild(card);
+  });
+
+  if(!auctionHistory.length){
+    historyBox.innerHTML='<p class="empty-state">'+tr("noItems")+'</p>';
+  }else{
+    auctionHistory.forEach(entry=>{
+      const line=document.createElement("div");
+      line.className="result-item";
+      line.textContent=entry.icon+" "+tObject(entry.item)+" — "+(entry.winner?entry.winner+" : "+entry.price+" €":tr("notWon"));
+      historyBox.appendChild(line);
+    });
+  }
+}
+
+function replayGame(){
+  if(!lastGameSettings){showScreen("home");return}
+
+  selectedPlayers=lastGameSettings.selectedPlayers;
+  limitMode=lastGameSettings.limitMode;
+  timerEnabled=lastGameSettings.timerEnabled;
+
+  document.getElementById("playerCount").textContent=selectedPlayers;
+  document.getElementById("budget").value=lastGameSettings.budget;
+  document.getElementById("itemLimit").value=lastGameSettings.limit;
+  document.getElementById("gameDuration").value=lastGameSettings.duration;
+  document.getElementById("itemCount").value=lastGameSettings.itemCount;
+
+  setLimitMode(limitMode);
+  setTimerMode(timerEnabled);
+  renderPlayers();
+  showScreen("setup");
+}
+
+/* CLASSEMENT */
+function renderRanking(){
+  const history=getHistory();
+  const totals={};
+
+  history.forEach(game=>(game.players||[]).forEach(player=>{
+    if(!totals[player.name])totals[player.name]={games:0,wins:0,items:0,spent:0};
+    totals[player.name].games++;
+    totals[player.name].items+=player.items||0;
+    totals[player.name].spent+=player.spent||0;
+    if((game.winners||[]).includes(player.name))totals[player.name].wins++;
+  }));
+
+  const ranking=Object.entries(totals).sort((a,b)=>b[1].wins-a[1].wins||b[1].items-a[1].items||b[1].spent-a[1].spent);
+
+  document.getElementById("rankingGames").textContent=history.length;
+  document.getElementById("rankingPlayers").textContent=ranking.length;
+
+  const container=document.getElementById("rankingList");
+  container.innerHTML="";
+
+  if(!ranking.length){
+    container.innerHTML='<p class="empty-state">'+tr("rankingEmpty")+'</p>';
+    return;
+  }
+
+  ranking.forEach(([name,stats],index)=>{
+    const row=document.createElement("div");
+    row.className="rank-row";
+
+    const pos=document.createElement("span");
+    pos.className="rank-position";
+    pos.textContent=["🥇","🥈","🥉"][index]||"#"+(index+1);
+
+    const person=document.createElement("div");
+    person.className="rank-person";
+
+    const personName=document.createElement("strong");
+    personName.textContent=name;
+
+    const details=document.createElement("small");
+    details.textContent=stats.games+" "+tr("games")+" · "+stats.items+" "+tr("objects");
+
+    person.append(personName,details);
+
+    const score=document.createElement("div");
+    score.className="rank-score";
+    score.textContent=stats.wins+" "+tr("victoriesLabel");
+
+    row.append(pos,person,score);
+    container.appendChild(row);
+  });
+}
+
+/* PROFIL */
+function renderProfile(){
+  const history=getHistory();
+  let totalItems=0,totalSpent=0,totalWins=0;
+
+  history.forEach(game=>(game.players||[]).forEach(player=>{
+    totalItems+=player.items||0;
+    totalSpent+=player.spent||0;
+    if((game.winners||[]).includes(player.name))totalWins++;
+  }));
+
+  document.getElementById("profileGames").textContent=history.length;
+  document.getElementById("profileItems").textContent=totalItems;
+  document.getElementById("profileSpent").textContent=totalSpent.toLocaleString()+" €";
+  document.getElementById("profileWins").textContent=totalWins;
+
+  const container=document.getElementById("profileHistory");
+  container.innerHTML="";
+
+  if(!history.length){
+    container.innerHTML='<p class="empty-state">'+tr("profileEmpty")+'</p>';
+    return;
+  }
+
+  history.slice().reverse().slice(0,10).forEach(game=>{
+    const row=document.createElement("div");
+    row.className="history-row";
+
+    const left=document.createElement("div");
+    const title=document.createElement("strong");
+    const date=document.createElement("small");
+
+    title.textContent=tUniverse(game.universe);
+    date.textContent=game.date;
+    left.append(title,date);
+
+    const right=document.createElement("strong");
+    right.textContent="🏆 "+((game.winners||[]).join(", ")||"—");
+
+    row.append(left,right);
+    container.appendChild(row);
+  });
+}
+
+/* PARAMETRES */
+function clearHistory(){
+  if(!confirm(tr("clearConfirm")))return;
+  storageSet("duelit-history","[]");
+  renderRanking();
+  renderProfile();
+  alert(tr("historyCleared"));
+}
+
+/* INITIALISATION */
+function preventAccidentalZoom(){
+  // Bloque les gestes de zoom propres à Safari/iOS, sans bloquer le défilement vertical.
+  ["gesturestart","gesturechange","gestureend"].forEach(eventName=>{
+    document.addEventListener(eventName,event=>{
+      event.preventDefault();
+    },{passive:false});
+  });
+
+  // Empêche le double-tap de zoomer, tout en laissant les boutons fonctionner.
+  let lastTouchEnd=0;
+  document.addEventListener("touchend",event=>{
+    const now=Date.now();
+    if(now-lastTouchEnd<=300)event.preventDefault();
+    lastTouchEnd=now;
+  },{passive:false});
+}
+
+function initializeApp(){
+  preventAccidentalZoom();
+  initializeTheme();
+  initializeSplashScreen();
+  updateItemOptions();
+  renderPlayers();
+  setLimitMode("manual");
+  setTimerMode(true);
+  showScreen("home");
+  initializeLanguage();
+}
+
+initializeApp();
+
+</script>
+</body>
+</html>
