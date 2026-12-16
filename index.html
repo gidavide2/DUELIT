@@ -255,6 +255,34 @@ body.dark-mode .splash-subtitle{color:#aaa2c1}
 }
 
 .item-name-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 12px}.item-name-row h2{margin:0}.speak-item-button{border:1px solid rgba(126,103,190,.25);background:rgba(255,255,255,.82);color:#59458b;border-radius:999px;padding:9px 13px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(70,50,110,.08)}.speak-item-button:active{transform:scale(.97)}.speak-item-button:disabled{opacity:.55;cursor:wait}
+.voice-switch{position:relative;display:inline-flex;flex:0 0 52px;width:52px;height:30px;align-items:center}.voice-switch input{opacity:0;width:0;height:0}.voice-slider{position:absolute;inset:0;border-radius:30px;background:#c9c5d5;cursor:pointer;transition:.2s}.voice-slider:before{content:"";position:absolute;width:22px;height:22px;left:4px;top:4px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0002;transition:.2s}.voice-switch input:checked+.voice-slider{background:#8b70f7}.voice-switch input:checked+.voice-slider:before{transform:translateX(22px)}
+
+.idea-row{padding:14px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.idea-row:last-child{border-bottom:0}.idea-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;flex:1;font-size:13px;line-height:1.5;color:var(--text-main)}
+.idea-vote{border:1px solid var(--border);background:var(--surface-card);color:var(--text-main);border-radius:999px;padding:9px 13px;font-weight:800;white-space:nowrap;cursor:pointer}
+.idea-vote.liked{background:#fff0f3;border-color:#ffc5d0;color:#d82e5c}
+#ideaInput{width:100%;box-sizing:border-box;resize:vertical;min-height:96px;border:1px solid var(--border);border-radius:14px;padding:13px;background:var(--surface-card);color:var(--text-main);font:inherit;margin:8px 0 12px}
+
+
+/* PERSONNALISATION DE L'ICONE DUELIT */
+.icon-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.icon-option{position:relative;border:2px solid var(--border);border-radius:19px;padding:10px 7px;background:var(--surface-card);color:var(--text-main);text-align:center;min-width:0;transition:.2s}
+.icon-option.selected{border-color:#8b70f7;box-shadow:0 0 0 3px #8b70f71c}
+.icon-option.locked{opacity:.82}
+.icon-art{width:76px;height:76px;margin:0 auto 9px;border-radius:25px;display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 8px 17px #5940a02b;border:2px solid #ffffffa8}
+.icon-art:before{content:'👑';position:absolute;top:3px;font-size:19px;filter:drop-shadow(0 2px 2px #0004)}
+.icon-letter{font-size:43px;line-height:1;font-weight:1000;color:#fff;text-shadow:0 3px 0 #45308b,0 5px 8px #0005;transform:rotate(-8deg)}
+.icon-bolt{position:absolute;font-size:22px;right:9px;bottom:8px;filter:drop-shadow(0 2px 2px #0005)}
+.icon-art.original{background:radial-gradient(circle at 30% 20%,#bca9ff,#7953ec 55%,#39206e)}
+.icon-art.blue{background:radial-gradient(circle at 30% 20%,#80edff,#2586fa 55%,#152c89)}
+.icon-art.pink{background:radial-gradient(circle at 30% 20%,#ffb5e7,#fa55b7 55%,#841c9d)}
+.icon-state{display:block;font-size:10px;font-weight:900;margin-top:6px;color:var(--text-muted)}
+.icon-option .icon-lock{position:absolute;right:7px;top:7px;background:#ffffffdf;color:#7a42c8;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:13px}
+.icon-note{margin-top:13px;padding:12px;border-radius:14px;background:var(--surface-soft);color:var(--text-muted);font-size:11px;line-height:1.5}
+.logo.app-icon-original,.profile-avatar.app-icon-original{background:linear-gradient(135deg,#bca9ff,#7953ec 58%,#39206e)}
+.logo.app-icon-blue,.profile-avatar.app-icon-blue{background:linear-gradient(135deg,#80edff,#2586fa 58%,#152c89)}
+.logo.app-icon-pink,.profile-avatar.app-icon-pink{background:linear-gradient(135deg,#ffb5e7,#fa55b7 58%,#841c9d)}
+
 </style>
 </head>
 <body>
@@ -313,17 +341,19 @@ body.dark-mode .splash-subtitle{color:#aaa2c1}
     </div>
   </section>
 
-  <section id="ranking" class="screen">
-    <div class="eyebrow" data-i18n="topPlayers">✦ TOP PLAYERS</div>
-    <h2 class="page-title" data-i18n="ranking">Classement 🏆</h2>
-    <p class="section-sub" data-i18n="rankingSub">Les performances des joueurs sur cet appareil.</p>
-    <div class="stats-grid">
-      <div class="stat-card"><strong id="rankingGames">0</strong><span data-i18n="completedGames">Parties terminées</span></div>
-      <div class="stat-card"><strong id="rankingPlayers">0</strong><span data-i18n="rankedPlayers">Joueurs classés</span></div>
+  <section id="ideas" class="screen">
+    <div class="eyebrow">✦ DUELIT COMMUNITY</div>
+    <h2 class="page-title" data-i18n="ideasTitle">Idées 💡</h2>
+    <p class="section-sub" data-i18n="ideasSubtitle">Partage tes idées pour améliorer DUELIT.</p>
+    <div class="content-card">
+      <h3 data-i18n="addIdea">Proposer une idée</h3>
+      <textarea id="ideaInput" maxlength="500" rows="4" data-i18n-placeholder="ideaPlaceholder" placeholder="Écris ton idée ici..."></textarea>
+      <button class="cta full-width" type="button" onclick="publishIdea()" data-i18n="publishIdea">PUBLIER MON IDÉE</button>
+      <p class="section-sub" style="font-size:11px;margin:9px 0 0" data-i18n="anonymousNote">Les idées sont publiées anonymement. Aucun pseudo ni photo n'est affiché.</p>
     </div>
     <div class="content-card">
-      <h3 data-i18n="generalRanking">🏆 Classement général</h3>
-      <div id="rankingList"><p class="empty-state" data-i18n="rankingEmpty">Termine une partie pour commencer le classement.</p></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h3 data-i18n="communityIdeas">Idées de la communauté</h3><select id="ideaSort" onchange="renderIdeas()" aria-label="Trier les idées"><option value="votes" data-i18n="mostLiked">Les plus aimées</option><option value="recent" data-i18n="mostRecent">Les plus récentes</option></select></div>
+      <div id="ideasList"><p class="empty-state" data-i18n="ideasEmpty">Aucune idée pour le moment. Sois le premier à proposer la tienne !</p></div>
     </div>
   </section>
 
@@ -338,6 +368,10 @@ body.dark-mode .splash-subtitle{color:#aaa2c1}
       <div class="stat-card"><strong id="profileItems">0</strong><span data-i18n="itemsWon">Objets remportés</span></div>
       <div class="stat-card"><strong id="profileSpent">0 €</strong><span data-i18n="totalSpent">Total dépensé</span></div>
       <div class="stat-card"><strong id="profileWins">0</strong><span data-i18n="victories">Victoires</span></div>
+    </div>
+    <div class="content-card">
+      <h3 data-i18n="gameStatsByUniverse">Statistiques par jeu</h3>
+      <div id="profileGameStats"></div>
     </div>
     <div class="content-card">
       <h3 data-i18n="recentGames">Dernières parties</h3>
@@ -368,6 +402,24 @@ body.dark-mode .splash-subtitle{color:#aaa2c1}
           <option value="system" data-i18n="system">Identique au téléphone</option>
         </select>
       </div>
+      <div class="setting-row">
+        <div><strong data-i18n="appIconTitle">Icône</strong><small data-i18n="appIconHint">Choisis l’apparence de ton icône DUELIT.</small></div>
+      </div>
+      <div class="icon-options" aria-label="Choisir une icône DUELIT">
+        <button type="button" class="icon-option" id="iconOptionOriginal" onclick="selectAppIcon('original')">
+          <span class="icon-art original"><span class="icon-letter">D</span><span class="icon-bolt">⚡</span></span>
+          <strong data-i18n="iconOriginal">Original</strong><span class="icon-state" data-i18n="iconFree">Gratuit</span>
+        </button>
+        <button type="button" class="icon-option" id="iconOptionBlue" onclick="selectAppIcon('blue')">
+          <span class="icon-art blue"><span class="icon-letter">D</span><span class="icon-bolt">⚡</span></span>
+          <strong data-i18n="iconBlue">Bleu</strong><span class="icon-state" data-i18n="iconFree">Gratuit</span>
+        </button>
+        <button type="button" class="icon-option locked" id="iconOptionPink" onclick="selectAppIcon('pink')">
+          <span class="icon-lock">🔒</span><span class="icon-art pink"><span class="icon-letter">D</span><span class="icon-bolt">⚡</span></span>
+          <strong data-i18n="iconPink">Rose</strong><span class="icon-state" data-i18n="iconComingSoon">Bientôt disponible</span>
+        </button>
+      </div>
+      <div class="icon-note" data-i18n="iconNote">Les icônes Original et Bleu sont gratuites. L’icône Rose sera disponible prochainement.</div>
       <div class="setting-row">
         <div><strong data-i18n="history">Historique des parties</strong><small data-i18n="historyHint">Effacer les résultats enregistrés.</small></div>
         <button class="text-button" onclick="clearHistory()" data-i18n="clear">Effacer</button>
@@ -437,6 +489,10 @@ body.dark-mode .splash-subtitle{color:#aaa2c1}
       <label class="field-label" data-i18n="randomObjects">🎁 Nombre d'objets aléatoires</label>
       <select id="itemCount" class="money-input"></select>
       <p class="hint" data-i18n="randomObjectsHint">Choisis entre 1 et 30 objets. Les objets sont sélectionnés aléatoirement.</p>
+      <div class="setting-row voice-setting" style="margin:18px 0;padding:14px;border-radius:16px;background:rgba(143,119,220,.08)">
+        <div><strong data-i18n="voiceModeTitle">🔊 Lecture à voix haute</strong><small data-i18n="voiceModeHint">Active ou désactive le bouton Écouter pendant la partie.</small></div>
+        <label class="voice-switch"><input type="checkbox" id="voiceModeToggle" onchange="setVoiceMode(this.checked)"><span class="voice-slider"></span></label>
+      </div>
       <div class="setup-actions">
         <button class="cta" onclick="startGame()" data-i18n="launchGame">LANCER LA PARTIE　→</button>
         <button class="secondary" onclick="navigateTo('home')" data-i18n="changeUniverse">Modifier mon univers</button>
@@ -481,7 +537,7 @@ body.dark-mode .splash-subtitle{color:#aaa2c1}
   <nav class="bottom-nav" id="bottomNav">
     <button class="nav-button active" data-screen="home" onclick="navigateTo('home')"><span>⌂</span><span data-i18n="navHome">Accueil</span></button>
     <button class="nav-button" data-screen="discover" onclick="navigateTo('discover')"><span>✦</span><span data-i18n="navDiscover">Découvrir</span></button>
-    <button class="nav-button" data-screen="ranking" onclick="navigateTo('ranking')"><span>♛</span><span data-i18n="navRanking">Classement</span></button>
+    <button class="nav-button" data-screen="ideas" onclick="navigateTo('ideas')"><span>💡</span><span data-i18n="navIdeas">Idées</span></button>
     <button class="nav-button" data-screen="profile" onclick="navigateTo('profile')"><span>◉</span><span data-i18n="navProfile">Profil</span></button>
   </nav>
 </main>
@@ -498,6 +554,8 @@ let passedPlayers=new Set(),auctionHistory=[],gameTimerInterval=null,gameEndTime
 let auctionTransitionTimeout=null,gameFinished=false,gameSaved=false,lastGameSettings=null;
 let playerNameValues=["Joueur 1","Joueur 2"];
 let currentLanguage=storageGet("duelit-language","fr");
+let voiceModeEnabled=currentLanguage==="lb";
+let voiceModeUserChanged=false;
 let appearanceMode=storageGet("duelit-appearance",storageGet("duelit-theme","system"));
 const systemThemeQuery=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
 
@@ -525,7 +583,83 @@ LANG.lb={...LANG.fr,
 ultimateGame:"✦ DAT ULTIMATIVT Auktiounsspill",letsPlay:"✦ LOOSSE MER SPILLEN",popular:"BELÉIFT",interior:"INTERIEUR",foodChallenge:"KULINARESCH ERAUSFUERDERUNG",creative:"KREATIV",exploreWorlds:"✦ ENTDECKT D'WELTEN",topPlayers:"✦ BESCHT SPILLER",personalSpace:"✦ ÄRE PERSÉINLECHE BERÄICH",personalizeExperience:"✦ PASST ÄR ERLIEFNES UN",
 heroDesc:"Bitt op Är Liiblingsartikelen a kreéiert Är eege Welt.",createGame:"SPILL ERSTELLEN →",heroNote:"✦ Zu zwee gëtt alles eng Erausfuerderung!",chooseUniverse:"Wielt Är Welt",chooseUniverseSub:"Wéi eng Welt wëllt Dir haut kreéieren?",garden:"Dramgaart",bedroom:"Dram-Schlofkummer",burger:"Perfekte Burger",house:"Dramhaus",back:"← Zréck",discover:"Entdecken",discoverSub:"Wielt eng Welt fir Äert nächst Spill.",ranking:"Ranglëscht 🏆",profile:"Profil",backHome:"← Zréck op d'Haaptsäit",settings:"Astellungen ⚙️",language:"Sprooch",languageHint:"Wielt d'Sprooch vun der App.",appearance:"Erscheinungsbild",appearanceHint:"Wielt Äert gewënschten Thema.",light:"Hell",dark:"Däischter",system:"Wéi um Telefon",history:"Spillverlaf",historyHint:"Gespäichert Resultater läschen.",clear:"Läschen",application:"Applikatioun",backMenu:"← Zréck an de Menü",setupSub:"Setzt d'Reegelen fest, ier Dir ufänkt.",chooseGameUniverse:"🎮 Wielt Är Welt",gardenShort:"🌴 Gaart",bedroomShort:"🛏️ Schlofkummer",burgerShort:"🍔 Burger",houseShort:"🏡 Haus",universeReady:"Är Welt ass prett!",numberPlayers:"👥 Zuel vun de Spiller",players:"Spiller",playersHint:"Vun 2 bis 6 Spiller.",startingBudget:"💰 Startbudget pro Spiller (€)",budgetHint:"All Spiller fänkt mam selwechte Betrag un.",maxItems:"🛍️ Maximal Unzuel vun Artikelen pro Spiller",exactNumber:"Genee Unzuel",unlimited:"♾️ Onlimitéiert",maxItemsHint:"Maximal Unzuel vun Artikelen, déi all Spiller gewanne kann.",gameTimer:"⏱️ Spillzäit",withTimer:"⏱️ Mat Timer",withoutTimer:"∞ Ouni Timer",timerHint:"Ouni Timer geet d'Spill op en Enn, wann all Objete gewise goufen.",gameDuration:"⏳ Dauer vum Spill",randomObjects:"🎁 Zuel vun zoufällegen Artikelen",randomObjectsHint:"Wielt tëscht 1 an 30 Artikelen.",launchGame:"SPILL STARTEN →",changeUniverse:"Meng Welt änneren",leaveGame:"← Spill verloossen",timeRemaining:"RESCHTZÄIT",itemToWin:"ARTIKEL ZE GEWANNE",currentBid:"AKTUELL GEBOT",lastBidder:"🏆 Leschte Bieter",yourTurn:"🎯 Elo ass",customIncrease:"Individuell Erhéijung",bid:"BIDDEN",skipTurn:"SKIP — MENG RONN IWWERSPRANGEN",playersBudgets:"👥 Spiller a Budgeten",auctionResults:"Auktiounsresultater",gameSummary:"Hei ass de Resumé vun Ärem Spill!",gameRanking:"Spill-Ranglëscht",itemsHistory:"Verlaf vun den Artikelen",backToMenu:"ZRÉCK AN DE MENU",playAgain:"NACH ENG KÉIER SPILLEN",navHome:"Startsäit",navDiscover:"Entdecken",navRanking:"Ranglëscht",navProfile:"Profil",configure:"Konfiguréier däi Spill",chooseFirst:"Wielt fir d'éischt eng Welt: Gaart, Schlofkummer, Burger oder Haus.",budgetError:"Wielt e Budget iwwer 0 €.",limitError:"Wielt eng Limit vun op d'mannst 1 Artikel.",itemCountError:"Wielt tëscht 1 an 30 Artikelen.",durationError:"Kontrolléiert d'Dauer vum Spill.",incrementError:"Gitt eng ganz Zuel vun op d'mannst 1 € an.",insufficient:"Net genuch Budget fir dëst Gebot.",newItem:"Neien Artikel! Wien gewënnt dës Auktioun?",nobody:"Bis elo keen",auctionEnd:"Auktioun eriwwer",available:"Verfügbar",passed:"Huet gepasst",leading:"Féiert d'Auktioun",turn:"Ass un der Rei",budgetEmpty:"Budget opgebraucht",limitReached:"Limit erreecht",yourMove:"Du bass un der Rei!",unsold:"Keen huet dësen Artikel gewonnen.",exitConfirm:"Wëllt Dir dëst Spill wierklech verloossen?",clearConfirm:"Wëllt Dir de ganze Verlaf an d'Ranglëscht läschen?",historyCleared:"Verlaf geläscht.",noItems:"Et goufe keng Artikele gewisen.",won:"gewënnt",remaining:"Reschtbudget:",spent:"Insgesamt ausginn:",notWon:"Net versteet",player:"Spiller",item:"Artikel",minutes:"Minutten",games:"Spill(er)",objects:"Artikel",victoriesLabel:"Victoire(n)",listen:"Lauschteren"
 };
+LANG.lb.voiceModeTitle="🔊 Lauschtermodus";LANG.lb.voiceModeHint="Aktivéiert oder deaktivéiert de Lauschterknäppchen am Spill.";LANG.lb.voiceOn="Lauschteren un";LANG.lb.voiceOff="Lauschteren aus";
+LANG.fr.voiceModeTitle="🔊 Lecture à voix haute";LANG.fr.voiceModeHint="Active ou désactive le bouton Écouter pendant la partie.";
+LANG.en.voiceModeTitle="🔊 Voice playback";LANG.en.voiceModeHint="Show or hide the Listen button during the game.";
+LANG.de.voiceModeTitle="🔊 Sprachausgabe";LANG.de.voiceModeHint="Aktiviere oder deaktiviere die Anhören-Schaltfläche im Spiel.";
+LANG.es.voiceModeTitle="🔊 Reproducción por voz";LANG.es.voiceModeHint="Activa o desactiva el botón Escuchar durante la partida.";
 LANG.fr.listen="Écouter";LANG.en.listen="Listen";LANG.de.listen="Anhören";LANG.es.listen="Escuchar";
+
+LANG.fr.ideasTitle='Idées 💡';
+LANG.fr.ideasSubtitle='Partage tes idées pour améliorer DUELIT.';
+LANG.fr.addIdea='Proposer une idée';
+LANG.fr.ideaPlaceholder='Écris ton idée ici...';
+LANG.fr.publishIdea='PUBLIER MON IDÉE';
+LANG.fr.anonymousNote='Les idées sont publiées anonymement. Aucun pseudo ni photo n’est affiché.';
+LANG.fr.communityIdeas='Idées de la communauté';
+LANG.fr.mostLiked='Les plus aimées';
+LANG.fr.mostRecent='Les plus récentes';
+LANG.fr.ideasEmpty='Aucune idée pour le moment. Sois le premier à proposer la tienne !';
+LANG.fr.ideaRequired='Écris une idée avant de publier.';
+LANG.fr.gameStatsByUniverse='Statistiques par jeu';
+LANG.fr.defeats='Défaites';
+LANG.fr.navRanking='Idées';
+LANG.en.ideasTitle='Ideas 💡';
+LANG.en.ideasSubtitle='Share your ideas to improve DUELIT.';
+LANG.en.addIdea='Suggest an idea';
+LANG.en.ideaPlaceholder='Write your idea here...';
+LANG.en.publishIdea='POST MY IDEA';
+LANG.en.anonymousNote='Ideas are anonymous. No username or profile photo is shown.';
+LANG.en.communityIdeas='Community ideas';
+LANG.en.mostLiked='Most liked';
+LANG.en.mostRecent='Most recent';
+LANG.en.ideasEmpty='No ideas yet. Be the first to suggest one!';
+LANG.en.ideaRequired='Write an idea before posting.';
+LANG.en.gameStatsByUniverse='Stats by game';
+LANG.en.defeats='Defeats';
+LANG.en.navRanking='Ideas';
+LANG.de.ideasTitle='Ideen 💡';
+LANG.de.ideasSubtitle='Teile deine Ideen, um DUELIT zu verbessern.';
+LANG.de.addIdea='Idee vorschlagen';
+LANG.de.ideaPlaceholder='Schreibe deine Idee hier...';
+LANG.de.publishIdea='IDEE VERÖFFENTLICHEN';
+LANG.de.anonymousNote='Ideen werden anonym veröffentlicht. Es werden weder Benutzername noch Profilbild angezeigt.';
+LANG.de.communityIdeas='Community-Ideen';
+LANG.de.mostLiked='Am beliebtesten';
+LANG.de.mostRecent='Neueste';
+LANG.de.ideasEmpty='Noch keine Ideen. Schlage eine vor!';
+LANG.de.ideaRequired='Schreibe zuerst eine Idee.';
+LANG.de.gameStatsByUniverse='Statistiken pro Spiel';
+LANG.de.defeats='Niederlagen';
+LANG.de.navRanking='Ideen';
+LANG.es.ideasTitle='Ideas 💡';
+LANG.es.ideasSubtitle='Comparte tus ideas para mejorar DUELIT.';
+LANG.es.addIdea='Proponer una idea';
+LANG.es.ideaPlaceholder='Escribe tu idea aquí...';
+LANG.es.publishIdea='PUBLICAR MI IDEA';
+LANG.es.anonymousNote='Las ideas son anónimas. No se muestra ningún nombre ni foto de perfil.';
+LANG.es.communityIdeas='Ideas de la comunidad';
+LANG.es.mostLiked='Más populares';
+LANG.es.mostRecent='Más recientes';
+LANG.es.ideasEmpty='Todavía no hay ideas. ¡Propón la primera!';
+LANG.es.ideaRequired='Escribe una idea antes de publicarla.';
+LANG.es.gameStatsByUniverse='Estadísticas por juego';
+LANG.es.defeats='Derrotas';
+LANG.es.navRanking='Ideas';
+LANG.lb.ideasTitle='Iddien 💡';
+LANG.lb.ideasSubtitle='Deel deng Iddien, fir DUELIT ze verbesseren.';
+LANG.lb.addIdea='Eng Iddi proposéieren';
+LANG.lb.ideaPlaceholder='Schreif deng Iddi hei...';
+LANG.lb.publishIdea='MENG IDDI VERËFFENTLECHEN';
+LANG.lb.anonymousNote='D’Iddie ginn anonym verëffentlecht. Et gëtt kee Benotzernumm a keng Profilfoto gewisen.';
+LANG.lb.communityIdeas='Iddie vun der Gemeinschaft';
+LANG.lb.mostLiked='Am beléifsten';
+LANG.lb.mostRecent='Déi neist';
+LANG.lb.ideasEmpty='Nach keng Iddien. Schlo eng als Éischt vir!';
+LANG.lb.ideaRequired='Schreif eng Iddi, ier s de se verëffentlechs.';
+LANG.lb.gameStatsByUniverse='Statistiken no Spill';
+LANG.lb.defeats='Néierlagen';
+LANG.lb.navRanking='Iddien';
 
 function tr(key){return LANG[currentLanguage]?.[key]??LANG.fr[key]??key}
 function storageGet(key,fallback){try{const v=localStorage.getItem(key);return v===null?fallback:v}catch(e){return fallback}}
@@ -682,6 +816,95 @@ es:{
 };
 
 OBJECT_TRANSLATIONS.lb={
+"Grande plante décorative":"Grouss dekorativ Planz",
+"Petite chaise de jardin":"Klenge Gaardestull",
+"Fauteuil de jardin classique":"Klassesche Gaardesessel",
+"Fauteuil de jardin premium":"Premium-Gaardesessel",
+"Piscine gonflable":"Opblosbar Schwämm",
+"Arbre décoratif":"Dekorative Bam",
+"Parasol extérieur":"Sonnenschierm fir dobaussen",
+"Petit canapé de jardin":"Klenge Gaardesofa",
+"Grand canapé de jardin":"Grousst Gaardesofa",
+"Canapé d’angle extérieur":"Ecksofa fir dobaussen",
+"Brasero":"Feierschuel",
+"Guirlande lumineuse":"Liichterketten",
+"Fontaine de jardin":"Gaardebrunnen",
+"Petite table en bois":"Klenge Holzdësch",
+"Grande table en bois":"Groussen Holzdësch",
+"Massif de fleurs":"Blummebeet",
+"Petit abri de jardin":"Klengt Gaardenhaus",
+"Panier de pique-nique":"Picknickkuerf",
+"Toboggan extérieur":"Rutschbahn fir dobaussen",
+"Jardinière moderne":"Modern Blummekëscht",
+"Bassin décoratif":"Dekorative Weier",
+"Rochers décoratifs":"Dekorativ Steng",
+"Palmier":"Palmbam",
+"Parterre de lavande":"Lavendelbeet",
+"Mur végétal":"Gréng Mauer",
+"Banc simple de jardin":"Einfache Gaardebänk",
+"Banc design de jardin":"Design-Gaardebänk",
+"Barbecue":"Barbecue",
+"Petit transat":"Klengen Deckstull",
+"Grand transat premium":"Groussen Premium-Deckstull",
+"Lit simple":"Eenzelbett",
+"Grand lit double":"Grousst Duebelbett",
+"Lit king size premium":"Premium-Kingsize-Bett",
+"Petit canapé de chambre":"Klenge Schlofkummersofa",
+"Grand canapé de chambre":"Grousst Schlofkummersofa",
+"Grand miroir":"Grousse Spigel",
+"Lampe design":"Design-Luucht",
+"Gros coussin décoratif":"Grousst Dekokëssen",
+"Bureau gaming compact":"Kompakte Gaming-Schreifdësch",
+"Grand bureau gaming":"Grousse Gaming-Schreifdësch",
+"Petite chaise de bureau":"Klenge Bürosstull",
+"Chaise gaming confortable":"Bequeme Gaming-Stull",
+"Fauteuil gaming premium":"Premium-Gaming-Sessel",
+"Petite commode":"Kleng Kommoud",
+"Grande commode moderne":"Grouss modern Kommoud",
+"Tableau mural":"Mauerbild",
+"Panier à linge":"Wäschkuerf",
+"Rideaux élégants":"Elegant Riddoen",
+"Lampe d’ambiance":"Stëmmungsluucht",
+"Télévision":"Televisioun",
+"Plante intérieure":"Zëmmerplanz",
+"Grande armoire":"Grousse Kleederschaf",
+"Console de jeux":"Spillkonsol",
+"Casque audio":"Kopfhörer",
+"Souris gaming":"Gaming-Maus",
+"Clavier mécanique":"Mechanesch Tastatur",
+"Peluche géante":"Riesegt Kuscheldéier",
+"Miroir lumineux":"Beliichte Spigel",
+"Grand tapis":"Grousse Teppech",
+"Mini-frigo":"Mini-Frigo",
+"Petit canapé deux places":"Klenge Canapé fir zwee",
+"Grand canapé familial":"Grousse Familljencanapé",
+"Canapé d’angle":"Eckcanapé",
+"Canapé de luxe premium":"Luxus-Premiumcanapé",
+"Petite télévision":"Kleng Televisioun",
+"Télévision géante":"Rieseg Televisioun",
+"Lit king size":"Kingsize-Bett",
+"Grande plante":"Grouss Planz",
+"Miroir design":"Design-Spigel",
+"Petite chaise":"Klenge Stull",
+"Fauteuil classique":"Klassesche Sessel",
+"Fauteuil de luxe":"Luxus-Sessel",
+"Tableau artistique":"Konschtbild",
+"Réfrigérateur compact":"Kompakte Frigo",
+"Grand réfrigérateur américain":"Grousse amerikanesche Frigo",
+"Petite table à manger":"Klenge Iessdësch",
+"Grande table familiale":"Grousse Familljendësch",
+"Suspension design":"Design-Hängeluucht",
+"Baignoire":"Buedbidden",
+"Douche moderne":"Modern Dusch",
+"Lave-linge":"Wäschmaschinn",
+"Grande baie vitrée":"Grouss Glasfront",
+"Terrasse aménagée":"Agerriichten Terrass",
+"Cheminée":"Kamäin",
+"Cave à vin":"Wäikeller",
+"Salle de cinéma":"Heemkino",
+"Piscine intérieure":"Banne-Schwämm",
+"Sauna":"Sauna",
+"Décoration de luxe":"Luxus-Dekoratioun",
 "Pain brioché":"Brioche-Brout", "Pain classique au sésame":"Sesam-Brout", "Pain aux graines":"Kären-Brout", "Pain complet":"Vollkornbrout", "Pain de mie toasté":"Getoastent Toastbrout", "Steak haché":"Gehacktes Fleesch", "Double steak smash":"Duebele Smash-Burger", "Poulet pané croustillant":"Knusprech panéierte Poulet", "Poulet grillé":"Gegrillte Poulet", "Steak végétal":"Vegetaresche Burger", "Bacon croustillant":"Knusprech Bacon", "Cheddar":"Cheddar", "Cheddar fondu":"Geschmolzene Cheddar", "Emmental":"Emmentaler", "Gouda":"Gouda", "Mozzarella":"Mozzarella", "Fromage à raclette":"Raclette-Kéis", "Salade croquante":"Knackegen Zalot", "Tomate fraîche":"Frësch Tomat", "Oignons rouges":"Rout Ënnen", "Oignons grillés":"Gegrillten Ënnen", "Oignons caramélisés":"Karamelliséiert Ënnen", "Oignons frits croustillants":"Knusprech frittéiert Ënnen", "Cornichons":"Cornichonen", "Jalapeños":"Jalapeños", "Avocat":"Avocado", "Champignons grillés":"Gegrillte Champignonen", "Œuf au plat":"Spigelee", "Sauce burger":"Burger-Zooss", "Mayonnaise":"Mayonnaise", "Ketchup":"Ketchup", "Moutarde":"Moschter", "Sauce barbecue":"Barbecue-Zooss", "Sauce à l’ail":"Knuewelek-Zooss", "Sauce épicée":"Schaarf Zooss", "Galette de pommes de terre":"Gromperentaart", "Deuxième étage de pain":"Zweet Broutschicht"
 };
 
@@ -689,7 +912,8 @@ const UNIVERSE_TRANSLATIONS={
 fr:{"Jardin de rêve":"Jardin de rêve","Chambre ultime":"Chambre ultime","Burger parfait":"Burger parfait","Maison de rêve":"Maison de rêve"},
 en:{"Jardin de rêve":"Dream Garden","Chambre ultime":"Ultimate Bedroom","Burger parfait":"Perfect Burger","Maison de rêve":"Dream House"},
 de:{"Jardin de rêve":"Traumgarten","Chambre ultime":"Traumschlafzimmer","Burger parfait":"Perfekter Burger","Maison de rêve":"Traumhaus"},
-es:{"Jardin de rêve":"Jardín de ensueño","Chambre ultime":"Dormitorio definitivo","Burger parfait":"Hamburguesa perfecta","Maison de rêve":"Casa de ensueño"}
+es:{"Jardin de rêve":"Jardín de ensueño","Chambre ultime":"Dormitorio definitivo","Burger parfait":"Hamburguesa perfecta","Maison de rêve":"Casa de ensueño"},
+lb:{"Jardin de rêve":"Dramgaart","Chambre ultime":"Dram-Schlofkummer","Burger parfait":"Perfekte Burger","Maison de rêve":"Dramhaus"}
 };
 
 function tUniverse(name){return UNIVERSE_TRANSLATIONS[currentLanguage]?.[name]||name}
@@ -699,6 +923,7 @@ function tObject(name){return OBJECT_TRANSLATIONS[currentLanguage]?.[name]||name
 function applyLanguage(lang){
   if(!LANG[lang])lang="fr";
   currentLanguage=lang;
+  if(!voiceModeUserChanged)voiceModeEnabled=(lang==="lb");
   storageSet("duelit-language",lang);
   document.documentElement.lang=lang;
 
@@ -707,6 +932,7 @@ function applyLanguage(lang){
     if(LANG[lang][key])el.textContent=LANG[lang][key];
   });
 
+  const ideaInputEl=document.getElementById("ideaInput");if(ideaInputEl)ideaInputEl.placeholder=tr("ideaPlaceholder");
   const selector=document.getElementById("languageSelect");
   if(selector)selector.value=lang;
 
@@ -729,7 +955,7 @@ function applyLanguage(lang){
 
   renderPlayers();
 
-  if(document.getElementById("ranking").classList.contains("active"))renderRanking();
+  if(document.getElementById("ideas")?.classList.contains("active"))renderIdeas();
   if(document.getElementById("profile").classList.contains("active"))renderProfile();
   if(document.getElementById("game").classList.contains("active")&&!gameFinished)renderAuction();
 
@@ -739,9 +965,12 @@ function applyLanguage(lang){
 }
 
 function initializeLanguage(){
+  applyAppIcon();
   const selector=document.getElementById("languageSelect");
   if(selector)selector.value=currentLanguage;
+  if(!voiceModeUserChanged)voiceModeEnabled=currentLanguage==="lb";
   applyLanguage(currentLanguage);
+  syncVoiceModeControl();
 }
 
 /* APPARENCE CLAIRE / SOMBRE / TELEPHONE */
@@ -808,6 +1037,19 @@ function initializeSplashScreen(){
   window.setTimeout(()=>splash.classList.add("hide"),2000);
 }
 
+
+/* ICONE PERSONNALISEE */
+let selectedAppIcon=storageGet("duelit-app-icon","original");
+function selectAppIcon(icon){
+  if(icon==="pink"){alert(tr("iconPremiumAlert"));return;}
+  if(!["original","blue"].includes(icon))return;
+  selectedAppIcon=icon;storageSet("duelit-app-icon",icon);applyAppIcon();
+}
+function applyAppIcon(){
+  ["original","blue","pink"].forEach(name=>{const b=document.getElementById("iconOption"+name[0].toUpperCase()+name.slice(1));if(b)b.classList.toggle("selected",name===selectedAppIcon);});
+  document.querySelectorAll(".logo,.profile-avatar").forEach(el=>{el.classList.remove("app-icon-original","app-icon-blue","app-icon-pink");el.classList.add("app-icon-"+selectedAppIcon);});
+}
+
 /* NAVIGATION */
 function showScreen(id){
   const target=document.getElementById(id);
@@ -815,9 +1057,9 @@ function showScreen(id){
   document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
   target.classList.add("active");
   const nav=document.getElementById("bottomNav");
-  nav.style.display=["home","discover","ranking","profile"].includes(id)?"flex":"none";
+  nav.style.display=["home","discover","ideas","profile"].includes(id)?"flex":"none";
   document.querySelectorAll(".nav-button").forEach(b=>b.classList.toggle("active",b.dataset.screen===id));
-  if(id==="ranking")renderRanking();
+  if(id==="ideas")renderIdeas();
   if(id==="profile")renderProfile();
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -924,6 +1166,7 @@ function updateItemOptions(){
 
 /* LANCEMENT */
 function startGame(){
+  syncVoiceModeControl();
   if(!selectedTheme||!itemCatalog[selectedTheme]){
     alert(tr("chooseFirst"));
     return;
@@ -1019,7 +1262,20 @@ function beginAuction(){
   renderAuction();
 }
 
+function setVoiceMode(enabled){
+  voiceModeUserChanged=true;
+  voiceModeEnabled=!!enabled;
+  const button=document.getElementById("speakItemButton");
+  if(button)button.style.display=voiceModeEnabled?"inline-flex":"none";
+}
+function syncVoiceModeControl(){
+  const toggle=document.getElementById("voiceModeToggle");
+  if(toggle)toggle.checked=voiceModeEnabled;
+  const button=document.getElementById("speakItemButton");
+  if(button)button.style.display=voiceModeEnabled?"inline-flex":"none";
+}
 function speakCurrentItem(){
+  if(!voiceModeEnabled)return;
   const item=auctionItems[auctionIndex];
   if(!item)return;
   if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
@@ -1322,57 +1578,34 @@ function replayGame(){
   showScreen("setup");
 }
 
-/* CLASSEMENT */
-function renderRanking(){
-  const history=getHistory();
-  const totals={};
-
-  history.forEach(game=>(game.players||[]).forEach(player=>{
-    if(!totals[player.name])totals[player.name]={games:0,wins:0,items:0,spent:0};
-    totals[player.name].games++;
-    totals[player.name].items+=player.items||0;
-    totals[player.name].spent+=player.spent||0;
-    if((game.winners||[]).includes(player.name))totals[player.name].wins++;
-  }));
-
-  const ranking=Object.entries(totals).sort((a,b)=>b[1].wins-a[1].wins||b[1].items-a[1].items||b[1].spent-a[1].spent);
-
-  document.getElementById("rankingGames").textContent=history.length;
-  document.getElementById("rankingPlayers").textContent=ranking.length;
-
-  const container=document.getElementById("rankingList");
+/* IDEES ANONYMES */
+function getIdeas(){try{const a=JSON.parse(storageGet("duelit-community-ideas","[]"));return Array.isArray(a)?a:[]}catch(e){return[]}}
+function saveIdeas(ideas){storageSet("duelit-community-ideas",JSON.stringify(ideas))}
+function publishIdea(){
+  const input=document.getElementById("ideaInput");
+  const text=(input?.value||"").trim();
+  if(!text){alert(tr("ideaRequired"));return;}
+  const ideas=getIdeas();
+  ideas.push({id:"idea-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),text, votes:0, liked:false, createdAt:Date.now()});
+  saveIdeas(ideas);input.value="";renderIdeas();
+}
+function toggleIdeaLike(id){
+  const ideas=getIdeas();const idea=ideas.find(x=>x.id===id);if(!idea)return;
+  idea.liked=!idea.liked;idea.votes=Math.max(0,(Number(idea.votes)||0)+(idea.liked?1:-1));
+  saveIdeas(ideas);renderIdeas();
+}
+function renderIdeas(){
+  const container=document.getElementById("ideasList");if(!container)return;
+  const sort=document.getElementById("ideaSort")?.value||"votes";
+  const ideas=getIdeas().slice().sort((a,b)=>sort==="recent"?(b.createdAt||0)-(a.createdAt||0):(b.votes||0)-(a.votes||0)||(b.createdAt||0)-(a.createdAt||0));
   container.innerHTML="";
-
-  if(!ranking.length){
-    container.innerHTML='<p class="empty-state">'+tr("rankingEmpty")+'</p>';
-    return;
-  }
-
-  ranking.forEach(([name,stats],index)=>{
-    const row=document.createElement("div");
-    row.className="rank-row";
-
-    const pos=document.createElement("span");
-    pos.className="rank-position";
-    pos.textContent=["🥇","🥈","🥉"][index]||"#"+(index+1);
-
-    const person=document.createElement("div");
-    person.className="rank-person";
-
-    const personName=document.createElement("strong");
-    personName.textContent=name;
-
-    const details=document.createElement("small");
-    details.textContent=stats.games+" "+tr("games")+" · "+stats.items+" "+tr("objects");
-
-    person.append(personName,details);
-
-    const score=document.createElement("div");
-    score.className="rank-score";
-    score.textContent=stats.wins+" "+tr("victoriesLabel");
-
-    row.append(pos,person,score);
-    container.appendChild(row);
+  if(!ideas.length){container.innerHTML='<p class="empty-state">'+tr("ideasEmpty")+'</p>';return;}
+  ideas.forEach(idea=>{
+    const card=document.createElement("div");card.className="idea-row";
+    const body=document.createElement("p");body.className="idea-text";body.textContent=idea.text;
+    const vote=document.createElement("button");vote.type="button";vote.className="idea-vote"+(idea.liked?" liked":"");vote.setAttribute("aria-pressed",idea.liked?"true":"false");vote.textContent=(idea.liked?"❤️ ":"♡ ")+"+"+(idea.votes||0);
+    vote.addEventListener("click",()=>toggleIdeaLike(idea.id));
+    card.append(body,vote);container.appendChild(card);
   });
 }
 
@@ -1391,6 +1624,24 @@ function renderProfile(){
   document.getElementById("profileItems").textContent=totalItems;
   document.getElementById("profileSpent").textContent=totalSpent.toLocaleString()+" €";
   document.getElementById("profileWins").textContent=totalWins;
+
+  const byPlayerGame={};
+  history.forEach(game=>{
+    (game.players||[]).forEach(player=>{
+      const key=player.name+"\u0000"+(game.universe||"other");
+      if(!byPlayerGame[key])byPlayerGame[key]={name:player.name,universe:game.universe||"other",played:0,wins:0,losses:0,items:0};
+      const st=byPlayerGame[key];st.played++;st.items+=player.items||0;
+      if((game.winners||[]).includes(player.name))st.wins++;else st.losses++;
+    });
+  });
+  const statsBox=document.getElementById("profileGameStats");
+  if(statsBox){statsBox.innerHTML="";const rows=Object.values(byPlayerGame).sort((a,b)=>a.name.localeCompare(b.name)||a.universe.localeCompare(b.universe));
+    if(!rows.length)statsBox.innerHTML='<p class="empty-state">'+tr("profileEmpty")+'</p>';
+    rows.forEach(st=>{const row=document.createElement("div");row.className="history-row";
+      const left=document.createElement("div");const title=document.createElement("strong");title.textContent=st.name+" · "+tUniverse(st.universe);const details=document.createElement("small");details.textContent=st.played+" "+tr("games")+" · "+st.wins+" "+tr("victoriesLabel")+" · "+st.losses+" "+tr("defeats");left.append(title,details);
+      const right=document.createElement("strong");right.textContent=st.items+" "+tr("objects");row.append(left,right);statsBox.appendChild(row);
+    });
+  }
 
   const container=document.getElementById("profileHistory");
   container.innerHTML="";
@@ -1424,7 +1675,7 @@ function renderProfile(){
 function clearHistory(){
   if(!confirm(tr("clearConfirm")))return;
   storageSet("duelit-history","[]");
-  renderRanking();
+  renderIdeas();
   renderProfile();
   alert(tr("historyCleared"));
 }
