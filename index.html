@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" id="duelitThemeColor" content="#f9f6ff">
-<link rel="apple-touch-icon" href="./Éclair%20jaune%20sur%20dégradé%20vibrant.png">
+<meta name="theme-color" id="duelitThemeColor" content="#f9f6ff"
+><link rel="apple-touch-icon" href="./Éclair%20jaune%20sur%20dégradé%20vibrant.png">
 <title>DUELIT — Build it. Win it.</title>
 <style>
 
@@ -275,6 +275,54 @@ body.dark-mode .splash-subtitle{color:#aaa2c1}
 .icon-choice .lock-mark{position:absolute;right:5px;top:5px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#6b45a8;box-shadow:0 2px 8px #0002}
 .icon-note{font-size:11px;line-height:1.45;color:var(--text-muted);margin:12px 0 0}
 
+
+/* Nouveautés DUELIT et nouveaux univers */
+.news-heading{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 10px;gap:10px}
+.news-heading h3{margin:0;font-size:17px;font-weight:1000;color:var(--text)}
+.news-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 12px;-webkit-overflow-scrolling:touch}
+.news-track::-webkit-scrollbar{display:none}
+.news-card{flex:0 0 88%;min-width:0;scroll-snap-align:start;border-radius:23px;overflow:hidden;background:var(--card);border:1px solid var(--border);box-shadow:0 9px 24px #55458a16}
+.news-art{height:142px;display:flex;align-items:center;justify-content:center;font-size:76px;background:linear-gradient(135deg,#ffd7a8,#ff9b87 55%,#c88cff)}
+.news-art.crepe{background:linear-gradient(135deg,#ffe7a7,#f6b6cf 55%,#c9a6ff)}
+.news-copy{padding:13px 15px 15px;color:var(--text)}
+.news-copy .news-kicker{font-size:9px;letter-spacing:1.5px;font-weight:1000;color:var(--accent);text-transform:uppercase}
+.news-copy h4{font-size:18px;margin:5px 0 5px}
+.news-copy p{font-size:12px;line-height:1.5;color:var(--text-muted);margin:0 0 12px}
+.news-action{border:0;border-radius:14px;padding:10px 14px;font-weight:1000;background:var(--accent);color:white}
+.news-action:disabled{background:#9b91aa;color:white;opacity:.85}
+.news-hint{text-align:center;color:var(--text-muted);font-size:10px;margin:0 0 12px}
+.tile.pizza{background:linear-gradient(145deg,#ff9b65,#f05b72 55%,#a85ce0)}
+.tile.crepe{background:linear-gradient(145deg,#f6c76d,#e99cba 55%,#a987e8)}
+.tile:disabled{cursor:not-allowed;filter:saturate(.82)}
+.tile .soon-label{font-size:9px;letter-spacing:1px;font-weight:1000;background:#ffffff35;border:1px solid #ffffff66;padding:5px 8px;border-radius:99px;align-self:flex-start}
+
+/* CONTRASTE DU PANNEAU NOUVEAUTES EN MODE CLAIR ET SOMBRE */
+.news-heading h3{color:var(--text-main)}
+.news-heading .pill{background:#7654f6;color:#fff;border-color:#7654f6;box-shadow:0 4px 12px #7654f622}
+.news-copy{color:var(--text-main)}
+.news-copy h4{color:var(--text-main)}
+.news-copy p{color:var(--text-muted)}
+.news-copy .news-kicker{color:#7654f6}
+.news-action{background:#7654f6;color:#fff;box-shadow:0 5px 13px #7654f633}
+.news-action:focus-visible{outline:3px solid #ffd66e;outline-offset:3px}
+body.dark-mode .news-heading h3,body.dark-mode .news-copy,body.dark-mode .news-copy h4{color:#f1edff}
+body.dark-mode .news-heading .pill{background:#40345f;color:#e8ddff;border-color:#68558f}
+body.dark-mode .news-copy p{color:#bdb4d2}
+body.dark-mode .news-copy .news-kicker{color:#c4aaff}
+body.dark-mode .news-action{background:#8b70f7;color:#fff}
+
+/* CHOIX DU MODE DE PARTIE */
+.mode-picker{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:16px 0}
+.mode-card{position:relative;min-width:0;text-align:left;padding:15px 13px;border:1.5px solid var(--border);border-radius:19px;background:var(--surface-card);color:var(--text-main);box-shadow:var(--shadow)}
+.mode-card.selected{border:2px solid #8b70f7;background:linear-gradient(145deg,#f3edff,#fff7fc);box-shadow:0 0 0 3px #8b70f71c}
+.mode-card:disabled{opacity:.72;cursor:not-allowed}
+.mode-icon{display:block;font-size:30px;margin-bottom:8px}
+.mode-card strong{display:block;font-size:13px;line-height:1.3}
+.mode-card small{display:block;color:var(--text-muted);font-size:10px;line-height:1.45;margin-top:6px}
+.mode-status{display:inline-block;margin-top:9px;border-radius:99px;padding:4px 7px;background:#eee8ff;color:#7654f6;font-size:9px;font-weight:1000}
+body.dark-mode .mode-card{background:#211f30;color:#f1edff;border-color:#49405e}
+body.dark-mode .mode-card.selected{background:linear-gradient(145deg,#352b53,#292238);border-color:#9678ff}
+body.dark-mode .mode-status{background:#40345f;color:#d4c5ff}
 </style>
 </head>
 <body>
@@ -313,6 +361,10 @@ body.dark-mode .splash-subtitle{color:#aaa2c1}
       <p class="section-sub" data-i18n="chooseUniverseSub">Quel monde allez-vous créer aujourd’hui ?</p>
     </div>
     <div class="cards">
+      <button class="tile pizza" onclick="pick('Pizza délicieuse','🍕')"><span class="art">🍕</span><span><small data-i18n="pizzaAvailable">NOUVEAU JEU · DISPONIBLE</small><strong data-i18n="pizzaTitle">Pizza délicieuse</strong></span></button>
+      <button class="tile crepe" type="button" disabled><span class="art">🥞</span><span><small data-i18n="comingSoon">PROCHAINEMENT</small><strong data-i18n="crepeTitle">Crêpe gourmande</strong><span class="soon-label" data-i18n="comingSoon">BIENTÔT DISPONIBLE</span></span></button>
+    </div>
+    <div class="cards">
       <button class="tile garden" onclick="pick('Jardin de rêve','🌴')"><span class="art">🌴</span><span><small data-i18n="popular">POPULAR</small><strong data-i18n="garden">Jardin de rêve</strong></span></button>
       <button class="tile bed" onclick="pick('Chambre ultime','🛏️')"><span class="art">🛏️</span><span><small data-i18n="interior">INTERIOR</small><strong data-i18n="bedroom">Chambre ultime</strong></span></button>
       <button class="tile burger" onclick="pick('Burger parfait','🍔')"><span class="art">🍔</span><span><small data-i18n="foodChallenge">FOOD CHALLENGE</small><strong data-i18n="burger">Burger parfait</strong></span></button>
@@ -325,7 +377,15 @@ body.dark-mode .splash-subtitle{color:#aaa2c1}
     <div class="eyebrow" data-i18n="exploreWorlds">✦ EXPLORE THE WORLDS</div>
     <h2 class="page-title" data-i18n="discover">Découvrir</h2>
     <p class="section-sub" data-i18n="discoverSub">Choisis un univers pour préparer ta prochaine partie.</p>
+    <div class="news-heading"><h3 data-i18n="newsTitle">Nouveautés DUELIT</h3><span class="pill" data-i18n="newsLabel">✦ ACTUALITÉS</span></div>
+    <div class="news-track" aria-label="Nouveautés DUELIT, faire défiler horizontalement">
+      <article class="news-card"><div class="news-art">🍕</div><div class="news-copy"><div class="news-kicker" data-i18n="pizzaAvailable">✦ NOUVEAU JEU · DISPONIBLE</div><h4 data-i18n="pizzaTitle">Pizza délicieuse</h4><p data-i18n="pizzaNewsText">Le nouveau jeu est arrivé ! Remporte tes ingrédients aux enchères et compose ta pizza parfaite.</p><button class="news-action" type="button" onclick="pick('Pizza délicieuse','🍕')" data-i18n="playNow">JOUER MAINTENANT →</button></div></article>
+      <article class="news-card"><div class="news-art crepe">🥞</div><div class="news-copy"><div class="news-kicker" data-i18n="comingSoon">✦ PROCHAINEMENT</div><h4 data-i18n="crepeTitle">Crêpe gourmande</h4><p data-i18n="crepeNewsText">Un nouveau jeu arrive bientôt sur DUELIT. Prépare-toi à composer tes crêpes gourmandes !</p><button class="news-action" type="button" disabled data-i18n="comingSoon">BIENTÔT DISPONIBLE</button></div></article>
+    </div>
+    <p class="news-hint" data-i18n="newsSwipe">← Glisse horizontalement pour découvrir les autres nouveautés →</p>
     <div class="cards discover-cards">
+      <button class="tile pizza" onclick="pick('Pizza délicieuse','🍕')"><span class="art">🍕</span><span><small data-i18n="pizzaAvailable">NOUVEAU JEU · DISPONIBLE</small><strong data-i18n="pizzaTitle">Pizza délicieuse</strong></span></button>
+      <button class="tile crepe" type="button" disabled><span class="art">🥞</span><span><small data-i18n="comingSoon">PROCHAINEMENT</small><strong data-i18n="crepeTitle">Crêpe gourmande</strong><span class="soon-label" data-i18n="comingSoon">BIENTÔT DISPONIBLE</span></span></button>
       <button class="tile garden" onclick="pick('Jardin de rêve','🌴')"><span class="art">🌴</span><span><small data-i18n="popular">POPULAR</small><strong data-i18n="garden">Jardin de rêve</strong></span></button>
       <button class="tile bed" onclick="pick('Chambre ultime','🛏️')"><span class="art">🛏️</span><span><small data-i18n="interior">INTERIOR</small><strong data-i18n="bedroom">Chambre ultime</strong></span></button>
       <button class="tile burger" onclick="pick('Burger parfait','🍔')"><span class="art">🍔</span><span><small data-i18n="foodChallenge">FOOD CHALLENGE</small><strong data-i18n="burger">Burger parfait</strong></span></button>
@@ -420,6 +480,22 @@ body.dark-mode .splash-subtitle{color:#aaa2c1}
     <div class="eyebrow" data-i18n="getGameReady">✦ GET YOUR GAME READY</div>
     <h2 id="themeTitle" class="setup-title"></h2>
     <p class="section-sub" data-i18n="setupSub">Définissez les règles avant de commencer.</p>
+    <div class="content-card" style="margin-top:16px">
+      <h3 data-i18n="choosePlayMode">Comment voulez-vous jouer ?</h3>
+      <div class="mode-picker">
+        <button type="button" id="localModeCard" class="mode-card selected" onclick="setGameMode('local')" aria-pressed="true">
+          <span class="mode-icon">📱</span><strong data-i18n="localModeTitle">Sur le même téléphone</strong>
+          <small data-i18n="localModeDesc">Jouez à tour de rôle sur un seul appareil, en local.</small>
+          <span class="mode-status" data-i18n="localModeReady">DISPONIBLE</span>
+        </button>
+        <button type="button" id="onlineModeCard" class="mode-card" disabled aria-disabled="true">
+          <span class="mode-icon">🌐</span><strong data-i18n="friendsModeTitle">Avec des amis</strong>
+          <small data-i18n="friendsModeDesc">Créez un salon ou rejoignez vos amis avec un code d’invitation.</small>
+          <span class="mode-status" data-i18n="friendsModeSoon">BIENTÔT DISPONIBLE</span>
+        </button>
+      </div>
+      <p class="hint" data-i18n="friendsModeNote">Le mode en ligne nécessitera un système de salons et de codes d’invitation. Il n’est pas encore activé.</p>
+    </div>
     <div class="setup-card">
       <div id="setupUniversePicker" style="margin-bottom:18px">
         <label class="field-label" data-i18n="chooseGameUniverse">🎮 Choisis ton univers</label>
@@ -532,7 +608,7 @@ body.dark-mode .splash-subtitle{color:#aaa2c1}
    DUELIT — MULTILINGUE
 ===================================== */
 
-let selectedPlayers=2,limitMode="manual",selectedTheme="",selectedThemeArt="🎮",timerEnabled=true;
+let selectedPlayers=2,limitMode="manual",selectedTheme="",selectedThemeArt="🎮",timerEnabled=true,gameMode="local";
 let gamePlayers=[],auctionItems=[],auctionIndex=0,currentPrice=0,currentLeader=null,currentTurnIndex=0,nextStartingPlayerIndex=0,selectedBidIncrement=1;
 let passedPlayers=new Set(),auctionHistory=[],gameTimerInterval=null,gameEndTime=0;
 let auctionTransitionTimeout=null,gameFinished=false,gameSaved=false,lastGameSettings=null;
@@ -658,10 +734,11 @@ const itemCatalog={
 "Jardin de rêve":[["🪴","Grande plante décorative"],["🪑","Petite chaise de jardin"],["🪑","Fauteuil de jardin classique"],["🪑","Fauteuil de jardin premium"],["🏊","Piscine gonflable"],["🌳","Arbre décoratif"],["☂️","Parasol extérieur"],["🛋️","Petit canapé de jardin"],["🛋️","Grand canapé de jardin"],["🛋️","Canapé d’angle extérieur"],["🔥","Brasero"],["💡","Guirlande lumineuse"],["⛲","Fontaine de jardin"],["🪵","Petite table en bois"],["🪵","Grande table en bois"],["🌺","Massif de fleurs"],["🏡","Petit abri de jardin"],["🧺","Panier de pique-nique"],["🛝","Toboggan extérieur"],["🪴","Jardinière moderne"],["🪷","Bassin décoratif"],["🪨","Rochers décoratifs"],["🌴","Palmier"],["🪻","Parterre de lavande"],["🍃","Mur végétal"],["🪑","Banc simple de jardin"],["🪑","Banc design de jardin"],["🍖","Barbecue"],["🏖️","Petit transat"],["🏖️","Grand transat premium"]],
 "Chambre ultime":[["🛏️","Lit simple"],["🛏️","Grand lit double"],["🛏️","Lit king size premium"],["🛋️","Petit canapé de chambre"],["🛋️","Grand canapé de chambre"],["🪞","Grand miroir"],["💡","Lampe design"],["🧸","Gros coussin décoratif"],["🖥️","Bureau gaming compact"],["🖥️","Grand bureau gaming"],["🪑","Petite chaise de bureau"],["🪑","Chaise gaming confortable"],["🪑","Fauteuil gaming premium"],["🗄️","Petite commode"],["🗄️","Grande commode moderne"],["🖼️","Tableau mural"],["🧺","Panier à linge"],["🪟","Rideaux élégants"],["🕯️","Lampe d’ambiance"],["📺","Télévision"],["🪴","Plante intérieure"],["🧥","Grande armoire"],["🎮","Console de jeux"],["🎧","Casque audio"],["🖱️","Souris gaming"],["⌨️","Clavier mécanique"],["🧸","Peluche géante"],["🪞","Miroir lumineux"],["🧶","Grand tapis"],["🧊","Mini-frigo"]],
 "Burger parfait":[["🍞","Pain brioché"],["🍞","Pain classique au sésame"],["🍞","Pain aux graines"],["🍞","Pain complet"],["🍞","Pain de mie toasté"],["🥩","Steak haché"],["🥩","Double steak smash"],["🍗","Poulet pané croustillant"],["🍗","Poulet grillé"],["🥬","Steak végétal"],["🥓","Bacon croustillant"],["🧀","Cheddar"],["🧀","Cheddar fondu"],["🧀","Emmental"],["🧀","Gouda"],["🧀","Mozzarella"],["🧀","Fromage à raclette"],["🥬","Salade croquante"],["🍅","Tomate fraîche"],["🧅","Oignons rouges"],["🧅","Oignons grillés"],["🧅","Oignons caramélisés"],["🧅","Oignons frits croustillants"],["🥒","Cornichons"],["🌶️","Jalapeños"],["🥑","Avocat"],["🍄","Champignons grillés"],["🥚","Œuf au plat"],["🥫","Sauce burger"],["🥫","Mayonnaise"],["🥫","Ketchup"],["🥫","Moutarde"],["🥫","Sauce barbecue"],["🥫","Sauce à l’ail"],["🥫","Sauce épicée"],["🥔","Galette de pommes de terre"],["🍞","Deuxième étage de pain"]],
+"Pizza délicieuse":[["🍞","Pâte à pizza classique"],["🍞","Pâte à pizza fine"],["🍞","Pâte à pizza épaisse"],["🍅","Sauce tomate"],["🥛","Crème fraîche"],["🧀","Mozzarella"],["🧀","Mozzarella di bufala"],["🧀","Emmental râpé"],["🧀","Parmesan"],["🧀","Chèvre"],["🧀","Gorgonzola"],["🍖","Jambon"],["🥓","Pepperoni"],["🥓","Chorizo"],["🥓","Lardons"],["🍗","Poulet grillé"],["🥩","Viande hachée"],["🐟","Thon"],["🫒","Olives noires"],["🫒","Olives vertes"],["🍄","Champignons"],["🧅","Oignons rouges"],["🫑","Poivrons"],["🍅","Tomates cerises"],["🌶️","Jalapeños"],["🍍","Ananas"],["🥒","Cornichons"],["🌿","Roquette"],["🌿","Basilic frais"],["🌽","Maïs"],["🥚","Œuf"],["🧄","Ail"],["🌶️","Huile pimentée"]],
 "Maison de rêve":[["🛋️","Petit canapé deux places"],["🛋️","Grand canapé familial"],["🛋️","Canapé d’angle"],["🛋️","Canapé de luxe premium"],["📺","Petite télévision"],["📺","Télévision géante"],["🛏️","Lit simple"],["🛏️","Lit king size"],["🪴","Grande plante"],["🪞","Miroir design"],["🪑","Petite chaise"],["🪑","Fauteuil classique"],["🪑","Fauteuil de luxe"],["🖼️","Tableau artistique"],["🧊","Réfrigérateur compact"],["🧊","Grand réfrigérateur américain"],["🍽️","Petite table à manger"],["🍽️","Grande table familiale"],["💡","Suspension design"],["🛁","Baignoire"],["🚿","Douche moderne"],["🧺","Lave-linge"],["🪟","Grande baie vitrée"],["🏡","Terrasse aménagée"],["🔥","Cheminée"],["🍷","Cave à vin"],["🖥️","Salle de cinéma"],["🏊","Piscine intérieure"],["🧖","Sauna"],["💎","Décoration de luxe"]]
 };
 
-const themeIcons={"Jardin de rêve":"🌴","Chambre ultime":"🛏️","Burger parfait":"🍔","Maison de rêve":"🏡"};
+const themeIcons={"Jardin de rêve":"🌴","Chambre ultime":"🛏️","Burger parfait":"🍔","Pizza délicieuse":"🍕","Maison de rêve":"🏡"};
 
 /* TRADUCTION DES OBJETS */
 const OBJECT_TRANSLATIONS={
@@ -893,11 +970,11 @@ OBJECT_TRANSLATIONS.lb={
 };
 
 const UNIVERSE_TRANSLATIONS={
-fr:{"Jardin de rêve":"Jardin de rêve","Chambre ultime":"Chambre ultime","Burger parfait":"Burger parfait","Maison de rêve":"Maison de rêve"},
-en:{"Jardin de rêve":"Dream Garden","Chambre ultime":"Ultimate Bedroom","Burger parfait":"Perfect Burger","Maison de rêve":"Dream House"},
-de:{"Jardin de rêve":"Traumgarten","Chambre ultime":"Traumschlafzimmer","Burger parfait":"Perfekter Burger","Maison de rêve":"Traumhaus"},
-es:{"Jardin de rêve":"Jardín de ensueño","Chambre ultime":"Dormitorio definitivo","Burger parfait":"Hamburguesa perfecta","Maison de rêve":"Casa de ensueño"},
-lb:{"Jardin de rêve":"Dramgaart","Chambre ultime":"Dram-Schlofkummer","Burger parfait":"Perfekte Burger","Maison de rêve":"Dramhaus"}
+fr:{"Jardin de rêve":"Jardin de rêve","Chambre ultime":"Chambre ultime","Burger parfait":"Burger parfait","Pizza délicieuse":"Pizza délicieuse","Maison de rêve":"Maison de rêve","Crêpe gourmande":"Crêpe gourmande"},
+en:{"Jardin de rêve":"Dream Garden","Chambre ultime":"Ultimate Bedroom","Burger parfait":"Perfect Burger","Pizza délicieuse":"Delicious Pizza","Maison de rêve":"Dream House","Crêpe gourmande":"Gourmet Crêpes"},
+de:{"Jardin de rêve":"Traumgarten","Chambre ultime":"Traumschlafzimmer","Burger parfait":"Perfekter Burger","Pizza délicieuse":"Leckere Pizza","Maison de rêve":"Traumhaus","Crêpe gourmande":"Köstliche Crêpes"},
+es:{"Jardin de rêve":"Jardín de ensueño","Chambre ultime":"Dormitorio definitivo","Burger parfait":"Hamburguesa perfecta","Pizza délicieuse":"Pizza deliciosa","Maison de rêve":"Casa de ensueño","Crêpe gourmande":"Crepes deliciosos"},
+lb:{"Jardin de rêve":"Dramgaart","Chambre ultime":"Dram-Schlofkummer","Burger parfait":"Perfekte Burger","Pizza délicieuse":"Lecker Pizza","Maison de rêve":"Dramhaus","Crêpe gourmande":"Lecker Crêpen"}
 };
 
 function tUniverse(name){return UNIVERSE_TRANSLATIONS[currentLanguage]?.[name]||name}
@@ -1045,7 +1122,17 @@ function pick(name,art){
   renderPlayers();
   showScreen("setup");
 }
+function setGameMode(mode){
+  // Seul le mode local est activé pour le moment : le multijoueur en ligne nécessite un serveur.
+  if(mode!=="local")return;
+  gameMode="local";
+  const localCard=document.getElementById("localModeCard");
+  const onlineCard=document.getElementById("onlineModeCard");
+  if(localCard){localCard.classList.add("selected");localCard.setAttribute("aria-pressed","true")}
+  if(onlineCard){onlineCard.classList.remove("selected");onlineCard.setAttribute("aria-pressed","false")}
+}
 function createGame(){
+  setGameMode("local");
   selectedTheme="";
   document.getElementById("themeTitle").textContent=tr("configure");
   document.getElementById("themeArt").textContent="🎮";
@@ -1694,6 +1781,87 @@ function initializeApp(){
   showScreen("home");
   initializeLanguage();
 }
+
+
+// Additional translations for the new game announcements.
+LANG.fr.pizzaTitle='Pizza délicieuse';
+LANG.fr.crepeTitle='Crêpe gourmande';
+LANG.fr.pizzaAvailable='✦ NOUVEAU JEU · DISPONIBLE';
+LANG.fr.comingSoon='✦ BIENTÔT DISPONIBLE';
+LANG.fr.newsTitle='Nouveautés DUELIT';
+LANG.fr.newsLabel='✦ ACTUALITÉS';
+LANG.fr.pizzaNewsText='Le nouveau jeu est arrivé ! Remporte tes ingrédients aux enchères et compose ta pizza parfaite.';
+LANG.fr.crepeNewsText='Un nouveau jeu arrive bientôt sur DUELIT. Prépare-toi à composer tes crêpes gourmandes !';
+LANG.fr.playNow='JOUER MAINTENANT →';
+LANG.fr.newsSwipe='← Glisse horizontalement pour découvrir les autres nouveautés →';
+
+
+// Additional translations for the new game announcements.
+LANG.en.pizzaTitle='Delicious Pizza';
+LANG.en.crepeTitle='Gourmet Crêpes';
+LANG.en.pizzaAvailable='✦ NEW GAME · AVAILABLE';
+LANG.en.comingSoon='✦ COMING SOON';
+LANG.en.newsTitle='DUELIT News';
+LANG.en.newsLabel='✦ NEWS';
+LANG.en.pizzaNewsText='The new game is here! Win ingredients in auctions and build your perfect pizza.';
+LANG.en.crepeNewsText='A new game is coming soon to DUELIT. Get ready to create delicious crêpes!';
+LANG.en.playNow='PLAY NOW →';
+LANG.en.newsSwipe='← Swipe horizontally to discover more news →';
+
+
+// Additional translations for the new game announcements.
+LANG.de.pizzaTitle='Leckere Pizza';
+LANG.de.crepeTitle='Köstliche Crêpes';
+LANG.de.pizzaAvailable='✦ NEUES SPIEL · VERFÜGBAR';
+LANG.de.comingSoon='✦ DEMNÄCHST VERFÜGBAR';
+LANG.de.newsTitle='DUELIT-Neuigkeiten';
+LANG.de.newsLabel='✦ AKTUELLES';
+LANG.de.pizzaNewsText='Das neue Spiel ist da! Er ersteigere Zutaten und stelle deine perfekte Pizza zusammen.';
+LANG.de.crepeNewsText='Ein neues Spiel kommt bald zu DUELIT. Mach dich bereit, köstliche Crêpes zu kreieren!';
+LANG.de.playNow='JETZT SPIELEN →';
+LANG.de.newsSwipe='← Wische horizontal, um weitere Neuigkeiten zu entdecken →';
+
+
+// Additional translations for the new game announcements.
+LANG.es.pizzaTitle='Pizza deliciosa';
+LANG.es.crepeTitle='Crepes deliciosos';
+LANG.es.pizzaAvailable='✦ NUEVO JUEGO · DISPONIBLE';
+LANG.es.comingSoon='✦ PRÓXIMAMENTE';
+LANG.es.newsTitle='Novedades de DUELIT';
+LANG.es.newsLabel='✦ NOTICIAS';
+LANG.es.pizzaNewsText='¡Ya está aquí el nuevo juego! Consigue ingredientes en las subastas y crea tu pizza perfecta.';
+LANG.es.crepeNewsText='Muy pronto llegará un nuevo juego a DUELIT. ¡Prepárate para crear crepes deliciosos!';
+LANG.es.playNow='JUGAR AHORA →';
+LANG.es.newsSwipe='← Desliza horizontalmente para descubrir más novedades →';
+
+
+// Additional translations for the new game announcements.
+LANG.lb.pizzaTitle='Lecker Pizza';
+LANG.lb.crepeTitle='Lecker Crêpen';
+LANG.lb.pizzaAvailable='✦ NEIT SPILL · VERFÜGBAR';
+LANG.lb.comingSoon='✦ KËNNT GESCHWËNN';
+LANG.lb.newsTitle='Neiegkeeten op DUELIT';
+LANG.lb.newsLabel='✦ NEIEGKEETEN';
+LANG.lb.pizzaNewsText='Dat neit Spill ass do! Gewann Zutaten bei den Auktiounen a stell deng perfekt Pizza zesummen.';
+LANG.lb.crepeNewsText='Geschwënn kënnt en neit Spill op DUELIT. Bereet dech drop vir, lecker Crêpen ze maachen!';
+LANG.lb.playNow='ELO SPILLEN →';
+LANG.lb.newsSwipe='← Wischt no riets oder lénks, fir méi Neiegkeeten ze entdecken →';
+
+OBJECT_TRANSLATIONS.en=Object.assign(OBJECT_TRANSLATIONS.en, {"Pâte à pizza classique": "Classic pizza dough", "Pâte à pizza fine": "Thin pizza crust", "Pâte à pizza épaisse": "Thick pizza crust", "Sauce tomate": "Tomato sauce", "Crème fraîche": "Crème fraîche", "Mozzarella di bufala": "Buffalo mozzarella", "Emmental râpé": "Grated Emmental", "Parmesan": "Parmesan", "Chèvre": "Goat cheese", "Gorgonzola": "Gorgonzola", "Jambon": "Ham", "Pepperoni": "Pepperoni", "Chorizo": "Chorizo", "Lardons": "Bacon bits", "Poulet grillé": "Grilled chicken", "Viande hachée": "Ground beef", "Thon": "Tuna", "Olives noires": "Black olives", "Olives vertes": "Green olives", "Champignons": "Mushrooms", "Oignons rouges": "Red onions", "Poivrons": "Bell peppers", "Tomates cerises": "Cherry tomatoes", "Ananas": "Pineapple", "Roquette": "Arugula", "Basilic frais": "Fresh basil", "Maïs": "Sweetcorn", "Œuf": "Egg", "Ail": "Garlic", "Huile pimentée": "Chili oil"});
+
+OBJECT_TRANSLATIONS.de=Object.assign(OBJECT_TRANSLATIONS.de, {"Pâte à pizza classique": "Klassischer Pizzateig", "Pâte à pizza fine": "Dünner Pizzateig", "Pâte à pizza épaisse": "Dicker Pizzateig", "Sauce tomate": "Tomatensauce", "Crème fraîche": "Crème fraîche", "Mozzarella": "Mozzarella", "Mozzarella di bufala": "Büffelmozzarella", "Emmental râpé": "Geriebener Emmentaler", "Parmesan": "Parmesan", "Chèvre": "Ziegenkäse", "Gorgonzola": "Gorgonzola", "Jambon": "Schinken", "Pepperoni": "Peperoni-Salami", "Chorizo": "Chorizo", "Lardons": "Speckwürfel", "Poulet grillé": "Gegrilltes Hähnchen", "Viande hachée": "Hackfleisch", "Thon": "Thunfisch", "Olives noires": "Schwarze Oliven", "Olives vertes": "Grüne Oliven", "Champignons": "Champignons", "Oignons rouges": "Rote Zwiebeln", "Poivrons": "Paprika", "Tomates cerises": "Kirschtomaten", "Jalapeños": "Jalapeños", "Ananas": "Ananas", "Cornichons": "Gewürzgurken", "Roquette": "Rucola", "Basilic frais": "Frisches Basilikum", "Maïs": "Mais", "Œuf": "Ei", "Ail": "Knoblauch", "Huile pimentée": "Chiliöl"});
+
+OBJECT_TRANSLATIONS.es=Object.assign(OBJECT_TRANSLATIONS.es, {"Pâte à pizza classique": "Masa de pizza clásica", "Pâte à pizza fine": "Masa fina de pizza", "Pâte à pizza épaisse": "Masa gruesa de pizza", "Sauce tomate": "Salsa de tomate", "Crème fraîche": "Crema fresca", "Mozzarella": "Mozzarella", "Mozzarella di bufala": "Mozzarella de búfala", "Emmental râpé": "Emmental rallado", "Parmesan": "Parmesano", "Chèvre": "Queso de cabra", "Gorgonzola": "Gorgonzola", "Jambon": "Jamón", "Pepperoni": "Pepperoni", "Chorizo": "Chorizo", "Lardons": "Taquitos de beicon", "Poulet grillé": "Pollo a la parrilla", "Viande hachée": "Carne picada", "Thon": "Atún", "Olives noires": "Aceitunas negras", "Olives vertes": "Aceitunas verdes", "Champignons": "Champiñones", "Oignons rouges": "Cebolla morada", "Poivrons": "Pimientos", "Tomates cerises": "Tomates cherry", "Jalapeños": "Jalapeños", "Ananas": "Piña", "Cornichons": "Pepinillos", "Roquette": "Rúcula", "Basilic frais": "Albahaca fresca", "Maïs": "Maíz", "Œuf": "Huevo", "Ail": "Ajo", "Huile pimentée": "Aceite picante"});
+
+OBJECT_TRANSLATIONS.lb=Object.assign(OBJECT_TRANSLATIONS.lb, {"Pâte à pizza classique": "Klassesche Pizzadeeg", "Pâte à pizza fine": "Dënne Pizzadeeg", "Pâte à pizza épaisse": "Décke Pizzadeeg", "Sauce tomate": "Tomatenzooss", "Crème fraîche": "Crème fraîche", "Mozzarella": "Mozzarella", "Mozzarella di bufala": "Büffelmozzarella", "Emmental râpé": "Geriwwenen Emmentaler", "Parmesan": "Parmesan", "Chèvre": "Geessekéis", "Gorgonzola": "Gorgonzola", "Jambon": "Ham", "Pepperoni": "Pepperoni", "Chorizo": "Chorizo", "Lardons": "Speckstécker", "Poulet grillé": "Gegrillte Poulet", "Viande hachée": "Gehacktes Fleesch", "Thon": "Thon", "Olives noires": "Schwaarz Oliven", "Olives vertes": "Gréng Oliven", "Champignons": "Champignonen", "Oignons rouges": "Rout Ënnen", "Poivrons": "Paprika", "Tomates cerises": "Kiischtentomaten", "Jalapeños": "Jalapeños", "Ananas": "Ananas", "Cornichons": "Cornichonen", "Roquette": "Rucola", "Basilic frais": "Frësche Basilikum", "Maïs": "Mais", "Œuf": "Ee", "Ail": "Knuewelek", "Huile pimentée": "Chiliueleg"});
+
+
+// Choix du mode de jeu : local fonctionnel, multijoueur en ligne annoncé pour une prochaine version.
+Object.assign(LANG.fr,{choosePlayMode:'Comment voulez-vous jouer ?',localModeTitle:'Sur le même téléphone',localModeDesc:'Jouez à tour de rôle sur un seul appareil, en local.',localModeReady:'DISPONIBLE',friendsModeTitle:'Avec des amis',friendsModeDesc:'Créez un salon ou rejoignez vos amis avec un code d’invitation.',friendsModeSoon:'BIENTÔT DISPONIBLE',friendsModeNote:'Le mode en ligne nécessitera un système de salons et de codes d’invitation. Il n’est pas encore activé.'});
+Object.assign(LANG.en,{choosePlayMode:'How would you like to play?',localModeTitle:'On the same phone',localModeDesc:'Take turns playing locally on one device.',localModeReady:'AVAILABLE',friendsModeTitle:'With friends',friendsModeDesc:'Create a room or join friends using an invitation code.',friendsModeSoon:'COMING SOON',friendsModeNote:'Online play will require rooms and invitation codes. It is not enabled yet.'});
+Object.assign(LANG.de,{choosePlayMode:'Wie möchtet ihr spielen?',localModeTitle:'Auf demselben Smartphone',localModeDesc:'Spielt abwechselnd lokal auf einem Gerät.',localModeReady:'VERFÜGBAR',friendsModeTitle:'Mit Freunden',friendsModeDesc:'Erstellt einen Raum oder tretet Freunden mit einem Einladungscode bei.',friendsModeSoon:'DEMNÄCHST',friendsModeNote:'Für den Online-Modus werden Räume und Einladungscodes benötigt. Er ist noch nicht aktiviert.'});
+Object.assign(LANG.es,{choosePlayMode:'¿Cómo queréis jugar?',localModeTitle:'En el mismo teléfono',localModeDesc:'Jugad por turnos en un solo dispositivo.',localModeReady:'DISPONIBLE',friendsModeTitle:'Con amigos',friendsModeDesc:'Crea una sala o únete a tus amigos con un código de invitación.',friendsModeSoon:'PRÓXIMAMENTE',friendsModeNote:'El modo en línea necesitará salas y códigos de invitación. Todavía no está activado.'});
+Object.assign(LANG.lb,{choosePlayMode:'Wéi wëllt dir spillen?',localModeTitle:'Um selwechten Telefon',localModeDesc:'Spillt ofwiesselnd lokal op engem Apparat.',localModeReady:'VERFÜGBAR',friendsModeTitle:'Mat Frënn',friendsModeDesc:'Erstellt e Raum oder maacht mat Äre Frënn mat engem Invitatiounscode mat.',friendsModeSoon:'KËNNT GESCHWËNN',friendsModeNote:'Fir den Online-Modus brauche mir Raim an Invitatiounscoden. E ass nach net aktivéiert.'});
 
 initializeApp();
 
