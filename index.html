@@ -490,6 +490,11 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
  .news-track.news-expanded .news-card{flex-basis:min(520px,72vw);width:min(520px,72vw)}
 }
 
+
+.news-track .news-action:disabled{
+  opacity:.78!important; cursor:not-allowed!important;
+  pointer-events:none!important; filter:saturate(.75);
+}
 </style>
 </head>
 <body>
@@ -1336,7 +1341,13 @@ function initializeSplashScreen(){
   if(!target)return;
   // Les actualités ne doivent être visibles que sur l’écran Découvrir.
   const newsTrack=document.querySelector(".news-track");
-  if(newsTrack) newsTrack.style.display = id==="discover" ? "" : "none";
+  if(newsTrack){
+    newsTrack.style.display = id==="discover" ? "" : "none";
+    if(id==="discover"){
+      newsTrack.style.visibility = "";
+      newsTrack.style.pointerEvents = "";
+    }
+  }
   document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
   target.classList.add("active");
   if(id==="settings") updateIconSettingsLanguage();
@@ -1349,16 +1360,18 @@ function initializeSplashScreen(){
 }
 function navigateTo(id){showScreen(id)}
 function closeNewsAndPlay(name,art){
-  // Fermer et retirer visuellement toute la galerie avant d'ouvrir le jeu.
+  const tracks = Array.from(document.querySelectorAll(".news-track"));
   if(typeof window.closeNewsGallery === "function") window.closeNewsGallery();
-  document.querySelectorAll(".news-track").forEach(track=>{
+  tracks.forEach(track=>{
     track.classList.remove("news-expanded");
     track.removeAttribute("aria-modal");
     track.style.display = "none";
+    track.style.visibility = "hidden";
+    track.style.pointerEvents = "none";
   });
   document.body.style.overflow = "";
   document.documentElement.style.overflow = "";
-  // L'écran de configuration est affiché seulement après le retrait de l'actualité.
+  // Même point d'entrée que la sélection de Pizza depuis l'accueil.
   pick(name,art);
 }
 
