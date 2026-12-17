@@ -546,7 +546,7 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
     <p class="section-sub" data-i18n="discoverSub">Choisis un univers pour préparer ta prochaine partie.</p>
     <div class="news-heading"><h3 data-i18n="newsTitle">Nouveautés DUELIT</h3><span class="pill" data-i18n="newsLabel">✦ ACTUALITÉS</span></div>
     <div class="news-track" aria-label="Nouveautés DUELIT, faire défiler horizontalement">
-      <article class="news-card"><div class="news-art">🍕</div><div class="news-copy"><div class="news-kicker" data-i18n="pizzaAvailable">✦ NOUVEAU JEU · DISPONIBLE</div><h4 data-i18n="pizzaTitle">Pizza délicieuse</h4><p data-i18n="pizzaNewsText">Le nouveau jeu est arrivé ! Remporte tes ingrédients aux enchères et compose ta pizza parfaite.</p><button class="news-action" type="button" onclick="pick('Pizza délicieuse','🍕')" data-i18n="playNow">JOUER MAINTENANT →</button></div></article>
+      <article class="news-card"><div class="news-art">🍕</div><div class="news-copy"><div class="news-kicker" data-i18n="pizzaAvailable">✦ NOUVEAU JEU · DISPONIBLE</div><h4 data-i18n="pizzaTitle">Pizza délicieuse</h4><p data-i18n="pizzaNewsText">Le nouveau jeu est arrivé ! Remporte tes ingrédients aux enchères et compose ta pizza parfaite.</p><button class="news-action" type="button" onclick="closeNewsAndPlay('Pizza délicieuse','🍕')" data-i18n="playNow">JOUER MAINTENANT →</button></div></article>
       <article class="news-card"><div class="news-art crepe">🥞</div><div class="news-copy"><div class="news-kicker" data-i18n="comingSoon">✦ PROCHAINEMENT</div><h4 data-i18n="crepeTitle">Crêpe gourmande</h4><p data-i18n="crepeNewsText">Un nouveau jeu arrive bientôt sur DUELIT. Prépare-toi à composer tes crêpes gourmandes !</p><button class="news-action" type="button" disabled data-i18n="comingSoon">BIENTÔT DISPONIBLE</button></div></article>
     </div>
     <p class="news-hint" data-i18n="newsSwipe">← Glisse horizontalement pour découvrir les autres nouveautés →</p>
@@ -1345,6 +1345,10 @@ function initializeSplashScreen(){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function navigateTo(id){showScreen(id)}
+function closeNewsAndPlay(name,art){
+  if(typeof window.closeNewsGallery === "function") window.closeNewsGallery();
+  pick(name,art);
+}
 
 /* UNIVERS */
 function pick(name,art){
@@ -2163,6 +2167,7 @@ initializeApp();
     showPreview(active);
     startRotation();
   }
+  window.closeNewsGallery = closeGallery;
 
   showPreview(0);
   track.setAttribute('aria-label', 'Aperçu des nouveautés DUELIT. Cliquez pour agrandir.');
