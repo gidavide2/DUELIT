@@ -4,10 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" id="duelitThemeColor" content="#f9f6ff"
-><link rel="apple-touch-icon" href="./Éclair%20jaune%20sur%20dégradé%20vibrant.png">
+>
+<script>
+/* Applique le thème enregistré avant le premier affichage pour éviter tout flash blanc. */
+(function(){
+  var mode="system";
+  try{mode=localStorage.getItem("duelit-appearance")||localStorage.getItem("duelit-theme")||"system";}catch(e){}
+  if(!["light","dark","yellow","system"].includes(mode))mode="system";
+  var dark=mode==="dark"||(mode==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  var theme=dark?"dark":(mode==="yellow"?"yellow":"light");
+  document.documentElement.setAttribute("data-duelit-theme",theme);
+  document.documentElement.style.colorScheme=dark?"dark":"light";
+  var meta=document.getElementById("duelitThemeColor");
+  if(meta)meta.setAttribute("content",dark?"#111018":(theme==="yellow"?"#fff7d6":"#f9f6ff"));
+})();
+</script><link rel="apple-touch-icon" href="./Éclair%20jaune%20sur%20dégradé%20vibrant.png">
 <title>DUELIT — Build it. Win it.</title>
 <style>
 
+html[data-duelit-theme="dark"]{background:#111018!important;color-scheme:dark}
+html[data-duelit-theme="dark"] body{background:#111018!important;color:#f1edff}
+html[data-duelit-theme="dark"] #splashScreen{background:#111018!important;color:#f1edff}
+html[data-duelit-theme="dark"] #splashScreen .splash-brand{color:#fff}
+html[data-duelit-theme="dark"] #splashScreen .splash-subtitle{color:#aaa2c1}
+html[data-duelit-theme="yellow"]{background:#fff7d6!important;color-scheme:light}
+html[data-duelit-theme="yellow"] body{background:#fff7d6!important}
+html[data-duelit-theme="yellow"] #splashScreen{background:#fff7d6!important;color:#493719}
 :root{
   --ink:#252044;--muted:#6d6688;--violet:#7654f6;--pink:#ff70bd;
   --cyan:#54d9e8;--yellow:#ffd66e;
@@ -386,6 +408,43 @@ body.yellow-mode .bid-submit{background:linear-gradient(100deg,#d9a52a,#efc95a);
 body.yellow-mode .hero{box-shadow:0 18px 38px #b58b2a24,inset 0 1px 0 #ffffff8c}
 body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
 
+
+/* ACTUALITES : aperçu compact animé, puis galerie agrandie au clic */
+.news-track{
+  height:94px; overflow:hidden; position:relative; padding:0 2px 8px;
+  cursor:pointer; touch-action:pan-y;
+}
+.news-track .news-card{display:none; flex:0 0 100%; width:100%; height:82px; border-radius:17px}
+.news-track .news-card.news-preview-active{display:flex; align-items:center}
+.news-track .news-card .news-art{height:82px; width:100%; flex:1; font-size:46px}
+.news-track .news-card .news-copy{display:none}
+.news-track.news-expanded{
+  position:fixed; z-index:99999; inset:7vh 4vw; width:92vw; height:86vh;
+  max-height:86vh; padding:42px 12px 16px; overflow-x:auto; overflow-y:hidden;
+  display:flex; align-items:center; gap:14px; cursor:grab; touch-action:pan-x;
+  background:var(--card); border:1px solid var(--border); border-radius:25px;
+  box-shadow:0 0 0 100vmax rgba(10,8,20,.78), 0 20px 70px #0007;
+  scroll-snap-type:x mandatory;
+}
+.news-track.news-expanded .news-card{
+  display:block; flex:0 0 88%; width:88%; height:auto; max-height:100%;
+  overflow-y:auto; cursor:default;
+}
+.news-track.news-expanded .news-card .news-art{height:180px; width:auto; font-size:82px}
+.news-track.news-expanded .news-card .news-copy{display:block}
+.news-track.news-expanded .news-close{
+  display:grid; place-items:center; position:fixed; z-index:100001;
+  top:calc(7vh + 9px); right:calc(4vw + 10px); width:34px; height:34px;
+  border:0; border-radius:50%; background:var(--accent); color:#fff;
+  font-size:21px; font-weight:900; box-shadow:0 3px 12px #0003;
+}
+.news-close{display:none}
+.news-track.news-expanded + .news-hint{display:none}
+.news-track .news-card{scroll-snap-align:center}
+@media(min-width:700px){
+ .news-track.news-expanded .news-card{flex-basis:min(520px,72%);width:min(520px,72%)}
+}
+
 </style>
 </head>
 <body>
@@ -561,17 +620,6 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
       <p class="hint" data-i18n="friendsModeNote">Le mode en ligne nécessitera un système de salons et de codes d’invitation. Il n’est pas encore activé.</p>
     </div>
     <div class="setup-card">
-      <div id="setupUniversePicker" style="margin-bottom:18px">
-        <label class="field-label" data-i18n="chooseGameUniverse">🎮 Choisis ton univers</label>
-        <div class="setup-universes">
-          <button type="button" class="choice" onclick="pick('Jardin de rêve','🌴')" data-i18n="gardenShort">🌴 Jardin</button>
-          <button type="button" class="choice" onclick="pick('Chambre ultime','🛏️')" data-i18n="bedroomShort">🛏️ Chambre</button>
-          <button type="button" class="choice" onclick="pick('Burger parfait','🍔')" data-i18n="burgerShort">🍔 Burger</button>
-          <button type="button" class="choice" onclick="pick('Maison de rêve','🏡')" data-i18n="houseShort">🏡 Maison</button>
-        </div>
-      </div>
-      <div class="chosen"><div class="art" id="themeArt">🎮</div><strong data-i18n="universeReady">Votre univers est prêt !</strong></div>
-
       <label class="field-label" data-i18n="numberPlayers">👥 Nombre de joueurs</label>
       <div class="stepper">
         <button type="button" onclick="changePlayers(-1)">−</button>
@@ -1143,7 +1191,7 @@ function applyLanguage(lang){
   updateItemOptions();
 
   if(selectedTheme){
-    document.getElementById("themeTitle").textContent=tUniverse(selectedTheme);
+    document.getElementById("themeTitle").textContent=(selectedThemeArt?selectedThemeArt+" ":"")+tUniverse(selectedTheme);
     document.getElementById("gameTitle").textContent=tUniverse(selectedTheme);
     document.getElementById("auctionTheme").textContent=tUniverse(selectedTheme);
   }else{
@@ -1182,6 +1230,7 @@ function updateEffectiveTheme(){
   const yellow=effectiveTheme==="yellow";
   document.body.classList.toggle("dark-mode",dark);
   document.body.classList.toggle("yellow-mode",yellow);
+  document.documentElement.setAttribute("data-duelit-theme",dark?"dark":(yellow?"yellow":"light"));
 
   // Synchronise le fond de la page et la barre supérieure du navigateur iOS.
   const browserColor=dark?"#111018":(yellow?"#fff7d6":"#f9f6ff");
@@ -1257,9 +1306,7 @@ function pick(name,art){
   if(!itemCatalog[name])return;
   selectedTheme=name;
   selectedThemeArt=art||themeIcons[name];
-  document.getElementById("themeTitle").textContent=tUniverse(name);
-  document.getElementById("themeArt").textContent=selectedThemeArt;
-  document.getElementById("setupUniversePicker").style.display="block";
+  document.getElementById("themeTitle").textContent=(selectedThemeArt?selectedThemeArt+" ":"")+tUniverse(name);
   renderPlayers();
   saveSetupPreferences();
   showScreen("setup");
@@ -1275,9 +1322,7 @@ function setGameMode(mode){
 }
 function createGame(){
   setGameMode("local");
-  document.getElementById("themeTitle").textContent=selectedTheme&&itemCatalog[selectedTheme]?tUniverse(selectedTheme):tr("configure");
-  document.getElementById("themeArt").textContent=selectedThemeArt||"🎮";
-  document.getElementById("setupUniversePicker").style.display="block";
+  document.getElementById("themeTitle").textContent=selectedTheme&&itemCatalog[selectedTheme]?(selectedThemeArt?selectedThemeArt+" ":"")+tUniverse(selectedTheme):tr("configure");
   renderPlayers();
   saveSetupPreferences();
   showScreen("setup");
@@ -2012,6 +2057,80 @@ Object.assign(LANG.es,{choosePlayMode:'¿Cómo queréis jugar?',localModeTitle:'
 Object.assign(LANG.lb,{choosePlayMode:'Wéi wëllt dir spillen?',localModeTitle:'Um selwechten Telefon',localModeDesc:'Spillt ofwiesselnd lokal op engem Apparat.',localModeReady:'VERFÜGBAR',friendsModeTitle:'Mat Frënn',friendsModeDesc:'Erstellt e Raum oder maacht mat Äre Frënn mat engem Invitatiounscode mat.',friendsModeSoon:'KËNNT GESCHWËNN',friendsModeNote:'Fir den Online-Modus brauche mir Raim an Invitatiounscoden. E ass nach net aktivéiert.'});
 
 initializeApp();
+
+
+/* Aperçu des actualités : rotation automatique toutes les 5 secondes.
+   Un clic ouvre la galerie complète ; le défilement horizontal y est activé. */
+(function setupNewsPreview(){
+  const track = document.querySelector('.news-track');
+  if (!track || track.dataset.previewReady) return;
+  track.dataset.previewReady = '1';
+  const cards = Array.from(track.querySelectorAll('.news-card'));
+  if (!cards.length) return;
+
+  let active = 0;
+  let timer = null;
+  const close = document.createElement('button');
+  close.className = 'news-close';
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Fermer les actualités');
+  close.textContent = '×';
+  track.appendChild(close);
+
+  function showPreview(index){
+    active = (index + cards.length) % cards.length;
+    cards.forEach((card, i) => card.classList.toggle('news-preview-active', i === active));
+  }
+  function stopRotation(){
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+  function startRotation(){
+    stopRotation();
+    if (track.classList.contains('news-expanded')) return;
+    timer = setInterval(() => {
+      if (!track.isConnected || track.classList.contains('news-expanded')) return;
+      showPreview(active + 1);
+    }, 5000);
+  }
+  function openGallery(){
+    stopRotation();
+    track.classList.add('news-expanded');
+    track.setAttribute('aria-label', 'Actualités agrandies. Faites défiler horizontalement.');
+    cards.forEach(card => card.classList.add('news-preview-active'));
+    close.style.display = 'grid';
+    track.scrollLeft = 0;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeGallery(){
+    track.classList.remove('news-expanded');
+    track.setAttribute('aria-label', 'Aperçu des nouveautés DUELIT. Cliquez pour agrandir.');
+    close.style.display = '';
+    document.body.style.overflow = '';
+    showPreview(active);
+    startRotation();
+  }
+
+  showPreview(0);
+  track.setAttribute('aria-label', 'Aperçu des nouveautés DUELIT. Cliquez pour agrandir.');
+  track.addEventListener('click', event => {
+    if (event.target.closest('.news-close')) {
+      event.stopPropagation();
+      closeGallery();
+      return;
+    }
+    if (track.classList.contains('news-expanded')) return;
+    openGallery();
+  });
+  close.addEventListener('click', event => {
+    event.stopPropagation();
+    closeGallery();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && track.classList.contains('news-expanded')) closeGallery();
+  });
+  startRotation();
+})();
+
 
 </script>
 </body>
