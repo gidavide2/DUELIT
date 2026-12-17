@@ -1334,6 +1334,9 @@ function initializeSplashScreen(){
 /* NAVIGATION */function showScreen(id){
   const target=document.getElementById(id);
   if(!target)return;
+  // Les actualités ne doivent être visibles que sur l’écran Découvrir.
+  const newsTrack=document.querySelector(".news-track");
+  if(newsTrack) newsTrack.style.display = id==="discover" ? "" : "none";
   document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
   target.classList.add("active");
   if(id==="settings") updateIconSettingsLanguage();
@@ -1346,15 +1349,16 @@ function initializeSplashScreen(){
 }
 function navigateTo(id){showScreen(id)}
 function closeNewsAndPlay(name,art){
-  // Nettoyage complet de la surcouche avant d'ouvrir la configuration.
+  // Fermer et retirer visuellement toute la galerie avant d'ouvrir le jeu.
   if(typeof window.closeNewsGallery === "function") window.closeNewsGallery();
-  document.querySelectorAll(".news-track.news-expanded").forEach(track=>{
+  document.querySelectorAll(".news-track").forEach(track=>{
     track.classList.remove("news-expanded");
     track.removeAttribute("aria-modal");
-    track.style.removeProperty("position");
-    track.style.removeProperty("inset");
+    track.style.display = "none";
   });
   document.body.style.overflow = "";
+  document.documentElement.style.overflow = "";
+  // L'écran de configuration est affiché seulement après le retrait de l'actualité.
   pick(name,art);
 }
 
@@ -2236,6 +2240,8 @@ initializeApp();
   function closeGallery(){
     track.classList.remove('news-expanded');
     track.removeAttribute('aria-modal');
+    track.style.removeProperty('position');
+    track.style.removeProperty('inset');
     if (originalParent && originalParent.isConnected && track.parentNode !== originalParent) {
       if (originalNext && originalNext.parentNode === originalParent) originalParent.insertBefore(track, originalNext);
       else originalParent.appendChild(track);
