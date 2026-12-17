@@ -76,6 +76,8 @@ h1{font-size:clamp(47px,13vw,66px);line-height:.91;letter-spacing:-3.8px;margin:
 h2{font-size:25px;margin:6px 0;font-weight:1000;letter-spacing:-1px;color:var(--ink)}
 .section-sub{font-size:12px;color:var(--text-muted);margin:5px 0 0;font-weight:600;line-height:1.5}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+/* Espacement régulier entre les rangées de cartes des univers */
+#home .cards + .cards{margin-top:13px}
 .tile{height:174px;border:2px solid #fff;border-radius:25px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:#fff;overflow:hidden;position:relative;box-shadow:0 10px 22px #55458a15;transition:transform .22s,box-shadow .22s;isolation:isolate;animation:tileEnter .65s ease both}
 .tile:before{content:"";position:absolute;z-index:-1;width:130px;height:130px;border-radius:50%;background:#ffffff27;right:-35px;top:-45px}
 .tile:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 16px 27px #55458a28}
@@ -326,6 +328,10 @@ body.dark-mode .splash-subtitle{color:#aaa2c1}
 .tile.crepe{background:linear-gradient(145deg,#f6c76d,#e99cba 55%,#a987e8)}
 .tile:disabled{cursor:not-allowed;filter:saturate(.82)}
 .tile .soon-label{font-size:9px;letter-spacing:1px;font-weight:1000;background:#ffffff35;border:1px solid #ffffff66;padding:5px 8px;border-radius:99px;align-self:flex-start}
+.tile.crepe > span:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.tile.crepe > span:last-child strong{line-height:1.2;margin-top:1px}
+.tile.crepe .soon-label{display:inline-flex;align-self:flex-start;margin-top:2px;line-height:1.15;padding:5px 8px;white-space:nowrap;max-width:100%;box-sizing:border-box}
+
 
 /* CONTRASTE DU PANNEAU NOUVEAUTES EN MODE CLAIR ET SOMBRE */
 .news-heading h3{color:var(--text-main)}
@@ -2160,6 +2166,14 @@ initializeApp();
 
   showPreview(0);
   track.setAttribute('aria-label', 'Aperçu des nouveautés DUELIT. Cliquez pour agrandir.');
+  // Ferme la fenêtre d’actualité avant que le bouton lance la configuration.
+  track.addEventListener('click', event => {
+    const action = event.target.closest('.news-action');
+    if (action && !action.disabled && track.classList.contains('news-expanded')) {
+      closeGallery();
+    }
+  }, true);
+
   track.addEventListener('click', event => {
     if (event.target.closest('.news-close')) {
       event.stopPropagation();
