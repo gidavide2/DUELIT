@@ -653,6 +653,9 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
 
 /* Authentification : onglets courts et distincts du bouton d'action. */
 .auth-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px;margin:0 0 20px;border:1px solid var(--border);border-radius:16px;background:var(--surface-soft)}
+.auth-social-methods{display:block;margin:0 0 18px}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--text-muted);font-size:11px;font-weight:800;letter-spacing:.1em}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:var(--border)}
 .auth-mode-tab{min-height:46px;padding:10px 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--text-muted);font-size:15px;font-weight:800;letter-spacing:.02em;box-shadow:none}
 .auth-mode-tab.is-active{background:var(--violet);color:#fff;border-color:var(--violet);box-shadow:0 5px 14px #7654f633}
 html[data-duelit-theme="dark"] .auth-mode-switch{background:#171522;border-color:#403754}
@@ -1168,10 +1171,11 @@ html[data-duelit-theme="yellow"] .auth-mode-tab.is-active{background:#7654f6;col
         <button class="auth-mode-tab is-active" id="authLoginTab" type="button" aria-pressed="true" onclick="setAuthMode('login')">Connexion</button>
         <button class="auth-mode-tab" id="authSignupTab" type="button" aria-pressed="false" onclick="setAuthMode('signup')">Inscription</button>
       </div>
-      <div id="authSignupSocial" style="display:none">
+      <div id="authSocialMethods" class="auth-social-methods">
         <button class="secondary full-width" type="button" onclick="onlineOAuth('google')">Continuer avec Google</button>
         <button class="secondary full-width" type="button" onclick="onlineOAuth('apple')" style="margin-top:8px">Continuer avec Apple</button>
-        <p class="hint">Ou inscris-toi avec ton adresse e-mail.</p>
+        <p class="hint" id="authSocialHint">Connecte-toi ou crée automatiquement ton compte avec Google ou Apple.</p>
+        <div class="auth-divider" aria-hidden="true"><span>OU AVEC TON E-MAIL</span></div>
       </div>
       <label class="field-label" for="onlineEmail">Adresse e-mail</label>
       <input id="onlineEmail" class="money-input" type="email" autocomplete="email" placeholder="E-mail ou @pseudo">
@@ -2955,7 +2959,6 @@ function setAuthMode(mode){
   const signup=mode==='signup';
   document.getElementById('authHeading').textContent=signup?'Créer ton compte DUELIT':'Content de te revoir !';
   document.getElementById('authConfirmWrap').style.display=signup?'block':'none';
-  document.getElementById('authSignupSocial').style.display=signup?'block':'none';
   document.getElementById('authSubmitButton').textContent=signup?'CRÉER MON COMPTE':'SE CONNECTER';
   document.getElementById('authSubmitButton').onclick=signup?onlineSignUp:onlineSignIn;
   const loginTab=document.getElementById('authLoginTab');
@@ -2965,7 +2968,8 @@ function setAuthMode(mode){
   loginTab.setAttribute('aria-pressed',String(!signup));
   signupTab.setAttribute('aria-pressed',String(signup));
   document.getElementById('onlinePassword').autocomplete=signup?'new-password':'current-password';
-  onlineMessage('onlineAuthMessage',signup?'Inscris-toi avec ton e-mail, puis crée ton profil.':'Connecte-toi avec ton adresse e-mail et ton mot de passe.');
+  document.getElementById('authSocialHint').textContent=signup?'Google ou Apple peut aussi créer automatiquement ton compte.':'Tu peux te connecter directement avec Google ou Apple, même si tu as déjà un compte.';
+  onlineMessage('onlineAuthMessage',signup?'Inscris-toi avec ton adresse e-mail, ou utilise Google ou Apple.':'Connecte-toi avec ton adresse e-mail, Google ou Apple.');
 }
 async function onlineOAuth(provider){
   try{await initializeDuelSupabase();const {error}=await duelSupabase.auth.signInWithOAuth({provider,options:{redirectTo:window.location.origin+window.location.pathname}});if(error)throw error;}catch(e){onlineMessage('onlineAuthMessage',onlineError(e));}
