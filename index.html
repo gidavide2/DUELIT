@@ -124,6 +124,11 @@ input:focus,select:focus{border-color:#9c80f7;box-shadow:0 0 0 4px #a88cf522}
 .choice{border:1.5px solid var(--border);border-radius:14px;padding:13px 10px;background:var(--surface-card);color:var(--text-muted);font-weight:900}
 .choice.selected{border-color:#8b70f7;background:var(--surface-soft);color:#8b70f7;box-shadow:0 0 0 3px #8b70f71a}
 .setup-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:20px}
+.auth-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.auth-tab{border:1px solid var(--border);border-radius:14px;padding:13px 10px;background:var(--surface-soft);color:var(--text-muted);font-weight:900;font-size:12px;letter-spacing:.35px;cursor:pointer}
+.auth-tab.active{border-color:#7656d6;background:linear-gradient(110deg,#7656d6,#9b75ef);color:#fff;box-shadow:0 7px 18px #7656d638}
+body.dark-mode .auth-tab:not(.active){background:#292337;color:#c9bfdc;border-color:#49405d}
+body.yellow-mode .auth-tab:not(.active){background:#fff5d5;color:#795b1e;border-color:#ead69b}
 .secondary{border:0;border-radius:15px;padding:14px;background:var(--surface-soft);color:#6b55b5;font-weight:900}
 .players-preview{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;align-items:stretch}
 .player-chip{padding:12px;border-radius:14px;background:var(--surface-soft);font-size:12px;font-weight:900;color:var(--text-main);min-width:0;overflow-wrap:anywhere}
@@ -923,7 +928,7 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
     <div id="profileGuestGate" class="content-card" style="display:none;text-align:center">
       <h3 data-profile="guestTitle">Bienvenue sur DUELIT</h3>
       <p class="section-sub" data-profile="guestText">Connecte-toi ou crée un compte pour retrouver ton profil et tes statistiques.</p>
-      <button class="cta full-width" type="button" onclick="openProfileLogin()" data-profile="login">SE CONNECTER / S’INSCRIRE</button>
+      <button class="cta full-width" type="button" onclick="openProfileLogin()" data-profile="login">CONNEXION / INSCRIPTION</button>
     </div>
     <div id="profileMemberContent">
     <div class="profile-avatar">⚡</div>
@@ -1118,9 +1123,9 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
     <p class="section-sub">Connecte-toi pour créer un salon ou rejoindre tes amis avec un code.</p>
     <div class="content-card" id="onlineAuthCard">
       <h3 id="authHeading">Bienvenue sur DUELIT</h3>
-      <div class="setup-actions" style="margin-bottom:14px">
-        <button class="cta" id="authLoginTab" type="button" onclick="setAuthMode('login')">SE CONNECTER</button>
-        <button class="secondary" id="authSignupTab" type="button" onclick="setAuthMode('signup')">CRÉER UN COMPTE</button>
+      <div class="auth-tabs" role="tablist" aria-label="Choisir le mode de compte">
+        <button class="auth-tab active" id="authLoginTab" type="button" role="tab" aria-selected="true" onclick="setAuthMode('login')">CONNEXION</button>
+        <button class="auth-tab" id="authSignupTab" type="button" role="tab" aria-selected="false" onclick="setAuthMode('signup')">INSCRIPTION</button>
       </div>
       <div id="authSignupSocial" style="display:none">
         <button class="secondary full-width" type="button" onclick="onlineOAuth('google')">Continuer avec Google</button>
@@ -2833,8 +2838,10 @@ function setAuthMode(mode){
   document.getElementById('authSignupSocial').style.display=signup?'block':'none';
   document.getElementById('authSubmitButton').textContent=signup?'CRÉER MON COMPTE':'SE CONNECTER';
   document.getElementById('authSubmitButton').onclick=signup?onlineSignUp:onlineSignIn;
-  document.getElementById('authLoginTab').className=signup?'secondary':'cta';
-  document.getElementById('authSignupTab').className=signup?'cta':'secondary';
+  document.getElementById('authLoginTab').className='auth-tab'+(signup?'':' active');
+  document.getElementById('authSignupTab').className='auth-tab'+(signup?' active':'');
+  document.getElementById('authLoginTab').setAttribute('aria-selected',String(!signup));
+  document.getElementById('authSignupTab').setAttribute('aria-selected',String(signup));
   document.getElementById('onlinePassword').autocomplete=signup?'new-password':'current-password';
   onlineMessage('onlineAuthMessage',signup?'Inscris-toi avec ton e-mail, puis crée ton profil.':'Connecte-toi avec ton adresse e-mail et ton mot de passe.');
 }
