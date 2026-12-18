@@ -975,6 +975,19 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
         </select>
       </div>
       <div class="content-card" style="margin:14px 0;padding:16px">
+        <h3>Compte et communauté</h3>
+        <button class="secondary full-width" type="button" onclick="settingsOpenProfile()" style="margin:8px 0;text-align:left">👤 &nbsp; Mon profil <span style="float:right">→</span></button>
+        <button class="secondary full-width" type="button" onclick="settingsOpenIdeas()" style="margin:8px 0;text-align:left">💡 &nbsp; Idées et améliorations <span style="float:right">→</span></button>
+        <button class="secondary full-width" type="button" onclick="settingsOpenInvite()" style="margin:8px 0;text-align:left">🔑 &nbsp; Ajouter un code d’invitation <span style="float:right">→</span></button>
+      </div>
+      <div class="content-card" style="margin:14px 0;padding:16px">
+        <h3>Notifications</h3>
+        <div class="setting-row">
+          <div><strong>Recevoir les notifications</strong><small>Active ou désactive les notifications de DUELIT sur cet appareil.</small></div>
+          <input id="duelitNotificationsToggle" type="checkbox" onchange="saveDuelitNotifications(this.checked)" style="width:22px;height:22px;accent-color:var(--accent)">
+        </div>
+      </div>
+      <div class="content-card" style="margin:14px 0;padding:16px">
         <h3 data-i18n="appIconTitle">Icône de DUELIT</h3>
         <p class="section-sub" data-i18n="appIconHint">Choisis l’icône qui apparaît dans l’application. Ton choix sera mémorisé sur cet appareil.</p>
         <div class="icon-choice-grid">
@@ -1117,7 +1130,7 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
   </section>
 
   <section id="online" class="screen">
-    <button class="back" onclick="showScreen('setup')">← Retour</button>
+    <button class="back" onclick="showScreen('home')">← Retour au menu</button>
     <div class="eyebrow">✦ DUELIT ONLINE</div>
     <h2 class="page-title">Jouer avec des amis</h2>
     <p class="section-sub">Connecte-toi pour créer un salon ou rejoindre tes amis avec un code.</p>
@@ -1126,6 +1139,11 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
       <div class="auth-tabs" role="tablist" aria-label="Choisir le mode de compte">
         <button class="auth-tab active" id="authLoginTab" type="button" role="tab" aria-selected="true" onclick="setAuthMode('login')">CONNEXION</button>
         <button class="auth-tab" id="authSignupTab" type="button" role="tab" aria-selected="false" onclick="setAuthMode('signup')">INSCRIPTION</button>
+      </div>
+      <div id="authLoginSocial" style="display:block">
+        <button class="secondary full-width" type="button" onclick="onlineOAuth('google')">Continuer avec Google</button>
+        <button class="secondary full-width" type="button" onclick="onlineOAuth('apple')" style="margin-top:8px">Continuer avec Apple</button>
+        <p class="hint">Ou connecte-toi avec ton adresse e-mail ou ton pseudo.</p>
       </div>
       <div id="authSignupSocial" style="display:none">
         <button class="secondary full-width" type="button" onclick="onlineOAuth('google')">Continuer avec Google</button>
@@ -1877,6 +1895,23 @@ function tttMinimax(board,player,botSymbol){const win=tttWinner(board);if(win)re
 function playTicTacToeBot(){if(tttOver)return;const botSymbol=tttHumanSymbol==="O"?"X":"O",empty=tttBoard.map((v,i)=>v?null:i).filter(v=>v!==null),difficulty=document.getElementById("tttGameDifficulty")?.value||document.getElementById("tttDifficulty").value;let move;if(difficulty==="easy"&&Math.random()<.58)move=empty[Math.floor(Math.random()*empty.length)];else if(difficulty==="medium"&&Math.random()<.28)move=empty[Math.floor(Math.random()*empty.length)];else{const scored=empty.map(i=>{tttBoard[i]=botSymbol;const score=tttMinimax(tttBoard,tttHumanSymbol,botSymbol);tttBoard[i]="";return {i,score}});const max=Math.max(...scored.map(x=>x.score));move=scored.find(x=>x.score===max)?.i??empty[0]}tttBoard[move]=botSymbol;finishTicTacToeMove()}
 document.addEventListener("click",e=>{const cell=e.target.closest(".ttt-cell");if(cell)playTicTacToeCell(Number(cell.dataset.cell))});
 
+/* Raccourcis depuis les paramètres */
+function settingsOpenProfile(){openProfileEntry();}
+function settingsOpenIdeas(){showScreen("ideas");}
+function saveDuelitNotifications(enabled){localStorage.setItem("duelit-notifications",enabled?"true":"false");}
+function settingsOpenInvite(){
+  showScreen("online");
+  onlineRefreshAuth().catch(()=>{});
+  setTimeout(()=>{
+    const code=document.getElementById("onlineRoomCode");
+    if(code){code.scrollIntoView({behavior:"smooth",block:"center"});code.focus({preventScroll:true});}
+  },450);
+}
+function restoreDuelitSettings(){
+  const toggle=document.getElementById("duelitNotificationsToggle");
+  if(toggle)toggle.checked=localStorage.getItem("duelit-notifications")==="true";
+}
+
 /* NAVIGATION */function showScreen(id){
   const target=document.getElementById(id);
   if(!target)return;
@@ -1893,7 +1928,7 @@ document.addEventListener("click",e=>{const cell=e.target.closest(".ttt-cell");i
   }
   document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
   target.classList.add("active");
-  if(id==="settings") updateIconSettingsLanguage();
+  if(id==="settings"){ updateIconSettingsLanguage(); restoreDuelitSettings(); }
   if(id==="ticTacToe"||id==="ticTacToeGame") applyTicTacToeLanguage();
   if(id==="profile") refreshProfileGate();
   const nav=document.getElementById("bottomNav");
@@ -1931,7 +1966,20 @@ function discoverGameSearchChanged(value){
 }
 function clearDiscoverGameSearch(){const input=document.getElementById("discoverGameSearch");if(input){input.value="";discoverGameSearchChanged("");input.focus();}}
 
-function navigateTo(id){if(!["skipBo","unoGame"].includes(id))releaseGameOrientation();showScreen(id)}
+async function openProfileEntry(){
+  try{
+    await initializeDuelSupabase();
+    const {data:{session}}=await duelSupabase.auth.getSession();
+    if(session){showScreen("profile");}
+    else{showScreen("online");setAuthMode("login");}
+    onlineRefreshAuth().catch(e=>console.warn("DUELIT profile entry:",e));
+  }catch(e){
+    console.warn("DUELIT profile entry:",e);
+    showScreen("online");
+    setAuthMode("login");
+  }
+}
+function navigateTo(id){if(!["skipBo","unoGame"].includes(id))releaseGameOrientation();if(id==="profile"){openProfileEntry();return;}showScreen(id)}
 function closeNewsAndPlay(name,art){
   // Fermer réellement la galerie avec la même routine que le bouton FERMER,
   // mais sans relancer son minuteur puisque l'on quitte Découvrir.
@@ -2836,6 +2884,7 @@ function setAuthMode(mode){
   document.getElementById('authHeading').textContent=signup?'Créer ton compte DUELIT':'Content de te revoir !';
   document.getElementById('authConfirmWrap').style.display=signup?'block':'none';
   document.getElementById('authSignupSocial').style.display=signup?'block':'none';
+  document.getElementById('authLoginSocial').style.display=signup?'none':'block';
   document.getElementById('authSubmitButton').textContent=signup?'CRÉER MON COMPTE':'SE CONNECTER';
   document.getElementById('authSubmitButton').onclick=signup?onlineSignUp:onlineSignIn;
   document.getElementById('authLoginTab').className='auth-tab'+(signup?'':' active');
@@ -2843,7 +2892,7 @@ function setAuthMode(mode){
   document.getElementById('authLoginTab').setAttribute('aria-selected',String(!signup));
   document.getElementById('authSignupTab').setAttribute('aria-selected',String(signup));
   document.getElementById('onlinePassword').autocomplete=signup?'new-password':'current-password';
-  onlineMessage('onlineAuthMessage',signup?'Inscris-toi avec ton e-mail, puis crée ton profil.':'Connecte-toi avec ton adresse e-mail et ton mot de passe.');
+  onlineMessage('onlineAuthMessage',signup?'Inscris-toi avec ton e-mail, puis crée ton profil.':'Connecte-toi avec Google, Apple, ton adresse e-mail ou ton pseudo.');
 }
 async function onlineOAuth(provider){
   try{await initializeDuelSupabase();const {error}=await duelSupabase.auth.signInWithOAuth({provider,options:{redirectTo:window.location.origin+window.location.pathname}});if(error)throw error;}catch(e){onlineMessage('onlineAuthMessage',onlineError(e));}
