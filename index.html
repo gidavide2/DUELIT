@@ -124,11 +124,6 @@ input:focus,select:focus{border-color:#9c80f7;box-shadow:0 0 0 4px #a88cf522}
 .choice{border:1.5px solid var(--border);border-radius:14px;padding:13px 10px;background:var(--surface-card);color:var(--text-muted);font-weight:900}
 .choice.selected{border-color:#8b70f7;background:var(--surface-soft);color:#8b70f7;box-shadow:0 0 0 3px #8b70f71a}
 .setup-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:20px}
-.auth-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
-.auth-tab{border:1px solid var(--border);border-radius:14px;padding:13px 10px;background:var(--surface-soft);color:var(--text-muted);font-weight:900;font-size:12px;letter-spacing:.35px;cursor:pointer}
-.auth-tab.active{border-color:#7656d6;background:linear-gradient(110deg,#7656d6,#9b75ef);color:#fff;box-shadow:0 7px 18px #7656d638}
-body.dark-mode .auth-tab:not(.active){background:#292337;color:#c9bfdc;border-color:#49405d}
-body.yellow-mode .auth-tab:not(.active){background:#fff5d5;color:#795b1e;border-color:#ead69b}
 .secondary{border:0;border-radius:15px;padding:14px;background:var(--surface-soft);color:#6b55b5;font-weight:900}
 .players-preview{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;align-items:stretch}
 .player-chip{padding:12px;border-radius:14px;background:var(--surface-soft);font-size:12px;font-weight:900;color:var(--text-main);min-width:0;overflow-wrap:anywhere}
@@ -655,6 +650,42 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
 .uno-game-screen{max-width:1200px;margin:0 auto;min-height:100dvh;padding:8px 14px 14px;box-sizing:border-box;overflow:hidden}.uno-players-bar{display:flex;justify-content:center;gap:clamp(10px,3vw,34px);flex-wrap:wrap;margin:8px auto}.uno-player-chip{padding:7px 12px;border:1px solid #ffffff30;border-radius:14px;background:#ffffff12;font-weight:800;font-size:clamp(11px,1.6vw,15px)}.uno-player-chip.active{outline:2px solid #ffd45a;background:#ffffff24}.uno-center{display:flex;align-items:center;justify-content:center;gap:clamp(16px,5vw,55px);min-height:clamp(90px,24vh,190px)}.uno-deck,.uno-card{width:clamp(54px,9vw,88px);height:clamp(78px,14vw,128px);border:4px solid #fff;border-radius:12px;box-shadow:0 6px 16px #08051c88;display:grid;place-items:center;font-weight:1000}.uno-deck{background:linear-gradient(145deg,#42bd50,#087c35);color:white;cursor:pointer;font-size:clamp(10px,1.5vw,14px)}.uno-card{color:white;font-size:clamp(26px,5vw,48px);text-shadow:0 2px 3px #0008;transform:rotate(-5deg)}.uno-card.red{background:#e94455}.uno-card.yellow{background:#f2c832;color:#29202f}.uno-card.green{background:#27a85d}.uno-card.blue{background:#2675d9}.uno-card.wild{background:conic-gradient(#e94455 0 25%,#f2c832 0 50%,#27a85d 0 75%,#2675d9 0)}.uno-top-card{width:clamp(64px,11vw,100px);height:clamp(92px,17vw,145px)}.uno-hand{display:flex;justify-content:center;align-items:center;gap:clamp(2px,1vw,10px);min-height:clamp(100px,25vh,175px);padding:6px;overflow-x:auto;overscroll-behavior-x:contain}.uno-hand .uno-card{flex:0 0 auto;cursor:pointer;transition:transform .16s}.uno-hand .uno-card:active{transform:translateY(-10px) rotate(0)}.uno-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.uno-game-screen.orientation-game{display:none}.uno-game-screen.orientation-game.active{display:flex;flex-direction:column;justify-content:space-between}.screen.skipbo-screen.orientation-game{display:none}.screen.skipbo-screen.orientation-game.active{display:block}.screen.uno-game-screen.orientation-game{display:none}.screen.uno-game-screen.orientation-game.active{display:flex}
 @media(orientation:landscape){.uno-game-screen.orientation-game.active{display:flex}.uno-hand{min-height:100px}.uno-center{min-height:90px}.uno-game-screen .uno-card{height:clamp(68px,18vh,110px);width:clamp(48px,8vw,72px)}}
 
+
+/* Authentification : onglets courts et distincts du bouton d'action. */
+.auth-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px;margin:0 0 20px;border:1px solid var(--border);border-radius:16px;background:var(--surface-soft)}
+.auth-mode-tab{min-height:46px;padding:10px 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--text-muted);font-size:15px;font-weight:800;letter-spacing:.02em;box-shadow:none}
+.auth-mode-tab.is-active{background:var(--violet);color:#fff;border-color:var(--violet);box-shadow:0 5px 14px #7654f633}
+html[data-duelit-theme="dark"] .auth-mode-switch{background:#171522;border-color:#403754}
+html[data-duelit-theme="dark"] .auth-mode-tab{color:#c3badb}
+html[data-duelit-theme="dark"] .auth-mode-tab.is-active{background:#7654f6;color:#fff}
+html[data-duelit-theme="yellow"] .auth-mode-switch{background:#fff0b5;border-color:#e7cf78}
+html[data-duelit-theme="yellow"] .auth-mode-tab{color:#755c27}
+html[data-duelit-theme="yellow"] .auth-mode-tab.is-active{background:#7654f6;color:#fff}
+
+
+/* DUELIT PARTY — accès permanent aux salons privés */
+#duelitPartyFab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(86px + env(safe-area-inset-bottom));z-index:9000;width:58px;height:58px;border:0;border-radius:50%;background:linear-gradient(135deg,#7654f6,#ed55bd);color:#fff;box-shadow:0 8px 26px #7654f655;display:grid;place-items:center;font-size:25px;font-weight:900;cursor:pointer}
+#duelitPartyFab:active{transform:scale(.96)}
+#duelitPartyOverlay{position:fixed;inset:0;z-index:9500;display:none;align-items:flex-end;justify-content:center;padding:16px 12px calc(12px + env(safe-area-inset-bottom));background:#0906119c;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+#duelitPartyOverlay.open{display:flex}
+#duelitPartyModal{position:relative;width:min(100%,520px);max-height:min(86dvh,780px);overflow:auto;border:1px solid #ffffff55;border-radius:30px;padding:22px 18px 24px;background:linear-gradient(145deg,#32264cfa,#211b35fa);color:#fff;box-shadow:0 20px 70px #08041088}
+#duelitPartyModal .party-close{position:absolute;top:14px;left:14px;width:42px;height:42px;border-radius:50%;border:1px solid #ffffff55;background:#ffffff20;color:#fff;font-size:25px}
+#duelitPartyModal .party-logo{text-align:center;font-size:30px;font-weight:1000;letter-spacing:.04em;margin:28px 0 18px}
+#duelitPartyModal .party-logo span{display:block;font-size:12px;letter-spacing:.2em;color:#e3c9ff;margin-top:3px}
+#duelitPartyModal .party-join{padding:18px 14px 16px;border-radius:24px;background:linear-gradient(115deg,#6477ff,#c73eea 62%,#ff6e9d);border:1px solid #ffffff55}
+#duelitPartyModal .party-join h3{margin:0 0 6px;text-align:center;color:#fff;font-size:20px}
+#duelitPartyModal .party-join p{margin:0 0 14px;text-align:center;color:#fff;font-size:12px;opacity:.9}
+#duelitPartyDigits{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+#duelitPartyDigits input{width:100%;min-width:0;height:58px;text-align:center;font-size:25px;font-weight:900;color:#fff;background:#ffffff22;border:1.5px solid #ffffff75;border-radius:14px;outline:none;padding:0}
+#duelitPartyDigits input:focus{background:#ffffff35;border-color:#fff;box-shadow:0 0 0 2px #ffffff30}
+#duelitPartyJoinBtn,#duelitPartyCreateBtn{width:100%;min-height:56px;border:0;border-radius:999px;font-size:17px;font-weight:850;cursor:pointer}
+#duelitPartyJoinBtn{margin-top:14px;background:#fff;color:#302344}
+#duelitPartyCreateBtn{margin-top:14px;background:#fff;color:#302344}
+#duelitPartyGame{width:100%;margin-top:15px;min-height:48px;padding:0 14px;border:1px solid #ffffff55;border-radius:14px;background:#ffffff16;color:#fff;font-weight:700}
+#duelitPartyStatus{min-height:20px;margin:12px 4px 0;text-align:center;color:#ffe4f2;font-size:13px}
+#duelitPartyModal button:disabled{opacity:.55;cursor:wait}
+@media(min-width:700px){#duelitPartyOverlay{align-items:center}#duelitPartyFab{bottom:28px}}
+
 </style>
 </head>
 <body>
@@ -802,10 +833,11 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
         </select>
       </div>
       <div id="tttOnlinePanel" class="ttt-online-panel" hidden>
-        <p data-ttt="onlineNotice">Le mode en ligne nécessite encore son raccordement au serveur DUELIT. La création et la saisie de codes seront activées dans une prochaine étape.</p>
+        <p data-ttt="onlineNotice">Connecte-toi à ton compte DUELIT, crée un salon et partage le code avec ton ami. Ton ami pourra rejoindre avec ce code.</p>
         <label class="field-label" for="tttRoomCode" data-ttt="inviteCode">Code d’invitation</label>
-        <input id="tttRoomCode" class="money-input" type="text" maxlength="8" placeholder="AB12CD" disabled>
-        <div class="ttt-online-actions"><button class="secondary-button" type="button" disabled data-ttt="createRoom">Créer une partie</button><button class="secondary-button" type="button" disabled data-ttt="joinRoom">Rejoindre</button></div>
+        <input id="tttRoomCode" class="money-input" type="text" maxlength="8" placeholder="Ex. : A7K9Q2" autocomplete="off" autocapitalize="characters">
+        <div class="ttt-online-actions"><button class="secondary-button" type="button" onclick="createTttOnlineRoom()" data-ttt="createRoom">Créer une partie</button><button class="secondary-button" type="button" onclick="joinTttOnlineRoom()" data-ttt="joinRoom">Rejoindre</button></div>
+        <p id="tttOnlineStatus" role="status" aria-live="polite" style="margin-top:10px"></p>
       </div>
     </div>
     <button class="cta full-width ttt-start-button" type="button" onclick="startTicTacToe()" data-ttt="play">JOUER →</button>
@@ -814,6 +846,8 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
   <section id="ticTacToeGame" class="screen">
     <div class="ttt-game-topline">
       <button class="back ttt-config-back" type="button" onclick="returnToTicTacToeSetup()" aria-label="Configuration">⚙️</button>
+      <div id="tttOnlineRoomBadge" hidden style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><strong id="tttOnlineGameCode"></strong><button class="secondary-button" type="button" onclick="copyTttOnlineCode()">Copier le code</button></div>
+      <button class="back" id="tttOnlineLeave" type="button" onclick="leaveTttOnlineGame()" hidden>✕ Quitter le salon</button>
       <div id="tttGameDifficultyWrap" class="ttt-game-difficulty" hidden>
         <label for="tttGameDifficulty" data-ttt="difficulty">Difficulté du bot</label>
         <select id="tttGameDifficulty" class="money-input" onchange="changeTicTacToeGameDifficulty(this.value)">
@@ -928,7 +962,7 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
     <div id="profileGuestGate" class="content-card" style="display:none;text-align:center">
       <h3 data-profile="guestTitle">Bienvenue sur DUELIT</h3>
       <p class="section-sub" data-profile="guestText">Connecte-toi ou crée un compte pour retrouver ton profil et tes statistiques.</p>
-      <button class="cta full-width" type="button" onclick="openProfileLogin()" data-profile="login">CONNEXION / INSCRIPTION</button>
+      <button class="cta full-width" type="button" onclick="openProfileLogin()" data-profile="login">SE CONNECTER / S’INSCRIRE</button>
     </div>
     <div id="profileMemberContent">
     <div class="profile-avatar">⚡</div>
@@ -974,18 +1008,12 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
           <option value="system" data-i18n="system">Identique au téléphone</option>
         </select>
       </div>
-      <div class="content-card" style="margin:14px 0;padding:16px">
-        <h3>Compte et communauté</h3>
-        <button class="secondary full-width" type="button" onclick="settingsOpenProfile()" style="margin:8px 0;text-align:left">👤 &nbsp; Mon profil <span style="float:right">→</span></button>
-        <button class="secondary full-width" type="button" onclick="settingsOpenIdeas()" style="margin:8px 0;text-align:left">💡 &nbsp; Idées et améliorations <span style="float:right">→</span></button>
-        <button class="secondary full-width" type="button" onclick="settingsOpenInvite()" style="margin:8px 0;text-align:left">🔑 &nbsp; Ajouter un code d’invitation <span style="float:right">→</span></button>
-      </div>
-      <div class="content-card" style="margin:14px 0;padding:16px">
-        <h3>Notifications</h3>
-        <div class="setting-row">
-          <div><strong>Recevoir les notifications</strong><small>Active ou désactive les notifications de DUELIT sur cet appareil.</small></div>
-          <input id="duelitNotificationsToggle" type="checkbox" onchange="saveDuelitNotifications(this.checked)" style="width:22px;height:22px;accent-color:var(--accent)">
-        </div>
+      <div class="content-card" id="settingsAccountCard" style="margin:14px 0;padding:16px">
+        <h3 data-account-i18n="title">Compte</h3>
+        <p class="section-sub" id="settingsAccountStatus" data-account-i18n="guest">Connecte-toi pour gérer ton compte DUELIT.</p>
+        <button class="secondary full-width" id="settingsSignOutButton" type="button" onclick="confirmDuelitSignOut()" style="display:none;margin-top:12px">
+          <span data-account-i18n="logout">Se déconnecter</span>
+        </button>
       </div>
       <div class="content-card" style="margin:14px 0;padding:16px">
         <h3 data-i18n="appIconTitle">Icône de DUELIT</h3>
@@ -1029,7 +1057,7 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
         <button type="button" id="onlineModeCard" class="mode-card" onclick="setGameMode('online')" aria-pressed="false">
           <span class="mode-icon">🌐</span><strong data-i18n="friendsModeTitle">Avec des amis</strong>
           <small data-i18n="friendsModeDesc">Créez un salon ou rejoignez vos amis avec un code d’invitation.</small>
-          <span class="mode-status">EN CONFIGURATION</span>
+          <span class="mode-status" data-online-i18n="ready">DISPONIBLE</span>
         </button>
       </div>
       <div id="botDifficultyWrap" class="setup-card" style="display:none;margin-top:12px">
@@ -1040,7 +1068,7 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
         </select>
         <p class="hint">Plus la difficulté augmente, plus les bots réfléchissent à leur budget et se battent pour les objets.</p>
       </div>
-      <p class="hint" data-i18n="friendsModeNote">Le mode en ligne nécessitera un système de salons et de codes d’invitation. Il n’est pas encore activé.</p>
+      <p class="hint" data-online-i18n="note">Crée un salon pour obtenir automatiquement un code unique, ou rejoins tes amis avec leur code. Jusqu’à 10 joueurs.</p>
     </div>
     <div class="setup-card">
       <label class="field-label" data-i18n="numberPlayers">👥 Nombre de joueurs</label>
@@ -1130,20 +1158,15 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
   </section>
 
   <section id="online" class="screen">
-    <button class="back" onclick="showScreen('home')">← Retour au menu</button>
+    <button class="back" onclick="showScreen('setup')">← Retour</button>
     <div class="eyebrow">✦ DUELIT ONLINE</div>
     <h2 class="page-title">Jouer avec des amis</h2>
     <p class="section-sub">Connecte-toi pour créer un salon ou rejoindre tes amis avec un code.</p>
     <div class="content-card" id="onlineAuthCard">
       <h3 id="authHeading">Bienvenue sur DUELIT</h3>
-      <div class="auth-tabs" role="tablist" aria-label="Choisir le mode de compte">
-        <button class="auth-tab active" id="authLoginTab" type="button" role="tab" aria-selected="true" onclick="setAuthMode('login')">CONNEXION</button>
-        <button class="auth-tab" id="authSignupTab" type="button" role="tab" aria-selected="false" onclick="setAuthMode('signup')">INSCRIPTION</button>
-      </div>
-      <div id="authLoginSocial" style="display:block">
-        <button class="secondary full-width" type="button" onclick="onlineOAuth('google')">Continuer avec Google</button>
-        <button class="secondary full-width" type="button" onclick="onlineOAuth('apple')" style="margin-top:8px">Continuer avec Apple</button>
-        <p class="hint">Ou connecte-toi avec ton adresse e-mail ou ton pseudo.</p>
+      <div class="auth-mode-switch" role="group" aria-label="Choisir connexion ou inscription">
+        <button class="auth-mode-tab is-active" id="authLoginTab" type="button" aria-pressed="true" onclick="setAuthMode('login')">Connexion</button>
+        <button class="auth-mode-tab" id="authSignupTab" type="button" aria-pressed="false" onclick="setAuthMode('signup')">Inscription</button>
       </div>
       <div id="authSignupSocial" style="display:none">
         <button class="secondary full-width" type="button" onclick="onlineOAuth('google')">Continuer avec Google</button>
@@ -1211,6 +1234,35 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
     </div>
     <div class="players-box"><h3>Joueurs et budgets</h3><div id="onlineGamePlayers" class="players-preview"></div></div>
   </section>
+
+  
+<button id="duelitPartyFab" type="button" aria-label="Jouer avec des amis" title="Jouer avec des amis" onclick="openDuelitParty()">♟</button>
+<div id="duelitPartyOverlay" role="dialog" aria-modal="true" aria-labelledby="duelitPartyTitle" onclick="if(event.target===this)closeDuelitParty()">
+  <div id="duelitPartyModal">
+    <button class="party-close" type="button" aria-label="Fermer" onclick="closeDuelitParty()">×</button>
+    <div class="party-logo" id="duelitPartyTitle">DUELIT 🌍<span>PLAY WITH FRIENDS</span></div>
+    <div class="party-join">
+      <h3>Rejoindre un lobby</h3>
+      <p>Entre le code à 6 chiffres envoyé par ton ami.</p>
+      <div id="duelitPartyDigits" aria-label="Code du lobby">
+        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Chiffre 1" autocomplete="one-time-code">
+        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Chiffre 2">
+        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Chiffre 3">
+        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Chiffre 4">
+        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Chiffre 5">
+        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Chiffre 6">
+      </div>
+      <button id="duelitPartyJoinBtn" type="button" onclick="duelitPartyJoin()">Rejoindre le lobby</button>
+    </div>
+    <label for="duelitPartyGame" style="display:block;margin:16px 3px 6px;font-size:13px;font-weight:800">Jeu à rejoindre / créer</label>
+    <select id="duelitPartyGame">
+      <option value="auction">Enchères DUELIT</option>
+      <option value="ttt">Morpion</option>
+    </select>
+    <button id="duelitPartyCreateBtn" type="button" onclick="duelitPartyCreate()">＋ Créer un nouveau lobby</button>
+    <p id="duelitPartyStatus" role="status" aria-live="polite"></p>
+  </div>
+</div>
 
   <nav class="bottom-nav" id="bottomNav">
     <button class="nav-button active" data-screen="home" onclick="navigateTo('home')"><span>⌂</span><span data-i18n="navHome">Accueil</span></button>
@@ -1666,6 +1718,25 @@ function updateIconSettingsLanguage(){
 }
 
 /* LANGUE */
+const DUELIT_ACCOUNT_I18N={
+ fr:{title:"Compte",guest:"Connecte-toi pour gérer ton compte DUELIT.",connected:"Compte connecté : ",logout:"Se déconnecter",confirm:"Veux-tu vraiment te déconnecter de ton compte DUELIT ?",cancel:"Annuler",done:"Tu es bien déconnecté."},
+ lb:{title:"Mäi Kont",guest:"Mell dech un, fir däin DUELIT-Kont ze verwalten.",connected:"Ugemellte Kont: ",logout:"Ofmellen",confirm:"Wëlls du dech wierklech vun dengem DUELIT-Kont ofmellen?",cancel:"Ofbriechen",done:"Du bass ofgemellt."},
+ de:{title:"Konto",guest:"Melde dich an, um dein DUELIT-Konto zu verwalten.",connected:"Angemeldetes Konto: ",logout:"Abmelden",confirm:"Möchtest du dich wirklich von deinem DUELIT-Konto abmelden?",cancel:"Abbrechen",done:"Du wurdest abgemeldet."},
+ en:{title:"Account",guest:"Sign in to manage your DUELIT account.",connected:"Signed-in account: ",logout:"Sign out",confirm:"Are you sure you want to sign out of your DUELIT account?",cancel:"Cancel",done:"You have been signed out."},
+ es:{title:"Cuenta",guest:"Inicia sesión para gestionar tu cuenta de DUELIT.",connected:"Cuenta conectada: ",logout:"Cerrar sesión",confirm:"¿Seguro que quieres cerrar sesión en tu cuenta de DUELIT?",cancel:"Cancelar",done:"Has cerrado sesión."}
+};
+function accountText(key){return (DUELIT_ACCOUNT_I18N[currentLanguage]||DUELIT_ACCOUNT_I18N.fr)[key]}
+function applyAccountLanguage(){document.querySelectorAll('[data-account-i18n]').forEach(el=>{const key=el.dataset.accountI18n;el.textContent=accountText(key)})}
+function updateSettingsAccount(){
+ const status=document.getElementById('settingsAccountStatus'),button=document.getElementById('settingsSignOutButton');
+ if(!status||!button)return;
+ const connected=!!duelProfileAuthenticated;
+ status.textContent=connected?accountText('connected')+(onlineProfile?.display_name||'DUELIT'):accountText('guest');
+ button.style.display=connected?'block':'none';
+ applyAccountLanguage();
+}
+async function confirmDuelitSignOut(){if(!window.confirm(accountText('confirm')))return;await onlineSignOut(true)}
+
 function applyLanguage(lang){
   if(!LANG[lang])lang="fr";
   currentLanguage=lang;
@@ -1716,6 +1787,8 @@ function applyLanguage(lang){
   }
 
   applyTicTacToeLanguage();
+  if(typeof applyAccountLanguage==="function")applyAccountLanguage();
+  if(typeof updateSettingsAccount==="function")updateSettingsAccount();
   if(typeof applyDuelitExtraLanguage==="function")applyDuelitExtraLanguage();
   if(typeof applyDuelitCatalogueLanguage==="function")applyDuelitCatalogueLanguage();
 }
@@ -1801,11 +1874,11 @@ function initializeSplashScreen(){
 
 /* MORPION / TIC-TAC-TOE : réglages propres au jeu */
 const TTT_I18N={
-fr:{name:"Morpion",player1Name:"Nom du joueur 1",player2Name:"Nom du joueur 2",player1Symbol:"Symbole du joueur 1",starterLabel:"Qui commence la première manche ?",starterNote:"Ensuite, les joueurs commencent chacun leur tour.",random:"Aléatoire",back:"← Retour à Découvrir",subtitle:"Aligne trois symboles pour gagner.",mode:"Mode de jeu",local:"Deux joueurs · même téléphone",bot:"Jouer contre le bot",online:"En ligne · code d’invitation",symbolLabel:"Ton symbole",circleColor:"Couleur du rond",crossColor:"Couleur de la croix",difficulty:"Difficulté du bot",easy:"Facile",medium:"Moyen",hard:"Difficile",extreme:"Extrême",restart:"REJOUER",reset:"Réinitialiser les scores",turnO:"Au tour de ⭕",turnX:"Au tour de ❌",winO:"⭕ gagne la partie !",winX:"❌ gagne la partie !",draw:"Match nul !",localNote:"Le mode local se joue à deux sur le même téléphone. Le mode bot fonctionne hors ligne.",p1:"Joueur 1",p2:"Joueur 2",botName:"Bot DUELIT",round:"Rond",cross:"Croix",available:"DISPONIBLE",onlineNotice:"Le mode en ligne nécessite encore son raccordement au serveur DUELIT. La création et la saisie de codes seront activées dans une prochaine étape.",inviteCode:"Code d’invitation",createRoom:"Créer une partie",joinRoom:"Rejoindre",play:"JOUER →"},
-en:{name:"Tic-Tac-Toe",player1Name:"Player 1 name",player2Name:"Player 2 name",player1Symbol:"Player 1 symbol",starterLabel:"Who starts the first round?",starterNote:"After that, players take turns starting each round.",random:"Random",back:"← Back to Discover",subtitle:"Get three symbols in a row to win.",mode:"Game mode",local:"Two players · same phone",bot:"Play against the bot",online:"Online · invitation code",symbolLabel:"Your symbol",circleColor:"Circle colour",crossColor:"Cross colour",difficulty:"Bot difficulty",easy:"Easy",medium:"Medium",hard:"Hard",extreme:"Extreme",restart:"PLAY AGAIN",reset:"Reset scores",turnO:"⭕'s turn",turnX:"❌'s turn",winO:"⭕ wins!",winX:"❌ wins!",draw:"It's a draw!",localNote:"Local mode is for two players sharing one phone. Bot mode works offline.",p1:"Player 1",p2:"Player 2",botName:"DUELIT Bot",round:"Circle",cross:"Cross",available:"AVAILABLE",onlineNotice:"Online play still needs to be connected to the DUELIT server. Creating and entering invitation codes will be enabled in a later step.",inviteCode:"Invitation code",createRoom:"Create game",joinRoom:"Join game"},
-de:{name:"Tic-Tac-Toe",player1Name:"Name von Spieler 1",player2Name:"Name von Spieler 2",player1Symbol:"Symbol von Spieler 1",starterLabel:"Wer beginnt die erste Runde?",starterNote:"Danach beginnt jeder Spieler abwechselnd eine Runde.",random:"Zufällig",back:"← Zurück zu Entdecken",subtitle:"Bringe drei Symbole in eine Reihe.",mode:"Spielmodus",local:"Zwei Spieler · ein Telefon",bot:"Gegen den Bot spielen",online:"Online · Einladungscode",symbolLabel:"Dein Symbol",circleColor:"Farbe des Kreises",crossColor:"Farbe des Kreuzes",difficulty:"Bot-Schwierigkeit",easy:"Einfach",medium:"Mittel",hard:"Schwer",extreme:"Extrem",restart:"NOCHMAL SPIELEN",reset:"Punkte zurücksetzen",turnO:"⭕ ist am Zug",turnX:"❌ ist am Zug",winO:"⭕ gewinnt!",winX:"❌ gewinnt!",draw:"Unentschieden!",localNote:"Im lokalen Modus spielen zwei Personen auf einem Telefon. Der Bot funktioniert offline.",p1:"Spieler 1",p2:"Spieler 2",botName:"DUELIT-Bot",round:"Kreis",cross:"Kreuz",available:"VERFÜGBAR",onlineNotice:"Der Online-Modus muss noch mit dem DUELIT-Server verbunden werden. Erstellen und Eingeben von Einladungscodes folgt in einem späteren Schritt.",inviteCode:"Einladungscode",createRoom:"Spiel erstellen",joinRoom:"Beitreten",play:"SPIELEN →"},
-es:{name:"Tres en raya",player1Name:"Nombre del jugador 1",player2Name:"Nombre del jugador 2",player1Symbol:"Símbolo del jugador 1",starterLabel:"¿Quién empieza la primera ronda?",starterNote:"Después, los jugadores se turnan para empezar cada ronda.",random:"Aleatorio",back:"← Volver a Descubrir",subtitle:"Alinea tres símbolos para ganar.",mode:"Modo de juego",local:"Dos jugadores · mismo teléfono",bot:"Jugar contra el bot",online:"En línea · código de invitación",symbolLabel:"Tu símbolo",circleColor:"Color del círculo",crossColor:"Color de la cruz",difficulty:"Dificultad del bot",easy:"Fácil",medium:"Medio",hard:"Difícil",extreme:"Extremo",restart:"VOLVER A JUGAR",reset:"Reiniciar puntuaciones",turnO:"Turno de ⭕",turnX:"Turno de ❌",winO:"¡Gana ⭕!",winX:"¡Gana ❌!",draw:"¡Empate!",localNote:"El modo local permite jugar a dos en el mismo teléfono. El bot funciona sin conexión.",p1:"Jugador 1",p2:"Jugador 2",botName:"Bot DUELIT",round:"Círculo",cross:"Cruz",available:"DISPONIBLE",onlineNotice:"El modo en línea aún debe conectarse al servidor DUELIT. La creación y entrada de códigos se activará en una próxima etapa.",inviteCode:"Código de invitación",createRoom:"Crear partida",joinRoom:"Unirse",play:"JUGAR →"},
-lb:{name:"Dräi gewënnt",player1Name:"Numm vum Spiller 1",player2Name:"Numm vum Spiller 2",player1Symbol:"Symbol vum Spiller 1",starterLabel:"Wien fänkt déi éischt Ronn un?",starterNote:"Duerno fänken d’Spiller ofwiesselnd un.",random:"Zoufälleg",back:"← Zréck op Entdecken",subtitle:"Bréng dräi Symboler an eng Rei.",mode:"Spillmodus",local:"Zwee Spiller · een Telefon",bot:"Géint de Bot spillen",online:"Online · Invitatiounscode",symbolLabel:"Däi Symbol",circleColor:"Faarf vum Krees",crossColor:"Faarf vum Kräiz",difficulty:"Schwieregkeet vum Bot",easy:"Einfach",medium:"Mëttel",hard:"Schwéier",extreme:"Extrem",restart:"NACH ENG KÉIER SPILLEN",reset:"Punkten zrécksetzen",turnO:"⭕ ass um Tour",turnX:"❌ ass um Tour",winO:"⭕ gewënnt!",winX:"❌ gewënnt!",draw:"Gläichstand!",localNote:"Am lokale Modus spillen zwee Leit um selwechten Telefon. De Bot funktionéiert offline.",p1:"Spiller 1",p2:"Spiller 2",botName:"DUELIT-Bot",round:"Krees",cross:"Kräiz",available:"VERFÜGBAR",onlineNotice:"Den Online-Modus muss nach mam DUELIT-Server verbonne ginn. Partie erstellen a Coden aginn kënnt an engem nächste Schrëtt.",inviteCode:"Invitatiounscode",createRoom:"Spill erstellen",joinRoom:"Bäitrëtt",play:"SPILLEN →"}
+fr:{name:"Morpion",player1Name:"Nom du joueur 1",player2Name:"Nom du joueur 2",player1Symbol:"Symbole du joueur 1",starterLabel:"Qui commence la première manche ?",starterNote:"Ensuite, les joueurs commencent chacun leur tour.",random:"Aléatoire",back:"← Retour à Découvrir",subtitle:"Aligne trois symboles pour gagner.",mode:"Mode de jeu",local:"Deux joueurs · même téléphone",bot:"Jouer contre le bot",online:"En ligne · code d’invitation",symbolLabel:"Ton symbole",circleColor:"Couleur du rond",crossColor:"Couleur de la croix",difficulty:"Difficulté du bot",easy:"Facile",medium:"Moyen",hard:"Difficile",extreme:"Extrême",restart:"REJOUER",reset:"Réinitialiser les scores",turnO:"Au tour de ⭕",turnX:"Au tour de ❌",winO:"⭕ gagne la partie !",winX:"❌ gagne la partie !",draw:"Match nul !",localNote:"Le mode local se joue à deux sur le même téléphone. Le mode bot fonctionne hors ligne.",p1:"Joueur 1",p2:"Joueur 2",botName:"Bot DUELIT",round:"Rond",cross:"Croix",available:"DISPONIBLE",onlineNotice:"Connecte-toi à ton compte DUELIT, crée un salon et partage le code avec ton ami. Ton ami pourra rejoindre avec ce code.",inviteCode:"Code d’invitation",createRoom:"Créer une partie",joinRoom:"Rejoindre",play:"JOUER →"},
+en:{name:"Tic-Tac-Toe",player1Name:"Player 1 name",player2Name:"Player 2 name",player1Symbol:"Player 1 symbol",starterLabel:"Who starts the first round?",starterNote:"After that, players take turns starting each round.",random:"Random",back:"← Back to Discover",subtitle:"Get three symbols in a row to win.",mode:"Game mode",local:"Two players · same phone",bot:"Play against the bot",online:"Online · invitation code",symbolLabel:"Your symbol",circleColor:"Circle colour",crossColor:"Cross colour",difficulty:"Bot difficulty",easy:"Easy",medium:"Medium",hard:"Hard",extreme:"Extreme",restart:"PLAY AGAIN",reset:"Reset scores",turnO:"⭕'s turn",turnX:"❌'s turn",winO:"⭕ wins!",winX:"❌ wins!",draw:"It's a draw!",localNote:"Local mode is for two players sharing one phone. Bot mode works offline.",p1:"Player 1",p2:"Player 2",botName:"DUELIT Bot",round:"Circle",cross:"Cross",available:"AVAILABLE",onlineNotice:"Sign in to DUELIT, create a room and share its code with your friend. Your friend can join using that code.",inviteCode:"Invitation code",createRoom:"Create game",joinRoom:"Join game"},
+de:{name:"Tic-Tac-Toe",player1Name:"Name von Spieler 1",player2Name:"Name von Spieler 2",player1Symbol:"Symbol von Spieler 1",starterLabel:"Wer beginnt die erste Runde?",starterNote:"Danach beginnt jeder Spieler abwechselnd eine Runde.",random:"Zufällig",back:"← Zurück zu Entdecken",subtitle:"Bringe drei Symbole in eine Reihe.",mode:"Spielmodus",local:"Zwei Spieler · ein Telefon",bot:"Gegen den Bot spielen",online:"Online · Einladungscode",symbolLabel:"Dein Symbol",circleColor:"Farbe des Kreises",crossColor:"Farbe des Kreuzes",difficulty:"Bot-Schwierigkeit",easy:"Einfach",medium:"Mittel",hard:"Schwer",extreme:"Extrem",restart:"NOCHMAL SPIELEN",reset:"Punkte zurücksetzen",turnO:"⭕ ist am Zug",turnX:"❌ ist am Zug",winO:"⭕ gewinnt!",winX:"❌ gewinnt!",draw:"Unentschieden!",localNote:"Im lokalen Modus spielen zwei Personen auf einem Telefon. Der Bot funktioniert offline.",p1:"Spieler 1",p2:"Spieler 2",botName:"DUELIT-Bot",round:"Kreis",cross:"Kreuz",available:"VERFÜGBAR",onlineNotice:"Melde dich bei DUELIT an, erstelle einen Raum und teile den Code mit deinem Freund. Dein Freund kann mit diesem Code beitreten.",inviteCode:"Einladungscode",createRoom:"Spiel erstellen",joinRoom:"Beitreten",play:"SPIELEN →"},
+es:{name:"Tres en raya",player1Name:"Nombre del jugador 1",player2Name:"Nombre del jugador 2",player1Symbol:"Símbolo del jugador 1",starterLabel:"¿Quién empieza la primera ronda?",starterNote:"Después, los jugadores se turnan para empezar cada ronda.",random:"Aleatorio",back:"← Volver a Descubrir",subtitle:"Alinea tres símbolos para ganar.",mode:"Modo de juego",local:"Dos jugadores · mismo teléfono",bot:"Jugar contra el bot",online:"En línea · código de invitación",symbolLabel:"Tu símbolo",circleColor:"Color del círculo",crossColor:"Color de la cruz",difficulty:"Dificultad del bot",easy:"Fácil",medium:"Medio",hard:"Difícil",extreme:"Extremo",restart:"VOLVER A JUGAR",reset:"Reiniciar puntuaciones",turnO:"Turno de ⭕",turnX:"Turno de ❌",winO:"¡Gana ⭕!",winX:"¡Gana ❌!",draw:"¡Empate!",localNote:"El modo local permite jugar a dos en el mismo teléfono. El bot funciona sin conexión.",p1:"Jugador 1",p2:"Jugador 2",botName:"Bot DUELIT",round:"Círculo",cross:"Cruz",available:"DISPONIBLE",onlineNotice:"Inicia sesión en DUELIT, crea una sala y comparte el código con tu amigo. Tu amigo podrá unirse con ese código.",inviteCode:"Código de invitación",createRoom:"Crear partida",joinRoom:"Unirse",play:"JUGAR →"},
+lb:{name:"Dräi gewënnt",player1Name:"Numm vum Spiller 1",player2Name:"Numm vum Spiller 2",player1Symbol:"Symbol vum Spiller 1",starterLabel:"Wien fänkt déi éischt Ronn un?",starterNote:"Duerno fänken d’Spiller ofwiesselnd un.",random:"Zoufälleg",back:"← Zréck op Entdecken",subtitle:"Bréng dräi Symboler an eng Rei.",mode:"Spillmodus",local:"Zwee Spiller · een Telefon",bot:"Géint de Bot spillen",online:"Online · Invitatiounscode",symbolLabel:"Däi Symbol",circleColor:"Faarf vum Krees",crossColor:"Faarf vum Kräiz",difficulty:"Schwieregkeet vum Bot",easy:"Einfach",medium:"Mëttel",hard:"Schwéier",extreme:"Extrem",restart:"NACH ENG KÉIER SPILLEN",reset:"Punkten zrécksetzen",turnO:"⭕ ass um Tour",turnX:"❌ ass um Tour",winO:"⭕ gewënnt!",winX:"❌ gewënnt!",draw:"Gläichstand!",localNote:"Am lokale Modus spillen zwee Leit um selwechten Telefon. De Bot funktionéiert offline.",p1:"Spiller 1",p2:"Spiller 2",botName:"DUELIT-Bot",round:"Krees",cross:"Kräiz",available:"VERFÜGBAR",onlineNotice:"Mell dech bei DUELIT un, erstell e Raum a deelt de Code mat dengem Frënd. Däi Frënd kann domat bäitrieden.",inviteCode:"Invitatiounscode",createRoom:"Spill erstellen",joinRoom:"Bäitrëtt",play:"SPILLEN →"}
 };
 let tttBoard=Array(9).fill(""),tttTurn="O",tttOver=false,tttScores={O:0,X:0},tttBotTimer=null,tttHumanSymbol="O",tttColors={O:"#ec4f91",X:"#48a4ee"};
 const tttLines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
@@ -1814,7 +1887,7 @@ function tttSymbol(s){return s==="O"?"◯":"×"}
 function openTicTacToe(){showScreen("ticTacToe");resetTicTacToe(true);applyTicTacToeLanguage()}
 function startTicTacToe(){
  const mode=document.getElementById("tttMode").value;
- if(mode==="online"){alert(tttText("onlineNotice"));return;}
+ if(mode==="online"){tttOnlineMessage("Crée un salon ou saisis le code d’un ami pour rejoindre sa partie.");return;}
  const diff=document.getElementById("tttDifficulty").value;
  document.getElementById("tttGameDifficulty").value=diff;
  document.getElementById("tttGameDifficultyWrap").hidden=mode!=="bot";
@@ -1829,7 +1902,7 @@ function startTicTacToe(){
  renderTicTacToe();
  scheduleTicTacToeBotIfNeeded();
 }
-function returnToTicTacToeSetup(){if(tttBotTimer)clearTimeout(tttBotTimer);showScreen("ticTacToe");applyTicTacToeLanguage()}
+function returnToTicTacToeSetup(){if(tttOnlineRoom){leaveTttOnlineGame();return;}if(tttBotTimer)clearTimeout(tttBotTimer);showScreen("ticTacToe");applyTicTacToeLanguage()}
 function changeTicTacToeGameDifficulty(value){document.getElementById("tttDifficulty").value=value;}
 function applyTicTacToeLanguage(){
  const d=TTT_I18N[currentLanguage]||TTT_I18N.fr;
@@ -1865,13 +1938,13 @@ function resetTicTacToe(clearScores=false){
  scheduleTicTacToeBotIfNeeded();
 }
 function tttWinner(board){for(const line of tttLines){const [a,b,c]=line;if(board[a]&&board[a]===board[b]&&board[a]===board[c])return {player:board[a],line}}return null}
-function renderTicTacToe(){const board=document.getElementById("tttBoard");if(!board)return;const mode=document.getElementById("tttMode")?.value||"local",botSymbol=tttHumanSymbol==="O"?"X":"O";board.querySelectorAll(".ttt-cell").forEach((cell,i)=>{const v=tttBoard[i];cell.textContent=v?tttSymbol(v):"";cell.classList.toggle("o",v==="O");cell.classList.toggle("x",v==="X");cell.classList.remove("winner");cell.style.color=v?tttColors[v]:"";cell.disabled=tttOver||!!v||(mode==="bot"&&tttTurn===botSymbol)});
+function renderTicTacToe(){const board=document.getElementById("tttBoard");if(!board)return;const mode=document.getElementById("tttMode")?.value||"local",botSymbol=tttHumanSymbol==="O"?"X":"O";board.querySelectorAll(".ttt-cell").forEach((cell,i)=>{const v=tttBoard[i];cell.textContent=v?tttSymbol(v):"";cell.classList.toggle("o",v==="O");cell.classList.toggle("x",v==="X");cell.classList.remove("winner");cell.style.color=v?tttColors[v]:"";cell.disabled=tttOver||!!v||(mode==="bot"&&tttTurn===botSymbol)||(mode==="online"&&(!tttOnlineRoom||tttTurn!==tttOnlineSymbol))});
  document.getElementById("tttOSymbol").textContent="◯";document.getElementById("tttXSymbol").textContent="×";
  document.getElementById("tttOSymbol").style.color=tttColors.O;document.getElementById("tttXSymbol").style.color=tttColors.X;document.getElementById("tttOSymbol").style.color=tttColors.O;document.getElementById("tttXSymbol").style.color=tttColors.X;
  const p1Name=(document.getElementById("tttPlayer1Name")?.value||"").trim()||tttText("p1"),p2Name=(document.getElementById("tttPlayer2Name")?.value||"").trim()||tttText("p2");const p1Symbol=mode==="local"?(document.getElementById("tttHumanSymbol")?.value||"O"):"O",p2Symbol=p1Symbol==="O"?"X":"O";document.getElementById("tttOName").textContent=mode==="bot"&&tttHumanSymbol==="X"?tttText("botName"):mode==="local"?(p1Symbol==="O"?p1Name:p2Name):tttText("p1");document.getElementById("tttXName").textContent=mode==="bot"&&tttHumanSymbol==="O"?tttText("botName"):mode==="local"?(p1Symbol==="X"?p1Name:p2Name):(mode==="bot"?tttText("p1"):tttText("p2"));
  document.getElementById("tttOScore").textContent=tttScores.O;document.getElementById("tttXScore").textContent=tttScores.X;const win=tttWinner(tttBoard);document.getElementById("tttStatus").textContent=win?tttText(win.player==="O"?"winO":"winX"):tttBoard.every(Boolean)?tttText("draw"):tttText(tttTurn==="O"?"turnO":"turnX");if(win)win.line.forEach(i=>board.querySelector(`[data-cell="${i}"]`)?.classList.add("winner"));
 }
-function playTicTacToeCell(index){const mode=document.getElementById("tttMode").value,botSymbol=tttHumanSymbol==="O"?"X":"O";if(tttOver||tttBoard[index]||(mode==="bot"&&tttTurn===botSymbol)||mode==="online")return;tttBoard[index]=tttTurn;finishTicTacToeMove();if(!tttOver&&mode==="bot"&&tttTurn===botSymbol){renderTicTacToe();tttBotTimer=setTimeout(playTicTacToeBot,420)}}
+function playTicTacToeCell(index){const mode=document.getElementById("tttMode").value,botSymbol=tttHumanSymbol==="O"?"X":"O";if(tttOver||tttBoard[index]||(mode==="bot"&&tttTurn===botSymbol))return;if(mode==="online"){makeTttOnlineMove(index);return;}tttBoard[index]=tttTurn;finishTicTacToeMove();if(!tttOver&&mode==="bot"&&tttTurn===botSymbol){renderTicTacToe();tttBotTimer=setTimeout(playTicTacToeBot,420)}}
 function finishTicTacToeMove(){
  const win=tttWinner(tttBoard),draw=!win&&tttBoard.every(Boolean);
  if(win){tttOver=true;tttScores[win.player]++;renderTicTacToe();scheduleTicTacToeNextRound();return}
@@ -1881,7 +1954,7 @@ function finishTicTacToeMove(){
 let tttRoundTimer=null,tttLastStarter="O";
 function scheduleTicTacToeNextRound(){
  if(tttRoundTimer)clearTimeout(tttRoundTimer);
- tttRoundTimer=setTimeout(()=>{
+ if(document.getElementById("tttMode")?.value!=="online")tttRoundTimer=setTimeout(()=>{
    tttRoundTimer=null;
    tttBoard=Array(9).fill("");tttOver=false;tttLastStarter=tttLastStarter==="O"?"X":"O";tttTurn=tttLastStarter;
    renderTicTacToe();scheduleTicTacToeBotIfNeeded();
@@ -1895,22 +1968,29 @@ function tttMinimax(board,player,botSymbol){const win=tttWinner(board);if(win)re
 function playTicTacToeBot(){if(tttOver)return;const botSymbol=tttHumanSymbol==="O"?"X":"O",empty=tttBoard.map((v,i)=>v?null:i).filter(v=>v!==null),difficulty=document.getElementById("tttGameDifficulty")?.value||document.getElementById("tttDifficulty").value;let move;if(difficulty==="easy"&&Math.random()<.58)move=empty[Math.floor(Math.random()*empty.length)];else if(difficulty==="medium"&&Math.random()<.28)move=empty[Math.floor(Math.random()*empty.length)];else{const scored=empty.map(i=>{tttBoard[i]=botSymbol;const score=tttMinimax(tttBoard,tttHumanSymbol,botSymbol);tttBoard[i]="";return {i,score}});const max=Math.max(...scored.map(x=>x.score));move=scored.find(x=>x.score===max)?.i??empty[0]}tttBoard[move]=botSymbol;finishTicTacToeMove()}
 document.addEventListener("click",e=>{const cell=e.target.closest(".ttt-cell");if(cell)playTicTacToeCell(Number(cell.dataset.cell))});
 
-/* Raccourcis depuis les paramètres */
-function settingsOpenProfile(){openProfileEntry();}
-function settingsOpenIdeas(){showScreen("ideas");}
-function saveDuelitNotifications(enabled){localStorage.setItem("duelit-notifications",enabled?"true":"false");}
-function settingsOpenInvite(){
-  showScreen("online");
-  onlineRefreshAuth().catch(()=>{});
-  setTimeout(()=>{
-    const code=document.getElementById("onlineRoomCode");
-    if(code){code.scrollIntoView({behavior:"smooth",block:"center"});code.focus({preventScroll:true});}
-  },450);
-}
-function restoreDuelitSettings(){
-  const toggle=document.getElementById("duelitNotificationsToggle");
-  if(toggle)toggle.checked=localStorage.getItem("duelit-notifications")==="true";
-}
+/* MORPION EN LIGNE — nécessite la migration SQL DUELIT-TTT-ONLINE.sql */
+let tttOnlineRoom=null,tttOnlineSymbol=null,tttOnlinePoll=null,tttOnlineBusy=false;
+function tttOnlineMessage(message){const el=document.getElementById('tttOnlineStatus');if(el)el.textContent=message||''}
+async function tttOnlineReady(){await initializeDuelSupabase();const {data:{session},error}=await duelSupabase.auth.getSession();if(error)throw error;if(!session)throw new Error('Connecte-toi à ton compte DUELIT avant de créer ou rejoindre une partie en ligne.');return session}
+function tttOnlineEnterGame(room,symbol){tttOnlineRoom=room;tttOnlineSymbol=symbol;document.getElementById('tttOnlineLeave').hidden=false;document.getElementById('tttOnlineRoomBadge').hidden=false;document.getElementById('tttOnlineGameCode').textContent='CODE : '+room.code;document.getElementById('tttMode').value='online';tttBoard=Array(9).fill('');tttTurn='O';tttOver=false;tttScores={O:0,X:0};showScreen('ticTacToeGame');tttOnlineRefresh();if(tttOnlinePoll)clearInterval(tttOnlinePoll);tttOnlinePoll=setInterval(tttOnlineRefresh,1800)}
+async function createTttOnlineRoom(){const b=document.querySelector('#tttOnlinePanel [data-ttt="createRoom"]');try{if(b)b.disabled=true;tttOnlineMessage('Connexion au serveur…');await tttOnlineReady();const {data,error}=await duelSupabase.rpc('duelit_ttt_create_room');if(error)throw error;if(!data?.room_id||!data?.room_code)throw new Error('Le serveur n’a pas renvoyé le code du salon. Vérifie que le script SQL DUELIT-TTT-ONLINE a bien été exécuté.');const code=String(data.room_code).toUpperCase();document.getElementById('tttRoomCode').value=code;tttOnlineMessage('Salon créé ! Code : '+code+' — partage-le avec ton ami.');tttOnlineEnterGame({id:data.room_id,code},'O')}catch(e){tttOnlineMessage(onlineError(e));console.error('TTT create room',e)}finally{if(b)b.disabled=false}}
+async function joinTttOnlineRoom(){const b=document.querySelector('#tttOnlinePanel [data-ttt="joinRoom"]');try{if(b)b.disabled=true;const code=(document.getElementById('tttRoomCode').value||'').replace(/[^a-z0-9]/gi,'').toUpperCase();if(!/^[A-Z0-9]{6}$/.test(code))throw new Error('Entre un code d’invitation valide de 6 caractères.');tttOnlineMessage('Recherche du salon…');await tttOnlineReady();const {data,error}=await duelSupabase.rpc('duelit_ttt_join_room',{p_code:code});if(error)throw error;if(!data?.room_id)throw new Error('Salon introuvable ou déjà complet. Vérifie le code.');tttOnlineEnterGame({id:data.room_id,code},data.symbol||'X')}catch(e){tttOnlineMessage(onlineError(e));console.error('TTT join room',e)}finally{if(b)b.disabled=false}}
+async function tttOnlineRefresh(){if(!tttOnlineRoom||tttOnlineBusy)return;tttOnlineBusy=true;try{const {data,error}=await duelSupabase.from('duelit_ttt_rooms').select('id,code,host_user_id,guest_user_id,board,turn,status,winner').eq('id',tttOnlineRoom.id).single();if(error)throw error;tttBoard=Array.isArray(data.board)?data.board:Array(9).fill('');tttTurn=data.turn||'O';tttOver=data.status==='finished';const oName='Hôte · ◯',xName=data.guest_user_id?'Invité · ×':'En attente…';document.getElementById('tttOName').textContent=oName;document.getElementById('tttXName').textContent=xName;renderTicTacToe();document.getElementById('tttStatus').textContent=data.status==='waiting'?'En attente du deuxième joueur…':data.winner?(data.winner==='draw'?'Match nul !':(data.winner==='O'?'L’hôte gagne !':'L’invité gagne !')):(tttTurn===tttOnlineSymbol?'À toi de jouer':'En attente de ton adversaire…');if(data.status==='finished'&&tttOnlinePoll){clearInterval(tttOnlinePoll);tttOnlinePoll=null}}catch(e){tttOnlineMessage(onlineError(e));console.error('TTT refresh',e)}finally{tttOnlineBusy=false}}
+async function makeTttOnlineMove(index){if(!tttOnlineRoom||tttTurn!==tttOnlineSymbol||tttBoard[index])return;try{const {error}=await duelSupabase.rpc('duelit_ttt_make_move',{p_room_id:tttOnlineRoom.id,p_cell:index});if(error)throw error;await tttOnlineRefresh()}catch(e){tttOnlineMessage(onlineError(e));console.error('TTT move',e)}}
+function copyTttOnlineCode(){if(tttOnlineRoom?.code)GenUIcopyTttCode(tttOnlineRoom.code)}
+function GenUIcopyTttCode(code){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(code).then(()=>tttOnlineMessage('Code copié !')).catch(()=>{tttOnlineMessage('Code : '+code+' — copie-le manuellement.')})}else{tttOnlineMessage('Code : '+code+' — copie-le manuellement.')}}
+function leaveTttOnlineGame(){if(tttOnlinePoll)clearInterval(tttOnlinePoll);tttOnlinePoll=null;tttOnlineRoom=null;tttOnlineSymbol=null;document.getElementById('tttOnlineLeave').hidden=true;document.getElementById('tttOnlineRoomBadge').hidden=true;showScreen('ticTacToe')}
+
+
+/* DUELIT PARTY — fenêtre globale de création/rejoindre un lobby */
+function openDuelitParty(){const el=document.getElementById('duelitPartyOverlay');if(!el)return;el.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>document.querySelector('#duelitPartyDigits input')?.focus({preventScroll:true}),80)}
+function closeDuelitParty(){document.getElementById('duelitPartyOverlay')?.classList.remove('open');document.body.style.overflow=''}
+function duelitPartyCode(){return [...document.querySelectorAll('#duelitPartyDigits input')].map(x=>x.value).join('')}
+function duelitPartyStatus(message){const el=document.getElementById('duelitPartyStatus');if(el)el.textContent=message||''}
+function duelitPartyBusy(busy){['duelitPartyJoinBtn','duelitPartyCreateBtn'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=busy})}
+async function duelitPartyJoin(){const code=duelitPartyCode();if(!/^\d{6}$/.test(code)){duelitPartyStatus('Entre les 6 chiffres du code de ton ami.');return}duelitPartyBusy(true);duelitPartyStatus('Recherche du lobby…');try{const game=document.getElementById('duelitPartyGame').value;if(game==='ttt'){const input=document.getElementById('tttRoomCode');if(input)input.value=code;closeDuelitParty();showScreen('ticTacToe');document.getElementById('tttMode').value='online';changeTicTacToeMode();await joinTttOnlineRoom()}else{const input=document.getElementById('onlineRoomCode');if(input)input.value=code;closeDuelitParty();showScreen('online');await onlineRefreshAuth();if(!duelProfileAuthenticated){onlineMessage('onlineAuthMessage','Connecte-toi pour rejoindre ce lobby, puis réessaie avec le code.');return}await onlineJoinRoom()}}catch(e){duelitPartyStatus(onlineError(e));console.error('DUELIT party join',e)}finally{duelitPartyBusy(false)}}
+async function duelitPartyCreate(){duelitPartyBusy(true);duelitPartyStatus('Création de ton lobby…');try{const game=document.getElementById('duelitPartyGame').value;if(game==='ttt'){closeDuelitParty();showScreen('ticTacToe');document.getElementById('tttMode').value='online';changeTicTacToeMode();await createTttOnlineRoom()}else{closeDuelitParty();showScreen('online');await onlineRefreshAuth();if(!duelProfileAuthenticated){onlineMessage('onlineAuthMessage','Connecte-toi pour créer ton lobby. Une fois connecté, reviens ici et appuie sur Créer un salon.');return}await onlineCreateRoom()}}catch(e){duelitPartyStatus(onlineError(e));console.error('DUELIT party create',e)}finally{duelitPartyBusy(false)}}
+(function bindDuelitPartyDigits(){const inputs=[...document.querySelectorAll('#duelitPartyDigits input')];inputs.forEach((input,i)=>{input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(-1);if(input.value&&i<inputs.length-1)inputs[i+1].focus();});input.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!input.value&&i>0)inputs[i-1].focus();if(e.key==='Enter')duelitPartyJoin()});input.addEventListener('paste',e=>{const value=(e.clipboardData?.getData('text')||'').replace(/\D/g,'').slice(0,6);if(value){e.preventDefault();value.split('').forEach((n,j)=>{if(inputs[j])inputs[j].value=n});inputs[Math.min(value.length,5)].focus()}})})})();
 
 /* NAVIGATION */function showScreen(id){
   const target=document.getElementById(id);
@@ -1928,7 +2008,7 @@ function restoreDuelitSettings(){
   }
   document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
   target.classList.add("active");
-  if(id==="settings"){ updateIconSettingsLanguage(); restoreDuelitSettings(); }
+  if(id==="settings") { updateIconSettingsLanguage(); initializeDuelitSupabaseSafely(); }
   if(id==="ticTacToe"||id==="ticTacToeGame") applyTicTacToeLanguage();
   if(id==="profile") refreshProfileGate();
   const nav=document.getElementById("bottomNav");
@@ -1966,20 +2046,7 @@ function discoverGameSearchChanged(value){
 }
 function clearDiscoverGameSearch(){const input=document.getElementById("discoverGameSearch");if(input){input.value="";discoverGameSearchChanged("");input.focus();}}
 
-async function openProfileEntry(){
-  try{
-    await initializeDuelSupabase();
-    const {data:{session}}=await duelSupabase.auth.getSession();
-    if(session){showScreen("profile");}
-    else{showScreen("online");setAuthMode("login");}
-    onlineRefreshAuth().catch(e=>console.warn("DUELIT profile entry:",e));
-  }catch(e){
-    console.warn("DUELIT profile entry:",e);
-    showScreen("online");
-    setAuthMode("login");
-  }
-}
-function navigateTo(id){if(!["skipBo","unoGame"].includes(id))releaseGameOrientation();if(id==="profile"){openProfileEntry();return;}showScreen(id)}
+function navigateTo(id){if(!["skipBo","unoGame"].includes(id))releaseGameOrientation();showScreen(id)}
 function closeNewsAndPlay(name,art){
   // Fermer réellement la galerie avec la même routine que le bouton FERMER,
   // mais sans relancer son minuteur puisque l'on quitte Découvrir.
@@ -2022,6 +2089,8 @@ function setGameMode(mode){
   });
   const botWrap=document.getElementById("botDifficultyWrap");
   if(botWrap)botWrap.style.display=mode==="bot"?"block":"none";
+  const onlineNote=document.querySelector('[data-online-i18n="note"]');
+  if(onlineNote)onlineNote.style.display=mode==="online"?"block":"none";
   const countHint=document.querySelector('[data-i18n="playersHint"]');
   if(countHint)countHint.textContent=mode==="local"?"De 2 à 6 joueurs.":mode==="bot"?"De 2 à 6 participants, toi compris.":"En ligne : jusqu’à 10 joueurs dans le salon. Le nombre se définit selon les personnes qui rejoignent.";
 }
@@ -2120,7 +2189,9 @@ function updateItemOptions(){
 function startGame(){
   if(gameMode==="online"){
     if(!selectedTheme||!itemCatalog[selectedTheme]){alert(tr("chooseFirst"));return;}
-    showScreen("online");onlineRefreshAuth();return;
+    showScreen("online");
+    initializeDuelSupabase().then(()=>onlineRefreshAuth()).catch(e=>onlineMessage("onlineAuthMessage",onlineError(e)));
+    return;
   }
   syncVoiceModeControl();
   if(!selectedTheme||!itemCatalog[selectedTheme]){
@@ -2612,6 +2683,7 @@ function renderIdeas(){
 
 /* PROFIL */
 let duelProfileAuthenticated=false;
+function initializeDuelitSupabaseSafely(){initializeDuelSupabase().then(()=>onlineRefreshAuth()).catch(e=>{console.warn('DUELIT auth init:',e);updateSettingsAccount()})}
 function openProfileLogin(){showScreen("online");onlineRefreshAuth().catch(()=>{});}
 async function refreshProfileGate(){
  const gate=document.getElementById("profileGuestGate"),member=document.getElementById("profileMemberContent");
@@ -2884,15 +2956,16 @@ function setAuthMode(mode){
   document.getElementById('authHeading').textContent=signup?'Créer ton compte DUELIT':'Content de te revoir !';
   document.getElementById('authConfirmWrap').style.display=signup?'block':'none';
   document.getElementById('authSignupSocial').style.display=signup?'block':'none';
-  document.getElementById('authLoginSocial').style.display=signup?'none':'block';
   document.getElementById('authSubmitButton').textContent=signup?'CRÉER MON COMPTE':'SE CONNECTER';
   document.getElementById('authSubmitButton').onclick=signup?onlineSignUp:onlineSignIn;
-  document.getElementById('authLoginTab').className='auth-tab'+(signup?'':' active');
-  document.getElementById('authSignupTab').className='auth-tab'+(signup?' active':'');
-  document.getElementById('authLoginTab').setAttribute('aria-selected',String(!signup));
-  document.getElementById('authSignupTab').setAttribute('aria-selected',String(signup));
+  const loginTab=document.getElementById('authLoginTab');
+  const signupTab=document.getElementById('authSignupTab');
+  loginTab.classList.toggle('is-active',!signup);
+  signupTab.classList.toggle('is-active',signup);
+  loginTab.setAttribute('aria-pressed',String(!signup));
+  signupTab.setAttribute('aria-pressed',String(signup));
   document.getElementById('onlinePassword').autocomplete=signup?'new-password':'current-password';
-  onlineMessage('onlineAuthMessage',signup?'Inscris-toi avec ton e-mail, puis crée ton profil.':'Connecte-toi avec Google, Apple, ton adresse e-mail ou ton pseudo.');
+  onlineMessage('onlineAuthMessage',signup?'Inscris-toi avec ton e-mail, puis crée ton profil.':'Connecte-toi avec ton adresse e-mail et ton mot de passe.');
 }
 async function onlineOAuth(provider){
   try{await initializeDuelSupabase();const {error}=await duelSupabase.auth.signInWithOAuth({provider,options:{redirectTo:window.location.origin+window.location.pathname}});if(error)throw error;}catch(e){onlineMessage('onlineAuthMessage',onlineError(e));}
@@ -2916,15 +2989,17 @@ async function onlineSaveProfile(){
 function onlineMessage(id,message){const el=document.getElementById(id);if(el)el.textContent=message}
 function onlineError(error){const raw=error?.message||String(error||"Erreur inconnue");const map={AUTH_REQUIRED:"Connecte-toi d’abord.",INVALID_LOGIN_CREDENTIALS:"E-mail ou mot de passe incorrect.",EMAIL_NOT_CONFIRMED:"Confirme ton adresse e-mail avant de te connecter.",ROOM_NOT_FOUND:"Aucun salon ne correspond à ce code.",ROOM_CODE_EXPIRED:"Ce code a expiré. Demande à l’hôte de créer un nouveau salon.",ROOM_ALREADY_STARTED:"Cette partie a déjà commencé.",ROOM_FULL:"Ce salon contient déjà 10 joueurs.",AT_LEAST_TWO_PLAYERS_REQUIRED:"Il faut au moins deux joueurs pour commencer.",HOST_ONLY:"Seul l’hôte peut lancer la partie.",NOT_YOUR_TURN:"Ce n’est pas ton tour.",INSUFFICIENT_BUDGET:"Ton budget est insuffisant.",PLAYER_ALREADY_PASSED:"Tu as déjà passé ton tour pour cet objet."};return map[raw]||raw}
 async function onlineRefreshAuth(){
-  if(!duelSupabase)return;
-  const {data:{session}}=await duelSupabase.auth.getSession();
+  await initializeDuelSupabase();
+  const {data:{session},error:sessionError}=await duelSupabase.auth.getSession();
+  if(sessionError)throw sessionError;
   const authCard=document.getElementById('onlineAuthCard'),actions=document.getElementById('onlineRoomActions'),setup=document.getElementById('onlineProfileSetup');
   duelProfileAuthenticated=!!session;
-  if(!session){authCard.style.display='block';actions.style.display='none';setup.style.display='none';onlineProfile=null;return;}
+  if(!session){authCard.style.display='block';actions.style.display='none';setup.style.display='none';onlineProfile=null;updateSettingsAccount();return;}
   authCard.style.display='none';
   const {data:profile,error}=await duelSupabase.from('duelit_profiles').select('display_name,username,avatar_url').eq('user_id',session.user.id).maybeSingle();
   if(error)throw error;
   onlineProfile=profile;
+  updateSettingsAccount();
   if(!profile||!profile.username){actions.style.display='none';setup.style.display='block';const meta=session.user.user_metadata||{};const dn=document.getElementById('onlineDisplayName');if(dn&&!dn.value)dn.value=meta.display_name||meta.full_name||'';return;}
   setup.style.display='none';actions.style.display='block';
   onlineMessage('onlineSignedAs','Connecté : '+profile.display_name+' (@'+profile.username+')');
@@ -2950,15 +3025,40 @@ async function onlineSignIn(){
     await onlineRefreshAuth();
   }catch(e){console.error('DUELIT signin error:',e);onlineMessage('onlineAuthMessage',onlineError(e));}
 }
-async function onlineSignOut(){try{await initializeDuelSupabase();if(onlineChannel){await duelSupabase.removeChannel(onlineChannel);onlineChannel=null}onlineRoom=null;onlinePlayer=null;const {error}=await duelSupabase.auth.signOut({scope:"local"});if(error)throw error;await onlineRefreshAuth();onlineMessage("onlineAuthMessage","Tu es bien déconnecté.")}catch(e){onlineMessage("onlineAuthMessage",onlineError(e));console.error("DUELIT signout:",e)}}
+async function onlineSignOut(alreadyConfirmed=false){try{if(!alreadyConfirmed&&!window.confirm(accountText('confirm')))return;await initializeDuelSupabase();if(onlineChannel){await duelSupabase.removeChannel(onlineChannel);onlineChannel=null}onlineRoom=null;onlinePlayer=null;const {error}=await duelSupabase.auth.signOut({scope:"local"});if(error)throw error;duelProfileAuthenticated=false;onlineProfile=null;await onlineRefreshAuth();updateSettingsAccount();onlineMessage("onlineAuthMessage",accountText('done'));}catch(e){onlineMessage("onlineAuthMessage",onlineError(e));console.error("DUELIT signout:",e)}}
 function onlineNickname(){return (onlineProfile?.display_name||document.getElementById('onlineNickname')?.value||'Joueur').trim().slice(0,30)||'Joueur'}
 function onlineSelectedItems(){const catalog=itemCatalog[selectedTheme]||[];return shuffleArray(catalog).slice(0,Math.min(30,Number(document.getElementById("itemCount").value)||10)).map(x=>({icon:x[0],name:x[1]}))}
 function onlineSettings(){const budget=Number(document.getElementById("budget").value),manual=limitMode==="manual",duration=Number(document.getElementById("gameDuration").value);return {starting_budget:budget,item_limit_mode:manual?"manual":"unlimited",...(manual?{item_limit:Number(document.getElementById("itemLimit").value)}:{}),game_timer_enabled:!!timerEnabled,...(timerEnabled?{game_duration_minutes:duration}:{}),turn_timer_seconds:document.getElementById("onlineTurnLimit")?.value?Number(document.getElementById("onlineTurnLimit").value):null}}
 async function onlineCreateRoom(){
-  try{const settings=onlineSettings(),items=onlineSelectedItems();if(!Number.isInteger(settings.starting_budget)||settings.starting_budget<1)throw new Error("Choisis un budget supérieur à 0 €.");if(!items.length)throw new Error("Aucun objet disponible pour cet univers.");const {data,error}=await duelSupabase.rpc("duelit_online_create_room",{p_game_key:selectedTheme,p_nickname:onlineNickname(),p_settings:settings,p_items:items});if(error)throw error;onlineRoom={id:data.room_id,code:data.room_code};onlinePlayer={id:data.player_id};await onlineOpenLobby()}catch(e){onlineMessage("onlineAuthMessage",onlineError(e))}
+  const button=document.querySelector('#onlineRoomActions button.cta');
+  try{
+    await initializeDuelSupabase();
+    const {data:{session},error:sessionError}=await duelSupabase.auth.getSession();if(sessionError)throw sessionError;if(!session)throw new Error('Connecte-toi avant de créer un salon.');
+    if(!onlineProfile?.username)throw new Error('Termine d’abord la création de ton profil de joueur.');
+    if(button){button.disabled=true;button.dataset.originalText=button.textContent;button.textContent='Création du salon…'}
+    const settings=onlineSettings(),items=onlineSelectedItems();
+    if(!Number.isInteger(settings.starting_budget)||settings.starting_budget<1)throw new Error("Choisis un budget supérieur à 0 €.");
+    if(!items.length)throw new Error("Aucun objet disponible pour cet univers.");
+    const {data,error}=await duelSupabase.rpc("duelit_online_create_room",{p_game_key:selectedTheme,p_nickname:onlineNickname(),p_settings:settings,p_items:items});
+    if(error)throw error;if(!data?.room_id||!data?.room_code||!data?.player_id)throw new Error('Le serveur n’a pas renvoyé les informations du salon. Vérifie la configuration du multijoueur.');
+    onlineRoom={id:data.room_id,code:String(data.room_code).toUpperCase()};onlinePlayer={id:data.player_id};await onlineOpenLobby();
+  }catch(e){onlineMessage("onlineAuthMessage",onlineError(e));console.error('DUELIT create room:',e)}
+  finally{if(button){button.disabled=false;button.textContent=button.dataset.originalText||'CRÉER UN SALON'}}
 }
 async function onlineJoinRoom(){
-  try{const code=document.getElementById("onlineRoomCode").value.trim().toUpperCase();if(!code)throw new Error("Entre le code d’invitation.");const {data,error}=await duelSupabase.rpc("duelit_online_join_room",{p_code:code,p_nickname:onlineNickname()});if(error)throw error;onlineRoom={id:data.room_id,code:data.room_code};onlinePlayer={id:data.player_id};await onlineOpenLobby()}catch(e){onlineMessage("onlineAuthMessage",onlineError(e))}
+  const button=document.querySelector('#onlineRoomActions button.secondary.full-width');
+  try{
+    await initializeDuelSupabase();
+    const {data:{session},error:sessionError}=await duelSupabase.auth.getSession();if(sessionError)throw sessionError;if(!session)throw new Error('Connecte-toi avant de rejoindre un salon.');
+    if(!onlineProfile?.username)throw new Error('Termine d’abord la création de ton profil de joueur.');
+    const input=document.getElementById("onlineRoomCode"),code=(input?.value||'').replace(/[^a-z0-9]/gi,'').toUpperCase();
+    if(code.length<6||code.length>8)throw new Error("Entre un code d’invitation valide (6 à 8 caractères).");
+    if(button){button.disabled=true;button.dataset.originalText=button.textContent;button.textContent='Connexion au salon…'}
+    const {data,error}=await duelSupabase.rpc("duelit_online_join_room",{p_code:code,p_nickname:onlineNickname()});
+    if(error)throw error;if(!data?.room_id||!data?.room_code||!data?.player_id)throw new Error('Le serveur n’a pas renvoyé les informations du salon. Vérifie la configuration du multijoueur.');
+    onlineRoom={id:data.room_id,code:String(data.room_code).toUpperCase()};onlinePlayer={id:data.player_id};await onlineOpenLobby();
+  }catch(e){onlineMessage("onlineAuthMessage",onlineError(e));console.error('DUELIT join room:',e)}
+  finally{if(button){button.disabled=false;button.textContent=button.dataset.originalText||'REJOINDRE UN SALON'}}
 }
 async function onlineOpenLobby(){document.getElementById("onlineRoomActions").style.display="none";document.getElementById("onlineLobby").style.display="block";document.getElementById("onlineLobbyCode").textContent=onlineRoom.code;await onlineLoadRoom();if(onlineChannel)await duelSupabase.removeChannel(onlineChannel);onlineChannel=duelSupabase.channel("duelit-room-"+onlineRoom.id).on("postgres_changes",{event:"*",schema:"public",table:"duelit_online_rooms",filter:"id=eq."+onlineRoom.id},()=>onlineLoadRoom()).on("postgres_changes",{event:"*",schema:"public",table:"duelit_online_players",filter:"room_id=eq."+onlineRoom.id},()=>onlineLoadRoom()).subscribe()}
 async function onlineLoadRoom(){
@@ -2979,6 +3079,8 @@ async function onlineLeaveLobby(){if(onlineChannel){await duelSupabase.removeCha
 function onlineLeaveGame(){onlineMessage("onlineGameMessage","La partie continue sur le serveur. Tu peux revenir avec le même compte et le code du salon.");showScreen("online")}
 // L’écouteur Auth est installé après le chargement asynchrone de Supabase.
 
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDuelitParty()});
 
 /* NAVIGATION PAR GLISSEMENT ENTRE LES ONGLETS PRINCIPAUX */
 (function enableSwipeNavigation(){
@@ -3148,6 +3250,8 @@ lb:{strategyTag:"STRATEGIESPILL",connectTitle:"Véier gewënnt",available:"VERF�
 };
 function applyDuelitExtraLanguage(){
  const d=DUELIT_EXTRA_I18N[currentLanguage]||DUELIT_EXTRA_I18N.fr;
+ const onlineWords={fr:{ready:'DISPONIBLE',note:'Crée un salon pour obtenir automatiquement un code unique, ou rejoins tes amis avec leur code. Jusqu’à 10 joueurs.'},lb:{ready:'VERFÜGBAR',note:'Erstell e Salon a kréi automatesch en eenzegaartege Code, oder maach mat engem Code bei. Bis zu 10 Spiller.'},de:{ready:'VERFÜGBAR',note:'Erstelle einen Raum mit automatisch generiertem, einmaligem Code oder tritt mit einem Code bei. Bis zu 10 Spieler.'},en:{ready:'AVAILABLE',note:'Create a room to get a unique code automatically, or join friends with their code. Up to 10 players.'},es:{ready:'DISPONIBLE',note:'Crea una sala para obtener un código único automáticamente o únete con el código de tus amigos. Hasta 10 jugadores.'}};
+ const ow=onlineWords[currentLanguage]||onlineWords.fr;document.querySelectorAll('[data-online-i18n]').forEach(el=>{const k=el.dataset.onlineI18n;if(ow[k])el.textContent=ow[k]});
  document.querySelectorAll("[data-duelit-i18n]").forEach(el=>{const k=el.dataset.duelitI18n;if(d[k])el.textContent=d[k]});
 }
 
