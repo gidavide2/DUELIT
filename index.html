@@ -498,6 +498,158 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
   opacity:.78!important; cursor:not-allowed!important;
   pointer-events:none!important; filter:saturate(.75);
 }
+
+.mode-card:disabled{opacity:.55;cursor:not-allowed}
+#online .content-card,#onlineGame .content-card{margin-top:16px}
+#online .field-label{display:block;margin:14px 0 7px;font-weight:700}
+#online input{box-sizing:border-box;width:100%;margin-bottom:8px}
+#onlineLobbyPlayers .player-chip,#onlineGamePlayers .player-chip{min-width:0}
+#onlineGame .custom-bid{display:flex;gap:8px;align-items:center;margin:16px 0}
+#onlineGame .custom-bid input{min-width:0;flex:1}
+#onlineGame .custom-bid button{border:0;border-radius:12px;padding:12px;background:var(--violet);color:white;font-weight:800}
+#onlineGame .skip-button{margin-top:8px}
+
+
+/* Catalogue Découvrir : catégories et recherche tolérante aux fautes */
+.discover-search-wrap{position:relative;margin:22px 0 5px}
+.discover-search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:25px;color:#8b6ee7;pointer-events:none}
+.discover-search{width:100%;height:53px;margin:0!important;padding:0 45px 0 47px!important;border-radius:17px!important;border:1.5px solid var(--border)!important;background:var(--surface-card)!important;color:var(--text-main)!important;box-shadow:0 7px 20px #55458a0d;font-size:13px!important}
+.discover-search:focus{border-color:#9b83f5!important;box-shadow:0 0 0 4px #9b83f51c}
+.discover-search-clear{position:absolute;right:9px;top:8px;width:37px;height:37px;border:0;border-radius:12px;background:var(--surface-soft);color:var(--text-muted);font-size:15px}
+.discover-search-hint{font-size:10px;color:var(--text-muted);margin:7px 3px 22px}
+.discover-category{margin:27px 0 34px}
+.discover-category-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 13px}
+.discover-category-heading h3{font-size:20px;line-height:1.15;margin:5px 0;color:var(--text-main);font-weight:1000;letter-spacing:-.6px}
+.discover-category-heading p{font-size:11px;line-height:1.4;color:var(--text-muted);margin:4px 0 0;max-width:275px}
+.category-count{flex-shrink:0;font-size:9px;font-weight:1000;letter-spacing:1px;color:#7654f6;background:#eee8ff;padding:8px 10px;border-radius:20px}
+.game-tile .soon-label{display:inline-flex;align-self:flex-start;margin-top:5px;line-height:1.1;padding:5px 8px;white-space:nowrap;max-width:100%;box-sizing:border-box}
+.game-connect{background:linear-gradient(145deg,#ff9a9e,#f45d78 58%,#b14b9b)}
+.game-tictactoe{background:linear-gradient(145deg,#72d9ed,#5688ef 58%,#755ce0)}
+.game-chess{background:linear-gradient(145deg,#a8b5c8,#697d9f 58%,#45516d)}
+.game-checkers{background:linear-gradient(145deg,#ffc77d,#ed925f 58%,#ce6578)}
+.game-dots{background:linear-gradient(145deg,#78dfbd,#35b9aa 58%,#3689b7)}
+/* Logo Points et carrés : grille de points, traits et carré complété */
+.dots-logo{width:88px;height:76px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);place-items:center;filter:drop-shadow(0 7px 5px #174c5033);animation:float 3.8s ease-in-out infinite}
+.dots-logo .dot{width:10px;height:10px;border-radius:50%;background:#fff;z-index:2;box-shadow:0 1px 5px #174c5066}
+.dots-logo .edge{width:100%;height:6px;border-radius:5px;background:#fff;align-self:center;justify-self:center;box-shadow:0 1px 4px #174c5044}
+.dots-logo .edge.v{width:6px;height:100%}
+.dots-logo .square{width:100%;height:100%;background:#f7d96b;border:4px solid #fff;border-radius:5px;box-sizing:border-box;box-shadow:0 2px 6px #174c5044}
+.game-werewolf{background:linear-gradient(145deg,#6e719e,#514b83 58%,#312f59)}
+.game-impostor{background:linear-gradient(145deg,#ffb36b,#f17c77 58%,#bd5e9e)}
+.game-undercover{background:linear-gradient(145deg,#9c8bf2,#7164d7 58%,#4c56a7)}
+
+/* Illustrations vivantes : ingrédients dispersés comme une composition en mouvement */
+.burger-art{position:relative!important;width:100px;height:82px;display:block!important;margin:0 auto 2px;filter:drop-shadow(0 7px 5px #6b2b3b33);animation:float 3.6s ease-in-out infinite}
+.burger-art span{position:absolute;display:block;line-height:1;filter:drop-shadow(0 3px 3px #44203333)}
+.burger-art .bun{font-size:43px;left:34px;top:15px;transform:rotate(-13deg);z-index:4}
+.burger-art .lettuce{font-size:31px;left:43px;top:37px;transform:rotate(18deg);z-index:3}
+.burger-art .tomato{font-size:27px;left:5px;top:47px;transform:rotate(-24deg);z-index:2;animation:ingredientDrift 4.2s ease-in-out infinite}
+.burger-art .cheese{font-size:27px;right:2px;top:34px;transform:rotate(20deg);z-index:2;animation:ingredientDrift 4.8s ease-in-out infinite reverse}
+.burger-art .patty{font-size:31px;right:15px;top:4px;transform:rotate(13deg);z-index:1}
+.burger-art .onion{font-size:21px;left:18px;top:10px;transform:rotate(20deg);z-index:1}
+@keyframes ingredientDrift{0%,100%{translate:0 0;rotate:0deg}50%{translate:3px -5px;rotate:8deg}}
+/* Jeux de cartes : éventail de cartes superposées et légèrement animées */
+.cardgame-art{position:relative!important;width:100px;height:82px;display:block!important;margin:0 auto 2px;filter:drop-shadow(0 7px 5px #21123b33)}
+.cardgame-art .playing-card{position:absolute;width:39px;height:57px;border:3px solid #fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:1000;color:white;box-shadow:0 4px 8px #21123b44;text-shadow:0 1px 3px #2228}
+.cardgame-art .card-a{left:12px;top:15px;background:#e94c59;transform:rotate(-22deg);animation:cardFanA 3.5s ease-in-out infinite}
+.cardgame-art .card-b{left:31px;top:7px;background:#287be8;transform:rotate(-4deg);z-index:2;animation:cardFanB 3.5s ease-in-out infinite}
+.cardgame-art .card-c{left:51px;top:15px;background:#f0b52e;transform:rotate(17deg);z-index:1;animation:cardFanC 3.5s ease-in-out infinite}
+.cardgame-art.skip .card-a{background:#e94c59}.cardgame-art.skip .card-b{background:#f5f5f5;color:#e94c59;text-shadow:none}.cardgame-art.skip .card-c{background:#287be8}
+.cardgame-art.uno .card-a{background:#e94c59}.cardgame-art.uno .card-b{background:#20242f}.cardgame-art.uno .card-c{background:#32a86b}
+@keyframes cardFanA{0%,100%{transform:translateY(0) rotate(-22deg)}50%{transform:translateY(-5px) rotate(-27deg)}}
+@keyframes cardFanB{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes cardFanC{0%,100%{transform:translateY(0) rotate(17deg)}50%{transform:translateY(-4px) rotate(23deg)}}
+.game-cards-skip{background:linear-gradient(145deg,#8bd7ff,#637ee8 58%,#6652bb)}
+.game-cards-uno{background:linear-gradient(145deg,#ff9a79,#ed4f68 58%,#a83f9b)}
+
+.discover-no-results{text-align:center;padding:24px 15px;border:1px dashed var(--border);border-radius:18px;color:var(--text-muted);font-size:12px;background:var(--surface)}
+.discover-category[hidden],.discover-cards .tile[hidden]{display:none!important}
+
+
+/* Tic-Tac-Toe DUELIT */
+.ttt-settings,.ttt-board-card{margin-top:15px}
+.ttt-board-card{padding:18px}
+.ttt-score{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;gap:8px;text-align:center;margin-bottom:17px}
+.ttt-score>div:not(.ttt-turn){display:flex;flex-direction:column;align-items:center;gap:3px}
+.ttt-score-symbol{font-size:25px}
+.ttt-score strong{font-size:12px;color:var(--text-main)}
+.ttt-score small{font-size:17px;font-weight:1000;color:var(--accent)}
+.ttt-turn{font-size:11px;font-weight:900;color:var(--text-main);background:var(--surface-2);border-radius:20px;padding:9px 7px}
+.ttt-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-width:340px;margin:0 auto}
+.ttt-cell{aspect-ratio:1;border:0;border-radius:17px;background:linear-gradient(145deg,var(--surface-2),var(--surface));box-shadow:inset 0 0 0 1px var(--border),0 4px 10px #24134212;font-size:clamp(38px,12vw,62px);font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .16s,background .2s}
+.ttt-cell:active{transform:scale(.94)}
+.ttt-cell:disabled{cursor:default}
+.ttt-cell.x{color:#e84e86}.ttt-cell.o{color:#4b91ee}
+.ttt-cell.winner{background:linear-gradient(135deg,#b8f3d4,#7adcb0);box-shadow:0 0 0 2px #4fc58b}
+.ttt-actions{display:grid;gap:9px;margin-top:17px}
+.ttt-footnote{text-align:center;color:var(--text-muted);font-size:11px;line-height:1.5;margin:12px 8px}
+.secondary-button{border:1px solid var(--border);border-radius:15px;padding:13px;background:var(--surface-2);color:var(--text-main);font-weight:850}
+.ttt-ready-label{background:#d9f7e8!important;color:#187a4b!important}
+
+
+.ttt-colors{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ttt-colors input[type=color]{width:100%;height:43px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);padding:4px;cursor:pointer}.ttt-online-panel{margin-top:14px;padding:13px;border:1px solid var(--border);border-radius:15px;background:var(--surface-2)}.ttt-online-panel p{font-size:12px;line-height:1.5;color:var(--text-muted);margin:0 0 12px}.ttt-online-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ttt-online-actions button:disabled{opacity:.5;cursor:not-allowed}
+
+
+/* Configuration séparée du plateau : écran de préparation puis écran de jeu épuré */
+.ttt-start-button{margin-top:16px}
+.ttt-game-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;min-height:44px}
+.ttt-config-back{margin:0!important;min-width:42px;width:42px;height:42px;padding:0!important;display:flex;align-items:center;justify-content:center}
+.ttt-game-difficulty{display:flex;align-items:center;gap:9px;min-width:0;flex:1;justify-content:flex-end}
+.ttt-game-difficulty label{font-size:11px;font-weight:850;color:var(--text-muted);white-space:nowrap}
+.ttt-game-difficulty select{width:auto;min-width:125px;max-width:52%;padding:9px 28px 9px 11px;font-size:12px}
+.ttt-game-title{text-align:center;margin-top:8px}
+#ticTacToeGame .section-sub{text-align:center}
+#ticTacToeGame .ttt-board-card{margin-top:14px}
+
+
+/* Morpion : glyphes monochromes recolorables et profil invité */
+.ttt-cell{font-family:Arial,sans-serif;font-weight:800;line-height:1}
+.ttt-score-symbol{font-family:Arial,sans-serif;font-weight:900;line-height:1}
+#profileGuestGate{margin-top:20px}
+\n
+/* Morpion : symboles plus grands, nets et légèrement en relief */
+.ttt-cell{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:clamp(54px,14vw,76px)!important;
+  font-weight:900!important;
+  -webkit-text-stroke:1.6px currentColor;
+  text-shadow:0 2px 0 color-mix(in srgb,currentColor 72%,#ffffff),
+              0 5px 8px color-mix(in srgb,currentColor 38%,transparent),
+              0 0 14px color-mix(in srgb,currentColor 22%,transparent);
+}
+.ttt-cell.o{font-size:clamp(58px,15vw,82px)!important;letter-spacing:-5px}
+#tttOSymbol,#tttXSymbol{
+  display:inline-block;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:clamp(31px,8vw,42px)!important;
+  font-weight:900!important;
+  -webkit-text-stroke:1.2px currentColor;
+  text-shadow:0 2px 0 color-mix(in srgb,currentColor 70%,#fff),
+              0 4px 8px color-mix(in srgb,currentColor 35%,transparent);
+}
+\n
+.c4-config-card{max-width:650px;margin:18px auto}.c4-colors{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}.c4-colors input{width:100%;height:48px;border:0;background:transparent;cursor:pointer}.c4-game-screen{width:100%;max-width:1000px;margin:0 auto;box-sizing:border-box}.c4-game-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.c4-score{margin:clamp(6px,1.5vh,14px) auto!important;max-width:680px}.c4-board{width:min(92vw, min(76vh,760px));margin:clamp(6px,1.5vh,14px) auto;padding:clamp(5px,1vw,10px);display:grid;grid-template-columns:repeat(var(--c4-cols,7),minmax(0,1fr));gap:clamp(3px,.65vw,7px);background:linear-gradient(145deg,#3479f2,#2539a5);border:2px solid #8daeff66;border-radius:clamp(12px,2vw,22px);box-shadow:0 14px 35px #09051f88;box-sizing:border-box}.c4-cell{position:relative;display:grid;place-items:center;aspect-ratio:1;min-width:0;padding:0;border:0;border-radius:50%;background:#1b1640;box-shadow:inset 0 4px 9px #08051cbb,0 1px 2px #ffffff22;cursor:pointer;overflow:hidden;touch-action:manipulation}.c4-cell span{display:block;width:84%;height:84%;border-radius:50%;background:radial-gradient(circle at 35% 28%,#534779,#241b4b 70%);box-shadow:inset 0 4px 9px #09051caa}.c4-cell.falling span{animation:c4Drop .42s cubic-bezier(.22,.75,.32,1.15)}@keyframes c4Drop{from{transform:translateY(-650%)}to{transform:translateY(0)}}.c4-cell:disabled{cursor:default}.c4-again{max-width:650px;margin:clamp(6px,1.5vh,14px) auto}
+.c4-result-overlay{position:fixed;inset:0;z-index:100500;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(15,10,35,.58);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.c4-result-overlay.show{display:flex;animation:c4ResultFade .22s ease-out}
+.c4-result-card{width:min(88vw,420px);padding:28px 22px;text-align:center;border:1px solid rgba(255,255,255,.55);border-radius:26px;background:linear-gradient(145deg,#fff8ff,#e9eaff);color:#30204e;box-shadow:0 24px 80px #09051c88;animation:c4ResultPop .32s cubic-bezier(.2,.8,.2,1.15)}
+.c4-result-card .c4-result-icon{font-size:clamp(42px,12vw,68px);line-height:1.15;margin-bottom:10px}
+.c4-result-card strong{display:block;font-size:clamp(25px,7vw,36px);font-weight:950;line-height:1.12}
+.c4-result-card small{display:block;margin-top:10px;font-size:14px;font-weight:750;opacity:.72}
+@keyframes c4ResultFade{from{opacity:0}to{opacity:1}}
+@keyframes c4ResultPop{from{transform:scale(.82) translateY(12px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.screen.c4-game-screen.orientation-game{display:none}.c4-game-screen.orientation-game.active{display:flex;min-height:100dvh;padding:clamp(6px,1.4vh,14px);flex-direction:column;justify-content:center;overflow:hidden}.c4-portrait-game{width:100%;max-width:620px;margin:0 auto;padding:10px 12px 90px;box-sizing:border-box}.c4-portrait-game .c4-board{width:min(94vw,520px);max-height:none;gap:clamp(3px,1vw,7px);padding:clamp(5px,1.2vw,9px)}.c4-portrait-game .c4-cell span{width:82%;height:82%}.c4-portrait-game .c4-score{max-width:520px}.c4-portrait-game .c4-game-top{margin-bottom:8px}.c4-game-screen .eyebrow{margin:2px 0}.c4-game-screen .page-title{margin:3px 0;text-align:center;font-size:clamp(20px,4vh,32px)}.c4-game-screen .c4-score{width:100%;max-width:620px}.c4-game-screen .c4-board{flex:0 0 auto;max-height:64dvh}.ttt-cell.x{font-size:clamp(68px,17vw,94px)!important;-webkit-text-stroke:2px currentColor;text-shadow:0 2px 0 color-mix(in srgb,currentColor 72%,#ffffff),0 6px 10px color-mix(in srgb,currentColor 45%,transparent),0 0 16px color-mix(in srgb,currentColor 25%,transparent)}.skipbo-screen.orientation-game{max-width:1100px;margin:0 auto}.skipbo-screen .content-card{max-width:100%;box-sizing:border-box}.skipbo-screen .skip-hand{justify-content:center}.skipbo-screen .skip-card{min-width:clamp(34px,6vw,58px);height:clamp(54px,11vh,82px);font-size:clamp(18px,3vh,28px)}@media(max-width:520px){.c4-score{gap:4px}.c4-game-screen .c4-board{width:min(94vw,58dvh)}.c4-game-screen .page-title{text-align:center}}@media(orientation:landscape){.orientation-game{max-width:100%!important;width:100%!important}.c4-game-screen{min-height:100dvh;padding:5px 12px!important}.c4-game-screen .c4-board{width:min(68vw,72dvh);max-height:68dvh;margin:4px auto}.c4-game-screen .c4-score{margin:4px auto!important}.c4-game-screen .c4-again{margin:4px auto}.skipbo-screen{padding:8px 18px}.skipbo-screen .content-card{display:grid;grid-template-columns:1fr 1.4fr;gap:8px 20px;align-items:center}.skipbo-screen .skip-buildings{grid-column:1/-1;justify-content:center}.skipbo-screen .skip-hand,.skipbo-screen .skip-discard{grid-column:1/-1}.skipbo-screen .skip-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center}.skipbo-screen .ttt-footnote{grid-column:1/-1}}@media(orientation:portrait) and (max-width:700px){body.duelit-landscape-game{overflow:hidden}body.duelit-landscape-game .orientation-game{display:none!important}body.duelit-landscape-game:after{content:"↻ Tourne ton téléphone à l’horizontale pour jouer";position:fixed;inset:0;z-index:99999;display:grid;place-items:center;text-align:center;padding:32px;background:linear-gradient(145deg,#21133f,#4c2b85);color:white;font-size:clamp(20px,5vw,30px);font-weight:900}}
+.skip-stock{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:14px;background:var(--surface-2);margin:14px 0;font-weight:800}
+.skip-stock strong{font-size:24px;color:var(--accent)}
+.skip-buildings,.skip-discards,.skip-hand{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px;min-height:62px}
+.skip-pile,.skip-card{border:1px solid var(--border);border-radius:12px;background:linear-gradient(145deg,#fff,#e7eaff);color:#32245f;min-width:45px;height:62px;display:grid;place-items:center;font-size:22px;font-weight:1000;box-shadow:0 3px 8px #170b3822}
+.skip-pile{flex:1;min-width:55px;background:linear-gradient(145deg,#d9d4ff,#a6a0f4)}
+.skip-card{cursor:pointer;padding:0 9px}.skip-card:disabled{opacity:.45}.skip-card small{font-size:9px}
+.skip-actions{display:grid;gap:8px}
+
+/* UNO — cartes DUELIT et interface horizontale */
+.uno-game-screen{max-width:1200px;margin:0 auto;min-height:100dvh;padding:8px 14px 14px;box-sizing:border-box;overflow:hidden}.uno-players-bar{display:flex;justify-content:center;gap:clamp(10px,3vw,34px);flex-wrap:wrap;margin:8px auto}.uno-player-chip{padding:7px 12px;border:1px solid #ffffff30;border-radius:14px;background:#ffffff12;font-weight:800;font-size:clamp(11px,1.6vw,15px)}.uno-player-chip.active{outline:2px solid #ffd45a;background:#ffffff24}.uno-center{display:flex;align-items:center;justify-content:center;gap:clamp(16px,5vw,55px);min-height:clamp(90px,24vh,190px)}.uno-deck,.uno-card{width:clamp(54px,9vw,88px);height:clamp(78px,14vw,128px);border:4px solid #fff;border-radius:12px;box-shadow:0 6px 16px #08051c88;display:grid;place-items:center;font-weight:1000}.uno-deck{background:linear-gradient(145deg,#42bd50,#087c35);color:white;cursor:pointer;font-size:clamp(10px,1.5vw,14px)}.uno-card{color:white;font-size:clamp(26px,5vw,48px);text-shadow:0 2px 3px #0008;transform:rotate(-5deg)}.uno-card.red{background:#e94455}.uno-card.yellow{background:#f2c832;color:#29202f}.uno-card.green{background:#27a85d}.uno-card.blue{background:#2675d9}.uno-card.wild{background:conic-gradient(#e94455 0 25%,#f2c832 0 50%,#27a85d 0 75%,#2675d9 0)}.uno-top-card{width:clamp(64px,11vw,100px);height:clamp(92px,17vw,145px)}.uno-hand{display:flex;justify-content:center;align-items:center;gap:clamp(2px,1vw,10px);min-height:clamp(100px,25vh,175px);padding:6px;overflow-x:auto;overscroll-behavior-x:contain}.uno-hand .uno-card{flex:0 0 auto;cursor:pointer;transition:transform .16s}.uno-hand .uno-card:active{transform:translateY(-10px) rotate(0)}.uno-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.uno-game-screen.orientation-game{display:none}.uno-game-screen.orientation-game.active{display:flex;flex-direction:column;justify-content:space-between}.screen.skipbo-screen.orientation-game{display:none}.screen.skipbo-screen.orientation-game.active{display:block}.screen.uno-game-screen.orientation-game{display:none}.screen.uno-game-screen.orientation-game.active{display:flex}
+@media(orientation:landscape){.uno-game-screen.orientation-game.active{display:flex}.uno-hand{min-height:100px}.uno-center{min-height:90px}.uno-game-screen .uno-card{height:clamp(68px,18vh,110px);width:clamp(48px,8vw,72px)}}
+
 </style>
 </head>
 <body>
@@ -558,16 +710,200 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
       <article class="news-card"><div class="news-art crepe">🥞</div><div class="news-copy"><div class="news-kicker" data-i18n="comingSoon">✦ PROCHAINEMENT</div><h4 data-i18n="crepeTitle">Crêpe gourmande</h4><p data-i18n="crepeNewsText">Un nouveau jeu arrive bientôt sur DUELIT. Prépare-toi à composer tes crêpes gourmandes !</p><button class="news-action" type="button" disabled data-i18n="comingSoon">BIENTÔT DISPONIBLE</button></div></article>
     </div>
     <p class="news-hint" data-i18n="newsSwipe">← Glisse horizontalement pour découvrir les autres nouveautés →</p>
-    <div class="cards discover-cards">
-      <button class="tile pizza" onclick="pick('Pizza délicieuse','🍕')"><span class="art">🍕</span><span><small data-i18n="pizzaAvailable">NOUVEAU JEU · DISPONIBLE</small><strong data-i18n="pizzaTitle">Pizza délicieuse</strong></span></button>
-      <button class="tile crepe" type="button" disabled><span class="art">🥞</span><span><small data-i18n="comingSoon">PROCHAINEMENT</small><strong data-i18n="crepeTitle">Crêpe gourmande</strong><span class="soon-label" data-i18n="comingSoon">BIENTÔT DISPONIBLE</span></span></button>
-      <button class="tile garden" onclick="pick('Jardin de rêve','🌴')"><span class="art">🌴</span><span><small data-i18n="popular">POPULAR</small><strong data-i18n="garden">Jardin de rêve</strong></span></button>
-      <button class="tile bed" onclick="pick('Chambre ultime','🛏️')"><span class="art">🛏️</span><span><small data-i18n="interior">INTERIOR</small><strong data-i18n="bedroom">Chambre ultime</strong></span></button>
-      <button class="tile burger" onclick="pick('Burger parfait','🍔')"><span class="art">🍔</span><span><small data-i18n="foodChallenge">FOOD CHALLENGE</small><strong data-i18n="burger">Burger parfait</strong></span></button>
-      <button class="tile house" onclick="pick('Maison de rêve','🏡')"><span class="art">🏡</span><span><small data-i18n="creative">CREATIVE</small><strong data-i18n="house">Maison de rêve</strong></span></button>
+    <div class="discover-search-wrap">
+      <span class="discover-search-icon">⌕</span>
+      <input id="discoverGameSearch" class="discover-search" type="search" autocomplete="off" placeholder="Rechercher un jeu… (ex. echek, morpion)" oninput="discoverGameSearchChanged(this.value)" aria-label="Rechercher un jeu" />
+      <button type="button" class="discover-search-clear" onclick="clearDiscoverGameSearch()" aria-label="Effacer la recherche">✕</button>
+    </div>
+    <p class="discover-search-hint">Recherche un jeu par son nom, même avec quelques fautes de frappe.</p>
+
+    <section class="discover-category" data-discover-category="intelligence">
+      <div class="discover-category-heading"><div><div class="eyebrow">✦ RÉFLEXION & STRATÉGIE</div><h3>Jeux d’intelligence</h3><p>Anticipe les coups et mets ta stratégie à l’épreuve.</p></div><span class="category-count">5 JEUX</span></div>
+      <div class="cards discover-cards">
+        <button class="tile game-tile game-connect" type="button" onclick="openConnectFour()" data-search="puissance 4 puissance quatre connect four aligner jetons strategie"><span class="art">🔴🟡</span><span><small data-duelit-i18n="strategyTag">JEU DE STRATÉGIE</small><strong data-duelit-i18n="connectTitle">Puissance 4</strong><span class="soon-label ttt-ready-label" data-duelit-i18n="available">DISPONIBLE</span></span></button>
+        <button class="tile game-tile game-tictactoe" type="button" onclick="openTicTacToe()" data-search="tic tac toe morpion xo x o croix rond"><span class="art">⭕️ ❌</span><span><small>JEU DE LOGIQUE</small><strong id="discoverTttName">Morpion</strong><span class="soon-label ttt-ready-label" data-ttt="available">DISPONIBLE</span></span></button>
+        <button class="tile game-tile game-chess" type="button" disabled data-search="echecs échecs chess jeu echecs roi reine"><span class="art">♟️</span><span><small>JEU DE STRATÉGIE</small><strong>Échecs</strong><span class="soon-label">BIENTÔT DISPONIBLE</span></span></button>
+        <button class="tile game-tile game-checkers" type="button" disabled data-search="dames checkers draughts jeu de dames"><span class="art">⚫ ⚪</span><span><small>JEU DE STRATÉGIE</small><strong>Dames</strong><span class="soon-label">BIENTÔT DISPONIBLE</span></span></button>
+        <button class="tile game-tile game-dots" type="button" disabled data-search="dots and boxes points et carrés jeu des points et des carrés points cases carré boites boxes"><span class="art"><span class="dots-logo" aria-label="Grille de points et carrés"><span class="dot"></span><span class="edge"></span><span class="dot"></span><span class="edge v"></span><span class="square"></span><span class="edge v"></span><span class="dot"></span><span class="edge"></span><span class="dot"></span></span></span><span><small>JEU DE LOGIQUE</small><strong>Points et carrés</strong><span class="soon-label">BIENTÔT DISPONIBLE</span></span></button>
+      </div>
+    </section>
+
+    <section class="discover-category" data-discover-category="auction">
+      <div class="discover-category-heading"><div><div class="eyebrow">✦ CRÉATION & ENCHÈRES</div><h3>Jeux d’enchères</h3><p>Remporte les objets et construis ton univers.</p></div><span class="category-count">6 JEUX</span></div>
+      <div class="cards discover-cards">
+        <button class="tile pizza" onclick="pick('Pizza délicieuse','🍕')" data-search="pizza délicieuse cuisine ingrédients enchères"><span class="art">🍕</span><span><small>NOUVEAU JEU · DISPONIBLE</small><strong>Pizza délicieuse</strong></span></button>
+        <button class="tile garden" onclick="pick('Jardin de rêve','🌴')" data-search="jardin de rêve jardin garden extérieur plantes enchères"><span class="art">🌴</span><span><small>UNIVERS CRÉATIF</small><strong>Jardin de rêve</strong></span></button>
+        <button class="tile bed" onclick="pick('Chambre ultime','🛏️')" data-search="chambre ultime chambre bedroom décoration lit enchères"><span class="art">🛏️</span><span><small>UNIVERS CRÉATIF</small><strong>Chambre ultime</strong></span></button>
+        <button class="tile burger" onclick="pick('Burger parfait','🍔')" data-search="burger parfait hamburger nourriture food enchères"><span class="art">🍔</span><span><small>UNIVERS GOURMAND</small><strong>Burger parfait</strong></span></button>
+        <button class="tile house" onclick="pick('Maison de rêve','🏡')" data-search="maison de rêve maison house décoration enchères"><span class="art">🏡</span><span><small>UNIVERS CRÉATIF</small><strong>Maison de rêve</strong></span></button>
+        <button class="tile crepe" type="button" disabled data-search="crêpe crepe crepes gourmande dessert cuisine enchères"><span class="art">🥞</span><span><small>PROCHAINEMENT</small><strong>Crêpe gourmande</strong><span class="soon-label">BIENTÔT DISPONIBLE</span></span></button>
+      </div>
+    </section>
+
+    <section class="discover-category" data-discover-category="friends">
+      <div class="discover-category-heading"><div><div class="eyebrow">✦ AMBIANCE & DÉDUCTION</div><h3>Jeux entre amis</h3><p>Bluffe, observe et découvre qui se cache derrière chaque rôle.</p></div><span class="category-count">3 JEUX</span></div>
+      <div class="cards discover-cards">
+        <button class="tile game-werewolf" type="button" disabled data-search="loup garou loup-garou werewolf village roles rôles bluff"><span class="art">🐺</span><span><small>JEU DE GROUPE</small><strong>Loup-Garou</strong><span class="soon-label">BIENTÔT DISPONIBLE</span></span></button>
+        <button class="tile game-impostor" type="button" disabled data-search="imposteur impostor imposteur bluff trouver intrus"><span class="art">🕵️</span><span><small>JEU DE BLUFF</small><strong>Imposteur</strong><span class="soon-label">BIENTÔT DISPONIBLE</span></span></button>
+        <button class="tile game-undercover" type="button" disabled data-search="undercover mot secret identité espion jeu de mots"><span class="art">🎭</span><span><small>JEU DE DÉDUCTION</small><strong>Undercover</strong><span class="soon-label">BIENTÔT DISPONIBLE</span></span></button>
+      </div>
+    </section>
+    <section class="discover-category" data-discover-category="cards">
+      <div class="discover-category-heading"><div><div class="eyebrow">✦ CARTES & RAPIDITÉ</div><h3>Jeux de cartes</h3><p>Enchaîne les cartes, anticipe et amuse-toi entre amis.</p></div><span class="category-count">2 JEUX</span></div>
+      <div class="cards discover-cards">
+        <button class="tile game-cards-skip" type="button" onclick="openSkipBo()" data-search="skip bo skipbo skip-bo cartes jeu de cartes séquences piles nombres stratégie"><span class="art cardgame-art skip" aria-label="Éventail de cartes Skip-Bo"><span class="playing-card card-a">5</span><span class="playing-card card-b">S</span><span class="playing-card card-c">9</span></span><span><small data-duelit-i18n="cardStrategyTag">JEU DE CARTES & STRATÉGIE</small><strong>Skip-Bo</strong><span class="soon-label ttt-ready-label" data-duelit-i18n="available">DISPONIBLE</span></span></button>
+        <button class="tile game-cards-uno" type="button" onclick="openUnoSetup()" data-search="uno cartes jeu de cartes couleurs chiffres action défausser"><span class="art cardgame-art uno" aria-label="Éventail de cartes colorées UNO"><span class="playing-card card-a">2</span><span class="playing-card card-b">★</span><span class="playing-card card-c">7</span></span><span><small>JEU DE CARTES & AMBIANCE</small><strong>UNO</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
+      </div>
+    </section>
+    <p id="discoverNoResults" class="discover-no-results" hidden>Aucun jeu trouvé. Essaie un autre nom ou une orthographe approchante.</p>
+  </section>
+
+
+  <section id="ticTacToe" class="screen">
+    <button class="back" type="button" onclick="navigateTo('discover')" data-ttt="back">← Retour à Découvrir</button>
+    <div class="eyebrow">✦ DUELIT MINI-GAMES</div>
+    <h2 class="page-title" id="tttPageTitle">Morpion</h2>
+    <p class="section-sub" data-ttt="subtitle">Aligne trois symboles pour gagner.</p>
+    <div class="content-card ttt-settings">
+      <label class="field-label" for="tttMode" data-ttt="mode">Mode de jeu</label>
+      <select id="tttMode" class="money-input" onchange="changeTicTacToeMode()">
+        <option value="local">Deux joueurs · même téléphone</option>
+        <option value="bot">Jouer contre le bot</option>
+        <option value="online">En ligne · code d’invitation</option>
+      </select>
+      <div id="tttLocalPlayersWrap" style="margin-top:12px">
+        <label class="field-label" for="tttPlayer1Name" data-ttt="player1Name">Nom du joueur 1</label>
+        <input id="tttPlayer1Name" class="money-input" type="text" maxlength="18" placeholder="Joueur 1" value="Joueur 1">
+        <label class="field-label" for="tttPlayer2Name" data-ttt="player2Name" style="margin-top:10px">Nom du joueur 2</label>
+        <input id="tttPlayer2Name" class="money-input" type="text" maxlength="18" placeholder="Joueur 2" value="Joueur 2">
+      </div>
+      <div id="tttStarterWrap" style="margin-top:12px">
+        <label class="field-label" for="tttStarter" data-ttt="starterLabel">Qui commence la première manche ?</label>
+        <select id="tttStarter" class="money-input">
+          <option value="random">Aléatoire</option>
+          <option value="p1">Joueur 1</option>
+          <option value="p2">Joueur 2</option>
+        </select>
+        <p class="ttt-footnote" data-ttt="starterNote">Ensuite, les joueurs commencent chacun leur tour.</p>
+      </div>
+      <div id="tttSymbolWrap" style="margin-top:12px">
+        <label class="field-label" for="tttHumanSymbol" id="tttSymbolLabel" data-ttt="symbolLabel">Symbole du joueur 1</label>
+        <select id="tttHumanSymbol" class="money-input" onchange="changeTicTacToeSymbol()">
+          <option value="O">⭕ Rond</option><option value="X">❌ Croix</option>
+        </select>
+      </div>
+      <div class="ttt-colors" style="margin-top:12px">
+        <div><label class="field-label" for="tttOColor" data-ttt="circleColor">Couleur du rond</label><input id="tttOColor" type="color" value="#ec4f91" onchange="changeTicTacToeColor('O',this.value)"></div>
+        <div><label class="field-label" for="tttXColor" data-ttt="crossColor">Couleur de la croix</label><input id="tttXColor" type="color" value="#48a4ee" onchange="changeTicTacToeColor('X',this.value)"></div>
+      </div>
+      <div id="tttDifficultyWrap" style="display:none;margin-top:12px">
+        <label class="field-label" for="tttDifficulty" data-ttt="difficulty">Difficulté du bot</label>
+        <select id="tttDifficulty" class="money-input" onchange="resetTicTacToe()">
+          <option value="easy">Facile</option><option value="medium" selected>Moyen</option><option value="hard">Difficile</option><option value="extreme">Extrême</option>
+        </select>
+      </div>
+      <div id="tttOnlinePanel" class="ttt-online-panel" hidden>
+        <p data-ttt="onlineNotice">Le mode en ligne nécessite encore son raccordement au serveur DUELIT. La création et la saisie de codes seront activées dans une prochaine étape.</p>
+        <label class="field-label" for="tttRoomCode" data-ttt="inviteCode">Code d’invitation</label>
+        <input id="tttRoomCode" class="money-input" type="text" maxlength="8" placeholder="AB12CD" disabled>
+        <div class="ttt-online-actions"><button class="secondary-button" type="button" disabled data-ttt="createRoom">Créer une partie</button><button class="secondary-button" type="button" disabled data-ttt="joinRoom">Rejoindre</button></div>
+      </div>
+    </div>
+    <button class="cta full-width ttt-start-button" type="button" onclick="startTicTacToe()" data-ttt="play">JOUER →</button>
+  </section>
+
+  <section id="ticTacToeGame" class="screen">
+    <div class="ttt-game-topline">
+      <button class="back ttt-config-back" type="button" onclick="returnToTicTacToeSetup()" aria-label="Configuration">⚙️</button>
+      <div id="tttGameDifficultyWrap" class="ttt-game-difficulty" hidden>
+        <label for="tttGameDifficulty" data-ttt="difficulty">Difficulté du bot</label>
+        <select id="tttGameDifficulty" class="money-input" onchange="changeTicTacToeGameDifficulty(this.value)">
+          <option value="easy">Facile</option><option value="medium" selected>Moyen</option><option value="hard">Difficile</option><option value="extreme">Extrême</option>
+        </select>
+      </div>
+    </div>
+    <h2 class="page-title ttt-game-title" id="tttGameTitle">Morpion</h2>
+    <p class="section-sub" data-ttt="subtitle">Aligne trois symboles pour gagner.</p>
+    <div class="content-card ttt-board-card">
+      <div class="ttt-score">
+        <div><span class="ttt-score-symbol" id="tttOSymbol">⭕</span><strong id="tttOName">Joueur 1</strong><small id="tttOScore">0</small></div>
+        <div class="ttt-turn" id="tttStatus" aria-live="polite">Au tour de ⭕</div>
+        <div><span class="ttt-score-symbol" id="tttXSymbol">❌</span><strong id="tttXName">Joueur 2</strong><small id="tttXScore">0</small></div>
+      </div>
+      <div id="tttBoard" class="ttt-board" role="grid" aria-label="Plateau de Morpion">
+        <button class="ttt-cell" type="button" data-cell="0" aria-label="Case 1"></button><button class="ttt-cell" type="button" data-cell="1" aria-label="Case 2"></button><button class="ttt-cell" type="button" data-cell="2" aria-label="Case 3"></button>
+        <button class="ttt-cell" type="button" data-cell="3" aria-label="Case 4"></button><button class="ttt-cell" type="button" data-cell="4" aria-label="Case 5"></button><button class="ttt-cell" type="button" data-cell="5" aria-label="Case 6"></button>
+        <button class="ttt-cell" type="button" data-cell="6" aria-label="Case 7"></button><button class="ttt-cell" type="button" data-cell="7" aria-label="Case 8"></button><button class="ttt-cell" type="button" data-cell="8" aria-label="Case 9"></button>
+      </div>
+      <div class="ttt-actions"><button class="secondary-button full-width" type="button" onclick="resetTicTacToe(true)" data-ttt="reset">Réinitialiser les scores</button></div>
     </div>
   </section>
 
+
+  <section id="connectFour" class="screen">
+    <button class="back" type="button" onclick="navigateTo('discover')" data-duelit-i18n="backDiscover">← Retour à Découvrir</button>
+    <div class="eyebrow">✦ DUELIT MINI-GAMES</div>
+    <h2 class="page-title" data-duelit-i18n="connectTitle">Puissance 4</h2>
+    <p class="section-sub" data-duelit-i18n="connectSubtitle">Aligne quatre jetons pour gagner.</p>
+    <div class="content-card c4-config-card">
+      <label class="field-label" for="c4Mode" data-duelit-i18n="modeLabel">Mode de jeu</label>
+      <select id="c4Mode" class="money-input" onchange="changeConnectFourMode()"><option value="local">Deux joueurs · même téléphone</option><option value="bot">Jouer contre le bot</option></select>
+      <div id="c4DifficultyWrap" style="margin-top:12px" hidden><label class="field-label" for="c4Difficulty" data-duelit-i18n="difficultyLabel">Difficulté du bot</label><select id="c4Difficulty" class="money-input"><option value="easy">Facile</option><option value="medium">Moyen</option><option value="hard">Difficile</option><option value="extreme">Extrême</option></select></div>
+      <div class="c4-colors"><div><label class="field-label" for="c4Color1">Couleur du joueur 1</label><input id="c4Color1" type="color" value="#ef4e83" onchange="c4Colors[1]=this.value"></div><div><label class="field-label" for="c4Color2">Couleur du joueur 2 / bot</label><input id="c4Color2" type="color" value="#f4c84a" onchange="c4Colors[2]=this.value"></div></div>
+      <label class="field-label" for="c4Target">Objectif de victoire</label><select id="c4Target" class="money-input"><option value="4">Puissance 4 — aligner 4 jetons</option><option value="5">Puissance 5 — aligner 5 jetons</option><option value="6">Puissance 6 — aligner 6 jetons</option></select><div class="field-label">Premier joueur</div><div class="money-input" style="padding:12px 14px;opacity:.9">🎲 Aléatoire à la première manche, puis alternance automatique à chaque manche</div>
+      <button class="cta full-width" type="button" onclick="startConnectFour()">JOUER →</button>
+    </div>
+  </section>
+  <section id="connectFourGame" class="screen c4-game-screen c4-portrait-game">
+    <div class="c4-game-top"><button class="back" type="button" onclick="returnToConnectFourSetup()" aria-label="Configuration">⚙️ Configuration</button><button class="back" type="button" onclick="releaseGameOrientation();navigateTo('discover')">✕ Quitter</button></div>
+    <div class="eyebrow">✦ DUELIT MINI-GAMES</div><h2 class="page-title" data-duelit-i18n="connectTitle">Puissance 4</h2>
+    <div class="ttt-score c4-score"><div><span class="ttt-score-symbol" id="c4P1Symbol">🔴</span><strong id="c4P1">Joueur 1</strong><small id="c4S1">0</small></div><div class="ttt-turn" id="c4Status" aria-live="polite">Au tour de 🔴</div><div><span class="ttt-score-symbol" id="c4P2Symbol">🟡</span><strong id="c4P2">Joueur 2</strong><small id="c4S2">0</small></div></div>
+    <div id="c4Board" class="c4-board" aria-label="Plateau Puissance 4"></div>
+    <div id="c4ResultOverlay" class="c4-result-overlay" role="status" aria-live="assertive" aria-hidden="true"><div class="c4-result-card"><div class="c4-result-icon" id="c4ResultIcon">🏆</div><strong id="c4ResultTitle">Joueur 1 gagne !</strong><small id="c4ResultSub">Nouvelle manche dans 3 secondes…</small></div></div>
+  </section>
+
+  <section id="unoSetup" class="screen">
+    <button class="back" type="button" onclick="navigateTo('discover')">← Retour à Découvrir</button>
+    <div class="eyebrow">✦ DUELIT MINI-GAMES</div><h2 class="page-title">UNO</h2>
+    <p class="section-sub">Prépare ta partie avant de commencer.</p>
+    <div class="content-card c4-config-card">
+      <label class="field-label" for="unoPlayers">Nombre de joueurs</label><select id="unoPlayers" class="money-input"><option value="2">2 joueurs</option><option value="3">3 joueurs</option><option value="4">4 joueurs</option></select>
+      <label class="field-label" for="unoMode" style="margin-top:12px">Mode de jeu</label><select id="unoMode" class="money-input"><option value="local">Entre amis · même téléphone</option><option value="bot">Jouer contre des bots</option></select>
+      <label class="field-label" for="unoDifficulty" style="margin-top:12px">Difficulté des bots</label><select id="unoDifficulty" class="money-input"><option value="easy">Facile</option><option value="medium">Moyen</option><option value="hard">Difficile</option></select>
+      <button class="cta full-width" type="button" onclick="startUno()">JOUER →</button>
+    </div>
+  </section>
+  <section id="unoGame" class="screen orientation-game uno-game-screen">
+    <div class="c4-game-top"><button class="back" type="button" onclick="releaseGameOrientation();showScreen('unoSetup')">⚙️ Configuration</button><button class="back" type="button" onclick="releaseGameOrientation();navigateTo('discover')">✕ Quitter</button></div>
+    <div class="eyebrow">✦ DUELIT MINI-GAMES</div><h2 class="page-title">UNO</h2>
+    <div id="unoPlayersBar" class="uno-players-bar"></div>
+    <div class="uno-center"><div id="unoDrawPile" class="uno-deck" onclick="unoDraw()">PIOCHER</div><div id="unoTopCard" class="uno-card uno-top-card"></div><div id="unoDirection" class="ttt-turn">Sens horaire</div></div>
+    <div id="unoStatus" class="ttt-turn" aria-live="polite">À toi de jouer.</div>
+    <div id="unoHand" class="uno-hand"></div>
+    <div class="uno-actions"><button class="secondary-button" type="button" onclick="unoDraw()">Piocher une carte</button><button class="secondary-button" type="button" onclick="unoPass()">Passer mon tour</button><button class="secondary-button" type="button" onclick="unoSayUno()">Dire UNO</button></div>
+  </section>
+
+  <section id="skipBo" class="screen skipbo-screen orientation-game">
+    <button class="back" type="button" onclick="releaseGameOrientation();navigateTo('discover')" data-duelit-i18n="backDiscover">← Retour à Découvrir</button>
+    <div class="eyebrow">✦ DUELIT MINI-GAMES</div>
+    <h2 class="page-title">Skip-Bo</h2>
+    <p class="section-sub" data-duelit-i18n="skipSubtitle">Débarrasse-toi de ta pile personnelle en construisant les suites de 1 à 12.</p>
+    <div class="content-card">
+      <div class="ttt-turn" id="skipStatus" aria-live="polite">Joueur 1, à toi de jouer.</div>
+      <div class="skip-stock"><span data-duelit-i18n="stockPile">Ta pile personnelle</span><strong id="skipStockCount">20</strong><button class="secondary-button" onclick="skipPlayStock()">Jouer la carte du dessus</button></div>
+      <div class="skip-buildings" id="skipBuildings"></div>
+      <h3 data-duelit-i18n="yourHand">Tes cartes</h3>
+      <div class="skip-hand" id="skipHand"></div>
+      <h3 data-duelit-i18n="discardPiles">Tes défausses</h3>
+      <div class="skip-discards" id="skipDiscards"></div>
+      <div class="skip-actions">
+        <button class="cta" onclick="skipDraw()" data-duelit-i18n="drawCards">Piocher jusqu’à 5 cartes</button>
+        <button class="secondary-button" onclick="skipEndTurn()" data-duelit-i18n="endTurn">Terminer le tour</button>
+        <button class="secondary-button" onclick="openSkipBo()" data-duelit-i18n="newGame">Nouvelle partie</button>
+      </div>
+      <p class="ttt-footnote" data-duelit-i18n="skipRules">Pose une carte de ta main, de ta pile personnelle ou de tes défausses sur une pile centrale dans l’ordre 1 à 12. La carte Skip-Bo est un joker.</p>
+    </div>
+  </section>
   <section id="ideas" class="screen">
     <div class="eyebrow">✦ DUELIT COMMUNITY</div>
     <h2 class="page-title" data-i18n="ideasTitle">Idées 💡</h2>
@@ -587,6 +923,12 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
   <section id="profile" class="screen">
     <div class="eyebrow" data-i18n="personalSpace">✦ YOUR PERSONAL SPACE</div>
     <h2 class="page-title" data-i18n="profile">Profil</h2>
+    <div id="profileGuestGate" class="content-card" style="display:none;text-align:center">
+      <h3 data-profile="guestTitle">Bienvenue sur DUELIT</h3>
+      <p class="section-sub" data-profile="guestText">Connecte-toi ou crée un compte pour retrouver ton profil et tes statistiques.</p>
+      <button class="cta full-width" type="button" onclick="openProfileLogin()" data-profile="login">SE CONNECTER / S’INSCRIRE</button>
+    </div>
+    <div id="profileMemberContent">
     <div class="profile-avatar">⚡</div>
     <h3 class="profile-name" data-i18n="profileName">Joueur DUELIT</h3>
     <p class="section-sub centered" data-i18n="profileSub">Tes statistiques et tes dernières parties.</p>
@@ -664,11 +1006,24 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
           <small data-i18n="localModeDesc">Jouez à tour de rôle sur un seul appareil, en local.</small>
           <span class="mode-status" data-i18n="localModeReady">DISPONIBLE</span>
         </button>
-        <button type="button" id="onlineModeCard" class="mode-card" disabled aria-disabled="true">
+        <button type="button" id="botModeCard" class="mode-card" onclick="setGameMode('bot')" aria-pressed="false">
+          <span class="mode-icon">🤖</span><strong>Jouer contre l’IA</strong>
+          <small>Affronte des adversaires contrôlés par l’intelligence artificielle.</small>
+          <span class="mode-status">DISPONIBLE</span>
+        </button>
+        <button type="button" id="onlineModeCard" class="mode-card" onclick="setGameMode('online')" aria-pressed="false">
           <span class="mode-icon">🌐</span><strong data-i18n="friendsModeTitle">Avec des amis</strong>
           <small data-i18n="friendsModeDesc">Créez un salon ou rejoignez vos amis avec un code d’invitation.</small>
-          <span class="mode-status" data-i18n="friendsModeSoon">BIENTÔT DISPONIBLE</span>
+          <span class="mode-status">EN CONFIGURATION</span>
         </button>
+      </div>
+      <div id="botDifficultyWrap" class="setup-card" style="display:none;margin-top:12px">
+        <label class="field-label" for="botDifficulty">🤖 Difficulté des bots</label>
+        <select id="botDifficulty" class="money-input">
+          <option value="easy">Facile</option><option value="medium" selected>Moyen</option>
+          <option value="hard">Difficile</option><option value="extreme">Extrême</option>
+        </select>
+        <p class="hint">Plus la difficulté augmente, plus les bots réfléchissent à leur budget et se battent pour les objets.</p>
       </div>
       <p class="hint" data-i18n="friendsModeNote">Le mode en ligne nécessitera un système de salons et de codes d’invitation. Il n’est pas encore activé.</p>
     </div>
@@ -759,6 +1114,62 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
     <button class="secondary full-width" onclick="replayGame()" data-i18n="playAgain">REJOUER</button>
   </section>
 
+  <section id="online" class="screen">
+    <button class="back" onclick="showScreen('setup')">← Retour</button>
+    <div class="eyebrow">✦ DUELIT ONLINE</div>
+    <h2 class="page-title">Jouer avec des amis</h2>
+    <p class="section-sub">Connecte-toi pour créer un salon ou rejoindre tes amis avec un code.</p>
+    <div class="content-card" id="onlineAuthCard">
+      <h3>Connexion / Inscription</h3>
+      <label class="field-label" for="onlineEmail">Adresse e-mail</label>
+      <input id="onlineEmail" class="money-input" type="email" autocomplete="email" placeholder="nom@exemple.com">
+      <label class="field-label" for="onlinePassword">Mot de passe</label>
+      <input id="onlinePassword" class="money-input" type="password" autocomplete="current-password" placeholder="6 caractères minimum">
+      <label class="field-label" for="onlineNickname">Pseudo</label>
+      <input id="onlineNickname" class="money-input" maxlength="24" placeholder="Ton pseudo">
+      <div class="setup-actions">
+        <button class="cta" onclick="onlineSignIn()">SE CONNECTER</button>
+        <button class="secondary" onclick="onlineSignUp()">CRÉER UN COMPTE</button>
+      </div>
+      <p class="hint" id="onlineAuthMessage">Utilise le même compte sur chaque téléphone. La confirmation d'e-mail peut être demandée.</p>
+    </div>
+    <div class="content-card" id="onlineRoomActions" style="display:none">
+      <h3>Ton salon</h3>
+      <p class="hint" id="onlineSignedAs"></p>
+      <label class="field-label" for="onlineTurnLimit">Temps pour jouer à chaque tour</label>
+      <select id="onlineTurnLimit" class="money-input"><option value="">Sans minuteur par tour</option><option value="15">15 secondes</option><option value="30" selected>30 secondes</option><option value="45">45 secondes</option><option value="60">1 minute</option><option value="90">1 min 30</option><option value="120">2 minutes</option><option value="300">5 minutes</option></select>
+      <p class="hint">Si un joueur ne joue pas à temps, son tour est automatiquement passé.</p>
+      <button class="cta" onclick="onlineCreateRoom()">CRÉER UN SALON</button>
+      <label class="field-label" for="onlineRoomCode">Code d'invitation</label>
+      <input id="onlineRoomCode" class="money-input" maxlength="8" autocapitalize="characters" placeholder="Ex. A1B2C3D4">
+      <button class="secondary full-width" onclick="onlineJoinRoom()">REJOINDRE UN SALON</button>
+      <button class="text-button" onclick="onlineSignOut()">Se déconnecter</button>
+    </div>
+    <div class="content-card" id="onlineLobby" style="display:none">
+      <h3>Salon <strong id="onlineLobbyCode" style="letter-spacing:3px"></strong></h3>
+      <p class="hint">Envoie ce code à tes amis. Maximum 10 joueurs, hôte compris.</p>
+      <button class="secondary full-width" onclick="onlineCopyCode()">COPIER LE CODE</button>
+      <div id="onlineLobbyPlayers" class="players-preview"></div>
+      <p class="hint" id="onlineLobbyStatus">En attente des joueurs…</p>
+      <button class="cta" id="onlineStartButton" onclick="onlineStartGame()" style="display:none">LANCER LA PARTIE</button>
+      <button class="text-button" onclick="onlineLeaveLobby()">Quitter le salon</button>
+    </div>
+  </section>
+
+  <section id="onlineGame" class="screen">
+    <button class="back" onclick="onlineLeaveGame()">← Quitter la partie</button>
+    <div class="auction-header"><div><div class="eyebrow">✦ DUELIT ONLINE</div><h2 id="onlineGameTitle">Enchères en ligne</h2></div><div class="timer-box"><small>ÉCHÉANCE DU TOUR</small><strong id="onlineTurnTimer">—</strong></div></div>
+    <div class="auction-card" style="padding:20px;text-align:center">
+      <div class="price-label">OBJET À REMPORTER</div><div id="onlineItemIcon" style="font-size:64px">🎁</div><h3 id="onlineItemName">En attente…</h3>
+      <div class="price-label">ENCHÈRE ACTUELLE</div><div class="auction-price" id="onlineCurrentPrice">0 €</div>
+      <p class="hint" id="onlineCurrentTurn">Synchronisation…</p>
+      <div class="custom-bid"><button onclick="onlineBid(1)">+1 €</button><input id="onlineCustomBid" type="number" min="1" value="5" class="money-input"><button onclick="onlineBidFromInput()">ENCHÉRIR</button></div>
+      <button class="skip-button full-width" id="onlinePassButton" onclick="onlinePass()">SKIP — PASSER MON TOUR</button>
+      <p class="hint" id="onlineGameMessage" aria-live="polite"></p>
+    </div>
+    <div class="players-box"><h3>Joueurs et budgets</h3><div id="onlineGamePlayers" class="players-preview"></div></div>
+  </section>
+
   <nav class="bottom-nav" id="bottomNav">
     <button class="nav-button active" data-screen="home" onclick="navigateTo('home')"><span>⌂</span><span data-i18n="navHome">Accueil</span></button>
     <button class="nav-button" data-screen="discover" onclick="navigateTo('discover')"><span>✦</span><span data-i18n="navDiscover">Découvrir</span></button>
@@ -767,6 +1178,7 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
   </nav>
 </main>
 
+<!-- Supabase est chargé en différé pour ne pas bloquer le démarrage de DUELIT sur mobile. -->
 <script>
 
 /* =====================================
@@ -1260,6 +1672,10 @@ function applyLanguage(lang){
   if(document.getElementById("results").classList.contains("active")&&gameFinished){
     renderResults([...gamePlayers].sort((a,b)=>b.items.length-a.items.length||b.budget-a.budget));
   }
+
+  applyTicTacToeLanguage();
+  if(typeof applyDuelitExtraLanguage==="function")applyDuelitExtraLanguage();
+  if(typeof applyDuelitCatalogueLanguage==="function")applyDuelitCatalogueLanguage();
 }
 
 function initializeLanguage(){
@@ -1336,8 +1752,106 @@ function initializeTheme(){
 function initializeSplashScreen(){
   const splash=document.getElementById("splashScreen");
   if(!splash)return;
-  window.setTimeout(()=>splash.classList.add("hide"),2000);
+  // Le menu doit apparaître rapidement, même si un service externe est lent.
+  window.setTimeout(()=>splash.classList.add("hide"),900);
 }
+
+
+/* MORPION / TIC-TAC-TOE : réglages propres au jeu */
+const TTT_I18N={
+fr:{name:"Morpion",player1Name:"Nom du joueur 1",player2Name:"Nom du joueur 2",player1Symbol:"Symbole du joueur 1",starterLabel:"Qui commence la première manche ?",starterNote:"Ensuite, les joueurs commencent chacun leur tour.",random:"Aléatoire",back:"← Retour à Découvrir",subtitle:"Aligne trois symboles pour gagner.",mode:"Mode de jeu",local:"Deux joueurs · même téléphone",bot:"Jouer contre le bot",online:"En ligne · code d’invitation",symbolLabel:"Ton symbole",circleColor:"Couleur du rond",crossColor:"Couleur de la croix",difficulty:"Difficulté du bot",easy:"Facile",medium:"Moyen",hard:"Difficile",extreme:"Extrême",restart:"REJOUER",reset:"Réinitialiser les scores",turnO:"Au tour de ⭕",turnX:"Au tour de ❌",winO:"⭕ gagne la partie !",winX:"❌ gagne la partie !",draw:"Match nul !",localNote:"Le mode local se joue à deux sur le même téléphone. Le mode bot fonctionne hors ligne.",p1:"Joueur 1",p2:"Joueur 2",botName:"Bot DUELIT",round:"Rond",cross:"Croix",available:"DISPONIBLE",onlineNotice:"Le mode en ligne nécessite encore son raccordement au serveur DUELIT. La création et la saisie de codes seront activées dans une prochaine étape.",inviteCode:"Code d’invitation",createRoom:"Créer une partie",joinRoom:"Rejoindre",play:"JOUER →"},
+en:{name:"Tic-Tac-Toe",player1Name:"Player 1 name",player2Name:"Player 2 name",player1Symbol:"Player 1 symbol",starterLabel:"Who starts the first round?",starterNote:"After that, players take turns starting each round.",random:"Random",back:"← Back to Discover",subtitle:"Get three symbols in a row to win.",mode:"Game mode",local:"Two players · same phone",bot:"Play against the bot",online:"Online · invitation code",symbolLabel:"Your symbol",circleColor:"Circle colour",crossColor:"Cross colour",difficulty:"Bot difficulty",easy:"Easy",medium:"Medium",hard:"Hard",extreme:"Extreme",restart:"PLAY AGAIN",reset:"Reset scores",turnO:"⭕'s turn",turnX:"❌'s turn",winO:"⭕ wins!",winX:"❌ wins!",draw:"It's a draw!",localNote:"Local mode is for two players sharing one phone. Bot mode works offline.",p1:"Player 1",p2:"Player 2",botName:"DUELIT Bot",round:"Circle",cross:"Cross",available:"AVAILABLE",onlineNotice:"Online play still needs to be connected to the DUELIT server. Creating and entering invitation codes will be enabled in a later step.",inviteCode:"Invitation code",createRoom:"Create game",joinRoom:"Join game"},
+de:{name:"Tic-Tac-Toe",player1Name:"Name von Spieler 1",player2Name:"Name von Spieler 2",player1Symbol:"Symbol von Spieler 1",starterLabel:"Wer beginnt die erste Runde?",starterNote:"Danach beginnt jeder Spieler abwechselnd eine Runde.",random:"Zufällig",back:"← Zurück zu Entdecken",subtitle:"Bringe drei Symbole in eine Reihe.",mode:"Spielmodus",local:"Zwei Spieler · ein Telefon",bot:"Gegen den Bot spielen",online:"Online · Einladungscode",symbolLabel:"Dein Symbol",circleColor:"Farbe des Kreises",crossColor:"Farbe des Kreuzes",difficulty:"Bot-Schwierigkeit",easy:"Einfach",medium:"Mittel",hard:"Schwer",extreme:"Extrem",restart:"NOCHMAL SPIELEN",reset:"Punkte zurücksetzen",turnO:"⭕ ist am Zug",turnX:"❌ ist am Zug",winO:"⭕ gewinnt!",winX:"❌ gewinnt!",draw:"Unentschieden!",localNote:"Im lokalen Modus spielen zwei Personen auf einem Telefon. Der Bot funktioniert offline.",p1:"Spieler 1",p2:"Spieler 2",botName:"DUELIT-Bot",round:"Kreis",cross:"Kreuz",available:"VERFÜGBAR",onlineNotice:"Der Online-Modus muss noch mit dem DUELIT-Server verbunden werden. Erstellen und Eingeben von Einladungscodes folgt in einem späteren Schritt.",inviteCode:"Einladungscode",createRoom:"Spiel erstellen",joinRoom:"Beitreten",play:"SPIELEN →"},
+es:{name:"Tres en raya",player1Name:"Nombre del jugador 1",player2Name:"Nombre del jugador 2",player1Symbol:"Símbolo del jugador 1",starterLabel:"¿Quién empieza la primera ronda?",starterNote:"Después, los jugadores se turnan para empezar cada ronda.",random:"Aleatorio",back:"← Volver a Descubrir",subtitle:"Alinea tres símbolos para ganar.",mode:"Modo de juego",local:"Dos jugadores · mismo teléfono",bot:"Jugar contra el bot",online:"En línea · código de invitación",symbolLabel:"Tu símbolo",circleColor:"Color del círculo",crossColor:"Color de la cruz",difficulty:"Dificultad del bot",easy:"Fácil",medium:"Medio",hard:"Difícil",extreme:"Extremo",restart:"VOLVER A JUGAR",reset:"Reiniciar puntuaciones",turnO:"Turno de ⭕",turnX:"Turno de ❌",winO:"¡Gana ⭕!",winX:"¡Gana ❌!",draw:"¡Empate!",localNote:"El modo local permite jugar a dos en el mismo teléfono. El bot funciona sin conexión.",p1:"Jugador 1",p2:"Jugador 2",botName:"Bot DUELIT",round:"Círculo",cross:"Cruz",available:"DISPONIBLE",onlineNotice:"El modo en línea aún debe conectarse al servidor DUELIT. La creación y entrada de códigos se activará en una próxima etapa.",inviteCode:"Código de invitación",createRoom:"Crear partida",joinRoom:"Unirse",play:"JUGAR →"},
+lb:{name:"Dräi gewënnt",player1Name:"Numm vum Spiller 1",player2Name:"Numm vum Spiller 2",player1Symbol:"Symbol vum Spiller 1",starterLabel:"Wien fänkt déi éischt Ronn un?",starterNote:"Duerno fänken d’Spiller ofwiesselnd un.",random:"Zoufälleg",back:"← Zréck op Entdecken",subtitle:"Bréng dräi Symboler an eng Rei.",mode:"Spillmodus",local:"Zwee Spiller · een Telefon",bot:"Géint de Bot spillen",online:"Online · Invitatiounscode",symbolLabel:"Däi Symbol",circleColor:"Faarf vum Krees",crossColor:"Faarf vum Kräiz",difficulty:"Schwieregkeet vum Bot",easy:"Einfach",medium:"Mëttel",hard:"Schwéier",extreme:"Extrem",restart:"NACH ENG KÉIER SPILLEN",reset:"Punkten zrécksetzen",turnO:"⭕ ass um Tour",turnX:"❌ ass um Tour",winO:"⭕ gewënnt!",winX:"❌ gewënnt!",draw:"Gläichstand!",localNote:"Am lokale Modus spillen zwee Leit um selwechten Telefon. De Bot funktionéiert offline.",p1:"Spiller 1",p2:"Spiller 2",botName:"DUELIT-Bot",round:"Krees",cross:"Kräiz",available:"VERFÜGBAR",onlineNotice:"Den Online-Modus muss nach mam DUELIT-Server verbonne ginn. Partie erstellen a Coden aginn kënnt an engem nächste Schrëtt.",inviteCode:"Invitatiounscode",createRoom:"Spill erstellen",joinRoom:"Bäitrëtt",play:"SPILLEN →"}
+};
+let tttBoard=Array(9).fill(""),tttTurn="O",tttOver=false,tttScores={O:0,X:0},tttBotTimer=null,tttHumanSymbol="O",tttColors={O:"#ec4f91",X:"#48a4ee"};
+const tttLines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function tttText(k){return (TTT_I18N[currentLanguage]?.[k]||TTT_I18N.fr[k]||k).replaceAll("⭕","○").replaceAll("❌","×")}
+function tttSymbol(s){return s==="O"?"◯":"×"}
+function openTicTacToe(){showScreen("ticTacToe");resetTicTacToe(true);applyTicTacToeLanguage()}
+function startTicTacToe(){
+ const mode=document.getElementById("tttMode").value;
+ if(mode==="online"){alert(tttText("onlineNotice"));return;}
+ const diff=document.getElementById("tttDifficulty").value;
+ document.getElementById("tttGameDifficulty").value=diff;
+ document.getElementById("tttGameDifficultyWrap").hidden=mode!=="bot";
+ const pref=document.getElementById("tttStarter")?.value||"random";
+ const firstSymbol=(mode==="local"?(document.getElementById("tttHumanSymbol")?.value||"O"):"O");
+ tttLastStarter=pref==="p1"?firstSymbol:pref==="p2"?(firstSymbol==="O"?"X":"O"):(Math.random()<.5?firstSymbol:(firstSymbol==="O"?"X":"O"));
+ if(mode==="bot")tttLastStarter=tttHumanSymbol;
+ tttBoard=Array(9).fill("");tttOver=false;tttTurn=tttLastStarter;
+ if(tttBotTimer)clearTimeout(tttBotTimer);if(tttRoundTimer)clearTimeout(tttRoundTimer);
+ showScreen("ticTacToeGame");
+ applyTicTacToeLanguage();
+ renderTicTacToe();
+ scheduleTicTacToeBotIfNeeded();
+}
+function returnToTicTacToeSetup(){if(tttBotTimer)clearTimeout(tttBotTimer);showScreen("ticTacToe");applyTicTacToeLanguage()}
+function changeTicTacToeGameDifficulty(value){document.getElementById("tttDifficulty").value=value;}
+function applyTicTacToeLanguage(){
+ const d=TTT_I18N[currentLanguage]||TTT_I18N.fr;
+ document.getElementById("tttPageTitle").textContent=d.name;document.getElementById("tttGameTitle").textContent=d.name;document.getElementById("discoverTttName").textContent=d.name;
+ document.querySelectorAll("[data-ttt]").forEach(el=>{const k=el.dataset.ttt;if(d[k]!==undefined)el.textContent=d[k]});
+ const mode=document.getElementById("tttMode");if(mode)[...mode.options].forEach(o=>o.textContent=d[o.value]||o.textContent);
+ const starter=document.getElementById("tttStarter");if(starter)[...starter.options].forEach(o=>o.textContent=d[o.value]||o.textContent);
+ const starterWrap=document.getElementById("tttStarterWrap");if(starterWrap)starterWrap.style.display=mode?.value==="local"?"block":"none";
+ const localPlayers=document.getElementById("tttLocalPlayersWrap");if(localPlayers)localPlayers.style.display=mode?.value==="local"?"block":"none";
+ const symbolLabel=document.getElementById("tttSymbolLabel");if(symbolLabel)symbolLabel.textContent=mode?.value==="local"?(d.player1Symbol||"Symbole du joueur 1"):(d.symbolLabel||"Ton symbole");
+ const sym=document.getElementById("tttHumanSymbol");if(sym){sym.options[0].text="⭕ "+d.round;sym.options[1].text="❌ "+d.cross}
+ const diff=document.getElementById("tttDifficulty");if(diff)[...diff.options].forEach(o=>o.textContent=d[o.value]||o.textContent);const gameDiff=document.getElementById("tttGameDifficulty");if(gameDiff)[...gameDiff.options].forEach(o=>o.textContent=d[o.value]||o.textContent);
+ const code=document.getElementById("tttRoomCode");if(code)code.placeholder=currentLanguage==="fr"?"AB12CD":"AB12CD";
+ renderTicTacToe();
+}
+function changeTicTacToeMode(){const mode=document.getElementById("tttMode").value;document.getElementById("tttDifficultyWrap").style.display=mode==="bot"?"block":"none";document.getElementById("tttOnlinePanel").hidden=mode!=="online";document.getElementById("tttSymbolWrap").style.display=mode==="online"?"none":"block";const localPlayers=document.getElementById("tttLocalPlayersWrap");if(localPlayers)localPlayers.style.display=mode==="local"?"block":"none";const symbolLabel=document.getElementById("tttSymbolLabel");if(symbolLabel)symbolLabel.textContent=mode==="local"?(tttText("player1Symbol")):tttText("symbolLabel");resetTicTacToe()}
+function changeTicTacToeSymbol(){tttHumanSymbol=document.getElementById("tttHumanSymbol").value;resetTicTacToe()}
+function changeTicTacToeColor(symbol,value){
+ const other=symbol==="O"?"X":"O";
+ if(value.toLowerCase()===tttColors[other].toLowerCase()){
+   const fallback=symbol==="O"?"#ec4f91":"#48a4ee";
+   tttColors[symbol]=fallback;
+   const picker=document.getElementById(symbol==="O"?"tttOColor":"tttXColor");if(picker)picker.value=fallback;
+   alert(tttText("differentColors"));
+ }else tttColors[symbol]=value;
+ renderTicTacToe();
+}
+function resetTicTacToe(clearScores=false){
+ if(tttBotTimer)clearTimeout(tttBotTimer);if(tttRoundTimer)clearTimeout(tttRoundTimer);tttBotTimer=null;tttRoundTimer=null;
+ if(clearScores)tttScores={O:0,X:0};
+ tttHumanSymbol=document.getElementById("tttHumanSymbol")?.value||tttHumanSymbol;
+ tttBoard=Array(9).fill("");const pref=document.getElementById("tttStarter")?.value||"random";const modeNow=document.getElementById("tttMode")?.value||"local";const firstSymbol=modeNow==="local"?(document.getElementById("tttHumanSymbol")?.value||"O"):"O";tttLastStarter=pref==="p1"?firstSymbol:pref==="p2"?(firstSymbol==="O"?"X":"O"):(Math.random()<.5?firstSymbol:(firstSymbol==="O"?"X":"O"));if(modeNow==="bot")tttLastStarter=tttHumanSymbol;tttTurn=tttLastStarter;tttOver=false;renderTicTacToe();
+ scheduleTicTacToeBotIfNeeded();
+}
+function tttWinner(board){for(const line of tttLines){const [a,b,c]=line;if(board[a]&&board[a]===board[b]&&board[a]===board[c])return {player:board[a],line}}return null}
+function renderTicTacToe(){const board=document.getElementById("tttBoard");if(!board)return;const mode=document.getElementById("tttMode")?.value||"local",botSymbol=tttHumanSymbol==="O"?"X":"O";board.querySelectorAll(".ttt-cell").forEach((cell,i)=>{const v=tttBoard[i];cell.textContent=v?tttSymbol(v):"";cell.classList.toggle("o",v==="O");cell.classList.toggle("x",v==="X");cell.classList.remove("winner");cell.style.color=v?tttColors[v]:"";cell.disabled=tttOver||!!v||(mode==="bot"&&tttTurn===botSymbol)});
+ document.getElementById("tttOSymbol").textContent="◯";document.getElementById("tttXSymbol").textContent="×";
+ document.getElementById("tttOSymbol").style.color=tttColors.O;document.getElementById("tttXSymbol").style.color=tttColors.X;document.getElementById("tttOSymbol").style.color=tttColors.O;document.getElementById("tttXSymbol").style.color=tttColors.X;
+ const p1Name=(document.getElementById("tttPlayer1Name")?.value||"").trim()||tttText("p1"),p2Name=(document.getElementById("tttPlayer2Name")?.value||"").trim()||tttText("p2");const p1Symbol=mode==="local"?(document.getElementById("tttHumanSymbol")?.value||"O"):"O",p2Symbol=p1Symbol==="O"?"X":"O";document.getElementById("tttOName").textContent=mode==="bot"&&tttHumanSymbol==="X"?tttText("botName"):mode==="local"?(p1Symbol==="O"?p1Name:p2Name):tttText("p1");document.getElementById("tttXName").textContent=mode==="bot"&&tttHumanSymbol==="O"?tttText("botName"):mode==="local"?(p1Symbol==="X"?p1Name:p2Name):(mode==="bot"?tttText("p1"):tttText("p2"));
+ document.getElementById("tttOScore").textContent=tttScores.O;document.getElementById("tttXScore").textContent=tttScores.X;const win=tttWinner(tttBoard);document.getElementById("tttStatus").textContent=win?tttText(win.player==="O"?"winO":"winX"):tttBoard.every(Boolean)?tttText("draw"):tttText(tttTurn==="O"?"turnO":"turnX");if(win)win.line.forEach(i=>board.querySelector(`[data-cell="${i}"]`)?.classList.add("winner"));
+}
+function playTicTacToeCell(index){const mode=document.getElementById("tttMode").value,botSymbol=tttHumanSymbol==="O"?"X":"O";if(tttOver||tttBoard[index]||(mode==="bot"&&tttTurn===botSymbol)||mode==="online")return;tttBoard[index]=tttTurn;finishTicTacToeMove();if(!tttOver&&mode==="bot"&&tttTurn===botSymbol){renderTicTacToe();tttBotTimer=setTimeout(playTicTacToeBot,420)}}
+function finishTicTacToeMove(){
+ const win=tttWinner(tttBoard),draw=!win&&tttBoard.every(Boolean);
+ if(win){tttOver=true;tttScores[win.player]++;renderTicTacToe();scheduleTicTacToeNextRound();return}
+ if(draw){tttOver=true;renderTicTacToe();scheduleTicTacToeNextRound();return}
+ tttTurn=tttTurn==="O"?"X":"O";renderTicTacToe();
+}
+let tttRoundTimer=null,tttLastStarter="O";
+function scheduleTicTacToeNextRound(){
+ if(tttRoundTimer)clearTimeout(tttRoundTimer);
+ tttRoundTimer=setTimeout(()=>{
+   tttRoundTimer=null;
+   tttBoard=Array(9).fill("");tttOver=false;tttLastStarter=tttLastStarter==="O"?"X":"O";tttTurn=tttLastStarter;
+   renderTicTacToe();scheduleTicTacToeBotIfNeeded();
+ },1700);
+}
+function scheduleTicTacToeBotIfNeeded(){
+ const mode=document.getElementById("tttMode")?.value||"local",botSymbol=tttHumanSymbol==="O"?"X":"O";
+ if(mode==="bot"&&!tttOver&&tttTurn===botSymbol){if(tttBotTimer)clearTimeout(tttBotTimer);tttBotTimer=setTimeout(playTicTacToeBot,420)}
+}
+function tttMinimax(board,player,botSymbol){const win=tttWinner(board);if(win)return win.player===botSymbol?10:-10;if(board.every(Boolean))return 0;let best=player===botSymbol?-Infinity:Infinity;for(let i=0;i<9;i++)if(!board[i]){board[i]=player;const score=tttMinimax(board,player==="X"?"O":"X",botSymbol);board[i]="";best=player===botSymbol?Math.max(best,score):Math.min(best,score)}return best}
+function playTicTacToeBot(){if(tttOver)return;const botSymbol=tttHumanSymbol==="O"?"X":"O",empty=tttBoard.map((v,i)=>v?null:i).filter(v=>v!==null),difficulty=document.getElementById("tttGameDifficulty")?.value||document.getElementById("tttDifficulty").value;let move;if(difficulty==="easy"&&Math.random()<.58)move=empty[Math.floor(Math.random()*empty.length)];else if(difficulty==="medium"&&Math.random()<.28)move=empty[Math.floor(Math.random()*empty.length)];else{const scored=empty.map(i=>{tttBoard[i]=botSymbol;const score=tttMinimax(tttBoard,tttHumanSymbol,botSymbol);tttBoard[i]="";return {i,score}});const max=Math.max(...scored.map(x=>x.score));move=scored.find(x=>x.score===max)?.i??empty[0]}tttBoard[move]=botSymbol;finishTicTacToeMove()}
+document.addEventListener("click",e=>{const cell=e.target.closest(".ttt-cell");if(cell)playTicTacToeCell(Number(cell.dataset.cell))});
 
 /* NAVIGATION */function showScreen(id){
   const target=document.getElementById(id);
@@ -1356,6 +1870,8 @@ function initializeSplashScreen(){
   document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
   target.classList.add("active");
   if(id==="settings") updateIconSettingsLanguage();
+  if(id==="ticTacToe"||id==="ticTacToeGame") applyTicTacToeLanguage();
+  if(id==="profile") refreshProfileGate();
   const nav=document.getElementById("bottomNav");
   nav.style.display=["home","discover","ideas","profile"].includes(id)?"flex":"none";
   document.querySelectorAll(".nav-button").forEach(b=>b.classList.toggle("active",b.dataset.screen===id));
@@ -1363,7 +1879,35 @@ function initializeSplashScreen(){
   if(id==="profile")renderProfile();
   window.scrollTo({top:0,behavior:"smooth"});
 }
-function navigateTo(id){showScreen(id)}
+
+/* Recherche approximative dans le catalogue Découvrir */
+function normalizeDiscoverText(value){
+  return String(value||"").toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+}
+function discoverEditDistance(a,b){
+  if(a===b)return 0;if(!a.length)return b.length;if(!b.length)return a.length;
+  let prev=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){let cur=[i];for(let j=1;j<=b.length;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur;}return prev[b.length];
+}
+function discoverTermMatches(term,haystack){
+  if(!term)return true;if(haystack.includes(term))return true;
+  const terms=term.split(/\s+/).filter(Boolean),words=haystack.split(/\s+/);
+  return terms.every(q=>words.some(w=>w.startsWith(q)||((q.length>=4||w.length>=4)&&discoverEditDistance(q,w)<=(Math.min(q.length,w.length)>=5?2:1))));
+}
+function discoverGameSearchChanged(value){
+  const query=normalizeDiscoverText(value);let visible=0;
+  document.querySelectorAll("#discover .discover-category").forEach(section=>{
+    let inSection=0;section.querySelectorAll(".discover-cards .tile[data-search]").forEach(card=>{
+      const text=normalizeDiscoverText((card.innerText||"")+" "+card.dataset.search);
+      const match=discoverTermMatches(query,text);card.hidden=!match;if(match)inSection++;
+    });
+    section.hidden=inSection===0;visible+=inSection;
+  });
+  const empty=document.getElementById("discoverNoResults");if(empty)empty.hidden=visible!==0;
+}
+function clearDiscoverGameSearch(){const input=document.getElementById("discoverGameSearch");if(input){input.value="";discoverGameSearchChanged("");input.focus();}}
+
+function navigateTo(id){if(!["skipBo","unoGame"].includes(id))releaseGameOrientation();showScreen(id)}
 function closeNewsAndPlay(name,art){
   // Fermer réellement la galerie avec la même routine que le bouton FERMER,
   // mais sans relancer son minuteur puisque l'on quitte Découvrir.
@@ -1397,16 +1941,20 @@ function pick(name,art){
   showScreen("setup");
 }
 function setGameMode(mode){
-  // Seul le mode local est activé pour le moment : le multijoueur en ligne nécessite un serveur.
-  if(mode!=="local")return;
-  gameMode="local";
-  const localCard=document.getElementById("localModeCard");
-  const onlineCard=document.getElementById("onlineModeCard");
-  if(localCard){localCard.classList.add("selected");localCard.setAttribute("aria-pressed","true")}
-  if(onlineCard){onlineCard.classList.remove("selected");onlineCard.setAttribute("aria-pressed","false")}
+  if(!["local","bot","online"].includes(mode))return;
+  gameMode=mode;
+  const cards={local:"localModeCard",bot:"botModeCard",online:"onlineModeCard"};
+  Object.entries(cards).forEach(([key,id])=>{
+    const el=document.getElementById(id);
+    if(el){el.classList.toggle("selected",mode===key);el.setAttribute("aria-pressed",String(mode===key))}
+  });
+  const botWrap=document.getElementById("botDifficultyWrap");
+  if(botWrap)botWrap.style.display=mode==="bot"?"block":"none";
+  const countHint=document.querySelector('[data-i18n="playersHint"]');
+  if(countHint)countHint.textContent=mode==="local"?"De 2 à 6 joueurs.":mode==="bot"?"De 2 à 6 participants, toi compris.":"En ligne : jusqu’à 10 joueurs dans le salon. Le nombre se définit selon les personnes qui rejoignent.";
 }
 function createGame(){
-  setGameMode("local");
+  if(!["local","bot","online"].includes(gameMode))setGameMode("local");
   document.getElementById("themeTitle").textContent=selectedTheme&&itemCatalog[selectedTheme]?(selectedThemeArt?selectedThemeArt+" ":"")+tUniverse(selectedTheme):tr("configure");
   renderPlayers();
   saveSetupPreferences();
@@ -1498,6 +2046,10 @@ function updateItemOptions(){
 
 /* LANCEMENT */
 function startGame(){
+  if(gameMode==="online"){
+    if(!selectedTheme||!itemCatalog[selectedTheme]){alert(tr("chooseFirst"));return;}
+    showScreen("online");onlineRefreshAuth();return;
+  }
   syncVoiceModeControl();
   if(!selectedTheme||!itemCatalog[selectedTheme]){
     alert(tr("chooseFirst"));
@@ -1522,7 +2074,14 @@ function startGame(){
 
   playerNameValues=[...names];
   saveSetupPreferences();
-  gamePlayers=names.map((name,index)=>({id:index,name,budget,startingBudget:budget,items:[],spent:0}));
+  const botNames=["🤖 DUELIT Bot","🧠 Bot Stratège","⚡ Bot Expert","👾 Bot Rival","🔥 Bot Ultime"];
+  gamePlayers=names.map((name,index)=>({
+    id:index,
+    name:gameMode==="bot"&&index>0?(botNames[(index-1)%botNames.length]):name,
+    budget,startingBudget:budget,items:[],spent:0,
+    isBot:gameMode==="bot"&&index>0
+  }));
+  window.duelitBotDifficulty=document.getElementById("botDifficulty")?.value||"medium";
   auctionItems=shuffleArray(itemCatalog[selectedTheme]).slice(0,itemCount);
   auctionIndex=0;
   auctionHistory=[];
@@ -1557,6 +2116,7 @@ function startGame(){
 }
 
 function clearGameTimers(){
+  if(botTurnTimeout){clearTimeout(botTurnTimeout);botTurnTimeout=null}
   if(gameTimerInterval){clearInterval(gameTimerInterval);gameTimerInterval=null}
   if(auctionTransitionTimeout){clearTimeout(auctionTransitionTimeout);auctionTransitionTimeout=null}
 }
@@ -1593,6 +2153,7 @@ function beginAuction(){
   document.getElementById("auctionMessage").textContent=tr("newItem");
 
   renderAuction();
+  scheduleBotTurn();
 }
 
 function setVoiceMode(enabled){
@@ -1751,6 +2312,41 @@ function moveToNextBidder(){
 
   currentTurnIndex=next;
   renderAuction();
+  scheduleBotTurn();
+}
+
+/* ADVERSAI IA */
+let botTurnTimeout=null;
+function scheduleBotTurn(){
+  if(botTurnTimeout){clearTimeout(botTurnTimeout);botTurnTimeout=null}
+  const player=gamePlayers[currentTurnIndex];
+  if(gameMode!=="bot"||!player?.isBot||gameFinished)return;
+  const difficulty=window.duelitBotDifficulty||"medium";
+  const delay={easy:1500,medium:1100,hard:850,extreme:650}[difficulty]||1100;
+  botTurnTimeout=setTimeout(()=>{botTurnTimeout=null;playBotTurn(currentTurnIndex)},delay);
+}
+function playBotTurn(index){
+  if(gameFinished||index!==currentTurnIndex)return;
+  const bot=gamePlayers[index];
+  if(!bot?.isBot||!playerCanBid(index))return;
+  const difficulty=window.duelitBotDifficulty||"medium";
+  const strength={easy:.24,medium:.42,hard:.62,extreme:.82}[difficulty]||.42;
+  const item=auctionItems[auctionIndex];
+  const itemValue=botItemValue(item?.[1]||"");
+  const maxSpend=Math.max(1,Math.floor(Math.min(bot.budget*strength,itemValue*(.55+strength))));
+  const nextPrice=currentPrice+1;
+  const shouldBid=nextPrice<=maxSpend && (currentLeader===null || Math.random()<(difficulty==="extreme"?.96:difficulty==="hard"?.84:difficulty==="medium"?.68:.48));
+  if(shouldBid){
+    const extra=difficulty==="extreme"?Math.floor(Math.random()*3):difficulty==="hard"?Math.floor(Math.random()*2):0;
+    const increment=Math.max(1,Math.min(1+extra,bot.budget-currentPrice,maxSpend-currentPrice));
+    if(increment>=1)placeBid(increment);else skipTurn();
+  }else skipTurn();
+}
+function botItemValue(name){
+  const text=String(name).toLowerCase();
+  const premium=/premium|luxe|géant|xxl|king|gaming|piscine|sauna|cinéma|familial/.test(text);
+  const base=/pizza|burger|canapé|lit|télévision|bureau|table|console/.test(text)?22:14;
+  return premium?base*1.6:base;
 }
 
 /* ATTRIBUTION */
@@ -1943,6 +2539,18 @@ function renderIdeas(){
 }
 
 /* PROFIL */
+let duelProfileAuthenticated=false;
+function openProfileLogin(){showScreen("online");onlineRefreshAuth().catch(()=>{});}
+async function refreshProfileGate(){
+ const gate=document.getElementById("profileGuestGate"),member=document.getElementById("profileMemberContent");
+ if(!gate||!member)return;
+ try{
+   if(duelSupabase){const {data:{session}}=await duelSupabase.auth.getSession();duelProfileAuthenticated=!!session;}
+ }catch(e){duelProfileAuthenticated=false}
+ gate.style.display=duelProfileAuthenticated?"none":"block";
+ member.style.display=duelProfileAuthenticated?"block":"none";
+ if(duelProfileAuthenticated)renderProfile();
+}
 function renderProfile(){
   const history=getHistory();
   let totalItems=0,totalSpent=0,totalWins=0;
@@ -2139,15 +2747,127 @@ OBJECT_TRANSLATIONS.es=Object.assign(OBJECT_TRANSLATIONS.es, {"Pâte à pizza cl
 OBJECT_TRANSLATIONS.lb=Object.assign(OBJECT_TRANSLATIONS.lb, {"Pâte à pizza classique": "Klassesche Pizzadeeg", "Pâte à pizza fine": "Dënne Pizzadeeg", "Pâte à pizza épaisse": "Décke Pizzadeeg", "Sauce tomate": "Tomatenzooss", "Crème fraîche": "Crème fraîche", "Mozzarella": "Mozzarella", "Mozzarella di bufala": "Büffelmozzarella", "Emmental râpé": "Geriwwenen Emmentaler", "Parmesan": "Parmesan", "Chèvre": "Geessekéis", "Gorgonzola": "Gorgonzola", "Jambon": "Ham", "Pepperoni": "Pepperoni", "Chorizo": "Chorizo", "Lardons": "Speckstécker", "Poulet grillé": "Gegrillte Poulet", "Viande hachée": "Gehacktes Fleesch", "Thon": "Thon", "Olives noires": "Schwaarz Oliven", "Olives vertes": "Gréng Oliven", "Champignons": "Champignonen", "Oignons rouges": "Rout Ënnen", "Poivrons": "Paprika", "Tomates cerises": "Kiischtentomaten", "Jalapeños": "Jalapeños", "Ananas": "Ananas", "Cornichons": "Cornichonen", "Roquette": "Rucola", "Basilic frais": "Frësche Basilikum", "Maïs": "Mais", "Œuf": "Ee", "Ail": "Knuewelek", "Huile pimentée": "Chiliueleg"});
 
 
-// Choix du mode de jeu : local fonctionnel, multijoueur en ligne annoncé pour une prochaine version.
-Object.assign(LANG.fr,{choosePlayMode:'Comment voulez-vous jouer ?',localModeTitle:'Sur le même téléphone',localModeDesc:'Jouez à tour de rôle sur un seul appareil, en local.',localModeReady:'DISPONIBLE',friendsModeTitle:'Avec des amis',friendsModeDesc:'Créez un salon ou rejoignez vos amis avec un code d’invitation.',friendsModeSoon:'BIENTÔT DISPONIBLE',friendsModeNote:'Le mode en ligne nécessitera un système de salons et de codes d’invitation. Il n’est pas encore activé.'});
+// Modes de jeu : local, contre bots IA et multijoueur en ligne.
+Object.assign(LANG.fr,{choosePlayMode:'Comment voulez-vous jouer ?',localModeTitle:'Sur le même téléphone',localModeDesc:'Jouez à tour de rôle sur un seul appareil, en local.',localModeReady:'DISPONIBLE',friendsModeTitle:'Avec des amis',friendsModeDesc:'Créez un salon ou rejoignez vos amis avec un code d’invitation.',friendsModeSoon:'EN CONFIGURATION',friendsModeNote:'Le mode en ligne nécessitera un système de salons et de codes d’invitation. Il n’est pas encore activé.'});
 Object.assign(LANG.en,{choosePlayMode:'How would you like to play?',localModeTitle:'On the same phone',localModeDesc:'Take turns playing locally on one device.',localModeReady:'AVAILABLE',friendsModeTitle:'With friends',friendsModeDesc:'Create a room or join friends using an invitation code.',friendsModeSoon:'COMING SOON',friendsModeNote:'Online play will require rooms and invitation codes. It is not enabled yet.'});
 Object.assign(LANG.de,{choosePlayMode:'Wie möchtet ihr spielen?',localModeTitle:'Auf demselben Smartphone',localModeDesc:'Spielt abwechselnd lokal auf einem Gerät.',localModeReady:'VERFÜGBAR',friendsModeTitle:'Mit Freunden',friendsModeDesc:'Erstellt einen Raum oder tretet Freunden mit einem Einladungscode bei.',friendsModeSoon:'DEMNÄCHST',friendsModeNote:'Für den Online-Modus werden Räume und Einladungscodes benötigt. Er ist noch nicht aktiviert.'});
 Object.assign(LANG.es,{choosePlayMode:'¿Cómo queréis jugar?',localModeTitle:'En el mismo teléfono',localModeDesc:'Jugad por turnos en un solo dispositivo.',localModeReady:'DISPONIBLE',friendsModeTitle:'Con amigos',friendsModeDesc:'Crea una sala o únete a tus amigos con un código de invitación.',friendsModeSoon:'PRÓXIMAMENTE',friendsModeNote:'El modo en línea necesitará salas y códigos de invitación. Todavía no está activado.'});
 Object.assign(LANG.lb,{choosePlayMode:'Wéi wëllt dir spillen?',localModeTitle:'Um selwechten Telefon',localModeDesc:'Spillt ofwiesselnd lokal op engem Apparat.',localModeReady:'VERFÜGBAR',friendsModeTitle:'Mat Frënn',friendsModeDesc:'Erstellt e Raum oder maacht mat Äre Frënn mat engem Invitatiounscode mat.',friendsModeSoon:'KËNNT GESCHWËNN',friendsModeNote:'Fir den Online-Modus brauche mir Raim an Invitatiounscoden. E ass nach net aktivéiert.'});
 
-initializeApp();
 
+/* =====================================
+   DUELIT ONLINE — AUTH, SALONS, ENCHÈRES
+   Supabase Auth + RPC + Realtime
+===================================== */
+const DUELIT_SUPABASE_URL="https://viwtkhtpyfqraanqvmyu.supabase.co";
+const DUELIT_SUPABASE_ANON_KEY="sb_publishable_xTsVgQUFw45O5QaDaLA8zg_CvW5Z6ur";
+let duelSupabase=null,onlineRoom=null,onlinePlayer=null,onlineChannel=null,onlineRefreshBusy=false,onlineTimerHandle=null;
+let duelSupabaseLoadPromise=null;
+function initializeDuelSupabase(){
+  if(duelSupabase)return Promise.resolve(duelSupabase);
+  if(window.supabase?.createClient){
+    try{
+      duelSupabase=window.supabase.createClient(DUELIT_SUPABASE_URL,DUELIT_SUPABASE_ANON_KEY);
+      duelSupabase.auth.onAuthStateChange(()=>{window.setTimeout(()=>onlineRefreshAuth(),0)});
+      onlineRefreshAuth().catch(e=>console.warn("DUELIT auth refresh:",e));
+      return Promise.resolve(duelSupabase);
+    }catch(e){console.error("DUELIT Supabase init:",e)}
+  }
+  if(duelSupabaseLoadPromise)return duelSupabaseLoadPromise;
+  duelSupabaseLoadPromise=new Promise((resolve,reject)=>{
+    const urls=[
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",
+      "https://unpkg.com/@supabase/supabase-js@2"
+    ];
+    let index=0;
+    const tryNext=()=>{
+      if(window.supabase?.createClient){
+        try{
+          duelSupabase=window.supabase.createClient(DUELIT_SUPABASE_URL,DUELIT_SUPABASE_ANON_KEY);
+          duelSupabase.auth.onAuthStateChange(()=>{window.setTimeout(()=>onlineRefreshAuth(),0)});
+          onlineRefreshAuth().catch(e=>console.warn("DUELIT auth refresh:",e));
+          resolve(duelSupabase);
+        }catch(e){reject(e)}
+        return;
+      }
+      if(index>=urls.length){duelSupabaseLoadPromise=null;reject(new Error("La bibliothèque Supabase n’a pas pu être téléchargée."));return}
+      const script=document.createElement("script");
+      script.src=urls[index++];
+      script.async=true;
+      script.onload=()=>{
+        if(window.supabase?.createClient)tryNext();
+        else {script.remove();tryNext()}
+      };
+      script.onerror=()=>{script.remove();tryNext()};
+      document.head.appendChild(script);
+    };
+    tryNext();
+  });
+  return duelSupabaseLoadPromise;
+}
+
+function onlineMessage(id,message){const el=document.getElementById(id);if(el)el.textContent=message}
+function onlineError(error){const raw=error?.message||String(error||"Erreur inconnue");const map={AUTH_REQUIRED:"Connecte-toi d’abord.",INVALID_LOGIN_CREDENTIALS:"E-mail ou mot de passe incorrect.",EMAIL_NOT_CONFIRMED:"Confirme ton adresse e-mail avant de te connecter.",ROOM_NOT_FOUND:"Aucun salon ne correspond à ce code.",ROOM_ALREADY_STARTED:"Cette partie a déjà commencé.",ROOM_FULL:"Ce salon contient déjà 10 joueurs.",AT_LEAST_TWO_PLAYERS_REQUIRED:"Il faut au moins deux joueurs pour commencer.",HOST_ONLY:"Seul l’hôte peut lancer la partie.",NOT_YOUR_TURN:"Ce n’est pas ton tour.",INSUFFICIENT_BUDGET:"Ton budget est insuffisant.",PLAYER_ALREADY_PASSED:"Tu as déjà passé ton tour pour cet objet."};return map[raw]||raw}
+async function onlineRefreshAuth(){
+  if(!duelSupabase){return}
+  const {data:{session}}=await duelSupabase.auth.getSession();
+  const authCard=document.getElementById("onlineAuthCard"),actions=document.getElementById("onlineRoomActions");
+  authCard.style.display=session?"none":"block";actions.style.display=session?"block":"none";
+  duelProfileAuthenticated=!!session;
+  if(session){onlineMessage("onlineSignedAs","Connecté : "+(session.user.email||"compte DUELIT"));const nick=document.getElementById("onlineNickname");if(nick&&!nick.value)nick.value=session.user.user_metadata?.nickname||"";if(onlineRoom)await onlineLoadRoom()}
+}
+async function onlineSignUp(){
+  try{
+    const email=document.getElementById("onlineEmail").value.trim();
+    const password=document.getElementById("onlinePassword").value;
+    const nickname=document.getElementById("onlineNickname").value.trim();
+    if(!email||password.length<6||!nickname)throw new Error("Entre un e-mail, un mot de passe d’au moins 6 caractères et un pseudo.");
+    onlineMessage("onlineAuthMessage","Connexion au service d’inscription…");
+    await initializeDuelSupabase();
+    const {data,error}=await duelSupabase.auth.signUp({email,password,options:{data:{nickname}}});
+    if(error)throw error;
+    onlineMessage("onlineAuthMessage",data.session?"Compte créé et connecté !":"Compte créé. Vérifie ta boîte e-mail pour confirmer ton adresse, puis connecte-toi.");
+  }catch(e){console.error("DUELIT signup error:",e);onlineMessage("onlineAuthMessage",onlineError(e))}
+}
+async function onlineSignIn(){
+  try{
+    const email=document.getElementById("onlineEmail").value.trim();
+    const password=document.getElementById("onlinePassword").value;
+    if(!email||!password)throw new Error("Entre ton e-mail et ton mot de passe.");
+    await initializeDuelSupabase();
+    const {error}=await duelSupabase.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    await onlineRefreshAuth();
+  }catch(e){console.error("DUELIT signin error:",e);onlineMessage("onlineAuthMessage",onlineError(e))}
+}
+async function onlineSignOut(){if(onlineChannel){await duelSupabase.removeChannel(onlineChannel);onlineChannel=null}onlineRoom=null;onlinePlayer=null;await duelSupabase.auth.signOut();await onlineRefreshAuth()}
+function onlineNickname(){return (document.getElementById("onlineNickname").value||duelSupabase.auth.getUser()?.user?.user_metadata?.nickname||"Joueur").trim().slice(0,24)||"Joueur"}
+function onlineSelectedItems(){const catalog=itemCatalog[selectedTheme]||[];return shuffleArray(catalog).slice(0,Math.min(30,Number(document.getElementById("itemCount").value)||10)).map(x=>({icon:x[0],name:x[1]}))}
+function onlineSettings(){const budget=Number(document.getElementById("budget").value),manual=limitMode==="manual",duration=Number(document.getElementById("gameDuration").value);return {starting_budget:budget,item_limit_mode:manual?"manual":"unlimited",...(manual?{item_limit:Number(document.getElementById("itemLimit").value)}:{}),game_timer_enabled:!!timerEnabled,...(timerEnabled?{game_duration_minutes:duration}:{}),turn_timer_seconds:document.getElementById("onlineTurnLimit")?.value?Number(document.getElementById("onlineTurnLimit").value):null}}
+async function onlineCreateRoom(){
+  try{const settings=onlineSettings(),items=onlineSelectedItems();if(!Number.isInteger(settings.starting_budget)||settings.starting_budget<1)throw new Error("Choisis un budget supérieur à 0 €.");if(!items.length)throw new Error("Aucun objet disponible pour cet univers.");const {data,error}=await duelSupabase.rpc("duelit_online_create_room",{p_game_key:selectedTheme,p_nickname:onlineNickname(),p_settings:settings,p_items:items});if(error)throw error;onlineRoom={id:data.room_id,code:data.room_code};onlinePlayer={id:data.player_id};await onlineOpenLobby()}catch(e){onlineMessage("onlineAuthMessage",onlineError(e))}
+}
+async function onlineJoinRoom(){
+  try{const code=document.getElementById("onlineRoomCode").value.trim().toUpperCase();if(!code)throw new Error("Entre le code d’invitation.");const {data,error}=await duelSupabase.rpc("duelit_online_join_room",{p_code:code,p_nickname:onlineNickname()});if(error)throw error;onlineRoom={id:data.room_id,code:data.room_code};onlinePlayer={id:data.player_id};await onlineOpenLobby()}catch(e){onlineMessage("onlineAuthMessage",onlineError(e))}
+}
+async function onlineOpenLobby(){document.getElementById("onlineRoomActions").style.display="none";document.getElementById("onlineLobby").style.display="block";document.getElementById("onlineLobbyCode").textContent=onlineRoom.code;await onlineLoadRoom();if(onlineChannel)await duelSupabase.removeChannel(onlineChannel);onlineChannel=duelSupabase.channel("duelit-room-"+onlineRoom.id).on("postgres_changes",{event:"*",schema:"public",table:"duelit_online_rooms",filter:"id=eq."+onlineRoom.id},()=>onlineLoadRoom()).on("postgres_changes",{event:"*",schema:"public",table:"duelit_online_players",filter:"room_id=eq."+onlineRoom.id},()=>onlineLoadRoom()).subscribe()}
+async function onlineLoadRoom(){
+  if(!onlineRoom||onlineRefreshBusy)return;onlineRefreshBusy=true;
+  try{const [{data:room,error:re},{data:players,error:pe},{data:items,error:ie},{data:{user}}]=await Promise.all([duelSupabase.from("duelit_online_rooms").select("*").eq("id",onlineRoom.id).single(),duelSupabase.from("duelit_online_players").select("*").eq("room_id",onlineRoom.id).order("turn_order"),duelSupabase.from("duelit_online_items").select("*").eq("room_id",onlineRoom.id).order("item_index"),duelSupabase.auth.getUser()]);if(re)throw re;if(pe)throw pe;if(ie)throw ie;onlinePlayer=players.find(p=>p.user_id===user.id)||onlinePlayer;const lobby=document.getElementById("onlineLobby");if(room.status==="playing"){lobby.style.display="none";document.getElementById("onlineGame").classList.add("active");document.getElementById("bottomNav").style.display="none";onlineRenderGame(room,players,items);return}if(room.status==="finished"){onlineMessage("onlineLobbyStatus","Cette partie est terminée.");return}lobby.style.display="block";document.getElementById("onlineLobbyPlayers").innerHTML=players.map((p,i)=>`<div class="player-chip"><strong>${i+1}. ${escapeOnline(p.nickname)}</strong><small>${p.user_id===room.host_user_id?"Hôte":"Joueur"}</small></div>`).join("");onlineMessage("onlineLobbyStatus",players.length+" / 10 joueurs — en attente des participants.");document.getElementById("onlineStartButton").style.display=room.host_user_id===user.id?"block":"none";onlineRoom.code=room.code}catch(e){onlineMessage("onlineLobbyStatus",onlineError(e))}finally{onlineRefreshBusy=false}
+}
+function escapeOnline(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function onlineCopyCode(){try{await navigator.clipboard.writeText(onlineRoom.code);onlineMessage("onlineLobbyStatus","Code copié : "+onlineRoom.code)}catch(e){onlineMessage("onlineLobbyStatus","Code du salon : "+onlineRoom.code)}}
+async function onlineStartGame(){try{const {error}=await duelSupabase.rpc("duelit_online_start_room",{p_room_id:onlineRoom.id});if(error)throw error;await onlineLoadRoom()}catch(e){onlineMessage("onlineLobbyStatus",onlineError(e))}}
+function onlineRenderGame(room,players,items){
+  const item=items.find(i=>i.item_index===room.current_item_index);document.getElementById("onlineGameTitle").textContent=selectedTheme||"DUELIT";document.getElementById("onlineItemIcon").textContent=item?.icon||"🎁";document.getElementById("onlineItemName").textContent=item?.item_name||"Fin de la partie";document.getElementById("onlineCurrentPrice").textContent=(room.current_price||0)+" €";const turn=players.find(p=>p.id===room.turn_player_id),leader=players.find(p=>p.id===room.leader_player_id);document.getElementById("onlineCurrentTurn").textContent=turn?("C’est au tour de "+turn.nickname):"Enchère terminée";document.getElementById("onlineGamePlayers").innerHTML=players.map(p=>`<div class="player-chip ${p.id===turn?.id?"current-player":""} ${p.id===leader?.id?"leading-player":""}"><strong>${escapeOnline(p.nickname)}</strong><small>💰 ${p.budget} € · ${p.items_won} objet(s)${p.passed?" · Passé":""}</small></div>`).join("");const myTurn=turn&&onlinePlayer&&turn.id===onlinePlayer.id;document.getElementById("onlinePassButton").disabled=!myTurn;document.querySelectorAll("#onlineGame .custom-bid button").forEach(b=>b.disabled=!myTurn);document.getElementById("onlineTurnTimer").textContent=room.turn_deadline_at?new Date(room.turn_deadline_at).toLocaleTimeString():"∞";if(room.status==="finished")onlineMessage("onlineGameMessage","Partie terminée.")
+}
+async function onlineRefreshGame(){if(!onlineRoom)return;try{const [{data:room,error},{data:players},{data:items}]=await Promise.all([duelSupabase.from("duelit_online_rooms").select("*").eq("id",onlineRoom.id).single(),duelSupabase.from("duelit_online_players").select("*").eq("room_id",onlineRoom.id).order("turn_order"),duelSupabase.from("duelit_online_items").select("*").eq("room_id",onlineRoom.id).order("item_index")]);if(error)throw error;onlineRenderGame(room,players,items)}catch(e){onlineMessage("onlineGameMessage",onlineError(e))}}
+async function onlineBid(increment){try{const {error}=await duelSupabase.rpc("duelit_online_bid",{p_room_id:onlineRoom.id,p_increment:Math.max(1,Math.floor(Number(increment)))});if(error)throw error;onlineMessage("onlineGameMessage","Enchère envoyée.");await onlineRefreshGame()}catch(e){onlineMessage("onlineGameMessage",onlineError(e))}}
+function onlineBidFromInput(){const n=Number(document.getElementById("onlineCustomBid").value);if(!Number.isInteger(n)||n<1){onlineMessage("onlineGameMessage","Entre une augmentation entière d’au moins 1 €.");return}onlineBid(n)}
+async function onlinePass(){try{const {error}=await duelSupabase.rpc("duelit_online_pass",{p_room_id:onlineRoom.id});if(error)throw error;onlineMessage("onlineGameMessage","Tu as passé ton tour pour cet objet.");await onlineRefreshGame()}catch(e){onlineMessage("onlineGameMessage",onlineError(e))}}
+async function onlineLeaveLobby(){if(onlineChannel){await duelSupabase.removeChannel(onlineChannel);onlineChannel=null}onlineRoom=null;onlinePlayer=null;document.getElementById("onlineLobby").style.display="none";document.getElementById("onlineRoomActions").style.display="block"}
+function onlineLeaveGame(){onlineMessage("onlineGameMessage","La partie continue sur le serveur. Tu peux revenir avec le même compte et le code du salon.");showScreen("online")}
+// L’écouteur Auth est installé après le chargement asynchrone de Supabase.
 
 
 /* NAVIGATION PAR GLISSEMENT ENTRE LES ONGLETS PRINCIPAUX */
@@ -2308,6 +3028,135 @@ initializeApp();
 })();
 
 
+
+const DUELIT_EXTRA_I18N={
+fr:{strategyTag:"JEU DE STRATÉGIE",connectTitle:"Puissance 4",available:"DISPONIBLE",cardStrategyTag:"JEU DE CARTES & STRATÉGIE",backDiscover:"← Retour à Découvrir",connectSubtitle:"Aligne quatre jetons pour gagner.",modeLabel:"Mode de jeu",localMode:"Deux joueurs · même téléphone",botMode:"Jouer contre le bot",difficultyLabel:"Difficulté du bot",playAgain:"REJOUER",localOnlyNote:"Partie locale sur le même téléphone. Le bot fonctionne hors ligne.",skipSubtitle:"Débarrasse-toi de ta pile personnelle en construisant les suites de 1 à 12.",stockPile:"Ta pile personnelle",yourHand:"Tes cartes",discardPiles:"Tes défausses",drawCards:"Piocher jusqu’à 5 cartes",endTurn:"Terminer le tour",newGame:"Nouvelle partie",skipRules:"Pose une carte de ta main, de ta pile personnelle ou de tes défausses sur une pile centrale dans l’ordre 1 à 12. La carte Skip-Bo est un joker."},
+en:{strategyTag:"STRATEGY GAME",connectTitle:"Connect 4",available:"AVAILABLE",cardStrategyTag:"CARD & STRATEGY GAME",backDiscover:"← Back to Discover",connectSubtitle:"Connect four discs to win.",modeLabel:"Game mode",localMode:"Two players · same phone",botMode:"Play against the bot",difficultyLabel:"Bot difficulty",playAgain:"PLAY AGAIN",localOnlyNote:"Local game on the same phone. The bot works offline.",skipSubtitle:"Empty your stock pile by building sequences from 1 to 12.",stockPile:"Your stock pile",yourHand:"Your cards",discardPiles:"Your discard piles",drawCards:"Draw up to 5 cards",endTurn:"End turn",newGame:"New game",skipRules:"Play a card from your hand, stock pile or discard piles onto a central building pile in order from 1 to 12. Skip-Bo cards are wild."},
+de:{strategyTag:"STRATEGIESPIEL",connectTitle:"Vier gewinnt",available:"VERFÜGBAR",cardStrategyTag:"KARTEN- & STRATEGIESPIEL",backDiscover:"← Zurück zu Entdecken",connectSubtitle:"Verbinde vier Spielsteine und gewinne.",modeLabel:"Spielmodus",localMode:"Zwei Spieler · ein Telefon",botMode:"Gegen den Bot spielen",difficultyLabel:"Bot-Schwierigkeit",playAgain:"NOCHMAL SPIELEN",localOnlyNote:"Lokales Spiel auf demselben Telefon. Der Bot funktioniert offline.",skipSubtitle:"Leere deinen persönlichen Stapel, indem du Reihen von 1 bis 12 bildest.",stockPile:"Dein persönlicher Stapel",yourHand:"Deine Karten",discardPiles:"Deine Ablagestapel",drawCards:"Bis zu 5 Karten ziehen",endTurn:"Zug beenden",newGame:"Neues Spiel",skipRules:"Lege Karten aus deiner Hand, deinem Vorratsstapel oder deinen Ablagestapeln in aufsteigender Reihenfolge von 1 bis 12 auf die Baustapel. Skip-Bo-Karten sind Joker."},
+es:{strategyTag:"JUEGO DE ESTRATEGIA",connectTitle:"Conecta 4",available:"DISPONIBLE",cardStrategyTag:"JUEGO DE CARTAS Y ESTRATEGIA",backDiscover:"← Volver a Descubrir",connectSubtitle:"Conecta cuatro fichas para ganar.",modeLabel:"Modo de juego",localMode:"Dos jugadores · mismo teléfono",botMode:"Jugar contra el bot",difficultyLabel:"Dificultad del bot",playAgain:"VOLVER A JUGAR",localOnlyNote:"Partida local en el mismo teléfono. El bot funciona sin conexión.",skipSubtitle:"Vacía tu montón personal formando secuencias del 1 al 12.",stockPile:"Tu montón personal",yourHand:"Tus cartas",discardPiles:"Tus descartes",drawCards:"Robar hasta 5 cartas",endTurn:"Terminar turno",newGame:"Nueva partida",skipRules:"Juega una carta de tu mano, montón personal o descartes en una pila central en orden del 1 al 12. Las cartas Skip-Bo son comodines."},
+lb:{strategyTag:"STRATEGIESPILL",connectTitle:"Véier gewënnt",available:"VERFÜGBAR",cardStrategyTag:"KAARTEN- A STRATEGIESPILL",backDiscover:"← Zréck op Entdecken",connectSubtitle:"Bréng véier Spillsteng an eng Rei fir ze gewannen.",modeLabel:"Spillmodus",localMode:"Zwee Spiller · een Telefon",botMode:"Géint de Bot spillen",difficultyLabel:"Schwieregkeet vum Bot",playAgain:"NACH ENG KÉIER SPILLEN",localOnlyNote:"Lokalt Spill um selwechten Telefon. De Bot funktionéiert offline.",skipSubtitle:"Maach däi perséinleche Koup eidel, andeems s du Reie vun 1 bis 12 opbaus.",stockPile:"Däi perséinleche Koup",yourHand:"Deng Kaarten",discardPiles:"Deng Ofleeëkaarten",drawCards:"Bis zu 5 Kaarte zéien",endTurn:"Tour ofschléissen",newGame:"Neit Spill",skipRules:"Leet eng Kaart aus denger Hand, dengem Koup oder den Ofleeëkaarten op eng zentral Bautrupp an der Reiefolleg vun 1 bis 12. Skip-Bo-Kaarten si Joker."}
+};
+function applyDuelitExtraLanguage(){
+ const d=DUELIT_EXTRA_I18N[currentLanguage]||DUELIT_EXTRA_I18N.fr;
+ document.querySelectorAll("[data-duelit-i18n]").forEach(el=>{const k=el.dataset.duelitI18n;if(d[k])el.textContent=d[k]});
+}
+
+/* DUELIT — PUISSANCE 4/5/6 : plateau adaptatif */
+let c4Grid=[],c4Turn=1,c4Done=false,c4Scores=[0,0],c4BotTimer=null,c4RoundTimer=null,c4NextStarter=1,c4Colors={1:'#ef4e83',2:'#f4c84a'},c4Rows=6,c4Cols=7,c4Target=4;
+function requestGameLandscape(){document.body.classList.add('duelit-landscape-game');try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}
+function releaseGameOrientation(){document.body.classList.remove('duelit-landscape-game');try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}}
+function hideC4Result(){const overlay=document.getElementById('c4ResultOverlay');if(overlay){overlay.classList.remove('show');overlay.setAttribute('aria-hidden','true')}}
+function showC4Result(title,icon='🏆'){const overlay=document.getElementById('c4ResultOverlay');if(!overlay)return;document.getElementById('c4ResultTitle').textContent=title;document.getElementById('c4ResultIcon').textContent=icon;document.getElementById('c4ResultSub').textContent='Nouvelle manche dans 3 secondes…';overlay.classList.add('show');overlay.setAttribute('aria-hidden','false')}
+function openConnectFour(){showScreen("connectFour");releaseGameOrientation();changeConnectFourMode()}
+function changeConnectFourMode(){const mode=document.getElementById('c4Mode').value;document.getElementById('c4DifficultyWrap').hidden=mode!=='bot'}
+function startConnectFour(){if(c4RoundTimer)clearTimeout(c4RoundTimer);if(c4BotTimer)clearTimeout(c4BotTimer);hideC4Result();c4Scores=[0,0];c4NextStarter=Math.random()<.5?1:2;c4Target=Number(document.getElementById('c4Target')?.value||4);c4Cols=(2*c4Target)-1;c4Rows=c4Target+2;showScreen('connectFourGame');releaseGameOrientation();resetConnectFour()}
+function returnToConnectFourSetup(){if(c4BotTimer)clearTimeout(c4BotTimer);if(c4RoundTimer)clearTimeout(c4RoundTimer);hideC4Result();releaseGameOrientation();showScreen('connectFour')}
+function resetConnectFour(){if(c4BotTimer)clearTimeout(c4BotTimer);if(c4RoundTimer)clearTimeout(c4RoundTimer);hideC4Result();c4Target=Number(document.getElementById('c4Target')?.value||c4Target||4);c4Cols=(2*c4Target)-1;c4Rows=c4Target+2;c4Grid=Array.from({length:c4Rows},()=>Array(c4Cols).fill(0));c4Turn=c4NextStarter;c4NextStarter=3-c4NextStarter;c4Done=false;renderConnectFour();if(document.getElementById('c4Mode').value==='bot'&&c4Turn===2)c4BotTimer=setTimeout(playConnectFourBot,280)}
+function scheduleC4NextRound(){if(c4RoundTimer)clearTimeout(c4RoundTimer);c4RoundTimer=setTimeout(()=>{if(document.getElementById('connectFourGame')?.classList.contains('active'))resetConnectFour();else hideC4Result()},3000)}
+function finishConnectFour(winner,lastMove){c4Done=true;if(winner){c4Scores[winner-1]++;renderConnectFour(lastMove);const name=winner===1?'Joueur 1':(document.getElementById('c4Mode').value==='bot'?'Bot DUELIT':'Joueur 2');const color=winner===1?'🔴':'🟡';document.getElementById('c4Status').textContent=color+' '+name+' gagne la partie !';showC4Result(name+' gagne !','🏆')}else{renderConnectFour(lastMove);document.getElementById('c4Status').textContent='Match nul !';showC4Result('Match nul !','🤝')}scheduleC4NextRound()}
+function renderConnectFour(lastMove=null){const b=document.getElementById('c4Board');if(!b)return;b.style.setProperty('--c4-cols',c4Cols);b.innerHTML='';for(let r=0;r<c4Rows;r++)for(let c=0;c<c4Cols;c++){const v=c4Grid[r][c],x=document.createElement('button');x.className='c4-cell'+(lastMove&&lastMove.r===r&&lastMove.c===c?' falling':'');x.type='button';x.setAttribute('aria-label',`Colonne ${c+1}, ligne ${r+1}`);x.innerHTML='<span></span>';if(v)x.querySelector('span').style.background=`radial-gradient(circle at 32% 24%, color-mix(in srgb, ${c4Colors[v]} 45%, white), ${c4Colors[v]} 58%, color-mix(in srgb, ${c4Colors[v]} 65%, black))`;x.disabled=c4Done||!!c4Grid[0][c]||(document.getElementById('c4Mode').value==='bot'&&c4Turn===2);x.onclick=()=>playConnectFour(c);b.appendChild(x)}document.getElementById('c4S1').textContent=c4Scores[0];document.getElementById('c4S2').textContent=c4Scores[1];document.getElementById('c4P2').textContent=document.getElementById('c4Mode').value==='bot'?'Bot DUELIT':'Joueur 2';document.getElementById('c4P1Symbol').textContent='●';document.getElementById('c4P2Symbol').textContent='●';document.getElementById('c4P1Symbol').style.color=c4Colors[1];document.getElementById('c4P2Symbol').style.color=c4Colors[2];document.getElementById('c4Status').textContent=c4Done?'Partie terminée':`Au tour de ${c4Turn===1?'🔴':'🟡'}`}
+function c4Winner(){for(let r=0;r<c4Rows;r++)for(let c=0;c<c4Cols;c++){const v=c4Grid[r][c];if(!v)continue;for(const [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){let ok=true;for(let k=1;k<c4Target;k++){const rr=r+dr*k,cc=c+dc*k;if(rr<0||rr>=c4Rows||cc<0||cc>=c4Cols||c4Grid[rr][cc]!==v){ok=false;break}}if(ok)return v}}return 0}
+function playConnectFour(col){if(c4Done)return;let row=-1;for(let r=c4Rows-1;r>=0;r--)if(!c4Grid[r][col]){row=r;break}if(row<0)return;const player=c4Turn;c4Grid[row][col]=player;const w=c4Winner();if(w){finishConnectFour(w,{r:row,c:col});return}if(c4Grid[0].every(Boolean)){finishConnectFour(0,{r:row,c:col});return}c4Turn=3-c4Turn;renderConnectFour({r:row,c:col});if(document.getElementById('c4Mode').value==='bot'&&c4Turn===2)c4BotTimer=setTimeout(playConnectFourBot,280)}
+function playConnectFourBot(){
+ if(c4Done||c4Turn!==2)return;
+ const diff=document.getElementById('c4Difficulty').value;
+ const legal=()=>{const a=[];for(let c=0;c<c4Cols;c++)if(!c4Grid[0][c])a.push(c);return a};
+ const drop=(col,player)=>{for(let r=c4Rows-1;r>=0;r--)if(!c4Grid[r][col]){c4Grid[r][col]=player;return r}return -1};
+ const undo=(row,col)=>{c4Grid[row][col]=0};
+ const ordered=()=>legal().sort((a,b)=>Math.abs(a-(c4Cols-1)/2)-Math.abs(b-(c4Cols-1)/2));
+ const moves=ordered();if(!moves.length)return;
+ if(diff==='easy'){playConnectFour(moves[Math.floor(Math.random()*moves.length)]);return;}
+ // Les niveaux supérieurs utilisent une recherche progressive limitée dans le temps.
+ // Le bot joue dès qu'il a terminé la meilleure profondeur calculée avant l'échéance.
+ const limits={medium:55,hard:105,extreme:180};
+ const maxDepth=diff==='extreme'?(c4Target===4?13:c4Target===5?10:8):diff==='hard'?(c4Target===4?9:7):5;
+ const deadline=performance.now()+(limits[diff]||55);let nodes=0,timedOut=false;
+ const terminalScore=(winner,ply)=>winner===2?100000-ply:winner===1?-100000+ply:0;
+ function evaluate(){let score=0;const center=(c4Cols-1)/2;for(let r=0;r<c4Rows;r++)for(let c=0;c<c4Cols;c++)if(c4Grid[r][c]===2)score+=(c4Cols-Math.abs(c-center))*2;
+  for(let r=0;r<c4Rows;r++)for(let c=0;c<c4Cols;c++)for(const [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){const er=r+(c4Target-1)*dr,ec=c+(c4Target-1)*dc;if(er<0||er>=c4Rows||ec<0||ec>=c4Cols)continue;let bot=0,human=0;for(let k=0;k<c4Target;k++){const v=c4Grid[r+k*dr][c+k*dc];if(v===2)bot++;else if(v===1)human++;}if(bot&&human)continue;if(bot)score+=[0,3,18,110,900,7000,50000][bot]||50000;if(human)score-=([0,4,24,150,1200,9000,60000][human]||60000);}
+  return score;
+ }
+ function search(d,alpha,beta,player,ply){
+  if((++nodes&255)===0&&performance.now()>=deadline){timedOut=true;return evaluate();}
+  const w=c4Winner();if(w)return terminalScore(w,ply);const opts=ordered();if(!opts.length)return 0;if(d===0)return evaluate();
+  let best=player===2?-Infinity:Infinity;
+  for(const col of opts){const row=drop(col,player);const val=search(d-1,alpha,beta,3-player,ply+1);undo(row,col);
+   if(player===2){if(val>best)best=val;if(best>alpha)alpha=best;}else{if(val<best)best=val;if(best<beta)beta=best;}
+   if(beta<=alpha||timedOut)break;
+  }return best;
+ }
+ // Priorité absolue : gagner immédiatement ou empêcher une victoire immédiate adverse.
+ for(const col of moves){const row=drop(col,2);const win=c4Winner()===2;undo(row,col);if(win){playConnectFour(col);return;}}
+ for(const col of moves){const row=drop(col,1);const threat=c4Winner()===1;undo(row,col);if(threat){playConnectFour(col);return;}}
+ let chosen=moves[0];
+ for(let depth=1;depth<=maxDepth;depth++){
+  let best=-Infinity,depthChoice=chosen;timedOut=false;
+  for(const col of moves){const row=drop(col,2);const score=search(depth-1,-Infinity,Infinity,1,1);undo(row,col);if(score>best){best=score;depthChoice=col;}if(timedOut)break;}
+  if(!timedOut)chosen=depthChoice;else break;
+ }
+ playConnectFour(chosen);
+}
+
+/* DUELIT — SKIP-BO (version locale simplifiée jouable) */
+let sbPlayers=[],sbTurn=0,sbBuild=[0,0,0,0],sbDeck=[],sbFinished=false;
+function sbShuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function sbDraw(){return sbDeck.length?sbDeck.pop():1}
+function openSkipBo(){showScreen("skipBo");requestGameLandscape();sbDeck=sbShuffle(Array.from({length:144},(_,i)=>i%12+1).concat(Array(18).fill(0)));sbPlayers=[0,1].map(()=>({stock:sbShuffle(Array.from({length:20},()=>sbDraw())),hand:[],discard:[[],[],[],[]]}));sbPlayers.forEach(p=>{p.hand=Array.from({length:5},()=>sbDraw())});sbBuild=[0,0,0,0];sbTurn=0;sbFinished=false;renderSkipBo()}
+function sbTop(pile){return pile[pile.length-1]||0}
+function sbCanPlay(card,pile){return card===0||card===sbBuild[pile]+1}
+function sbPlay(source,index,pile){if(sbFinished)return;const p=sbPlayers[sbTurn];let card;if(source==="hand"){card=p.hand[index];if(card===undefined)return;p.hand.splice(index,1)}else if(source==="stock"){card=p.stock.pop();if(card===undefined)return}else{card=p.discard[index].pop();if(card===undefined)return}if(!sbCanPlay(card,pile)){if(source==="hand")p.hand.splice(index,0,card);else if(source==="stock")p.stock.push(card);else p.discard[index].push(card);return}sbBuild[pile]=card===0?sbBuild[pile]+1:card;if(sbBuild[pile]===12)sbBuild[pile]=0;if(!p.stock.length){sbFinished=true;renderSkipBo();document.getElementById("skipStatus").textContent=`Joueur ${sbTurn+1} gagne !`;return}if(source==="hand"&&p.hand.length<5)p.hand.push(sbDraw());renderSkipBo()}
+function skipDraw(){const p=sbPlayers[sbTurn];while(p.hand.length<5)p.hand.push(sbDraw());renderSkipBo()}
+function skipEndTurn(){if(sbFinished)return;const p=sbPlayers[sbTurn];if(p.hand.length){const i=0;p.discard[i].push(p.hand.shift())}sbTurn=1-sbTurn;renderSkipBo()}
+function renderSkipBo(){if(!sbPlayers.length)return;const p=sbPlayers[sbTurn];document.getElementById("skipStockCount").textContent=p.stock.length;document.getElementById("skipStatus").textContent=`Joueur ${sbTurn+1} — à toi de jouer`;const build=document.getElementById("skipBuildings");build.innerHTML=sbBuild.map((v,i)=>`<button class="skip-pile" onclick="skipChooseBuilding(${i})" title="Pile de construction ${i+1}">${v||"1 → 12"}</button>`).join("");const hand=document.getElementById("skipHand");hand.innerHTML=p.hand.map((v,i)=>`<button class="skip-card" onclick="skipPlayHand(${i})">${v===0?"★":v}</button>`).join("");const disc=document.getElementById("skipDiscards");disc.innerHTML=p.discard.map((pile,i)=>`<button class="skip-pile" onclick="skipPlayDiscard(${i})">${pile.length?sbTop(pile):"＋"}</button>`).join("");}
+function skipChooseBuilding(i){window.sbSelectedPile=i;document.getElementById("skipStatus").textContent=`Pile ${i+1} sélectionnée — choisis une carte.`}
+function skipPlayHand(i){sbPlay("hand",i,window.sbSelectedPile||0)}
+function skipPlayDiscard(i){sbPlay("discard",i,window.sbSelectedPile||0)}
+function skipPlayStock(){sbPlay("stock",0,window.sbSelectedPile||0)}
+
+
+/* DUELIT — UNO local (amis ou bots) */
+let unoPlayers=[],unoDeck=[],unoDiscard=[],unoTurn=0,unoDirection=1,unoColor='red',unoFinished=false,unoBotTimer=null,unoMustSay=false,unoDrawnThisTurn=false;
+const UNO_COLORS=['red','yellow','green','blue'];
+function unoMakeDeck(){const d=[];for(const color of UNO_COLORS){d.push({color,value:'0'});for(let n=1;n<=9;n++){d.push({color,value:String(n)},{color,value:String(n)})}for(const value of ['+2','⏭','↔'])d.push({color,value},{color,value})}for(let i=0;i<4;i++)d.push({color:'wild',value:'🌈'},{color:'wild',value:'+4'});return d}
+function unoShuffle(d){for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
+function openUnoSetup(){releaseGameOrientation();showScreen('unoSetup')}
+function startUno(){if(unoBotTimer)clearTimeout(unoBotTimer);const count=Number(document.getElementById('unoPlayers').value),mode=document.getElementById('unoMode').value;unoDeck=unoShuffle(unoMakeDeck());unoPlayers=Array.from({length:count},(_,i)=>({name:i===0?'Joueur 1':mode==='bot'?`Bot DUELIT ${i}`:`Joueur ${i+1}`,bot:mode==='bot'&&i>0,hand:unoDeck.splice(0,7)}));unoDiscard=[];let first=unoDeck.pop();while(first.color==='wild'){unoDeck.unshift(first);first=unoDeck.pop()}unoDiscard.push(first);unoColor=first.color;unoTurn=0;unoDirection=1;unoFinished=false;unoMustSay=false;unoDrawnThisTurn=false;showScreen('unoGame');requestGameLandscape();renderUno();}
+function unoCurrent(){return unoPlayers[unoTurn]}
+function unoPlayable(card){const top=unoDiscard[unoDiscard.length-1];return card.color==='wild'||card.color===unoColor||card.value===top.value}
+function unoDrawCard(){if(!unoDeck.length){const top=unoDiscard.pop();unoDeck=unoShuffle(unoDiscard);unoDiscard=[top]}return unoDeck.pop()}
+function unoDraw(){if(unoFinished||unoCurrent()?.bot||unoDrawnThisTurn)return;const p=unoCurrent();p.hand.push(unoDrawCard());unoDrawnThisTurn=true;renderUno();const playable=p.hand.some(unoPlayable);if(!playable)unoNextTurn();else document.getElementById('unoStatus').textContent='Tu as pioché. Tu peux jouer une carte compatible ou passer ton tour.'}
+function unoPass(){if(unoFinished||unoCurrent()?.bot)return;if(!unoDrawnThisTurn){document.getElementById('unoStatus').textContent='Tu dois d’abord piocher une carte.';return}unoDrawnThisTurn=false;unoNextTurn()}
+function unoPlay(index){if(unoFinished||unoCurrent()?.bot)return;const p=unoCurrent(),card=p.hand[index];if(!card||!unoPlayable(card))return;p.hand.splice(index,1);unoDiscard.push(card);unoDrawnThisTurn=false;if(card.color==='wild'){const chosen=window.prompt('Choisis une couleur : rouge, jaune, vert ou bleu','rouge');const map={rouge:'red',jaune:'yellow',vert:'green',bleu:'blue',red:'red',yellow:'yellow',green:'green',blue:'blue'};unoColor=map[(chosen||'rouge').toLowerCase()]||'red'}if(p.hand.length===1){unoMustSay=true;document.getElementById('unoStatus').textContent='Il te reste une carte : appuie sur DIRE UNO !'}if(card.color!=='wild')unoColor=card.color;if(!p.hand.length){unoFinished=true;document.getElementById('unoStatus').textContent=`${p.name} gagne la partie !`;renderUno();return}if(card.value==='+2'){const n=unoNextIndex();unoPlayers[n].hand.push(unoDrawCard(),unoDrawCard());unoTurn=n;unoNextTurn()}else if(card.value==='+4'){const n=unoNextIndex();for(let i=0;i<4;i++)unoPlayers[n].hand.push(unoDrawCard());unoColor=UNO_COLORS[Math.floor(Math.random()*4)];unoTurn=n;unoNextTurn()}else if(card.value==='⏭'){unoTurn=unoNextIndex();unoNextTurn()}else if(card.value==='↔'){unoDirection*=-1;unoNextTurn()}else unoNextTurn();}
+function unoNextIndex(){return (unoTurn+unoDirection+unoPlayers.length)%unoPlayers.length}
+function unoNextTurn(){if(unoFinished)return;unoDrawnThisTurn=false;unoTurn=unoNextIndex();renderUno();if(unoCurrent().bot)unoBotTimer=setTimeout(unoBotPlay,700)}
+function unoBotPlay(){if(unoFinished)return;const p=unoCurrent();let ix=p.hand.findIndex(unoPlayable);if(ix<0){p.hand.push(unoDrawCard());ix=p.hand.findIndex(unoPlayable)}if(ix>=0){const card=p.hand[ix];p.hand.splice(ix,1);unoDiscard.push(card);if(card.color!=='wild')unoColor=card.color;if(!p.hand.length){unoFinished=true;renderUno();document.getElementById('unoStatus').textContent=`${p.name} gagne la partie !`;return}if(card.value==='+2'){const n=unoNextIndex();unoPlayers[n].hand.push(unoDrawCard(),unoDrawCard());unoTurn=n}else if(card.value==='+4'){const n=unoNextIndex();for(let i=0;i<4;i++)unoPlayers[n].hand.push(unoDrawCard());unoColor=UNO_COLORS[Math.floor(Math.random()*4)];unoTurn=n}else if(card.value==='⏭')unoTurn=unoNextIndex();else if(card.value==='↔'){unoDirection*=-1;unoTurn=unoNextIndex()}}unoNextTurn()}
+function unoSayUno(){if(unoCurrent()?.hand.length===1){unoMustSay=false;document.getElementById('unoStatus').textContent='UNO ! Bien joué.'}else document.getElementById('unoStatus').textContent='Tu peux dire UNO quand il te reste une seule carte.'}
+function renderUno(){const bar=document.getElementById('unoPlayersBar');bar.innerHTML=unoPlayers.map((p,i)=>`<div class="uno-player-chip ${i===unoTurn?'active':''}">${p.name} · ${p.hand.length} cartes</div>`).join('');const top=unoDiscard[unoDiscard.length-1];const topEl=document.getElementById('unoTopCard');topEl.className=`uno-card uno-top-card ${top.color}`;topEl.textContent=top.value;document.getElementById('unoDirection').textContent=unoDirection===1?'Sens horaire':'Sens antihoraire';document.getElementById('unoStatus').textContent=unoFinished?'Partie terminée':`${unoCurrent().name} — à toi de jouer`;const hand=document.getElementById('unoHand');hand.innerHTML=unoCurrent().bot?'<span class="ttt-turn">Le bot réfléchit…</span>':unoCurrent().hand.map((c,i)=>`<button type="button" class="uno-card ${c.color}" onclick="unoPlay(${i})" aria-label="${c.color} ${c.value}">${c.value}</button>`).join('');}
+
+const DUELIT_CATALOGUE_I18N={
+fr:{intEyebrow:"✦ RÉFLEXION & STRATÉGIE",intTitle:"Jeux d’intelligence",intDesc:"Anticipe les coups et mets ta stratégie à l’épreuve.",auctionEyebrow:"✦ CRÉATION & ENCHÈRES",auctionTitle:"Jeux d’enchères",auctionDesc:"Remporte les objets et construis ton univers.",friendsEyebrow:"✦ AMBIANCE & DÉDUCTION",friendsTitle:"Jeux entre amis",friendsDesc:"Bluffe, observe et découvre qui se cache derrière chaque rôle.",cardsEyebrow:"✦ CARTES & RAPIDITÉ",cardsTitle:"Jeux de cartes",cardsDesc:"Enchaîne les cartes, anticipe et amuse-toi entre amis.",connectName:"Puissance 4",tttName:"Morpion",chess:"Échecs",checkers:"Dames",dots:"Points et carrés",pizza:"Pizza délicieuse",garden:"Jardin de rêve",bedroom:"Chambre ultime",burger:"Burger parfait",house:"Maison de rêve",crepe:"Crêpe gourmande",werewolf:"Loup-Garou",impostor:"Imposteur",undercover:"Undercover",uno:"UNO"},
+en:{intEyebrow:"✦ THINKING & STRATEGY",intTitle:"Mind games",intDesc:"Plan your moves and put your strategy to the test.",auctionEyebrow:"✦ CREATIVITY & AUCTIONS",auctionTitle:"Auction games",auctionDesc:"Win items and build your own world.",friendsEyebrow:"✦ PARTY & DEDUCTION",friendsTitle:"Party games",friendsDesc:"Bluff, observe and discover who is hiding behind each role.",cardsEyebrow:"✦ CARDS & SPEED",cardsTitle:"Card games",cardsDesc:"Play your cards, think ahead and have fun with friends.",connectName:"Connect 4",tttName:"Tic-Tac-Toe",chess:"Chess",checkers:"Checkers",dots:"Dots and Boxes",pizza:"Delicious Pizza",garden:"Dream Garden",bedroom:"Ultimate Bedroom",burger:"Perfect Burger",house:"Dream House",crepe:"Gourmet Crêpes",werewolf:"Werewolf",impostor:"Impostor",undercover:"Undercover",uno:"UNO"},
+de:{intEyebrow:"✦ DENKEN & STRATEGIE",intTitle:"Denkspiele",intDesc:"Plane deine Züge und stelle deine Strategie auf die Probe.",auctionEyebrow:"✦ KREATIVITÄT & AUKTIONEN",auctionTitle:"Auktionsspiele",auctionDesc:"Gewinne Gegenstände und gestalte deine eigene Welt.",friendsEyebrow:"✦ PARTY & DEDUKTION",friendsTitle:"Spiele mit Freunden",friendsDesc:"Täusche, beobachte und finde heraus, wer sich hinter jeder Rolle verbirgt.",cardsEyebrow:"✦ KARTEN & SCHNELLIGKEIT",cardsTitle:"Kartenspiele",cardsDesc:"Spiele deine Karten, denke voraus und hab Spaß mit Freunden.",connectName:"Vier gewinnt",tttName:"Tic-Tac-Toe",chess:"Schach",checkers:"Dame",dots:"Punkte und Kästchen",pizza:"Leckere Pizza",garden:"Traumgarten",bedroom:"Traumschlafzimmer",burger:"Perfekter Burger",house:"Traumhaus",crepe:"Köstliche Crêpes",werewolf:"Werwolf",impostor:"Impostor",undercover:"Undercover",uno:"UNO"},
+es:{intEyebrow:"✦ LÓGICA Y ESTRATEGIA",intTitle:"Juegos de inteligencia",intDesc:"Anticipa tus movimientos y pon a prueba tu estrategia.",auctionEyebrow:"✦ CREATIVIDAD Y SUBASTAS",auctionTitle:"Juegos de subastas",auctionDesc:"Gana objetos y construye tu propio universo.",friendsEyebrow:"✦ AMBIENTE Y DEDUCCIÓN",friendsTitle:"Juegos entre amigos",friendsDesc:"Engaña, observa y descubre quién se esconde detrás de cada papel.",cardsEyebrow:"✦ CARTAS Y RAPIDEZ",cardsTitle:"Juegos de cartas",cardsDesc:"Juega tus cartas, piensa con antelación y diviértete con amigos.",connectName:"Conecta 4",tttName:"Tres en raya",chess:"Ajedrez",checkers:"Damas",dots:"Puntos y cuadrados",pizza:"Pizza deliciosa",garden:"Jardín de ensueño",bedroom:"Dormitorio definitivo",burger:"Hamburguesa perfecta",house:"Casa de ensueño",crepe:"Crepes deliciosos",werewolf:"Hombres lobo",impostor:"Impostor",undercover:"Undercover",uno:"UNO"},
+lb:{intEyebrow:"✦ DENKEN & STRATEGIE",intTitle:"Spiller fir de Kapp",intDesc:"Denkt deng Zich viraus a probéier deng Strategie aus.",auctionEyebrow:"✦ KREATIVITÉIT & VERSTEIGERUNGEN",auctionTitle:"Versteigerungsspiller",auctionDesc:"Gewann Objeten a bau deng eege Welt.",friendsEyebrow:"✦ PARTY & DEDUKTIOUN",friendsTitle:"Spiller mat Frënn",friendsDesc:"Täusch, observéier a fënn eraus, wien sech hannert all Roll verstoppt.",cardsEyebrow:"✦ KAARTEN & SCHNELLIGKEET",cardsTitle:"Kaartespiller",cardsDesc:"Spill deng Kaarten, denk viraus a verbréng eng flott Zäit mat Frënn.",connectName:"Véier gewënnt",tttName:"Dräi gewënnt",chess:"Schach",checkers:"Dammen",dots:"Punkten a Këschten",pizza:"Lecker Pizza",garden:"Dramgaart",bedroom:"Dram-Schlofkummer",burger:"Perfekte Burger",house:"Dramhaus",crepe:"Lecker Crêpen",werewolf:"Werewolf",impostor:"Imposteur",undercover:"Undercover",uno:"UNO"}
+};
+function applyDuelitCatalogueLanguage(){
+ const d=DUELIT_CATALOGUE_I18N[currentLanguage]||DUELIT_CATALOGUE_I18N.fr;
+ const sections=[...document.querySelectorAll("#discover .discover-category")];
+ const byType={intelligence:0,auction:1,friends:2,cards:3};
+ for(const [type,i] of Object.entries(byType)){const sec=sections[i];if(!sec)continue;const h=sec.querySelector(".discover-category-heading");if(!h)continue;const e=h.querySelector(".eyebrow"),title=h.querySelector("h3"),desc=h.querySelector("p");if(e)e.textContent=d[type==="intelligence"?"intEyebrow":type==="auction"?"auctionEyebrow":type==="friends"?"friendsEyebrow":"cardsEyebrow"];if(title)title.textContent=d[type==="intelligence"?"intTitle":type==="auction"?"auctionTitle":type==="friends"?"friendsTitle":"cardsTitle"];if(desc)desc.textContent=d[type==="intelligence"?"intDesc":type==="auction"?"auctionDesc":type==="friends"?"friendsDesc":"cardsDesc"]}
+ const names={".game-connect strong":"connectName",".game-tictactoe strong":"tttName",".game-chess strong":"chess",".game-checkers strong":"checkers",".game-dots strong":"dots",".pizza strong":"pizza",".garden strong":"garden",".bed strong":"bedroom",".burger strong":"burger",".house strong":"house",".crepe strong":"crepe",".game-werewolf strong":"werewolf",".game-impostor strong":"impostor",".game-undercover strong":"undercover",".game-cards-uno strong":"uno"};
+ for(const [sel,key] of Object.entries(names)){const el=document.querySelector("#discover "+sel);if(el&&d[key])el.textContent=d[key]}
+}
+
+applyDuelitExtraLanguage();
+applyDuelitCatalogueLanguage();
+
+// Le menu et les jeux locaux démarrent immédiatement. Supabase se charge en arrière-plan.
+initializeApp();
+window.setTimeout(()=>{
+  initializeDuelitSupabase().catch(e=>console.warn("DUELIT Supabase indisponible pour le moment:",e));
+},0);
 </script>
 </body>
 </html>
