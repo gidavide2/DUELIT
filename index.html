@@ -1117,18 +1117,39 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
     <h2 class="page-title">Jouer avec des amis</h2>
     <p class="section-sub">Connecte-toi pour créer un salon ou rejoindre tes amis avec un code.</p>
     <div class="content-card" id="onlineAuthCard">
-      <h3>Connexion / Inscription</h3>
+      <h3 id="authHeading">Bienvenue sur DUELIT</h3>
+      <div class="setup-actions" style="margin-bottom:14px">
+        <button class="cta" id="authLoginTab" type="button" onclick="setAuthMode('login')">SE CONNECTER</button>
+        <button class="secondary" id="authSignupTab" type="button" onclick="setAuthMode('signup')">CRÉER UN COMPTE</button>
+      </div>
+      <div id="authSignupSocial" style="display:none">
+        <button class="secondary full-width" type="button" onclick="onlineOAuth('google')">Continuer avec Google</button>
+        <button class="secondary full-width" type="button" onclick="onlineOAuth('apple')" style="margin-top:8px">Continuer avec Apple</button>
+        <p class="hint">Ou inscris-toi avec ton adresse e-mail.</p>
+      </div>
       <label class="field-label" for="onlineEmail">Adresse e-mail</label>
-      <input id="onlineEmail" class="money-input" type="email" autocomplete="email" placeholder="nom@exemple.com">
+      <input id="onlineEmail" class="money-input" type="email" autocomplete="email" placeholder="E-mail ou @pseudo">
       <label class="field-label" for="onlinePassword">Mot de passe</label>
       <input id="onlinePassword" class="money-input" type="password" autocomplete="current-password" placeholder="6 caractères minimum">
-      <label class="field-label" for="onlineNickname">Pseudo</label>
-      <input id="onlineNickname" class="money-input" maxlength="24" placeholder="Ton pseudo">
-      <div class="setup-actions">
-        <button class="cta" onclick="onlineSignIn()">SE CONNECTER</button>
-        <button class="secondary" onclick="onlineSignUp()">CRÉER UN COMPTE</button>
+      <div id="authConfirmWrap" style="display:none">
+        <label class="field-label" for="onlinePasswordConfirm">Confirmer le mot de passe</label>
+        <input id="onlinePasswordConfirm" class="money-input" type="password" autocomplete="new-password" placeholder="Répète ton mot de passe">
       </div>
-      <p class="hint" id="onlineAuthMessage">Utilise le même compte sur chaque téléphone. La confirmation d'e-mail peut être demandée.</p>
+      <div class="setup-actions" style="margin-top:14px">
+        <button class="cta full-width" id="authSubmitButton" type="button" onclick="onlineSignIn()">SE CONNECTER</button>
+      </div>
+      <p class="hint" id="onlineAuthMessage">Connecte-toi ou crée ton compte DUELIT.</p>
+    </div>
+    <div class="content-card" id="onlineProfileSetup" style="display:none">
+      <h3>Crée ton profil de joueur</h3>
+      <p class="hint">Ton nom sera visible dans les salons. Ton pseudo unique permettra à tes amis de te retrouver.</p>
+      <label class="field-label" for="onlineDisplayName">Nom affiché</label>
+      <input id="onlineDisplayName" class="money-input" maxlength="30" placeholder="Ex. Davide">
+      <label class="field-label" for="onlineUsername">Pseudo unique</label>
+      <input id="onlineUsername" class="money-input" maxlength="20" autocapitalize="none" placeholder="Ex. davide92" oninput="checkOnlineUsernameSoon()">
+      <p class="hint" id="onlineUsernameStatus">3 à 20 caractères : lettres, chiffres ou _</p>
+      <button class="cta full-width" type="button" onclick="onlineSaveProfile()">TERMINER MON PROFIL</button>
+      <p class="hint" id="onlineProfileMessage"></p>
     </div>
     <div class="content-card" id="onlineRoomActions" style="display:none">
       <h3>Ton salon</h3>
@@ -2547,7 +2568,7 @@ async function refreshProfileGate(){
  }catch(e){duelProfileAuthenticated=false}
  gate.style.display=duelProfileAuthenticated?"none":"block";
  member.style.display=duelProfileAuthenticated?"block":"none";
- if(duelProfileAuthenticated)renderProfile();
+ if(duelProfileAuthenticated){renderProfile();if(onlineProfile?.display_name){const pn=document.querySelector('#profile .profile-name');if(pn)pn.textContent=onlineProfile.display_name;}}
 }
 function renderProfile(){
   const history=getHistory();
@@ -2804,45 +2825,77 @@ function initializeDuelSupabase(){
   return duelSupabaseLoadPromise;
 }
 
+let onlineProfile=null,usernameCheckTimer=null,usernameAvailable=false;
+function setAuthMode(mode){
+  const signup=mode==='signup';
+  document.getElementById('authHeading').textContent=signup?'Créer ton compte DUELIT':'Content de te revoir !';
+  document.getElementById('authConfirmWrap').style.display=signup?'block':'none';
+  document.getElementById('authSignupSocial').style.display=signup?'block':'none';
+  document.getElementById('authSubmitButton').textContent=signup?'CRÉER MON COMPTE':'SE CONNECTER';
+  document.getElementById('authSubmitButton').onclick=signup?onlineSignUp:onlineSignIn;
+  document.getElementById('authLoginTab').className=signup?'secondary':'cta';
+  document.getElementById('authSignupTab').className=signup?'cta':'secondary';
+  document.getElementById('onlinePassword').autocomplete=signup?'new-password':'current-password';
+  onlineMessage('onlineAuthMessage',signup?'Inscris-toi avec ton e-mail, puis crée ton profil.':'Connecte-toi avec ton adresse e-mail et ton mot de passe.');
+}
+async function onlineOAuth(provider){
+  try{await initializeDuelSupabase();const {error}=await duelSupabase.auth.signInWithOAuth({provider,options:{redirectTo:window.location.origin+window.location.pathname}});if(error)throw error;}catch(e){onlineMessage('onlineAuthMessage',onlineError(e));}
+}
+function checkOnlineUsernameSoon(){
+  clearTimeout(usernameCheckTimer);usernameAvailable=false;
+  const input=document.getElementById('onlineUsername'),status=document.getElementById('onlineUsernameStatus');
+  const value=(input.value||'').trim().toLowerCase();
+  if(!/^[a-z0-9_]{3,20}$/.test(value)){status.textContent='3 à 20 caractères : lettres, chiffres ou _';status.style.color='';return;}
+  status.textContent='Vérification de la disponibilité…';
+  usernameCheckTimer=setTimeout(async()=>{try{await initializeDuelSupabase();const {data,error}=await duelSupabase.rpc('duelit_check_username',{p_username:value});if(error)throw error;usernameAvailable=!!data;status.textContent=usernameAvailable?'✓ Ce pseudo est disponible.':'Ce pseudo est déjà utilisé.';status.style.color=usernameAvailable?'#22c55e':'#ef4444';}catch(e){status.textContent='Impossible de vérifier pour le moment. Réessaie.';status.style.color='#ef4444';}},350);
+}
+async function onlineSaveProfile(){
+  try{const displayName=document.getElementById('onlineDisplayName').value.trim(),username=document.getElementById('onlineUsername').value.trim().toLowerCase();
+    if(displayName.length<2||displayName.length>30)throw new Error('Ton nom affiché doit contenir entre 2 et 30 caractères.');
+    if(!/^[a-z0-9_]{3,20}$/.test(username))throw new Error('Le pseudo doit contenir 3 à 20 caractères : lettres, chiffres ou _.');
+    await initializeDuelSupabase();const {data:available,error:checkError}=await duelSupabase.rpc('duelit_check_username',{p_username:username});if(checkError)throw checkError;if(!available)throw new Error('Ce pseudo est déjà utilisé. Choisis-en un autre.');
+    const {data,error}=await duelSupabase.rpc('duelit_save_profile',{p_display_name:displayName,p_username:username,p_avatar_url:null});if(error)throw error;onlineProfile=data;document.getElementById('onlineProfileSetup').style.display='none';await onlineRefreshAuth();onlineMessage('onlineSignedAs','Connecté : '+displayName+' (@'+username+')');
+  }catch(e){onlineMessage('onlineProfileMessage',onlineError(e));}
+}
 function onlineMessage(id,message){const el=document.getElementById(id);if(el)el.textContent=message}
 function onlineError(error){const raw=error?.message||String(error||"Erreur inconnue");const map={AUTH_REQUIRED:"Connecte-toi d’abord.",INVALID_LOGIN_CREDENTIALS:"E-mail ou mot de passe incorrect.",EMAIL_NOT_CONFIRMED:"Confirme ton adresse e-mail avant de te connecter.",ROOM_NOT_FOUND:"Aucun salon ne correspond à ce code.",ROOM_CODE_EXPIRED:"Ce code a expiré. Demande à l’hôte de créer un nouveau salon.",ROOM_ALREADY_STARTED:"Cette partie a déjà commencé.",ROOM_FULL:"Ce salon contient déjà 10 joueurs.",AT_LEAST_TWO_PLAYERS_REQUIRED:"Il faut au moins deux joueurs pour commencer.",HOST_ONLY:"Seul l’hôte peut lancer la partie.",NOT_YOUR_TURN:"Ce n’est pas ton tour.",INSUFFICIENT_BUDGET:"Ton budget est insuffisant.",PLAYER_ALREADY_PASSED:"Tu as déjà passé ton tour pour cet objet."};return map[raw]||raw}
 async function onlineRefreshAuth(){
-  if(!duelSupabase){return}
+  if(!duelSupabase)return;
   const {data:{session}}=await duelSupabase.auth.getSession();
-  const authCard=document.getElementById("onlineAuthCard"),actions=document.getElementById("onlineRoomActions");
-  authCard.style.display=session?"none":"block";actions.style.display=session?"block":"none";
+  const authCard=document.getElementById('onlineAuthCard'),actions=document.getElementById('onlineRoomActions'),setup=document.getElementById('onlineProfileSetup');
   duelProfileAuthenticated=!!session;
-  if(session){onlineMessage("onlineSignedAs","Connecté : "+(session.user.email||"compte DUELIT"));const nick=document.getElementById("onlineNickname");if(nick&&!nick.value)nick.value=session.user.user_metadata?.nickname||"";if(onlineRoom)await onlineLoadRoom()}
+  if(!session){authCard.style.display='block';actions.style.display='none';setup.style.display='none';onlineProfile=null;return;}
+  authCard.style.display='none';
+  const {data:profile,error}=await duelSupabase.from('duelit_profiles').select('display_name,username,avatar_url').eq('user_id',session.user.id).maybeSingle();
+  if(error)throw error;
+  onlineProfile=profile;
+  if(!profile||!profile.username){actions.style.display='none';setup.style.display='block';const meta=session.user.user_metadata||{};const dn=document.getElementById('onlineDisplayName');if(dn&&!dn.value)dn.value=meta.display_name||meta.full_name||'';return;}
+  setup.style.display='none';actions.style.display='block';
+  onlineMessage('onlineSignedAs','Connecté : '+profile.display_name+' (@'+profile.username+')');
+  const nick=document.getElementById('onlineNickname');if(nick)nick.value=profile.display_name;
+  if(onlineRoom)await onlineLoadRoom();
 }
 async function onlineSignUp(){
   try{
-    const email=document.getElementById("onlineEmail").value.trim();
-    const password=document.getElementById("onlinePassword").value;
-    const nickname=document.getElementById("onlineNickname").value.trim();
-    if(!email||password.length<6||!nickname)throw new Error("Entre un e-mail, un mot de passe d’au moins 6 caractères et un pseudo.");
-    onlineMessage("onlineAuthMessage","Connexion au service d’inscription…");
-    await initializeDuelSupabase();
-    const currentHost=window.location.hostname;
-    if(currentHost==="localhost"||currentHost==="127.0.0.1")throw new Error("Ouvre DUELIT depuis son vrai lien GitHub Pages ou CodePen avant de créer ton compte. Le lien localhost ne fonctionne pas sur iPhone.");
+    const email=document.getElementById('onlineEmail').value.trim(),password=document.getElementById('onlinePassword').value,password2=document.getElementById('onlinePasswordConfirm').value;
+    if(!email||!/^\S+@\S+\.\S+$/.test(email))throw new Error('Entre une adresse e-mail valide.');
+    if(password.length<8)throw new Error('Ton mot de passe doit contenir au moins 8 caractères.');
+    if(password!==password2)throw new Error('Les deux mots de passe ne correspondent pas.');
+    onlineMessage('onlineAuthMessage','Création de ton compte…');await initializeDuelSupabase();
     const redirectTo=window.location.origin+window.location.pathname;
-    const {data,error}=await duelSupabase.auth.signUp({email,password,options:{data:{nickname},emailRedirectTo:redirectTo}});
-    if(error)throw error;
-    onlineMessage("onlineAuthMessage",data.session?"Compte créé et connecté !":"Compte créé. Vérifie ta boîte e-mail pour confirmer ton adresse, puis connecte-toi.");
-  }catch(e){console.error("DUELIT signup error:",e);onlineMessage("onlineAuthMessage",onlineError(e))}
+    const {data,error}=await duelSupabase.auth.signUp({email,password,options:{emailRedirectTo:redirectTo}});if(error)throw error;
+    if(data.session){await onlineRefreshAuth();}else{onlineMessage('onlineAuthMessage','Compte créé ! Vérifie ta boîte e-mail et confirme ton adresse. Ensuite, connecte-toi pour choisir ton nom et ton pseudo.');}
+  }catch(e){console.error('DUELIT signup error:',e);onlineMessage('onlineAuthMessage',onlineError(e));}
 }
 async function onlineSignIn(){
-  try{
-    const email=document.getElementById("onlineEmail").value.trim();
-    const password=document.getElementById("onlinePassword").value;
-    if(!email||!password)throw new Error("Entre ton e-mail et ton mot de passe.");
-    await initializeDuelSupabase();
-    const {error}=await duelSupabase.auth.signInWithPassword({email,password});
-    if(error)throw error;
+  try{const identifier=document.getElementById('onlineEmail').value.trim(),password=document.getElementById('onlinePassword').value;if(!identifier||!password)throw new Error('Entre ton e-mail ou ton pseudo et ton mot de passe.');await initializeDuelSupabase();
+    if(identifier.includes('@')){const {error}=await duelSupabase.auth.signInWithPassword({email:identifier,password});if(error)throw error;}
+    else{const {data,error}=await duelSupabase.functions.invoke('duelit-login-username',{body:{username:identifier.replace(/^@/,''),password}});if(error)throw error;if(!data?.access_token||!data?.refresh_token)throw new Error(data?.error||'Connexion par pseudo indisponible.');const {error:sessionError}=await duelSupabase.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});if(sessionError)throw sessionError;}
     await onlineRefreshAuth();
-  }catch(e){console.error("DUELIT signin error:",e);onlineMessage("onlineAuthMessage",onlineError(e))}
+  }catch(e){console.error('DUELIT signin error:',e);onlineMessage('onlineAuthMessage',onlineError(e));}
 }
 async function onlineSignOut(){try{await initializeDuelSupabase();if(onlineChannel){await duelSupabase.removeChannel(onlineChannel);onlineChannel=null}onlineRoom=null;onlinePlayer=null;const {error}=await duelSupabase.auth.signOut({scope:"local"});if(error)throw error;await onlineRefreshAuth();onlineMessage("onlineAuthMessage","Tu es bien déconnecté.")}catch(e){onlineMessage("onlineAuthMessage",onlineError(e));console.error("DUELIT signout:",e)}}
-function onlineNickname(){return (document.getElementById("onlineNickname").value||duelSupabase.auth.getUser()?.user?.user_metadata?.nickname||"Joueur").trim().slice(0,24)||"Joueur"}
+function onlineNickname(){return (onlineProfile?.display_name||document.getElementById('onlineNickname')?.value||'Joueur').trim().slice(0,30)||'Joueur'}
 function onlineSelectedItems(){const catalog=itemCatalog[selectedTheme]||[];return shuffleArray(catalog).slice(0,Math.min(30,Number(document.getElementById("itemCount").value)||10)).map(x=>({icon:x[0],name:x[1]}))}
 function onlineSettings(){const budget=Number(document.getElementById("budget").value),manual=limitMode==="manual",duration=Number(document.getElementById("gameDuration").value);return {starting_budget:budget,item_limit_mode:manual?"manual":"unlimited",...(manual?{item_limit:Number(document.getElementById("itemLimit").value)}:{}),game_timer_enabled:!!timerEnabled,...(timerEnabled?{game_duration_minutes:duration}:{}),turn_timer_seconds:document.getElementById("onlineTurnLimit")?.value?Number(document.getElementById("onlineTurnLimit").value):null}}
 async function onlineCreateRoom(){
@@ -3155,6 +3208,7 @@ function applyDuelitCatalogueLanguage(){
 applyDuelitExtraLanguage();
 applyDuelitCatalogueLanguage();
 
+setAuthMode('login');
 // Le menu et les jeux locaux démarrent immédiatement. Supabase se charge en arrière-plan.
 initializeApp();
 window.setTimeout(()=>{
