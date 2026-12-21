@@ -524,7 +524,30 @@ body.yellow-mode .setting-row select{background:#fffdf5;color:#59431c}
 .category-count{flex-shrink:0;font-size:9px;font-weight:1000;letter-spacing:1px;color:#7654f6;background:#eee8ff;padding:8px 10px;border-radius:20px}
 .game-tile .soon-label{display:inline-flex;align-self:flex-start;margin-top:5px;line-height:1.1;padding:5px 8px;white-space:nowrap;max-width:100%;box-sizing:border-box}
 .game-connect{background:linear-gradient(145deg,#ff9a9e,#f45d78 58%,#b14b9b)}
+/* Miniature complète de Puissance 4, avec les deux couleurs en pleine partie */
+.connect-card-art{position:absolute;z-index:1;left:50%;top:9px;transform:translateX(-50%) rotate(-3deg);width:min(82%,205px);height:124px;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(6,1fr);gap:4px;padding:7px;border:3px solid #fff;border-radius:15px;background:linear-gradient(145deg,#2589ed,#0752a8);box-shadow:0 9px 22px #20245a44}
+.connect-card-art i{display:block;min-width:0;min-height:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#4a4b56,#171923 70%);box-shadow:inset 0 2px 4px #0008,0 1px 2px #fff5}
+.connect-card-art i.red{background:radial-gradient(circle at 32% 25%,#ffb0a7,#ed263c 55%,#a90c26);box-shadow:inset 0 2px 4px #8b001b88,0 1px 2px #fff6}
+.connect-card-art i.yellow{background:radial-gradient(circle at 32% 25%,#fff3a1,#ffd229 58%,#d18b00);box-shadow:inset 0 2px 4px #9b670088,0 1px 2px #fff6}
+
 .game-tictactoe{background:linear-gradient(145deg,#72d9ed,#5688ef 58%,#755ce0)}
+
+/* Cartes illustrées : plateau complet en arrière-plan, titre toujours lisible */
+.illustrated-game-tile{isolation:isolate;justify-content:flex-end}
+.illustrated-game-tile:before{z-index:0;opacity:.5}
+.illustrated-game-tile .game-card-copy{position:relative;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:8px 8px 7px;border-radius:13px;background:linear-gradient(180deg,rgba(26,25,55,.04),rgba(22,22,48,.58));text-shadow:0 2px 8px #17142c66}
+.illustrated-game-tile .game-card-copy strong{font-size:19px;line-height:1.1;margin:0;color:#fff}
+.illustrated-game-tile .game-card-copy small{font-size:9px}
+.illustrated-game-tile .game-card-copy .soon-label{margin-top:3px}
+.ttt-card-art{position:absolute;z-index:1;left:50%;top:10px;transform:translateX(-50%) rotate(-5deg);width: min(78%,190px);height:116px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:5px;padding:7px;border:3px solid #fff;border-radius:17px;background:linear-gradient(145deg,#f8fbff,#dbe7ff);box-shadow:0 9px 22px #20245a44}
+.ttt-card-art i{display:flex;align-items:center;justify-content:center;border-radius:7px;background:linear-gradient(145deg,#d9e8ff,#b9ccf4);font-style:normal;font-size:27px;font-weight:1000;color:#e72d39;text-shadow:0 2px 1px #fff9;box-shadow:inset 0 1px 3px #354a7130}
+.ttt-card-art i:nth-child(2n){color:#e72d39}
+.checkers-card-art{position:absolute;z-index:1;left:50%;top:7px;transform:translateX(-50%) rotate(3deg);width:min(82%,205px);height:124px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:4px solid #fff;border-radius:12px;overflow:hidden;box-shadow:0 9px 22px #713d3044;background:repeating-conic-gradient(#f5e5cf 0% 25%,#624d57 0% 50%) 0 0/25% 25%}
+.checkers-card-art i{position:relative;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:0}
+.checkers-card-art i.black:before,.checkers-card-art i.white:before{content:"";width:76%;height:76%;border-radius:50%;box-sizing:border-box;box-shadow:inset 0 3px 4px #ffffff77,inset 0 -4px 5px #0006,0 2px 3px #0007}
+.checkers-card-art i.black:before{background:radial-gradient(circle at 32% 25%,#777,#24242b 58%,#090a0f);border:2px solid #111}
+.checkers-card-art i.white:before{background:radial-gradient(circle at 32% 25%,#fff,#e5e8ed 60%,#aeb5c0);border:2px solid #f8fafc}
+
 .game-chess{background:linear-gradient(145deg,#a8b5c8,#697d9f 58%,#45516d)}
 .game-checkers{background:linear-gradient(145deg,#ffc77d,#ed925f 58%,#ce6578)}
 .game-dots{background:linear-gradient(145deg,#78dfbd,#35b9aa 58%,#3689b7)}
@@ -697,6 +720,25 @@ html[data-duelit-theme="yellow"] .auth-mode-tab.is-active{background:#7654f6;col
 
 
 #c4OnlineCode[hidden],#c4OnlineCopy[hidden]{display:none!important}
+
+/* Animations douces des miniatures de jeux */
+@keyframes c4BoardFloat{0%,100%{transform:translateX(-50%) rotate(-3deg) translateY(0)}50%{transform:translateX(-50%) rotate(-3deg) translateY(-4px)}}
+@keyframes c4TokenDrop{0%,100%{transform:translateY(-3px);filter:brightness(1)}50%{transform:translateY(3px);filter:brightness(1.16)}}
+.connect-card-art{animation:c4BoardFloat 4.2s ease-in-out infinite;transform-origin:50% 50%}
+/* Les jetons restent fixes : seul le plateau flotte. */
+.connect-card-art i.red,.connect-card-art i.yellow{animation:none}
+@keyframes tttBoardFloat{0%,100%{transform:translateX(-50%) rotate(-5deg) translateY(0)}50%{transform:translateX(-50%) rotate(-5deg) translateY(-4px)}}
+@keyframes tttMarkPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 #e72d3900)}50%{transform:scale(1.12);filter:drop-shadow(0 2px 5px #e72d3970)}}
+.ttt-card-art{animation:tttBoardFloat 4s ease-in-out infinite}
+/* Les croix et les ronds restent fixes : seul le plateau flotte. */
+.ttt-card-art i{animation:none}
+@keyframes checkersFloat{0%,100%{transform:translateX(-50%) rotate(3deg) translateY(0)}50%{transform:translateX(-50%) rotate(3deg) translateY(-4px)}}
+@keyframes checkerShine{0%,100%{filter:brightness(1);transform:scale(1)}50%{filter:brightness(1.22);transform:scale(1.06)}}
+.checkers-card-art{animation:checkersFloat 4.4s ease-in-out infinite}
+/* Les pièces restent fixes : seul le damier flotte. */
+.checkers-card-art i.black:before,.checkers-card-art i.white:before{animation:none}
+@media(prefers-reduced-motion:reduce){.connect-card-art,.ttt-card-art,.checkers-card-art{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -761,10 +803,10 @@ html[data-duelit-theme="yellow"] .auth-mode-tab.is-active{background:#7654f6;col
     <section class="discover-category" data-discover-category="intelligence">
       <div class="discover-category-heading"><div><div class="eyebrow">✦ RÉFLEXION & STRATÉGIE</div><h3>Jeux d’intelligence</h3><p>Anticipe les coups et mets ta stratégie à l’épreuve.</p></div><span class="category-count">5 JEUX</span></div>
       <div class="cards discover-cards">
-        <button class="tile game-tile game-connect" type="button" onclick="openConnectFour()" data-search="puissance 4 puissance quatre connect four aligner jetons strategie"><span class="art">🔴🟡</span><span><small data-duelit-i18n="strategyTag">JEU DE STRATÉGIE</small><strong data-duelit-i18n="connectTitle">Puissance 4</strong><span class="soon-label ttt-ready-label" data-duelit-i18n="available">DISPONIBLE</span></span></button>
-        <button class="tile game-tile game-tictactoe" type="button" onclick="openTicTacToe()" data-search="tic tac toe morpion xo x o croix rond"><span class="art">⭕️ ❌</span><span><small>JEU DE LOGIQUE</small><strong id="discoverTttName">Morpion</strong><span class="soon-label ttt-ready-label" data-ttt="available">DISPONIBLE</span></span></button>
+        <button class="tile game-tile game-connect illustrated-game-tile" type="button" onclick="openConnectFour()" data-search="puissance 4 puissance quatre connect four aligner jetons strategie"><span class="connect-card-art" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class="red"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="yellow"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="red"></i><i class=""></i><i class="yellow"></i><i class=""></i><i class=""></i><i class="red"></i><i class="yellow"></i><i class="yellow"></i><i class="yellow"></i><i class="red"></i><i class="yellow"></i><i class=""></i><i class="red"></i><i class="red"></i><i class="yellow"></i><i class="yellow"></i><i class="red"></i><i class="red"></i><i class=""></i><i class="yellow"></i><i class="red"></i><i class="red"></i><i class="yellow"></i><i class="yellow"></i><i class="red"></i></span><span class="game-card-copy"><small data-duelit-i18n="strategyTag">JEU DE STRATÉGIE</small><strong data-duelit-i18n="connectTitle">Puissance 4</strong><span class="soon-label ttt-ready-label" data-duelit-i18n="available">DISPONIBLE</span></span></button>
+        <button class="tile game-tile game-tictactoe illustrated-game-tile" type="button" onclick="openTicTacToe()" data-search="tic tac toe morpion xo x o croix rond"><span class="ttt-card-art" aria-hidden="true"><i>×</i><i>○</i><i></i><i></i><i>×</i><i></i><i>○</i><i></i><i>×</i></span><span class="game-card-copy"><small>JEU DE LOGIQUE</small><strong id="discoverTttName">Morpion</strong><span class="soon-label ttt-ready-label" data-ttt="available">DISPONIBLE</span></span></button>
         <button class="tile game-tile game-chess" type="button" disabled data-search="echecs échecs chess jeu echecs roi reine"><span class="art">♟️</span><span><small>JEU DE STRATÉGIE</small><strong>Échecs</strong><span class="soon-label">BIENTÔT DISPONIBLE</span></span></button>
-        <button class="tile game-tile game-checkers" type="button" disabled data-search="dames checkers draughts jeu de dames"><span class="art">⚫ ⚪</span><span><small>JEU DE STRATÉGIE</small><strong>Dames</strong><span class="soon-label">BIENTÔT DISPONIBLE</span></span></button>
+        <button class="tile game-tile game-checkers illustrated-game-tile" type="button" disabled data-search="dames checkers draughts jeu de dames"><span class="checkers-card-art" aria-hidden="true"><i class="black"></i><i class=""></i><i class="black"></i><i class=""></i><i class="black"></i><i class=""></i><i class="black"></i><i class=""></i><i class=""></i><i class="black"></i><i class=""></i><i class="black"></i><i class=""></i><i class="black"></i><i class=""></i><i class="black"></i><i class="black"></i><i class=""></i><i class="black"></i><i class=""></i><i class="black"></i><i class=""></i><i class="black"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="white"></i><i class=""></i><i class="white"></i><i class=""></i><i class="white"></i><i class=""></i><i class="white"></i><i class=""></i><i class=""></i><i class="white"></i><i class=""></i><i class="white"></i><i class=""></i><i class="white"></i><i class=""></i><i class="white"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="game-card-copy"><small>JEU DE STRATÉGIE</small><strong>Dames</strong><span class="soon-label">BIENTÔT DISPONIBLE</span></span></button>
         <button class="tile game-tile game-dots" type="button" disabled data-search="dots and boxes points et carrés jeu des points et des carrés points cases carré boites boxes"><span class="art"><span class="dots-logo" aria-label="Grille de points et carrés"><span class="dot"></span><span class="edge"></span><span class="dot"></span><span class="edge v"></span><span class="square"></span><span class="edge v"></span><span class="dot"></span><span class="edge"></span><span class="dot"></span></span></span><span><small>JEU DE LOGIQUE</small><strong>Points et carrés</strong><span class="soon-label">BIENTÔT DISPONIBLE</span></span></button>
       </div>
     </section>
@@ -3405,6 +3447,25 @@ initializeApp();
 window.setTimeout(()=>{
   initializeDuelitSupabase().catch(e=>console.warn("DUELIT Supabase indisponible pour le moment:",e));
 },0);
+</script>
+
+<script>
+/* DUELIT: mémorisation locale des configurations de mini-jeux */
+(()=>{
+ const KEY='duelit-minigame-settings-v1';
+ const ids=['tttMode','tttDifficulty','tttStarter','tttHumanSymbol','tttPlayer1Name','tttPlayer2Name','tttOColor','tttXColor','c4Mode','c4Difficulty','c4Player1Name','c4Player2Name','c4Color1','c4Color2','c4Target','unoPlayers','unoMode','unoDifficulty','unoPlayerName1','unoPlayerName2','unoPlayerName3'];
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}};
+ const saved=read();
+ ids.forEach(id=>{const el=document.getElementById(id);if(!el)return;const value=saved[id];if(value!==undefined&&[...el.options||[]].some(o=>o.value===String(value))||value!==undefined&&el.tagName!=='SELECT'){try{el.value=value;if(id==='tttHumanSymbol')tttHumanSymbol=value;if(id==='c4Color1')c4Colors[1]=value;if(id==='c4Color2')c4Colors[2]=value;if(id==='tttOColor')tttColors.O=value;if(id==='tttXColor')tttColors.X=value}catch(e){}}});
+ const save=()=>{const data=read();ids.forEach(id=>{const el=document.getElementById(id);if(el)data[id]=el.value});try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+ ids.forEach(id=>{const el=document.getElementById(id);if(el){el.addEventListener('input',save);el.addEventListener('change',save)}});
+ window.addEventListener('pageshow',save);
+ const tttMode=document.getElementById('tttMode');if(tttMode&&typeof changeTicTacToeMode==='function')changeTicTacToeMode();
+ const c4Mode=document.getElementById('c4Mode');if(c4Mode&&typeof changeConnectFourMode==='function')changeConnectFourMode();
+ const unoPlayers=document.getElementById('unoPlayers');if(unoPlayers&&typeof renderUnoNameFields==='function'){renderUnoNameFields();['unoPlayerName1','unoPlayerName2','unoPlayerName3'].forEach(id=>{const el=document.getElementById(id);if(el&&saved[id]!==undefined)el.value=saved[id]});}
+ document.addEventListener('input',e=>{if(e.target&&/^unoPlayerName[123]$/.test(e.target.id))save()});
+ document.addEventListener('change',e=>{if(e.target&&['unoPlayers','unoMode','unoDifficulty'].includes(e.target.id))save()});
+})();
 </script>
 </body>
 </html>
