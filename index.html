@@ -739,6 +739,55 @@ html[data-duelit-theme="yellow"] .auth-mode-tab.is-active{background:#7654f6;col
 .checkers-card-art i.black:before,.checkers-card-art i.white:before{animation:none}
 @media(prefers-reduced-motion:reduce){.connect-card-art,.ttt-card-art,.checkers-card-art{animation:none!important}}
 
+
+
+/* DUELIT RESPONSIVE : adaptation automatique téléphone / tablette / ordinateur */
+@media (min-width: 700px) {
+  .app{width:min(100% - 48px, 880px);max-width:880px;padding:26px 0 125px}
+  .bottom-nav{width:min(100% - 48px, 880px);border:1px solid var(--border);border-bottom:0;border-radius:22px 22px 0 0;padding:13px 18px calc(13px + env(safe-area-inset-bottom))}
+  .nav-button{font-size:12px;gap:6px}
+  .nav-button span{font-size:24px}
+  .nav-button span+span{font-size:12px}
+  .top{gap:16px;padding-bottom:26px}
+  .logo{width:62px;height:62px;font-size:34px}
+  .brand{font-size:30px}
+  .hero{padding:34px 34px 30px;min-height:370px;border-radius:36px}
+  .hero h1{font-size:clamp(58px,8vw,82px)}
+  .desc{font-size:16px;max-width:360px}
+  .cup{font-size:clamp(100px,13vw,138px);right:35px;top:105px}
+  .section{margin-top:38px}
+  .cards{gap:18px}
+  .tile{height:205px;padding:18px;border-radius:28px}
+  .tile strong{font-size:19px}
+  .tile small{font-size:10px}
+  .art{font-size:72px}
+  .page-title{font-size:36px}
+  .content-card,.players-box,.results-card{padding:22px;border-radius:25px}
+  .c4-portrait-game{max-width:760px}
+  .c4-portrait-game .c4-board{width:min(76vw,620px)}
+  .c4-game-screen .c4-score{max-width:760px}
+  .ttt-board{max-width:440px}
+}
+@media (min-width: 1100px) {
+  .app{width:min(100% - 80px, 1120px);max-width:1120px;padding-top:34px}
+  .bottom-nav{width:min(100% - 80px, 1120px)}
+  .hero{min-height:410px;padding:42px 46px}
+  .hero h1{font-size:88px}
+  .desc{font-size:17px;max-width:420px}
+  .cup{font-size:150px;right:60px;top:112px}
+  .cards{gap:22px}
+  .tile{height:225px;padding:21px}
+  .tile strong{font-size:21px}
+  .art{font-size:82px}
+  .section{margin-top:44px}
+  .bottom-nav{max-width:900px}
+}
+@media (orientation: landscape) and (min-width: 700px) {
+  .app{padding-bottom:135px}
+  .hero{min-height:330px}
+  .c4-portrait-game .c4-board{width:min(58vw,68dvh,620px)}
+}
+
 </style>
 </head>
 <body>
