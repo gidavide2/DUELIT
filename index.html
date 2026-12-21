@@ -1163,7 +1163,7 @@ html[data-duelit-theme="yellow"] .auth-mode-tab.is-active{background:#7654f6;col
   </section>
 
   <section id="online" class="screen">
-    <button class="back" onclick="showScreen('setup')">← Retour</button>
+    <button class="back" type="button" onclick="navigateTo('home')">← Retour</button>
     <div class="eyebrow">✦ DUELIT ONLINE</div>
     <h2 class="page-title">Jouer avec des amis</h2>
     <p class="section-sub">Connecte-toi pour créer un salon ou rejoindre tes amis avec un code.</p>
@@ -1275,7 +1275,7 @@ html[data-duelit-theme="yellow"] .auth-mode-tab.is-active{background:#7654f6;col
     <button class="nav-button active" data-screen="home" onclick="navigateTo('home')"><span>⌂</span><span data-i18n="navHome">Accueil</span></button>
     <button class="nav-button" data-screen="discover" onclick="navigateTo('discover')"><span>✦</span><span data-i18n="navDiscover">Découvrir</span></button>
     <button class="nav-button" data-screen="ideas" onclick="navigateTo('ideas')"><span>💡</span><span data-i18n="navIdeas">Idées</span></button>
-    <button class="nav-button" data-screen="profile" onclick="navigateTo('profile')"><span>◉</span><span data-i18n="navProfile">Profil</span></button>
+    <button class="nav-button" data-screen="profile" onclick="openProfilePage()"><span>◉</span><span data-i18n="navProfile">Profil</span></button>
   </nav>
 </main>
 
@@ -2701,6 +2701,27 @@ function renderIdeas(){
 
 /* PROFIL */
 let duelProfileAuthenticated=false;
+// Depuis l’onglet Profil, les visiteurs arrivent directement sur Connexion / Inscription.
+// Les membres déjà connectés accèdent directement à leur profil.
+async function openProfilePage(){
+  try{
+    await initializeDuelSupabase();
+    const {data:{session},error}=await duelSupabase.auth.getSession();
+    if(error)throw error;
+    duelProfileAuthenticated=!!session;
+    if(session){
+      navigateTo("profile");
+      return;
+    }
+  }catch(error){
+    console.warn("Vérification de session DUELIT :",error);
+  }
+  showScreen("online");
+  onlineRefreshAuth().catch(error=>{
+    console.error("Ouverture de la connexion DUELIT :",error);
+    onlineMessage("onlineAuthMessage",onlineError(error));
+  });
+}
 function initializeDuelitSupabaseSafely(){initializeDuelSupabase().then(()=>onlineRefreshAuth()).catch(e=>{console.warn('DUELIT auth init:',e);updateSettingsAccount()})}
 function openProfileLogin(){showScreen("online");onlineRefreshAuth().catch(()=>{});}
 async function refreshProfileGate(){
@@ -2930,7 +2951,18 @@ function initializeDuelSupabase(){
   if(window.supabase?.createClient){
     try{
       duelSupabase=window.supabase.createClient(DUELIT_SUPABASE_URL,DUELIT_SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}});
-      duelSupabase.auth.onAuthStateChange(()=>{window.setTimeout(()=>onlineRefreshAuth(),0)});
+      duelSupabase.auth.onAuthStateChange((event,session)=>{
+            // Supabase confirme la session (OAuth inclus) : actualiser immédiatement
+            // les écrans Profil et Paramètres, sans demander un second clic.
+            window.setTimeout(async()=>{
+              try{
+                await onlineRefreshAuth();
+                if(event==='SIGNED_IN' && document.getElementById('online')?.classList.contains('active')){
+                  showScreen('profile');
+                }
+              }catch(e){console.warn('DUELIT auth state refresh:',e)}
+            },0);
+          });
       onlineRefreshAuth().catch(e=>console.warn("DUELIT auth refresh:",e));
       return Promise.resolve(duelSupabase);
     }catch(e){console.error("DUELIT Supabase init:",e)}
@@ -2946,7 +2978,18 @@ function initializeDuelSupabase(){
       if(window.supabase?.createClient){
         try{
           duelSupabase=window.supabase.createClient(DUELIT_SUPABASE_URL,DUELIT_SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}});
-          duelSupabase.auth.onAuthStateChange(()=>{window.setTimeout(()=>onlineRefreshAuth(),0)});
+          duelSupabase.auth.onAuthStateChange((event,session)=>{
+            // Supabase confirme la session (OAuth inclus) : actualiser immédiatement
+            // les écrans Profil et Paramètres, sans demander un second clic.
+            window.setTimeout(async()=>{
+              try{
+                await onlineRefreshAuth();
+                if(event==='SIGNED_IN' && document.getElementById('online')?.classList.contains('active')){
+                  showScreen('profile');
+                }
+              }catch(e){console.warn('DUELIT auth state refresh:',e)}
+            },0);
+          });
           onlineRefreshAuth().catch(e=>console.warn("DUELIT auth refresh:",e));
           resolve(duelSupabase);
         }catch(e){reject(e)}
@@ -3012,12 +3055,19 @@ async function onlineRefreshAuth(){
   if(sessionError)throw sessionError;
   const authCard=document.getElementById('onlineAuthCard'),actions=document.getElementById('onlineRoomActions'),setup=document.getElementById('onlineProfileSetup');
   duelProfileAuthenticated=!!session;
-  if(!session){authCard.style.display='block';actions.style.display='none';setup.style.display='none';onlineProfile=null;updateSettingsAccount();return;}
+  if(!session){
+    authCard.style.display='block';actions.style.display='none';setup.style.display='none';onlineProfile=null;
+    updateSettingsAccount();
+    await refreshProfileGate();
+    return;
+  }
   authCard.style.display='none';
   const {data:profile,error}=await duelSupabase.from('duelit_profiles').select('display_name,username,avatar_url').eq('user_id',session.user.id).maybeSingle();
   if(error)throw error;
   onlineProfile=profile;
   updateSettingsAccount();
+  // Mettre à jour aussi l’onglet Profil dès la réception de la session.
+  await refreshProfileGate();
   if(!profile||!profile.username){actions.style.display='none';setup.style.display='block';const meta=session.user.user_metadata||{};const dn=document.getElementById('onlineDisplayName');if(dn&&!dn.value)dn.value=meta.display_name||meta.full_name||'';return;}
   setup.style.display='none';actions.style.display='block';
   onlineMessage('onlineSignedAs','Connecté : '+profile.display_name+' (@'+profile.username+')');
@@ -3041,6 +3091,7 @@ async function onlineSignIn(){
     if(identifier.includes('@')){const {error}=await duelSupabase.auth.signInWithPassword({email:identifier,password});if(error)throw error;}
     else{const {data,error}=await duelSupabase.functions.invoke('duelit-login-username',{body:{username:identifier.replace(/^@/,''),password}});if(error)throw error;if(!data?.access_token||!data?.refresh_token)throw new Error(data?.error||'Connexion par pseudo indisponible.');const {error:sessionError}=await duelSupabase.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});if(sessionError)throw sessionError;}
     await onlineRefreshAuth();
+    if(document.getElementById('online')?.classList.contains('active'))showScreen('profile');
   }catch(e){console.error('DUELIT signin error:',e);onlineMessage('onlineAuthMessage',onlineError(e));}
 }
 async function onlineSignOut(alreadyConfirmed=false){try{if(!alreadyConfirmed&&!window.confirm(accountText('confirm')))return;await initializeDuelSupabase();if(onlineChannel){await duelSupabase.removeChannel(onlineChannel);onlineChannel=null}onlineRoom=null;onlinePlayer=null;const {error}=await duelSupabase.auth.signOut({scope:"local"});if(error)throw error;duelProfileAuthenticated=false;onlineProfile=null;await onlineRefreshAuth();updateSettingsAccount();onlineMessage("onlineAuthMessage",accountText('done'));}catch(e){onlineMessage("onlineAuthMessage",onlineError(e));console.error("DUELIT signout:",e)}}
