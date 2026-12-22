@@ -1394,7 +1394,8 @@ html[data-duelit-theme="yellow"] .auth-mode-tab.is-active{background:#7654f6;col
       <label class="field-label" for="onlineTurnLimit">Temps pour jouer à chaque tour</label>
       <select id="onlineTurnLimit" class="money-input"><option value="">Sans minuteur par tour</option><option value="15">15 secondes</option><option value="30" selected>30 secondes</option><option value="45">45 secondes</option><option value="60">1 minute</option><option value="90">1 min 30</option><option value="120">2 minutes</option><option value="300">5 minutes</option></select>
       <p class="hint">Si un joueur ne joue pas à temps, son tour est automatiquement passé.</p>
-      <button class="cta" onclick="onlineCreateRoom()">CRÉER UN SALON</button>
+      <p class="hint" id="onlineRoomMessage" role="status" aria-live="polite" style="min-height:1.2em;color:var(--danger,#d9534f)"></p>
+      <button class="cta" type="button" onclick="onlineCreateRoom()">CRÉER UN SALON</button>
       <label class="field-label" for="onlineRoomCode">Code d'invitation</label>
       <input id="onlineRoomCode" class="money-input" maxlength="8" autocapitalize="characters" placeholder="Ex. A1B2C3D4">
       <button class="secondary full-width" onclick="onlineJoinRoom()">REJOINDRE UN SALON</button>
@@ -3223,6 +3224,7 @@ function onlineSelectedItems(){const catalog=itemCatalog[selectedTheme]||[];retu
 function onlineSettings(){const budget=Number(document.getElementById("budget").value),manual=limitMode==="manual",duration=Number(document.getElementById("gameDuration").value);return {starting_budget:budget,item_limit_mode:manual?"manual":"unlimited",...(manual?{item_limit:Number(document.getElementById("itemLimit").value)}:{}),game_timer_enabled:!!timerEnabled,...(timerEnabled?{game_duration_minutes:duration}:{}),turn_timer_seconds:document.getElementById("onlineTurnLimit")?.value?Number(document.getElementById("onlineTurnLimit").value):null}}
 async function onlineCreateRoom(){
   const button=document.querySelector('#onlineRoomActions button.cta');
+  onlineMessage("onlineRoomMessage","");
   try{
     await initializeDuelSupabase();
     const {data:{session},error:sessionError}=await duelSupabase.auth.getSession();if(sessionError)throw sessionError;if(!session)throw new Error('Connecte-toi avant de créer un salon.');
@@ -3234,7 +3236,7 @@ async function onlineCreateRoom(){
     const {data,error}=await duelSupabase.rpc("duelit_online_create_room",{p_game_key:selectedTheme,p_nickname:onlineNickname(),p_settings:settings,p_items:items});
     if(error)throw error;if(!data?.room_id||!data?.room_code||!data?.player_id)throw new Error('Le serveur n’a pas renvoyé les informations du salon. Vérifie la configuration du multijoueur.');
     onlineRoom={id:data.room_id,code:String(data.room_code).toUpperCase()};onlinePlayer={id:data.player_id};await onlineOpenLobby();
-  }catch(e){onlineMessage("onlineAuthMessage",onlineError(e));console.error('DUELIT create room:',e)}
+  }catch(e){const message=onlineError(e);onlineMessage("onlineRoomMessage",message);console.error('DUELIT create room:',e);}
   finally{if(button){button.disabled=false;button.textContent=button.dataset.originalText||'CRÉER UN SALON'}}
 }
 async function onlineJoinRoom(){
