@@ -247,7 +247,7 @@ body.dark-mode .rank-score{color:#c0aaff}
 /* ECRAN DE DEMARRAGE */
 .splash-screen{
   position:fixed;inset:0;z-index:9999;display:flex;align-items:center;
-  justify-content:center;background:linear-gradient(145deg,#fff7fc 0%,#f1edff 52%,#e8fbff 100%);color:#252044;opacity:1;
+  justify-content:center;background:#fff;color:#252044;opacity:1;
   visibility:visible;transition:opacity .55s ease,visibility .55s ease,
   background .3s ease,color .3s ease
 }
@@ -262,7 +262,7 @@ body.dark-mode .rank-score{color:#c0aaff}
 .splash-brand{margin-top:24px;font-size:38px;font-weight:1000;letter-spacing:-2px;color:#252044}
 .splash-brand span{color:#a76aff}
 .splash-subtitle{margin-top:5px;font-size:10px;letter-spacing:4px;font-weight:900;color:#827b9a}
-body.dark-mode .splash-screen{background:linear-gradient(145deg,#21172e 0%,#171526 55%,#10232b 100%);color:#f1edff}
+body.dark-mode .splash-screen{background:#111018;color:#f1edff}
 body.dark-mode .splash-brand{color:#fff}
 body.dark-mode .splash-subtitle{color:#aaa2c1}
 @keyframes splashEnter{from{opacity:0;transform:translateY(15px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -807,11 +807,6 @@ html[data-duelit-theme="yellow"] .auth-mode-tab.is-active{background:#7654f6;col
 @media(min-width:1100px){.connect-card-art{width:min(58%,180px)}.chess-card-art,.dots-card-art{width:min(58%,180px)}}
 
 </style>
-<style>
-/* TEST PC: désactivation temporaire de l’écran de démarrage pour éviter un écran noir bloqué. */
-#splashScreen{display:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-html,body{min-height:100%;background:#f9f6ff!important;color:#252044}
-</style>
 </head>
 <body>
 
@@ -822,32 +817,7 @@ html,body{min-height:100%;background:#f9f6ff!important;color:#252044}
     <div class="splash-subtitle">BUILD IT. WIN IT.</div>
   </div>
 </div>
-<script>
-/* Filet de sécurité : l'écran de démarrage ne doit jamais masquer l'application
-   si une initialisation secondaire échoue ou si Supabase est inaccessible. */
-(function(){
-  function revealDuelit(){
-    var splash=document.getElementById('splashScreen');
-    if(splash) splash.classList.add('hide');
-    var home=document.getElementById('home');
-    if(home && !document.querySelector('.screen.active')) home.classList.add('active');
-  }
-  window.setTimeout(revealDuelit, 1400);
-  window.addEventListener('error', function(){ window.setTimeout(revealDuelit, 0); }, {once:true});
-})();
-</script>
 
-<script>
-/* Affiche directement l’accueil dans cette version de diagnostic. */
-(function(){
- function showHome(){
-  var home=document.getElementById('home');
-  if(home && !document.querySelector('.screen.active')) home.classList.add('active');
- }
- if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',showHome,{once:true});
- else showHome();
-})();
-</script>
 <main class="app">
   <section id="home" class="screen active">
     <header class="top">
@@ -3613,7 +3583,7 @@ body.yellow-mode #duelitBoardPanel .db-status,html[data-duelit-theme="yellow"] #
 #duelitBoardPanel #dbBoard.db-checkers .db-cell.dark{background:linear-gradient(145deg,#704b51,#49323e)}
 #duelitBoardPanel #dbBoard.db-chess .db-cell{font-family:Georgia,'Times New Roman',serif;font-size:clamp(24px,5.1vw,53px);text-shadow:0 2px 2px #0005;cursor:pointer}
 #duelitBoardPanel #dbBoard.db-chess .db-cell[style*="255, 255, 255"],#duelitBoardPanel #dbBoard.db-chess .db-cell[style*="#fff"]{text-shadow:0 2px 2px #172033,0 0 2px #172033}
-#duelitBoardPanel #dbBoard.db-checkers .db-piece{width:76%;height:76%;border-radius:50%;font-size:clamp(18px,4vw,36px);border:2px solid #271d26aa;box-shadow:inset 0 3px 5px #ffffff28,inset 0 -7px 8px #0005,0 4px 7px #0005}
+#duelitBoardPanel #dbBoard.db-checkers .db-piece{width:76%;height:76%;border-radius:50%;font-size:clamp(18px,4vw,36px);border:3px solid #ffffffa8;box-shadow:inset 0 4px 5px #ffffff55,inset 0 -7px 8px #0005,0 5px 8px #0005}
 #duelitBoardPanel #dbBoard.db-checkers .db-piece.red{background:radial-gradient(circle at 32% 24%,#ff9b9e,#d93650 58%,#8c1834);color:#fff}
 #duelitBoardPanel #dbBoard.db-checkers .db-piece.black{background:radial-gradient(circle at 32% 24%,#727b91,#30384c 58%,#111827);color:#fff}
 #duelitBoardPanel #dbBoard .db-cell.hint:after{width:24%;height:24%;background:#20bd83;box-shadow:0 0 0 3px #ffffffb8,0 2px 8px #063d2b88;pointer-events:none}
@@ -3637,50 +3607,6 @@ body.yellow-mode #duelitBoardPanel .db-status,html[data-duelit-theme="yellow"] #
 #c4Board .c4-cell.c4-winning-disc span{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px #ffb800,0 0 22px 9px #ffdf4d!important;animation:c4WinPulse .85s ease-in-out infinite alternate;z-index:2;position:relative}
 @keyframes c4WinPulse{from{transform:scale(1)}to{transform:scale(1.09)}}
 @media(prefers-reduced-motion:reduce){#c4Board .c4-cell.c4-winning-disc span{animation:none}}
-
-/* Configuration DUELIT : trois choix compacts, alignés horizontalement */
-#setup .mode-picker{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:8px;
-  margin:13px 0 8px;
-}
-#setup .mode-card{
-  min-height:76px;
-  padding:11px 8px;
-  border-radius:15px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  gap:5px;
-  box-shadow:0 4px 12px #24203a0d;
-}
-#setup .mode-card .mode-icon{font-size:21px;line-height:1;margin:0}
-#setup .mode-card strong{font-size:11px;line-height:1.2}
-#setup .mode-card small{display:none}
-#setup .mode-card .mode-status{font-size:8px;margin-top:1px;padding:3px 6px}
-#setup .mode-card.selected{transform:translateY(-1px);box-shadow:0 5px 14px #8b70f72b}
-@media(max-width:420px){
-  #setup .mode-picker{gap:6px}
-  #setup .mode-card{min-height:70px;padding:9px 4px;border-radius:12px}
-  #setup .mode-card strong{font-size:10px}
-  #setup .mode-card .mode-icon{font-size:19px}
-  #setup .mode-card .mode-status{font-size:7px;padding:3px 4px}
-}
-
-
-/* Sélecteur de mode commun à tous les jeux DUELIT */
-.duelit-mode-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 14px}
-.duelit-mode-picker .mode-card{min-height:72px;padding:10px 6px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;box-shadow:0 4px 12px #24203a0d;cursor:pointer}
-.duelit-mode-picker .mode-card .mode-icon{font-size:21px;line-height:1;margin:0}
-.duelit-mode-picker .mode-card strong{font-size:11px;line-height:1.2}
-.duelit-mode-picker .mode-card small{display:none}
-.duelit-mode-picker .mode-card.selected{border:2px solid #8b70f7;background:linear-gradient(145deg,#f3edff,#fff7fc);box-shadow:0 0 0 3px #8b70f71c}
-body.dark-mode .duelit-mode-picker .mode-card.selected{background:linear-gradient(145deg,#352b53,#292238);border-color:#9678ff}
-.duelit-mode-select-native{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
-@media(max-width:420px){.duelit-mode-picker{gap:6px}.duelit-mode-picker .mode-card{min-height:66px;padding:8px 3px;border-radius:12px}.duelit-mode-picker .mode-card strong{font-size:10px}.duelit-mode-picker .mode-card .mode-icon{font-size:19px}}
 </style>
 <div id="duelitBoardModal" role="dialog" aria-modal="true" aria-label="Jeu DUELIT"><div id="duelitBoardPanel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="eyebrow">✦ DUELIT MINI-GAMES</div><h2 id="dbTitle">Jeu</h2></div><button class="db-controls" onclick="closeDuelitBoardGame()" aria-label="Fermer">✕ Fermer</button></div><div id="dbSetup"><div class="db-controls"><label>Mode <select id="dbMode"><option value="local">Local · même appareil</option><option value="bot">Contre un robot</option><option value="online">En ligne · amis</option></select></label><label id="dbDifficultyWrap">Difficulté du robot <select id="dbDifficulty"><option value="easy">Facile</option><option value="medium" selected>Moyen</option><option value="hard">Difficile</option><option value="expert">Expert</option></select></label><label id="dbP1Wrap">Nom du joueur 1 <input id="dbP1" type="text" maxlength="18" value="Joueur 1"></label><label id="dbP2Wrap">Nom du joueur 2 <input id="dbP2" type="text" maxlength="18" value="Joueur 2"></label><label id="dbVariantWrap">Variante <select id="dbVariant"><option value="standard">Classique</option><option value="rapid">Rapide · 10 min</option><option value="blitz">Blitz · 5 min</option><option value="bullet">Bullet · 1 min</option></select></label><label id="dbSizeWrap" style="display:none">Grille <select id="dbSize"><option value="3">3 × 3 cases</option><option value="5" selected>5 × 5 cases</option><option value="7">7 × 7 cases</option></select></label><label id="dbMandatoryWrap" class="db-option-toggle" style="display:none"><span>Prises obligatoires</span><span class="db-toggle-line"><input id="dbMandatoryCapture" type="checkbox" checked> <small>Une prise est obligatoire quand elle est disponible</small></span></label></div><p id="dbRules" class="db-note"></p><button class="db-action" onclick="startDuelitBoardGame()">COMMENCER →</button></div><div id="dbPlay" hidden><div id="dbStatus" class="db-status"></div><div id="dbScore" class="db-score"></div><div id="dbBoard" class="db-board"></div><div class="db-controls"><button onclick="restartDuelitBoardGame()">↻ Recommencer</button><button onclick="closeDuelitBoardGame()">Quitter</button></div><p class="db-note" id="dbHelp"></p></div></div></div>
 <script>
@@ -3691,15 +3617,12 @@ const rules={chess:'Règles classiques : déplacements légaux, échec, échec e
 window.openDuelitBoardGame=k=>{kind=k; $('dbTitle').textContent=names[k];$('dbRules').textContent=rules[k];$('dbVariantWrap').style.display=k==='chess'?'':'none';$('dbSizeWrap').style.display=k==='dots'?'':'none';$('dbMandatoryWrap').style.display=k==='checkers'?'':'none';$('dbSetup').hidden=false;$('dbPlay').hidden=true;$('dbDifficultyWrap').style.display=$('dbMode').value==='bot'?'':'none';$('dbP2Wrap').style.display=$('dbMode').value==='bot'?'none':'';$('duelitBoardModal').classList.add('open');document.body.style.overflow='hidden';};
 window.closeDuelitBoardGame=()=>{$('duelitBoardModal').classList.remove('open');document.body.style.overflow='';if(clock)clearInterval(clock);};
 $('dbMode').onchange=()=>{$('dbDifficultyWrap').style.display=$('dbMode').value==='bot'?'':'none';$('dbP2Wrap').style.display=$('dbMode').value==='bot'?'none':'';};
-function installDuelitModeCards(){const configs={tttMode:{local:['📱','Local','Même appareil'],bot:['🤖','Robot','Contre le robot'],online:['🌐','En ligne','Code d’invitation']},c4Mode:{local:['📱','Local','Même appareil'],bot:['🤖','Robot','Contre le robot'],online:['🌐','En ligne','Code d’invitation']},dbMode:{local:['📱','Local','Même appareil'],bot:['🤖','Robot','Contre le robot'],online:['🌐','En ligne','Code d’invitation']}};Object.entries(configs).forEach(([id,labels])=>{const sel=$(id);if(!sel||sel.dataset.cardsReady)return;sel.dataset.cardsReady='1';sel.classList.add('duelit-mode-select-native');const wrap=document.createElement('div');wrap.className='duelit-mode-picker mode-picker';wrap.setAttribute('role','group');wrap.setAttribute('aria-label','Mode de jeu');Object.entries(labels).forEach(([value,parts])=>{if(![...sel.options].some(o=>o.value===value))return;const b=document.createElement('button');b.type='button';b.className='mode-card';b.innerHTML='<span class="mode-icon"></span><strong></strong><small></small>';b.querySelector('.mode-icon').textContent=parts[0];b.querySelector('strong').textContent=parts[1];b.querySelector('small').textContent=parts[2];b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{sel.value=value;sel.dispatchEvent(new Event('change',{bubbles:true}));sync();});wrap.appendChild(b);});sel.parentNode.insertBefore(wrap,sel);function sync(){wrap.querySelectorAll('button').forEach(b=>{const v=[...labels].find(([k,p])=>p[1]===b.querySelector('strong').textContent)?.[0];const active=v===sel.value;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});}sel.addEventListener('change',sync);sync();});}
-installDuelitModeCards();
 function status(t){$('dbStatus').textContent=t}function score(t){$('dbScore').textContent=t}function playerName(n){return n===1?($('dbP1')?.value.trim()||'Joueur 1'):mode==='bot'?'Robot DUELIT':($('dbP2')?.value.trim()||'Joueur 2')}
 window.startDuelitBoardGame=()=>{mode=$('dbMode').value;if(mode==='online'){status('Le mode en ligne pour ce jeu nécessite encore sa fonction Supabase dédiée. Les salons existants Morpion/Puissance 4 ne sont pas réutilisés artificiellement.');$('dbSetup').hidden=false;$('dbPlay').hidden=true;return;}turn=1;selected=null;over=false;if(clock)clearInterval(clock);$('dbSetup').hidden=true;$('dbPlay').hidden=false;if(kind==='chess'){chessFrom=null;initChess();}if(kind==='checkers'){selected=null;initCheckers();}if(kind==='dots')initDots();};
 function botTurn(){return mode==='bot'&&turn===2;}function mandatoryCaptures(){return $('dbMandatoryCapture')?.checked!==false;}
 function finish(text){over=true;status(text);}
 // ÉCHECS : moteur légal chess.js chargé depuis CDN pour appliquer les règles complètes.
 let chess=null;
-let checkersForcedPiece=null;
 function initChess(){const launch=()=>{if(!window.Chess){status('Impossible de charger le moteur d’échecs. Vérifie ta connexion internet puis réessaie.');return;}chess=new window.Chess();const cadence=$('dbVariant').value;seconds=cadence==='rapid'?600:cadence==='blitz'?300:cadence==='bullet'?60:0;renderChess();if(seconds){let white=seconds,black=seconds;clock=setInterval(()=>{if(over)return; if(chess.turn()==='w')white--;else black--;status(`${chess.turn()==='w'?'Blancs':'Noirs'} à jouer · ${fmt(chess.turn()==='w'?white:black)}`);if(white<=0||black<=0)finish(`${white<=0?'Les Noirs':'Les Blancs'} gagnent au temps.`);},1000);}};if(window.Chess){launch();return;}let s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js';s.onload=launch;s.onerror=()=>status('Moteur indisponible : connexion internet requise.');document.head.appendChild(s);}
 function fmt(n){return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
 function renderChess(){turn=chess.turn()==='w'?1:2;const b=$('dbBoard');const legal=chessFrom?chess.moves({square:chessFrom,verbose:true}):[];const targets=new Map(legal.map(m=>[m.to,m]));b.className='db-board db-chess';b.style.gridTemplateColumns='repeat(8,1fr)';b.innerHTML='';const board=chess.board(),glyph={p:'♟',r:'♜',n:'♞',b:'♝',q:'♛',k:'♚'};board.forEach((row,r)=>row.forEach((p,c)=>{let i=document.createElement('button');const sq='abcdefgh'[c]+(8-r),hint=targets.get(sq);i.className='db-cell '+((r+c)%2?'dark':'light')+(chessFrom===sq?' selected':'')+(hint?(hint.captured?' db-capture-hint':' hint'):'');i.textContent=p?(p.color==='w'?glyph[p.type].replace(/[♟♜♞♝♛♚]/g,x=>({'♟':'♙','♜':'♖','♞':'♘','♝':'♗','♛':'♕','♚':'♔'}[x])):glyph[p.type]):'';i.style.color=p?.color==='w'?'#fff':'#202638';i.onclick=()=>chessClick(r,c);b.appendChild(i);}));status(chess.in_checkmate()?'Échec et mat !':chess.in_draw()?'Match nul.':(chess.turn()==='w'?'Blancs':'Noirs')+' à jouer'+(chess.in_check()?' · Échec':'')+(seconds?' · '+fmt(seconds):''));score('Blancs 0 — Noirs 0');if(chess.game_over())finish(chess.in_checkmate()?'Échec et mat — '+(chess.turn()==='w'?'Les Noirs':'Les Blancs')+' gagnent.':'Match nul.');if(botTurn()&&!over)setTimeout(chessBot,350);}
@@ -3708,13 +3631,13 @@ function chessEval(g){if(g.in_checkmate())return g.turn()==='b'?-100000:100000;c
 function chessSearch(g,depth,alpha,beta,maximizing){if(depth<=0||g.game_over())return chessEval(g);let ms=g.moves({verbose:true});ms.sort((a,b)=>(b.captured?1:0)-(a.captured?1:0));if(maximizing){let best=-Infinity;for(let m of ms){g.move(m);best=Math.max(best,chessSearch(g,depth-1,alpha,beta,false));g.undo();alpha=Math.max(alpha,best);if(beta<=alpha)break;}return best;}let best=Infinity;for(let m of ms){g.move(m);best=Math.min(best,chessSearch(g,depth-1,alpha,beta,true));g.undo();beta=Math.min(beta,best);if(beta<=alpha)break;}return best;}
 function chessBot(){if(over||!chess||chess.turn()!=='b')return;let moves=chess.moves({verbose:true});if(!moves.length)return;let pick=moves[0];try{let depth=({easy:1,medium:2,hard:3,expert:4})[botLevel()]||2;let scored=moves.map(m=>{chess.move({from:m.from,to:m.to,promotion:m.promotion||'q'});let v=chessSearch(chess,depth-1,-Infinity,Infinity,true);chess.undo();return {m,v};});scored.sort((a,b)=>a.v-b.v);let pool=botLevel()==='easy'?scored.slice(Math.max(0,scored.length-Math.max(2,Math.ceil(scored.length*.65)))):botLevel()==='medium'?scored.slice(0,Math.min(4,scored.length)):scored.slice(0,Math.min(2,scored.length));pick=(Math.random()<botMistakeChance()?scored[Math.floor(Math.random()*scored.length)]:pool[0]).m;}catch(e){console.warn('DUELIT chess bot fallback:',e);}chess.move({from:pick.from,to:pick.to,promotion:pick.promotion||'q'});chessFrom=null;renderChess();}
 // DAMES 8x8, prise obligatoire et rafles.
-function initCheckers(){checkersForcedPiece=null;game=Array.from({length:8},(_,r)=>Array.from({length:8},(_,c)=>((r+c)%2&&r<3)?'b':((r+c)%2&&r>4)?'w':null));renderCheckers();}
+function initCheckers(){game=Array.from({length:8},(_,r)=>Array.from({length:8},(_,c)=>((r+c)%2&&r<3)?'b':((r+c)%2&&r>4)?'w':null));renderCheckers();}
 function checkMoves(r,c,capturesOnly=false){let p=game[r][c];if(!p)return[];let king=p.toLowerCase()!==p,dirs=king?[-1,1]:(p==='w'?[-1]:[1]),out=[];for(let dr of dirs)for(let dc of [-1,1]){let y=r+dr,x=c+dc;if(y<0||y>7||x<0||x>7)continue;if(game[y][x]&&game[y][x].toLowerCase()!==p.toLowerCase()&&y+dr>=0&&y+dr<8&&x+dc>=0&&x+dc<8&&!game[y+dr][x+dc])out.push({r:y+dr,c:x+dc,cap:[y,x]});else if(!capturesOnly&&!game[y][x])out.push({r:y,c:x});}return out;}
 function allCaptures(){let a=[];game.forEach((row,r)=>row.forEach((p,c)=>{if(p&&p.toLowerCase()===(turn===1?'w':'b'))a.push(...checkMoves(r,c).filter(m=>m.cap).map(m=>({...m,from:[r,c]})));}));return a;}
-function renderCheckers(){let b=$('dbBoard');const legalHints=selected?allMoves().filter(m=>m.from[0]===selected[0]&&m.from[1]===selected[1]):[];b.className='db-board db-checkers';b.style.gridTemplateColumns='repeat(8,1fr)';b.innerHTML='';game.forEach((row,r)=>row.forEach((p,c)=>{let x=document.createElement('button');const hint=legalHints.find(m=>m.r===r&&m.c===c);x.className='db-cell '+((r+c)%2?'dark':'light')+(selected&&selected[0]===r&&selected[1]===c?' selected':'')+(hint?(hint.cap?' db-capture-hint':' hint'):'');if(p){let z=document.createElement('span');z.className='db-piece '+(p.toLowerCase()==='w'?'red':'black');z.textContent=p===p.toUpperCase()?'♛':'';x.appendChild(z);}x.onclick=()=>checkClick(r,c);b.appendChild(x);}));status((turn===1?playerName(1):playerName(2))+' · '+(turn===1?'Rouges':'Noirs')+' à jouer'+(mandatoryCaptures()&&allCaptures().length?' · Prise obligatoire':'') );score('Rouges : '+countPieces('w')+' · Noirs : '+countPieces('b'));if(!allMoves().length)finish((turn===1?'Noirs':'Rouges')+' gagnent !');if(botTurn()&&!over)setTimeout(checkBot,350);}
+function renderCheckers(){let b=$('dbBoard');const legalHints=selected?allMoves().filter(m=>m.from[0]===selected[0]&&m.from[1]===selected[1]):[];b.className='db-board db-checkers';b.style.gridTemplateColumns='repeat(8,1fr)';b.innerHTML='';game.forEach((row,r)=>row.forEach((p,c)=>{let x=document.createElement('button');const hint=legalHints.find(m=>m.r===r&&m.c===c);x.className='db-cell '+((r+c)%2?'dark':'light')+(selected&&selected[0]===r&&selected[1]===c?' selected':'')+(hint?(hint.cap?' db-capture-hint':' hint'):'');if(p){let z=document.createElement('span');z.className='db-piece '+(p.toLowerCase()==='w'?'red':'black');z.textContent=p===p.toUpperCase()?'♛':'●';x.appendChild(z);}x.onclick=()=>checkClick(r,c);b.appendChild(x);}));status((turn===1?playerName(1):playerName(2))+' · '+(turn===1?'Rouges':'Noirs')+' à jouer'+(mandatoryCaptures()&&allCaptures().length?' · Prise obligatoire':'') );score('Rouges : '+countPieces('w')+' · Noirs : '+countPieces('b'));if(!allMoves().length)finish((turn===1?'Noirs':'Rouges')+' gagnent !');if(botTurn()&&!over)setTimeout(checkBot,350);}
 function countPieces(ch){return game.flat().filter(p=>p&&p.toLowerCase()===ch).length}function allMoves(){let cap=allCaptures();if(cap.length&&mandatoryCaptures())return cap;let a=[];game.forEach((row,r)=>row.forEach((p,c)=>{if(p&&p.toLowerCase()===(turn===1?'w':'b'))a.push(...checkMoves(r,c).map(m=>({...m,from:[r,c]})));}));return a;}
-function checkClick(r,c){if(over||botTurn())return;let p=game[r][c];if(checkersForcedPiece&&(r!==checkersForcedPiece[0]||c!==checkersForcedPiece[1])){renderCheckers();return;}if(selected){let moves=allMoves().filter(m=>m.from[0]===selected[0]&&m.from[1]===selected[1]);let m=moves.find(m=>m.r===r&&m.c===c);if(m){moveChecker(selected,m);return;}}if(p&&p.toLowerCase()===(turn===1?'w':'b')){const captures=allCaptures();const pieceHasCapture=captures.some(m=>m.from[0]===r&&m.from[1]===c);if(!mandatoryCaptures()||!captures.length||pieceHasCapture){selected=[r,c];}}renderCheckers();}
-function moveChecker(from,m){let [r,c]=from,p=game[r][c];game[m.r][m.c]=p;game[r][c]=null;if(m.cap)game[m.cap[0]][m.cap[1]]=null;if((p==='w'&&m.r===0)||(p==='b'&&m.r===7))game[m.r][m.c]=p==='w'?'W':'B';if(m.cap&&checkMoves(m.r,m.c,true).length){selected=[m.r,m.c];checkersForcedPiece=[m.r,m.c];renderCheckers();status('Prise multiple : continue avec la même pièce.');return;}selected=null;checkersForcedPiece=null;turn=3-turn;renderCheckers();}
+function checkClick(r,c){if(over||botTurn())return;let p=game[r][c];if(selected){let moves=allMoves().filter(m=>m.from[0]===selected[0]&&m.from[1]===selected[1]);let m=moves.find(m=>m.r===r&&m.c===c);if(m){moveChecker(selected,m);return;}}if(p&&p.toLowerCase()===(turn===1?'w':'b')&&!(mandatoryCaptures()&&allCaptures().length&& !allCaptures().some(m=>m.from[0]===r&&m.from[1]===c))&&!(selected&&checkMoves(selected[0],selected[1],true).length))selected=[r,c];renderCheckers();}
+function moveChecker(from,m){let [r,c]=from,p=game[r][c];game[m.r][m.c]=p;game[r][c]=null;if(m.cap)game[m.cap[0]][m.cap[1]]=null;if((p==='w'&&m.r===0)||(p==='b'&&m.r===7))game[m.r][m.c]=p==='w'?'W':'B';if(m.cap&&checkMoves(m.r,m.c,true).length){selected=[m.r,m.c];renderCheckers();status('Prise multiple : continue avec la même pièce.');return;}selected=null;turn=3-turn;renderCheckers();}
 function checkerEval(){let z=0;for(let r=0;r<8;r++)for(let c=0;c<8;c++){let p=game[r][c];if(!p)continue;let v=p===p.toUpperCase()?180:100;v+=(p.toLowerCase()==='w'?(7-r):r)*3;z+=(p.toLowerCase()==='b'?-v:v);}return z;}
 function checkerApply(m){let [r,c]=m.from,p=game[r][c],captured=m.cap?game[m.cap[0]][m.cap[1]]:null;game[m.r][m.c]=p;game[r][c]=null;if(m.cap)game[m.cap[0]][m.cap[1]]=null;if((p==='w'&&m.r===0)||(p==='b'&&m.r===7))game[m.r][m.c]=p==='w'?'W':'B';return {r,c,p,cap:m.cap,captured,promoted:game[m.r][m.c]};}
 function checkerUndo(m,u){game[u.r][u.c]=u.p;game[m.r][m.c]=null;if(u.cap)game[u.cap[0]][u.cap[1]]=u.captured;}
@@ -3723,10 +3646,10 @@ function checkBot(){if(over||!botTurn())return;let ms=allMoves();if(!ms.length)r
 // POINTS ET CARRÉS
 function initDots(){let n=Number($('dbSize').value);game={n,h:Array.from({length:n+1},()=>Array(n).fill(false)),v:Array.from({length:n},()=>Array(n+1).fill(false)),boxes:Array.from({length:n},()=>Array(n).fill(0)),scores:[0,0]};renderDots();}
 function renderDots(){let {n,h,v,boxes}=game,b=$('dbBoard');b.className='db-board db-dots';b.style.gridTemplateColumns=`repeat(${2*n+1},1fr)`;b.innerHTML='';for(let r=0;r<2*n+1;r++)for(let c=0;c<2*n+1;c++){let cell=document.createElement('button');if(r%2===0&&c%2===0){cell.innerHTML='<span class="dot"></span>';cell.disabled=true;}else if(r%2===0){let y=r/2,x=(c-1)/2;cell.innerHTML=`<span class="edge h ${h[y][x]?'done owner-'+h[y][x]:''}"></span>`;cell.onclick=()=>dotMove('h',y,x);}else if(c%2===0){let y=(r-1)/2,x=c/2;cell.innerHTML=`<span class="edge v ${v[y][x]?'done owner-'+v[y][x]:''}"></span>`;cell.onclick=()=>dotMove('v',y,x);}else{let y=(r-1)/2,x=(c-1)/2;cell.style.background=boxes[y][x]===1?'#e6a4ad':boxes[y][x]===2?'#9ca8f5':'transparent';cell.disabled=true;}b.appendChild(cell);}status(playerName(turn)+' à jouer');score(playerName(1)+' : '+game.scores[0]+' · '+playerName(2)+' : '+game.scores[1]);if(game.scores[0]+game.scores[1]===n*n)finish(game.scores[0]===game.scores[1]?'Match nul !':(game.scores[0]>game.scores[1]?'Joueur 1':'Joueur 2')+' gagne !');if(botTurn()&&!over)setTimeout(dotsBot,350);}
-function dotMove(axis,r,c,fromBot=false){if(over||(botTurn()&&!fromBot)||game[axis][r][c])return;game[axis][r][c]=turn;let gained=0,n=game.n;for(let y=Math.max(0,r-1);y<=Math.min(n-1,r);y++)for(let x=Math.max(0,c-1);x<=Math.min(n-1,c);x++){if(!game.boxes[y][x]&&game.h[y][x]&&game.h[y+1][x]&&game.v[y][x]&&game.v[y][x+1]){game.boxes[y][x]=turn;game.scores[turn-1]++;gained++;}}if(!gained)turn=3-turn;renderDots();}
+function dotMove(axis,r,c){if(over||botTurn()||game[axis][r][c])return;game[axis][r][c]=turn;let gained=0,n=game.n;for(let y=Math.max(0,r-1);y<=Math.min(n-1,r);y++)for(let x=Math.max(0,c-1);x<=Math.min(n-1,c);x++){if(!game.boxes[y][x]&&game.h[y][x]&&game.h[y+1][x]&&game.v[y][x]&&game.v[y][x+1]){game.boxes[y][x]=turn;game.scores[turn-1]++;gained++;}}if(!gained)turn=3-turn;renderDots();}
 function dotsOptions(){let a=[];for(let r=0;r<=game.n;r++)for(let c=0;c<game.n;c++)if(!game.h[r][c])a.push(['h',r,c]);for(let r=0;r<game.n;r++)for(let c=0;c<=game.n;c++)if(!game.v[r][c])a.push(['v',r,c]);return a;}
 function dotsScoreMove(m){let [axis,r,c]=m,complete=0,danger=0;game[axis][r][c]=turn;for(let y=Math.max(0,r-1);y<=Math.min(game.n-1,r);y++)for(let x=Math.max(0,c-1);x<=Math.min(game.n-1,c);x++){let n=Number(game.h[y][x])+Number(game.h[y+1][x])+Number(game.v[y][x])+Number(game.v[y][x+1]);if(n===4&&!game.boxes[y][x])complete++;else if(n===3&&!game.boxes[y][x])danger++;}game[axis][r][c]=0;return complete*100-danger*14;}
-function dotsBot(){if(over||!botTurn())return;let opts=dotsOptions();if(!opts.length)return;let ranked=opts.map(m=>({m,v:dotsScoreMove(m)})).sort((a,b)=>b.v-a.v);let level=botLevel(),pick;if(Math.random()<botMistakeChance())pick=opts[Math.floor(Math.random()*opts.length)];else if(level==='easy')pick=ranked[Math.floor(Math.random()*Math.min(ranked.length,Math.max(2,Math.ceil(ranked.length*.45))))].m;else if(level==='medium')pick=ranked[Math.floor(Math.random()*Math.min(3,ranked.length))].m;else pick=ranked[0].m;dotMove(...pick,true);}
+function dotsBot(){if(over||!botTurn())return;let opts=dotsOptions();if(!opts.length)return;let ranked=opts.map(m=>({m,v:dotsScoreMove(m)})).sort((a,b)=>b.v-a.v);let level=botLevel(),pick;if(Math.random()<botMistakeChance())pick=opts[Math.floor(Math.random()*opts.length)];else if(level==='easy')pick=ranked[Math.floor(Math.random()*Math.min(ranked.length,Math.max(2,Math.ceil(ranked.length*.45))))].m;else if(level==='medium')pick=ranked[Math.floor(Math.random()*Math.min(3,ranked.length))].m;else pick=ranked[0].m;dotMove(...pick);}
 window.restartDuelitBoardGame=()=>startDuelitBoardGame();
 })();
 </script>
