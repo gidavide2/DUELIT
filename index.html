@@ -1457,12 +1457,18 @@ html[data-duelit-theme="yellow"] .auth-mode-tab.is-active{background:#7654f6;col
       </div>
       <button id="duelitPartyJoinBtn" type="button" onclick="duelitPartyJoin()">Rejoindre le lobby</button>
     </div>
-    <label for="duelitPartyGame" style="display:block;margin:16px 3px 6px;font-size:13px;font-weight:800">Jeu à rejoindre / créer</label>
-    <select id="duelitPartyGame">
-      <option value="auction">Enchères DUELIT</option>
-      <option value="ttt">Morpion</option>
-      <option value="c4">Puissance 4</option>
-    </select>
+    <p class="party-join-hint">Tu peux rejoindre n’importe quel jeu avec son code. Le jeu sera détecté automatiquement.</p>
+    <div class="party-create-choice">
+      <label for="duelitPartyGame">Jeu à créer</label>
+      <select id="duelitPartyGame">
+        <option value="auction">Enchères DUELIT</option>
+        <option value="ttt">Morpion</option>
+        <option value="c4">Puissance 4</option>
+        <option value="chess">Échecs</option>
+        <option value="checkers">Dames</option>
+        <option value="dots">Points &amp; Carrés</option>
+      </select>
+    </div>
     <button id="duelitPartyCreateBtn" type="button" onclick="duelitPartyCreate()">＋ Créer un nouveau lobby</button>
     <p id="duelitPartyStatus" role="status" aria-live="polite"></p>
   </div>
@@ -2192,8 +2198,47 @@ function closeDuelitParty(){document.getElementById('duelitPartyOverlay')?.class
 function duelitPartyCode(){return [...document.querySelectorAll('#duelitPartyDigits input')].map(x=>x.value).join('')}
 function duelitPartyStatus(message){const el=document.getElementById('duelitPartyStatus');if(el)el.textContent=message||''}
 function duelitPartyBusy(busy){['duelitPartyJoinBtn','duelitPartyCreateBtn'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=busy})}
-async function duelitPartyJoin(){const code=duelitPartyCode();if(!/^\d{6}$/.test(code)){duelitPartyStatus('Entre les 6 chiffres du code de ton ami.');return}duelitPartyBusy(true);duelitPartyStatus('Recherche du lobby…');try{const game=document.getElementById('duelitPartyGame').value;if(game==='ttt'){const input=document.getElementById('tttRoomCode');if(input)input.value=code;closeDuelitParty();showScreen('ticTacToe');document.getElementById('tttMode').value='online';changeTicTacToeMode();await joinTttOnlineRoom()}else if(game==='c4'){closeDuelitParty();await joinC4OnlineRoom(code)}else{const input=document.getElementById('onlineRoomCode');if(input)input.value=code;closeDuelitParty();showScreen('online');await onlineRefreshAuth();if(!duelProfileAuthenticated){onlineMessage('onlineAuthMessage','Connecte-toi pour rejoindre ce lobby, puis réessaie avec le code.');return}await onlineJoinRoom()}}catch(e){duelitPartyStatus(onlineError(e));console.error('DUELIT party join',e)}finally{duelitPartyBusy(false)}}
-async function duelitPartyCreate(){duelitPartyBusy(true);duelitPartyStatus('Création de ton lobby…');try{const game=document.getElementById('duelitPartyGame').value;if(game==='ttt'){closeDuelitParty();showScreen('ticTacToe');document.getElementById('tttMode').value='online';changeTicTacToeMode();await createTttOnlineRoom()}else if(game==='c4'){closeDuelitParty();await createC4OnlineRoom()}else{closeDuelitParty();showScreen('online');await onlineRefreshAuth();if(!duelProfileAuthenticated){onlineMessage('onlineAuthMessage','Connecte-toi pour créer ton lobby. Une fois connecté, reviens ici et appuie sur Créer un salon.');return}await onlineCreateRoom()}}catch(e){duelitPartyStatus(onlineError(e));console.error('DUELIT party create',e)}finally{duelitPartyBusy(false)}}
+async function duelitPartyJoin(){
+  const code=duelitPartyCode();
+  if(!/^\d{6}$/.test(code)){duelitPartyStatus('Entre les 6 chiffres du code de ton ami.');return}
+  duelitPartyBusy(true);duelitPartyStatus('Recherche du lobby…');
+  try{
+    await initializeDuelSupabase();
+    const {data:{session},error:se}=await duelSupabase.auth.getSession();if(se)throw se;
+    if(!session)throw new Error('Connecte-toi à ton compte DUELIT avant de rejoindre une partie.');
+    const {data:resolved,error}=await duelSupabase.rpc('duelit_resolve_lobby_code',{p_code:code});
+    if(error)throw error;
+    if(!resolved||!resolved.game_key)throw new Error('Aucun lobby actif ne correspond à ce code. Vérifie les 6 chiffres.');
+    const game=resolved.game_key;
+    if(game==='auction'){
+      closeDuelitParty();showScreen('online');await onlineRefreshAuth();
+      if(!duelProfileAuthenticated)throw new Error('Connecte-toi puis réessaie.');
+      const input=document.getElementById('onlineRoomCode');if(input)input.value=code;
+      await onlineJoinRoom();
+    }else if(game==='ttt'){
+      closeDuelitParty();showScreen('ticTacToe');document.getElementById('tttMode').value='online';changeTicTacToeMode();
+      const input=document.getElementById('tttRoomCode');if(input)input.value=code;await joinTttOnlineRoom();
+    }else if(game==='c4'){
+      closeDuelitParty();await joinC4OnlineRoom(code);
+    }else if(['chess','checkers','dots'].includes(game)){
+      closeDuelitParty();window.openDuelitBoardGame(game);document.getElementById('dbMode').value='online';dbChooseMode('online');
+      document.getElementById('dbOnlineCode').value=code;await dbJoinOnlineRoom();
+    }else throw new Error('Ce type de lobby n’est pas encore pris en charge.');
+    duelitPartyStatus('Code reconnu : '+game+'.');
+  }catch(e){duelitPartyStatus(onlineError(e));console.error('DUELIT party join',e)}
+  finally{duelitPartyBusy(false)}
+}
+async function duelitPartyCreate(){
+  duelitPartyBusy(true);duelitPartyStatus('Création de ton lobby…');
+  try{
+    const game=document.getElementById('duelitPartyGame').value;
+    if(game==='ttt'){closeDuelitParty();showScreen('ticTacToe');document.getElementById('tttMode').value='online';changeTicTacToeMode();await createTttOnlineRoom()}
+    else if(game==='c4'){closeDuelitParty();await createC4OnlineRoom()}
+    else if(['chess','checkers','dots'].includes(game)){closeDuelitParty();window.openDuelitBoardGame(game);document.getElementById('dbMode').value='online';dbChooseMode('online');await dbCreateOnlineRoom()}
+    else{closeDuelitParty();showScreen('online');await onlineRefreshAuth();if(!duelProfileAuthenticated)throw new Error('Connecte-toi pour créer ton lobby, puis réessaie.');await onlineCreateRoom()}
+  }catch(e){duelitPartyStatus(onlineError(e));console.error('DUELIT party create',e)}
+  finally{duelitPartyBusy(false)}
+}
 (function bindDuelitPartyDigits(){const inputs=[...document.querySelectorAll('#duelitPartyDigits input')];inputs.forEach((input,i)=>{input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(-1);if(input.value&&i<inputs.length-1)inputs[i+1].focus();});input.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!input.value&&i>0)inputs[i-1].focus();if(e.key==='Enter')duelitPartyJoin()});input.addEventListener('paste',e=>{const value=(e.clipboardData?.getData('text')||'').replace(/\D/g,'').slice(0,6);if(value){e.preventDefault();value.split('').forEach((n,j)=>{if(inputs[j])inputs[j].value=n});inputs[Math.min(value.length,5)].focus()}})})})();
 
 /* NAVIGATION */function showScreen(id){
@@ -3110,13 +3155,13 @@ Object.assign(LANG.lb,{choosePlayMode:'Wéi wëllt dir spillen?',localModeTitle:
 const DUELIT_SUPABASE_URL="https://viwtkhtpyfqraanqvmyu.supabase.co";
 const DUELIT_SUPABASE_ANON_KEY="sb_publishable_xTsVgQUFw45O5QaDaLA8zg_CvW5Z6ur";
 let duelSupabase=null,onlineRoom=null,onlinePlayer=null,onlineChannel=null,onlineRefreshBusy=false,onlineTimerHandle=null;
-let duelSupabaseLoadPromise=null;
+let duelSupabaseLoadPromise=null,onlineAuthRefreshPromise=null;
 function initializeDuelSupabase(){
   if(duelSupabase)return Promise.resolve(duelSupabase);
   if(window.supabase?.createClient){
     try{
       duelSupabase=window.supabase.createClient(DUELIT_SUPABASE_URL,DUELIT_SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}});
-      duelSupabase.auth.onAuthStateChange(()=>{window.setTimeout(()=>onlineRefreshAuth(),0)});
+      duelSupabase.auth.onAuthStateChange((_event,session)=>{window.setTimeout(()=>onlineRefreshAuth(session),0)});
       onlineRefreshAuth().catch(e=>console.warn("DUELIT auth refresh:",e));
       return Promise.resolve(duelSupabase);
     }catch(e){console.error("DUELIT Supabase init:",e)}
@@ -3132,7 +3177,7 @@ function initializeDuelSupabase(){
       if(window.supabase?.createClient){
         try{
           duelSupabase=window.supabase.createClient(DUELIT_SUPABASE_URL,DUELIT_SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}});
-          duelSupabase.auth.onAuthStateChange(()=>{window.setTimeout(()=>onlineRefreshAuth(),0)});
+          duelSupabase.auth.onAuthStateChange((_event,session)=>{window.setTimeout(()=>onlineRefreshAuth(session),0)});
           onlineRefreshAuth().catch(e=>console.warn("DUELIT auth refresh:",e));
           resolve(duelSupabase);
         }catch(e){reject(e)}
@@ -3191,11 +3236,14 @@ async function onlineSaveProfile(){
   }catch(e){onlineMessage('onlineProfileMessage',onlineError(e));}
 }
 function onlineMessage(id,message){const el=document.getElementById(id);if(el)el.textContent=message}
-function onlineError(error){const raw=error?.message||String(error||"Erreur inconnue");const map={AUTH_REQUIRED:"Connecte-toi d’abord.",INVALID_LOGIN_CREDENTIALS:"E-mail ou mot de passe incorrect.",EMAIL_NOT_CONFIRMED:"Confirme ton adresse e-mail avant de te connecter.",ROOM_NOT_FOUND:"Aucun salon ne correspond à ce code.",ROOM_CODE_EXPIRED:"Ce code a expiré. Demande à l’hôte de créer un nouveau salon.",ROOM_ALREADY_STARTED:"Cette partie a déjà commencé.",ROOM_FULL:"Ce salon contient déjà 20 joueurs.",AT_LEAST_TWO_PLAYERS_REQUIRED:"Il faut au moins deux joueurs pour commencer.",HOST_ONLY:"Seul l’hôte peut lancer la partie.",NOT_YOUR_TURN:"Ce n’est pas ton tour.",INSUFFICIENT_BUDGET:"Ton budget est insuffisant.",PLAYER_ALREADY_PASSED:"Tu as déjà passé ton tour pour cet objet."};return map[raw]||raw}
-async function onlineRefreshAuth(){
+function onlineError(error){const raw=error?.message||String(error||"Erreur inconnue");const map={AUTH_REQUIRED:"Connecte-toi d’abord.",INVALID_ROOM_CODE:"Le code doit contenir exactement 6 chiffres.",ROOM_CODE_AMBIGUOUS:"Ce code est associé à plusieurs salons. Demande à l’hôte de créer un nouveau salon.",INVALID_LOGIN_CREDENTIALS:"E-mail ou mot de passe incorrect.",EMAIL_NOT_CONFIRMED:"Confirme ton adresse e-mail avant de te connecter.",ROOM_NOT_FOUND:"Aucun salon ne correspond à ce code.",ROOM_CODE_EXPIRED:"Ce code a expiré. Demande à l’hôte de créer un nouveau salon.",ROOM_ALREADY_STARTED:"Cette partie a déjà commencé.",ROOM_FULL:"Ce salon contient déjà 20 joueurs.",AT_LEAST_TWO_PLAYERS_REQUIRED:"Il faut au moins deux joueurs pour commencer.",HOST_ONLY:"Seul l’hôte peut lancer la partie.",NOT_YOUR_TURN:"Ce n’est pas ton tour.",INSUFFICIENT_BUDGET:"Ton budget est insuffisant.",PLAYER_ALREADY_PASSED:"Tu as déjà passé ton tour pour cet objet."};return map[raw]||raw}
+async function onlineRefreshAuth(eventSession=null){
+  if(onlineAuthRefreshPromise)return onlineAuthRefreshPromise;
+  onlineAuthRefreshPromise=(async()=>{
   await initializeDuelSupabase();
-  const {data:{session},error:sessionError}=await duelSupabase.auth.getSession();
-  if(sessionError)throw sessionError;
+  let session=eventSession;
+  if(!session){const {data,error:sessionError}=await duelSupabase.auth.getSession();if(sessionError)throw sessionError;session=data.session;}
+
   const authCard=document.getElementById('onlineAuthCard'),actions=document.getElementById('onlineRoomActions'),setup=document.getElementById('onlineProfileSetup');
   duelProfileAuthenticated=!!session;
   if(!session){authCard.style.display='block';actions.style.display='none';setup.style.display='none';onlineProfile=null;updateSettingsAccount();return;}
@@ -3209,6 +3257,8 @@ async function onlineRefreshAuth(){
   onlineMessage('onlineSignedAs','Connecté : '+profile.display_name+' (@'+profile.username+')');
   const nick=document.getElementById('onlineNickname');if(nick)nick.value=profile.display_name;
   if(onlineRoom)await onlineLoadRoom();
+  })();
+  try{return await onlineAuthRefreshPromise}finally{onlineAuthRefreshPromise=null}
 }
 async function onlineSignUp(){
   try{
@@ -3821,6 +3871,45 @@ window.restartDuelitBoardGame=()=>startDuelitBoardGame();
  #duelitBoardPanel .db-mode-picker,#connectFour .db-mode-picker,.duelit-mode-picker{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;}
  #duelitBoardPanel .db-mode-card,#connectFour .db-mode-card,.duelit-mode-card{min-height:104px!important;padding:8px 4px!important;border-radius:14px!important;}
  #duelitBoardPanel .db-mode-card.active,#connectFour .db-mode-card.active,.duelit-mode-card.active{padding:7px 3px!important;}
+}
+
+/* DUELIT responsive pass: one layout adapts to phone, tablet and desktop */
+#duelitPartyModal{width:min(680px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;padding:clamp(18px,3.2vw,34px)}
+#duelitPartyDigits{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1.4vw,12px)}
+#duelitPartyDigits input{width:100%;min-width:0;height:clamp(54px,8vw,82px);font-size:clamp(22px,4vw,36px);text-align:center}
+#duelitPartyJoinBtn,#duelitPartyCreateBtn{width:100%;min-height:clamp(54px,7vw,68px);white-space:normal}
+.party-join-hint{margin:10px 3px 14px;opacity:.82;font-size:clamp(13px,1.5vw,15px)}
+.party-create-choice{margin:18px 3px 8px;display:grid;gap:7px}.party-create-choice label{font-weight:800;font-size:13px}
+.party-create-choice select{width:100%;min-height:48px}
+#duelitBoardPanel{width:min(1100px,100%);min-height:100dvh;padding:clamp(12px,3vw,34px)}
+#duelitBoardPanel #dbSetup,#duelitBoardPanel #dbPlay{width:min(100%,760px)}
+#duelitBoardPanel .db-board{width:min(100%,min(72vh,620px));max-width:620px;aspect-ratio:1}
+#duelitBoardPanel .db-cell{min-width:0;min-height:0;font-size:clamp(17px, min(5.2vw,5.2vh), 48px)}
+#duelitBoardPanel .db-controls label{min-width:min(100%,190px)}
+#onlineGame,.screen{min-width:0}
+.auction-card,.players-box,.content-card{max-width:100%;box-sizing:border-box}
+@media(max-width:600px){
+ #duelitPartyOverlay{padding:10px;align-items:center}
+ #duelitPartyModal{width:100%;max-height:calc(100dvh - 20px);border-radius:24px;padding:18px 14px}
+ #duelitPartyDigits{gap:5px}
+ #duelitPartyDigits input{height:clamp(48px,13vw,64px);border-radius:12px}
+ #duelitBoardPanel{padding:12px 10px}
+ #duelitBoardPanel #dbSetup,#duelitBoardPanel #dbPlay{margin:12px auto;padding:13px;border-radius:17px}
+ #duelitBoardPanel .db-board{width:min(100%,calc(100vw - 42px));max-height:calc(100vw - 42px)}
+ .auction-header{gap:10px;flex-wrap:wrap}
+ .auction-card{padding:14px!important}
+ .custom-bid{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;gap:7px}
+ .custom-bid button{min-width:0;padding:10px 8px}
+}
+@media(min-width:601px) and (max-width:1024px){
+ #duelitPartyModal{width:min(720px,calc(100vw - 48px))}
+ #duelitBoardPanel .db-board{width:min(78vw,68vh,620px)}
+ .auction-card,.players-box{width:min(100%,900px);margin-inline:auto}
+}
+@media(min-width:1025px){
+ #duelitPartyModal{width:min(700px,calc(100vw - 80px))}
+ #duelitBoardPanel .db-board{width:min(60vh,620px)}
+ .auction-card,.players-box{max-width:1000px;margin-inline:auto}
 }
 </style>
 <script id="duelit-universal-mode-card-actions">
