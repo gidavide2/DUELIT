@@ -1,0 +1,107 @@
+
+body[data-gk="chess"]{--pbg:linear-gradient(170deg,#311a0bf2,#180b03f5);--ptx:#ffecc9;--pfd:#ffffff12;--pln:#ebbb57;--prad:16px;--pfont:Georgia,'Times New Roman',serif;--pband:repeating-conic-gradient(#fde3ac 0 25%,#884e1e 0 50%) 0 0/20px 20px;--pbd:4px double #ebbb57}
+body[data-gk="ttt"]{--pbg:linear-gradient(170deg,#174133f5,#0b2820);--ptx:#f2fff6;--pfd:#ffffff14;--pln:#e9f5ea88;--prad:20px;--pfont:'Chalkboard SE','Marker Felt','Comic Sans MS',cursive;--pband:repeating-linear-gradient(90deg,#df8a35 0 40px,#be681a 40px 42px);--pbd:6px solid #be681a}
+body[data-gk="connect"]{--pbg:linear-gradient(170deg,#003aed,#001e82);--ptx:#fff;--pfd:#000d4e99;--pln:#7fa6ff;--prad:34px;--pfont:system-ui,-apple-system,sans-serif;--pband:radial-gradient(circle,#000827 0 7px,#0000 8px) 0 0/22px 20px,#ffc61a;--pbd:3px solid #6d97ff}
+body[data-gk="checkers"]{--pbg:linear-gradient(170deg,#280d0af7,#140403);--ptx:#ffe9e2;--pfd:#ffffff10;--pln:#ff6a4d;--prad:8px;--pfont:Georgia,'Times New Roman',serif;--pband:repeating-conic-gradient(#ff2d0f 0 25%,#160605 0 50%) 0 0/20px 20px;--pbd:3px solid #ff6a4d}
+body[data-gk="dots"]{--pbg:linear-gradient(170deg,#004641f2,#002b27);--ptx:#eafff8;--pfd:#ffffff10;--pln:#49ffca;--prad:26px;--pfont:system-ui,-apple-system,sans-serif;--pband:radial-gradient(circle,#00413a 0 4px,#0000 5px) 0 0/20px 20px,#49ffca;--pbd:3px dotted #49ffca}
+body[data-gk="pizza"]{--pbg:linear-gradient(170deg,#fff6e3,#ffe7bd);--ptx:#541500;--pfd:#ffffffc9;--pln:#da2411;--prad:18px;--pfont:Georgia,'Times New Roman',serif;--pband:repeating-conic-gradient(#f3220e 0 25%,#fff3e0 0 50%) 0 0/20px 20px;--pbd:3px solid #da2411}
+body[data-gk="crepe"]{--pbg:linear-gradient(170deg,#fff3da,#ffdc9b);--ptx:#4d2500;--pfd:#ffffffbf;--pln:#c16502;--prad:30px;--pfont:'Chalkboard SE','Marker Felt','Comic Sans MS',cursive;--pband:radial-gradient(circle at 50% 0,#7a3101 0 11px,#0000 12px) 0 0/26px 20px,#e48414;--pbd:3px dashed #c16502}
+body[data-gk="burger"]{--pbg:linear-gradient(170deg,#181818f7,#0b0b0b);--ptx:#fff3df;--pfd:#ffffff12;--pln:#ff9a2e;--prad:14px;--pfont:Impact,'Arial Black',system-ui,sans-serif;--pband:repeating-linear-gradient(45deg,#ffcc22 0 12px,#141414 12px 24px);--pbd:3px solid #ff9a2e}
+body[data-gk="house"]{--pbg:repeating-linear-gradient(0deg,#0000 0 21px,#bfe3ff1f 21px 22px),repeating-linear-gradient(90deg,#0000 0 21px,#bfe3ff1f 21px 22px),#00327af2;--ptx:#e6f4ff;--pfd:#00235999;--pln:#8fd6ff;--prad:4px;--pfont:ui-monospace,Menlo,Consolas,monospace;--pband:repeating-linear-gradient(90deg,#8fd6ff 0 2px,#00327a 2px 10px);--pbd:2px dashed #bfe3ff}
+body[data-gk="bed"]{--pbg:linear-gradient(170deg,#300c6bf0,#10033af5);--ptx:#f3eaff;--pfd:#ffffff12;--pln:#c89bff;--prad:34px;--pfont:Georgia,'Times New Roman',serif;--pband:radial-gradient(circle,#ffe9a8 0 2px,#0000 3px) 0 0/22px 20px,#44199b;--pbd:2px solid #c89bff}
+body[data-gk="garden"]{--pbg:linear-gradient(170deg,#055431f5,#01301d);--ptx:#efffe2;--pfd:#ffffff12;--pln:#a9ff4f;--prad:28px;--pfont:'Chalkboard SE','Marker Felt','Comic Sans MS',cursive;--pband:radial-gradient(ellipse 12px 8px at 50% 100%,#a9ff4f 98%,#0000) 0 0/22px 20px,#0f793d;--pbd:3px solid #9b5a1b}
+body[data-gk="cake"]{--pbg:linear-gradient(170deg,#fff5f8,#ffdbe7);--ptx:#670232;--pfd:#ffffff;--pln:#f7428a;--prad:30px;--pfont:Georgia,'Times New Roman',serif;--pband:radial-gradient(circle at 50% 0,#ff7fab 0 12px,#0000 13px) 0 0/28px 20px,#fff;--pbd:3px solid #f7428a}
+body[data-gk="mcdo"]{--pbg:linear-gradient(170deg,#be0a00fa,#710400fa);--ptx:#fff8e1;--pfd:#00000045;--pln:#ffc72c;--prad:24px;--pfont:'Arial Rounded MT Bold',system-ui,sans-serif;--pband:repeating-linear-gradient(90deg,#ffc72c 0 26px,#d50b00 26px 40px);--pbd:4px solid #ffc72c}
+body[data-gk="kebab"]{--pbg:linear-gradient(170deg,#42210afa,#200d02fa);--ptx:#fff1dc;--pfd:#ffffff14;--pln:#ffa92d;--prad:16px;--pfont:Georgia,'Times New Roman',serif;--pband:repeating-linear-gradient(115deg,#ff8914 0 14px,#8a3700 14px 22px,#319f2a 22px 30px);--pbd:3px solid #ffa92d}
+body[data-gk="island"]{--pbg:linear-gradient(170deg,#00829cfa,#00415bfa);--ptx:#f2feff;--pfd:#ffffff1c;--pln:#ffd98a;--prad:34px;--pfont:'Chalkboard SE','Marker Felt','Comic Sans MS',cursive;--pband:radial-gradient(ellipse 16px 9px at 50% 100%,#ffe3a3 98%,#0000) 0 0/30px 20px,#00cbe2;--pbd:3px solid #ffd98a}
+body[data-gk="apps"]{--pbg:linear-gradient(170deg,#131730fa,#060916fa);--ptx:#eef2ff;--pfd:#ffffff14;--pln:#7c8cff;--prad:36px;--pfont:system-ui,-apple-system,sans-serif;--pband:linear-gradient(90deg,#ff5f6d,#ffc371,#30ff8f,#3ab8ff,#a86bff);--pbd:3px solid #2f397b}
+
+html[data-duelit-theme] body[data-gk][data-gk],html body[data-gk][data-gk] #dl-bg,html body[data-gk][data-gk] #duelitBoardModal#duelitBoardModal{background:var(--gkbg)!important}
+html body[data-gk] #duelitBoardModal #dbSetup #dbOnlinePanel{background:var(--pfd)!important;border:2px solid var(--pln)!important;border-radius:var(--prad)!important}
+html body[data-gk] #duelitBoardModal{background:var(--gkbg)!important;background-attachment:fixed!important}
+html body[data-gk] #duelitBoardModal #duelitBoardPanel{background:transparent!important}
+html body[data-gk] #duelitBoardPanel>div:first-child h2{font-family:var(--pfont)}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup)>:is(h2,.page-title,.setup-title){font-family:var(--pfont)!important}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card),html body[data-gk] #duelitBoardModal #dbSetup{background:var(--pbg)!important;color:var(--ptx)!important;border:var(--pbd)!important;border-radius:var(--prad)!important;position:relative;overflow:hidden;padding:36px 14px 18px!important;margin-top:14px!important}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) :is(.content-card,.setup-card),html body[data-gk] #duelitBoardModal #dbSetup :is(.content-card,.setup-card){margin:14px 0 0!important}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card)::before,html body[data-gk] #duelitBoardModal #dbSetup::before{content:"";position:absolute;left:0;right:0;top:0;height:20px;background:var(--pband);border-bottom:2px solid var(--pln)}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) :is(h3,h4,label,p,.field-label,.hint,.db-note,.ttt-footnote,.section-sub,.db-option-toggle>span,.db-toggle-line small),html body[data-gk] #duelitBoardModal #dbSetup :is(h3,h4,label,p,.field-label,.hint,.db-note,.ttt-footnote,.section-sub,.db-option-toggle>span,.db-toggle-line small){color:var(--ptx)!important;-webkit-text-fill-color:var(--ptx)!important}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) :is(h3,h4,.field-label,label),html body[data-gk] #duelitBoardModal #dbSetup :is(h3,h4,.field-label,label){font-family:var(--pfont);letter-spacing:.3px}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) :is(p,.hint,.db-note,.ttt-footnote),html body[data-gk] #duelitBoardModal #dbSetup :is(p,.hint,.db-note,.ttt-footnote){opacity:.82}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) label[for="tttMode"],html body[data-gk] #duelitBoardModal #dbSetup label[for="tttMode"]{display:none!important}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) :is(input[type=text],input[type=number],input:not([type]),textarea,select),html body[data-gk] #duelitBoardModal #dbSetup :is(input[type=text],input[type=number],input:not([type]),textarea,select){background:var(--pfd)!important;color:var(--ptx)!important;-webkit-text-fill-color:var(--ptx)!important;border:2px solid var(--pln)!important;border-radius:calc(var(--prad)*.6)!important;font-weight:800!important}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) :is(.player-chip,.stepper,.choice,.secondary),html body[data-gk] #duelitBoardModal #dbSetup :is(.player-chip,.stepper,.choice,.secondary){background:var(--pfd)!important;color:var(--ptx)!important;-webkit-text-fill-color:var(--ptx)!important;border:2px solid var(--pln)!important;opacity:1!important}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) :is(.player-chip label,.stepper *),html body[data-gk] #duelitBoardModal #dbSetup :is(.player-chip label,.stepper *){color:var(--ptx)!important;-webkit-text-fill-color:var(--ptx)!important}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) .stepper button,html body[data-gk] #duelitBoardModal #dbSetup .stepper button{background:var(--gk)!important;color:var(--gkt)!important;-webkit-text-fill-color:var(--gkt)!important}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) .choice.selected,html body[data-gk] #duelitBoardModal #dbSetup .choice.selected{background:var(--gk)!important;color:var(--gkt)!important;-webkit-text-fill-color:var(--gkt)!important;border-color:#fff!important}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) input::placeholder,html body[data-gk] #duelitBoardModal #dbSetup input::placeholder{color:var(--ptx)!important;-webkit-text-fill-color:var(--ptx)!important;opacity:.55}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) input[type=checkbox],html body[data-gk] #duelitBoardModal #dbSetup input[type=checkbox]{accent-color:var(--gk);width:22px;height:22px}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) .db-option-toggle,html body[data-gk] #duelitBoardModal #dbSetup .db-option-toggle{background:var(--pfd)!important;border:2px solid var(--pln)!important;border-radius:calc(var(--prad)*.6)!important}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) :is(.duelit-mode-card,.db-mode-card,.mode-card):not(.active):not(.selected),html body[data-gk] #duelitBoardModal #dbSetup :is(.duelit-mode-card,.db-mode-card,.mode-card):not(.active):not(.selected){background:var(--pfd)!important;border:2px solid var(--pln)!important;box-shadow:0 5px 0 #0004!important}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) :is(.duelit-mode-card,.db-mode-card,.mode-card):not(.active):not(.selected) *,html body[data-gk] #duelitBoardModal #dbSetup :is(.duelit-mode-card,.db-mode-card,.mode-card):not(.active):not(.selected) *{color:var(--ptx)!important;-webkit-text-fill-color:var(--ptx)!important}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) :is(.duelit-mode-card,.db-mode-card,.mode-card),html body[data-gk] #duelitBoardModal #dbSetup :is(.duelit-mode-card,.db-mode-card,.mode-card){border-radius:calc(var(--prad)*.7)!important}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) :is(.db-mode-check,.duelit-mode-check),html body[data-gk] #duelitBoardModal #dbSetup :is(.db-mode-check,.duelit-mode-check){border-color:var(--pln)!important}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) :is(.duelit-mode-card,.db-mode-card):not(.active) :is(.db-mode-check,.duelit-mode-check),html body[data-gk] #duelitBoardModal #dbSetup :is(.duelit-mode-card,.db-mode-card):not(.active) :is(.db-mode-check,.duelit-mode-check){opacity:0}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) .mode-status,html body[data-gk] #duelitBoardModal #dbSetup .mode-status{background:#0000002e!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}
+html body[data-gk] .dl-chips{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;margin:8px 0 4px}
+html body[data-gk] .dl-chips button{font:inherit;font-family:var(--pfont);font-weight:800;font-size:14px;line-height:1.15;min-height:50px;padding:8px 4px;border-radius:calc(var(--prad)*.6);border:2px solid var(--pln);background:var(--pfd)!important;color:var(--ptx)!important;-webkit-text-fill-color:var(--ptx)!important;cursor:pointer;box-shadow:0 4px 0 #0004!important;transition:transform .15s}
+html body[data-gk] .dl-chips button[aria-pressed=true]{background:var(--gk)!important;color:var(--gkt)!important;-webkit-text-fill-color:var(--gkt)!important;border-color:#fff!important;box-shadow:0 5px 0 var(--gkd)!important;transform:translateY(-2px)}
+html body[data-gk] select.dl-chipped{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;min-height:0!important}
+html body[data-gk] :is(#connectFour,#ticTacToe,#setup)>.back,html body[data-gk] #duelitBoardPanel>div:first-child button{background:#00000059!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:2px solid var(--gk)!important}
+/* les deux joueurs face à face */
+html body[data-gk] #dbSetup .db-controls{display:grid!important;grid-template-columns:1fr 1fr;gap:12px!important}
+html body[data-gk] #dbSetup .db-controls>label{grid-column:1/-1;min-width:0}
+html body[data-gk] #dbSetup .db-controls>label[hidden]{display:none!important}
+html body[data-gk] #dbSetup .db-controls>:is(#dbP1Wrap,#dbP2Wrap){grid-column:auto;text-align:center;font-size:12px!important}
+html body[data-gk] #tttLocalPlayersWrap:not([style*="none"]){display:grid!important;grid-auto-flow:column;grid-template-rows:auto auto;grid-template-columns:1fr 1fr;column-gap:12px;text-align:center}
+html body[data-gk] #tttLocalPlayersWrap label{margin:0!important;font-size:12px!important}
+html body[data-gk] :is(#dbP1,#dbP2,#tttPlayer1Name,#tttPlayer2Name){width:100%!important;min-width:0;text-align:center}
+html body[data-gk] #dbSetup :is(#dbP1Wrap,#dbP2Wrap)::before,html body[data-gk] #tttLocalPlayersWrap label::before{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 6px;border-radius:50%;font-size:40px;line-height:1;background:var(--tb);color:var(--tc);border:3px solid var(--gk);box-shadow:0 5px 0 var(--gkd)}
+html body[data-gk] #dbSetup .db-controls:has(#dbP2Wrap[style*="none"])>#dbP1Wrap{grid-column:1/-1}
+/* parties : fond du jeu jusqu'au bout */
+body.gk-play[data-gk] :is(#game,#onlineGame,#results)>:is(h2,.eyebrow,.section-sub,.page-title,.setup-title){color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;text-shadow:0 2px 8px #000a}
+html body.gk-play[data-gk] :is(#ticTacToeGame,#connectFourGame,#game,#onlineGame,#results){background:transparent!important}
+html body.gk-play[data-gk] #duelitBoardModal #dbPlay{background:var(--pbg)!important;color:var(--ptx)!important;border:var(--pbd)!important;border-radius:var(--prad)!important}
+html body.gk-play[data-gk] #dbPlay :is(div,p,span,strong,h3,small):not(#dbBoard):not(#dbBoard *):not([class*=board]):not([class*=board] *){color:var(--ptx)!important;-webkit-text-fill-color:var(--ptx)!important}
+html body.gk-play[data-gk] #dbPlay :is([id*=Status],[id*=status],[class*=status]){background:var(--pfd)!important;border-color:var(--pln)!important;border-radius:14px}
+html body.gk-play[data-gk] #dbPlay button:not([class*=cell]):not([class*=sq]):not(#dbBoard *){background:var(--pfd)!important;color:var(--ptx)!important;-webkit-text-fill-color:var(--ptx)!important;border:2px solid var(--pln)!important}
+html body[data-gk] #duelitPartyFab,html body:has(#settings.active) #duelitPartyFab{display:none!important}
+
+html body[data-gk="chess"] #dbP1Wrap::before,html body[data-gk="chess"] #tttLocalPlayersWrap label[for=tttPlayer1Name]::before{content:"♔";--tb:#42230d;--tc:#fff6e0}
+html body[data-gk="chess"] #dbP2Wrap::before,html body[data-gk="chess"] #tttLocalPlayersWrap label[for=tttPlayer2Name]::before{content:"♚";--tb:#fce5b4;--tc:#1d130e}
+html body[data-gk="checkers"] #dbP1Wrap::before,html body[data-gk="checkers"] #tttLocalPlayersWrap label[for=tttPlayer1Name]::before{content:"";--tb:#ffffff;--tc:#333}
+html body[data-gk="checkers"] #dbP2Wrap::before,html body[data-gk="checkers"] #tttLocalPlayersWrap label[for=tttPlayer2Name]::before{content:"";--tb:#2e1714;--tc:#fff}
+html body[data-gk="ttt"] #dbP1Wrap::before,html body[data-gk="ttt"] #tttLocalPlayersWrap label[for=tttPlayer1Name]::before{content:"⭕";--tb:#ffffff;--tc:#333}
+html body[data-gk="ttt"] #dbP2Wrap::before,html body[data-gk="ttt"] #tttLocalPlayersWrap label[for=tttPlayer2Name]::before{content:"❌";--tb:#ffffff;--tc:#333}
+html body[data-gk="connect"] #dbP1Wrap::before,html body[data-gk="connect"] #tttLocalPlayersWrap label[for=tttPlayer1Name]::before{content:"🔴";--tb:#ffffff;--tc:#333}
+html body[data-gk="connect"] #dbP2Wrap::before,html body[data-gk="connect"] #tttLocalPlayersWrap label[for=tttPlayer2Name]::before{content:"🟡";--tb:#ffffff;--tc:#333}
+html body[data-gk="dots"] #dbP1Wrap::before,html body[data-gk="dots"] #tttLocalPlayersWrap label[for=tttPlayer1Name]::before{content:"🟦";--tb:#ffffff;--tc:#333}
+html body[data-gk="dots"] #dbP2Wrap::before,html body[data-gk="dots"] #tttLocalPlayersWrap label[for=tttPlayer2Name]::before{content:"🟪";--tb:#ffffff;--tc:#333}
+
+html body.gk-play[data-gk] :is(#ticTacToeGame,#connectFourGame,#game,#onlineGame,#results) :is(.page-title,.setup-title,.section-sub,.eyebrow,.screen>h2,.game-title,.game-head h2,.top h2,h2):not(.content-card *):not([class*=card] *){color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;opacity:1!important;text-shadow:0 2px 8px #000c}
+html body.gk-play[data-gk] #game [class*=count],html body.gk-play[data-gk] #game [class*=progress] *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body[data-gk="checkers"] #dbP1Wrap::before{background:radial-gradient(circle,#fff 0 30%,#e1cba6 32% 38%,#fff7ea 40% 60%,#e1cba6 62% 100%)!important}
+html body[data-gk="checkers"] #dbP2Wrap::before{background:radial-gradient(circle,#3e2824 0 30%,#0d0605 32% 38%,#3e2824 40% 60%,#0d0605 62% 100%)!important}
+html body[data-gk="chess"] #dbP2Wrap::before{color:#1d130e!important;-webkit-text-fill-color:#1d130e!important}
+html body[data-gk="chess"] #dbP1Wrap::before{color:#fff6e0!important;-webkit-text-fill-color:#fff6e0!important}
+
+
+html body[data-gk] #setup :is(.content-card,.setup-card){box-shadow:0 10px 0 var(--gkd),0 26px 36px -10px #000c,inset 0 2px 0 #ffffff30!important}
+html body[data-gk] #setup :is(.player-chip,.stepper,.choice,.secondary,.db-option-toggle){box-shadow:inset 0 2px 0 #ffffff2e,0 5px 0 #00000047,0 10px 16px -8px #000a!important}
+html body[data-gk] #setup :is(input[type=text],input[type=number],select){box-shadow:inset 0 3px 7px #0000004d!important}
+html body[data-gk] #setup .gk-hero{height:236px;background:radial-gradient(circle at 50% 35%,#ffffff40,#0000 65%),var(--gkd);box-shadow:0 10px 0 var(--gkd),0 26px 34px -10px #000c}
+html body[data-gk] #setup .gk-hero img{object-fit:contain;animation:none;padding:6px;box-sizing:border-box;filter:drop-shadow(0 14px 14px #0009);border-radius:30px}
+html body[data-gk] #setup>:is(p,.section-sub){color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 2px 6px #000}
+
+
+html #settings>.page-title{font-size:34px}
+html #settings>.content-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;display:flex;flex-direction:column;gap:14px}
+html #settings .setting-row,html #settings>.content-card>.content-card{margin:0!important;border:2px solid color-mix(in srgb,var(--c) 55%,transparent)!important;border-radius:26px!important;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 24%,var(--sb)),var(--sb) 70%)!important;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 35%,transparent),0 14px 24px -14px #0006!important;padding:16px!important}
+html{--sb:#fff}html[data-duelit-theme="dark"]{--sb:#17113c}html[data-duelit-theme="yellow"]{--sb:#fff6d5}
+html #settings .setting-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+html #settings .setting-row>div:not(.dl-ic){flex:1;min-width:130px}
+html #settings .dl-ic{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:17px;font-size:27px;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:0 4px 0 color-mix(in srgb,var(--c) 60%,#000),inset 0 2px 0 #fff8}
+html #settings h3 .dl-ic{display:inline-grid;width:42px;height:42px;font-size:22px;margin-right:10px;vertical-align:middle}
+html #settings .icon-choice{border-radius:22px!important;transition:transform .18s}
+html #settings .icon-choice.selected{transform:translateY(-4px)}
+html #settings .icon-choice img{border-radius:24%!important;box-shadow:0 10px 18px -8px #0008}

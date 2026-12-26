@@ -1,0 +1,10 @@
+{
+  "appId": "lu.duelit.app",
+  "appName": "DUELIT",
+  "webDir": "www",
+  "backgroundColor": "#100e1a",
+  "ios": {
+    "contentInset": "never",
+    "includePlugins": ["@capacitor/app", "@capacitor/browser", "@capacitor/screen-orientation"]
+  }
+}

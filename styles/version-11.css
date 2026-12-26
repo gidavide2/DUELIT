@@ -1,0 +1,111 @@
+
+/* ===== Découvrir : le bouton de vue marche aussi ici ===== */
+html[data-dlzoom=out] #dlFind#dlFind .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px 7px}
+html[data-dlzoom=out] #dlFind#dlFind .it{gap:4px}
+html[data-dlzoom=out] #dlFind#dlFind .it .pic{border-radius:15px}
+html[data-dlzoom=out] #dlFind#dlFind .it strong{font-size:10.5px;min-height:25px;line-height:1.15}
+html[data-dlzoom=out] #dlFind#dlFind section{padding:10px}
+@media (min-width:600px){html[data-dlzoom=out] #dlFind#dlFind .grid{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:12px 10px}html[data-dlzoom=out] #dlFind#dlFind .it strong{font-size:11.5px}
+html[data-dlzoom=in] #dlFind#dlFind .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+/* ===== pièces en volume ===== */
+.dsc{background-image:url(../images/plateaux/puissance-4-jeton.webp)!important;background-size:100% 100%!important;background-blend-mode:hard-light!important;border-radius:50%!important}
+/* ===== Duel 4 : le même plateau que sur l'image ===== */
+html body:has(#connectFourGame.active){background:radial-gradient(70% 34% at 50% 40%,#5f93ff,#0000 72%),radial-gradient(60% 9% at 50% 77%,#4c86ff99,#0000),linear-gradient(180deg,#0638d8 0,#0b49f2 52%,#0a3fdc 71%,#062cae 71.4%,#0637cf 80%,#041f86 100%) fixed!important}
+html body:has(#connectFourGame.active)::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,#fff 0 3px,#0000 4px) 12% 18%/46vw 38vh,radial-gradient(circle,#ffd0ef 0 5px,#0000 7px) 80% 30%/60vw 52vh,radial-gradient(circle,#ffe3a0 0 4px,#0000 6px) 40% 8%/72vw 61vh;opacity:.5;filter:blur(1.2px);z-index:0}
+html body #connectFourGame#connectFourGame{--hC:calc(var(--C) + 1.56);--W:min(calc(95vw*var(--C)/var(--hC)),calc(640px*var(--C)/var(--hC)),calc(58dvh*var(--C)/(var(--R) + 1.47)));--U:calc(var(--W)/var(--C));position:relative;z-index:1}
+html body #connectFourGame#connectFourGame #c4Board#c4Board{width:var(--W)!important;max-width:none!important;max-height:none!important;padding:0!important;gap:0!important;margin:calc(var(--U)*1.05) auto calc(var(--U)*1.02)!important;overflow:visible!important;isolation:isolate;border-radius:calc(var(--U)*.2)!important;box-shadow:none!important;background:linear-gradient(180deg,#0a2fb4,#051c7c)!important;--c4-disc-size:calc(var(--U)*.92)!important}
+html body #connectFourGame#connectFourGame #c4Board::after{content:"";position:absolute;z-index:3;pointer-events:none;left:calc(var(--U)*-.78);top:calc(var(--U)*-.42);width:calc(var(--U)*var(--hC));height:calc(var(--U)*(var(--R) + 1.47));background:url(../images/plateaux/puissance-4-grille.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 calc(var(--U)*.12) calc(var(--U)*.12) #00104a88)}
+html body #connectFourGame#connectFourGame[data-n="5"] #c4Board::after{background-image:url(../images/plateaux/puissance-4-grille-5.webp)}
+html body #connectFourGame#connectFourGame[data-n="6"] #c4Board::after{background-image:url(../images/plateaux/puissance-4-grille-6.webp)}
+html body #connectFourGame#connectFourGame #c4Board .c4-cell{background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;aspect-ratio:1;position:relative;z-index:auto}
+html body #connectFourGame#connectFourGame #c4Board .c4-cell::before{content:"";position:absolute;inset:7%;border-radius:50%;z-index:2;pointer-events:none;background:radial-gradient(circle at 50% 60%,#0000 52%,#000a3a8c 70%)}
+html body #connectFourGame#connectFourGame #c4Board .c4-cell span{width:95%!important;height:95%!important;box-shadow:none!important;background-color:transparent;z-index:1}
+html body #connectFourGame#connectFourGame #c4Board .c4-cell span:not(.dsc){background:none!important}
+html body #connectFourGame#connectFourGame #c4Board .c4-cell span::after{content:none!important}
+html body #connectFourGame#connectFourGame #c4Board .c4-cell.preview span{background:radial-gradient(circle,#ffffff66 0 45%,#ffffffd9 60%,#ffffff22 72%)!important}
+html body #connectFourGame#connectFourGame #c4Board .c4-cell.falling span{animation:c4Fall calc(.20s + .055s*var(--r)) linear}
+@keyframes c4Fall{0%{transform:translateY(calc(-100%*(var(--r) + .1)));animation-timing-function:cubic-bezier(.5,0,.9,.6)}68%{transform:none;animation-timing-function:cubic-bezier(.2,.6,.5,1)}82%{transform:translateY(-13%);animation-timing-function:cubic-bezier(.5,0,.8,.5)}93%{transform:none}96%{transform:translateY(-3%)}100%{transform:none}}
+html body #connectFourGame#connectFourGame #c4Board .c4-cell.c4-winning-disc::after{content:"";position:absolute;z-index:4;inset:5%;border-radius:50%;border:calc(var(--U)*.07) solid #fff6c4;box-shadow:0 0 0 2px #ffb300,0 0 18px 6px #ffe27a,inset 0 0 14px #fff8;animation:c4Win .8s ease-in-out infinite alternate}
+html body #connectFourGame#connectFourGame #c4Board .c4-cell.c4-winning-disc span{outline:0!important;animation:none!important;box-shadow:none!important}
+@keyframes c4Win{to{transform:scale(1.1);box-shadow:0 0 0 3px #ffb300,0 0 30px 12px #ffe27a}}
+html body #connectFourGame#connectFourGame #c4Board .c4-hover-disc{top:calc(var(--U)*-1.42)!important;z-index:5;width:calc(var(--U)*.92);height:calc(var(--U)*.92);box-shadow:none!important;filter:drop-shadow(0 6px 6px #00104a99)}
+html body #connectFourGame#connectFourGame #c4Board .c4-hover-disc::after{content:none}
+html body #connectFourGame#connectFourGame .dl-c4-feet{position:relative;width:calc(var(--U)*var(--hC));max-width:none;height:0;margin:0 auto calc(var(--U)*.75);z-index:-1;left:50%;transform:translateX(-50%);display:block}
+html body #connectFourGame#connectFourGame .dl-c4-feet>*{display:none}
+html body #connectFourGame#connectFourGame .dl-c4-feet::before,html body #connectFourGame#connectFourGame .dl-c4-feet::after{content:"";position:absolute;width:calc(var(--U)*.8);height:calc(var(--U)*.8);border-radius:50%;background:url(../images/plateaux/puissance-4-jeton.webp) 0 0/100% 100%;background-blend-mode:hard-light;bottom:calc(var(--U)*-.55);transform:scaleY(.5);filter:drop-shadow(0 8px 5px #00104acc)}
+html body #connectFourGame#connectFourGame .dl-c4-feet::before{background-color:var(--c1);right:calc(var(--U)*1.05)}
+html body #connectFourGame#connectFourGame .dl-c4-feet::after{background-color:var(--c2);left:calc(var(--U)*1.2)}
+html body #connectFourGame#connectFourGame .c4-score{background:none!important;box-shadow:none!important;padding:0!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:center;width:100%;max-width:620px}
+html body #connectFourGame#connectFourGame .c4-score>div:not(.ttt-turn){display:grid;grid-template-columns:36px 1fr;column-gap:9px;align-items:center;text-align:left;padding:8px 12px 8px 8px;border-radius:20px;background:#04145fb8;box-shadow:inset 0 1px 0 #ffffff40,0 4px 0 #020b3a;border:2px solid #ffffff2b;transition:.2s}
+html body #connectFourGame#connectFourGame .c4-score>div>.ttt-score-symbol{grid-row:1/3;width:36px;height:36px;margin:0;background:url(../images/plateaux/puissance-4-jeton.webp) 0 0/100% 100%;background-blend-mode:hard-light;box-shadow:0 3px 5px #0007}
+html body #connectFourGame#connectFourGame #c4P1Symbol{background-color:var(--c1)}html body #connectFourGame#connectFourGame #c4P2Symbol{background-color:var(--c2)}
+html body #connectFourGame#connectFourGame .c4-score :is(strong,small){color:#fff!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0;line-height:1.15}
+html body #connectFourGame#connectFourGame .c4-score small{font-size:18px!important;font-weight:900}
+html body #connectFourGame#connectFourGame[data-turn="1"] .c4-score>div:first-child,html body #connectFourGame#connectFourGame[data-turn="2"] .c4-score>div:last-child{border-color:#ffe27a;background:#0a2bbd;box-shadow:inset 0 1px 0 #ffffff66,0 4px 0 #020b3a,0 0 22px #ffe27acc;transform:scale(1.04)}
+html body #connectFourGame#connectFourGame .c4-score .ttt-turn{color:#fff!important;background:none!important;box-shadow:none!important;border:0!important;grid-column:1/3;grid-row:2;flex-direction:row!important;justify-content:center;gap:9px;font-size:16px!important}
+@media (min-width:700px){html body #connectFourGame#connectFourGame .c4-score{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}html body #connectFourGame#connectFourGame .c4-score .ttt-turn{grid-column:2;grid-row:1}}
+html body #connectFourGame#connectFourGame .pz-turn>span{all:unset;display:block;text-align:center}
+html body #connectFourGame#connectFourGame .pz-chip{background:url(../images/plateaux/puissance-4-jeton.webp) 0 0/100% 100%,var(--c)!important;background-blend-mode:hard-light!important;box-shadow:0 3px 6px #0007}
+html body #connectFourGame#connectFourGame .page-title{color:#fff!important;text-shadow:0 3px 0 #04145f,0 8px 16px #0006!important}
+@media (orientation:landscape) and (max-height:520px){html body #connectFourGame#connectFourGame{--W:min(calc(60vw*var(--C)/var(--hC)),calc(66dvh*var(--C)/(var(--R) + 1.47)))}}
+html body #connectFourGame#connectFourGame .dl-slot{display:none!important}
+html body #connectFourGame#connectFourGame .dl-chip{background:url(../images/plateaux/puissance-4-jeton.webp) 0 0/100% 100%,var(--turn)!important;background-blend-mode:hard-light!important;box-shadow:none!important;filter:drop-shadow(0 6px 6px #00104a99);margin-top:calc(var(--U)*-.62)}
+html body #connectFourGame#connectFourGame .dl-chip::before{content:none}
+/* ===== Points et carrés : boules et bâtons en verre, parfaitement alignés ===== */
+html body.gk-play[data-gk=dots] .dl-amb:not(#_){display:none!important}
+html body #duelitBoardPanel #dbPlay #dbBoard.db-dots{gap:0!important;padding:clamp(12px,3.4%,22px)!important;aspect-ratio:1;height:auto;border:0!important;border-radius:26px!important;background:linear-gradient(150deg,#fff,#f1f5f4 45%,#dfe8e6)!important;box-shadow:inset 0 3px 1px #fff,inset 0 -3px 4px #9fb5b0,0 9px 0 #a9bdb8,0 11px 0 #7f958f,0 26px 30px -8px #001d18cc!important;overflow:visible}
+html body #duelitBoardPanel .db-dots>button{position:relative;display:block;min-width:0!important;min-height:0!important;width:auto!important;height:auto!important;aspect-ratio:auto!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+html body #duelitBoardPanel .db-dots>.eh,html body #duelitBoardPanel .db-dots>.ev{cursor:pointer;z-index:4}
+html body #duelitBoardPanel .db-dots>.eh::before{content:"";position:absolute;inset:-95% 4%}html body #duelitBoardPanel .db-dots>.ev::before{content:"";position:absolute;inset:4% -95%}
+html body #duelitBoardPanel .db-dots>.pt{z-index:6;pointer-events:none;opacity:1!important}
+html body #duelitBoardPanel .db-dots .dot{position:absolute;inset:-22%;width:auto!important;height:auto!important;transform:none!important;border-radius:50%;background:url(../images/plateaux/petits-carres-point.webp) 0 0/100% 100%!important;box-shadow:none!important;filter:drop-shadow(0 .14em .14em #0f2a4a99)}
+html body #duelitBoardPanel .db-dots .edge{position:absolute!important;display:block;margin:0!important;border-radius:99px!important;transition:background .12s;pointer-events:none;transform:none}
+html body #duelitBoardPanel .db-dots .edge.h{left:-14.7%;right:-14.7%;top:39%;bottom:39%;width:auto!important;height:auto!important}
+html body #duelitBoardPanel .db-dots .edge.v{top:-14.7%;bottom:-14.7%;left:39%;right:39%;width:auto!important;height:auto!important}
+html body #duelitBoardPanel .db-dots .edge:not(.done){background:#c3d2ce!important;box-shadow:inset 0 1px 2px #5f7a7399,0 1px 0 #fff!important}
+html body #duelitBoardPanel .db-dots .edge.h.done{top:12%;bottom:12%}html body #duelitBoardPanel .db-dots .edge.v.done{left:12%;right:12%}
+html body #duelitBoardPanel .db-dots .edge.done{animation:none!important;box-shadow:0 4px 5px -1px #16305a8c!important;border-radius:4px!important}
+html body #duelitBoardPanel .db-dots .edge.h.owner-1{background:url(../images/plateaux/petits-carres-trait-h-rouge.webp) 0 0/100% 100%!important}html body #duelitBoardPanel .db-dots .edge.h.owner-2{background:url(../images/plateaux/petits-carres-trait-h-bleu.webp) 0 0/100% 100%!important}
+html body #duelitBoardPanel .db-dots .edge.v.owner-1{background:url(../images/plateaux/petits-carres-trait-v-rouge.webp) 0 0/100% 100%!important}html body #duelitBoardPanel .db-dots .edge.v.owner-2{background:url(../images/plateaux/petits-carres-trait-v-bleu.webp) 0 0/100% 100%!important}
+html body #duelitBoardPanel .db-dots .edge.h.new{animation:rodh .28s cubic-bezier(.2,.8,.3,1.1)!important}html body #duelitBoardPanel .db-dots .edge.v.new{animation:rodv .28s cubic-bezier(.2,.8,.3,1.1)!important}
+@keyframes rodh{from{transform:scaleX(0)}}@keyframes rodv{from{transform:scaleY(0)}}
+@media (hover:hover){html body #duelitBoardPanel .db-dots[data-turn="1"]>button:hover .edge:not(.done){background:#ff5d78!important;box-shadow:0 0 10px #ff2e4a!important}html body #duelitBoardPanel .db-dots[data-turn="2"]>button:hover .edge:not(.done){background:#5d9bff!important;box-shadow:0 0 10px #3075ff!important}}
+html body #duelitBoardPanel .db-dots>.bx::before{content:"";position:absolute;inset:-6%;border-radius:12%}
+html body #duelitBoardPanel .db-dots>.own-1::before{background:linear-gradient(135deg,#ffffff8c 0 22%,#fff0 23% 40%,#ffffff40 41% 47%,#fff0 48%),url(../images/plateaux/petits-carres-case-rouge.webp) 0 0/100% 100%;opacity:.62;box-shadow:0 3px 6px #7a0a2455}
+html body #duelitBoardPanel .db-dots>.own-2::before{background:linear-gradient(135deg,#ffffff8c 0 22%,#fff0 23% 40%,#ffffff40 41% 47%,#fff0 48%),url(../images/plateaux/petits-carres-case-bleue.webp) 0 0/100% 100%;opacity:.62;box-shadow:0 3px 6px #0a2a7a55}
+html body #duelitBoardPanel .db-dots>.bx.new::before{animation:bxin .4s .12s cubic-bezier(.3,1.7,.5,1) backwards}@keyframes bxin{from{transform:scale(0) rotate(-20deg)}}
+
+body.gk-play[data-gk=dots]{--gkbg:radial-gradient(80% 50% at 50% 26%,#14a583,#0000 75%),linear-gradient(180deg,#07785f,#045343 60%,#02352c)!important}
+html body.gk-play[data-gk=dots] #duelitBoardModal #dbPlay{background:none!important;border:0!important;box-shadow:none!important}
+html body.gk-play[data-gk=dots] #dbPlay #dbStatus{position:relative;padding-left:52px!important;min-height:46px;display:flex;align-items:center;font-size:17px;background:#013028c9!important;border:2px solid #ffffff33!important;border-radius:18px!important}
+html body.gk-play[data-gk=dots] #dbPlay #dbStatus::before{content:"";position:absolute;left:10px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:9px;background:linear-gradient(135deg,#fff9 0 25%,#fff0 26%),#ff1f45;box-shadow:0 0 16px #ff1f45}
+html body.gk-play[data-gk=dots] #dbPlay:has(#dbBoard[data-turn="2"]) #dbStatus::before{background:linear-gradient(135deg,#fff9 0 25%,#fff0 26%),#1f6bff;box-shadow:0 0 16px #3f86ff}
+html body.gk-play[data-gk=dots] #dbPlay #dbBoard{margin-block:12px 26px!important}
+/* ===== configurations : verre sombre, texte toujours lisible ===== */
+html body[data-gk]{--ptx:#fff;--pfd:#0a0428b8;--pln:#ffffff42;--prad:24px;--pfont:inherit;--pbd:1px solid #ffffff3b;--tn:#2a0f86;--pbg:linear-gradient(165deg,color-mix(in srgb,var(--tn) 74%,#0000),color-mix(in srgb,color-mix(in srgb,var(--tn) 55%,#050112) 84%,#0000))}
+html body[data-gk=checkers]{--tn:#7d0f1d}html body[data-gk=chess]{--tn:#4a2412}html body[data-gk=ttt]{--tn:#6d3a10}html body[data-gk=connect]{--tn:#0a2fae}html body[data-gk=dots]{--tn:#046152}
+html body[data-gk=pizza]{--tn:#8a1c0c}html body[data-gk=crepe]{--tn:#7a3f08}html body[data-gk=burger]{--tn:#3a1c08}html body[data-gk=house]{--tn:#0b3f86}html body[data-gk=bed]{--tn:#43168a}html body[data-gk=garden]{--tn:#0a5a34}html body[data-gk=cake]{--tn:#8c1450}html body[data-gk=mcdo]{--tn:#8f1206}html body[data-gk=kebab]{--tn:#6a2d08}html body[data-gk=island]{--tn:#04566f}html body[data-gk=apps]{--tn:#1a2170}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card)::before,html body[data-gk] #duelitBoardModal #dbSetup::before{content:none!important}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card):not([data-dlempty]):not(#_):not(#_):not(#_):not(#_),html body[data-gk] #duelitBoardModal #dbSetup:not(#_):not(#_):not(#_){padding:16px 14px 18px!important;background:var(--pbg)!important;border:var(--pbd)!important;box-shadow:inset 0 1px 0 #ffffff59,0 16px 30px -14px #000c!important}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(.content-card,.setup-card) :is(.content-card,.setup-card):not([data-dlempty]):not(#_):not(#_):not(#_):not(#_):not(#_){background:#0a042866!important;box-shadow:none!important}
+html body[data-gk] :is(#ticTacToe,#connectFour,#setup) :is(p,small,label,h3,h4,.hint,.db-note,.field-label,.section-sub,.setup-sub,.ttt-footnote):not(button *):not(.dl-hero *):not([class*=hero] *),html body[data-gk] #duelitBoardModal #dbSetup :is(p,small,label,h3,h4,.hint,.db-note):not(button *){color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;text-shadow:0 1px 3px #000a}
+html body .dl-tabbar .dl-tabs{flex:0 1 auto;min-width:0}
+html body .dl-tabbar:has(.dl-tabs button:nth-child(5)) .dl-tabs button{width:clamp(31px,9.2vw,42px);font-size:19px}
+html body .dl-tabbar:has(.dl-tabs button:nth-child(5)) .dl-next{min-width:112px}
+
+/* Dames : un vrai décor en 3D */
+html body[data-gk=checkers]:not(.gk-play){--tn:#4a0a16;--gkbg:linear-gradient(180deg,#1d030a66,#0000 30%,#16020644),url(../images/plateaux/dames-fond-telephone.jpg) 50% 100%/cover no-repeat;--pbg:linear-gradient(165deg,#5a0c1bc4,#24040cd4)}
+html body[data-gk=checkers] #dbSetup :is(#dbP1Wrap,#dbP2Wrap)::before{content:""!important;width:104px!important;height:84px!important;margin:-6px auto -2px!important;border:0!important;box-shadow:none!important;background:url(../images/plateaux/dames-dame-blanche-config.webp) 50% 50%/auto 128% no-repeat!important;filter:drop-shadow(0 9px 7px #000a);animation:pawn 2.6s ease-in-out infinite}
+html body[data-gk=checkers] #dbSetup #dbP2Wrap::before{background-image:url(../images/plateaux/dames-dame-noire-config.webp)!important;animation-delay:-1.3s}
+@keyframes pawn{0%,60%,100%{transform:none}72%{transform:translateY(-14px) rotate(-7deg)}84%{transform:translateY(0) scale(1.06,.93)}}
+html body.gk-play:is([data-gk=dots],[data-gk=checkers],[data-gk=chess],[data-gk=connect]) #gk-fx:not(#_){display:none!important}
+html body[data-gk] :is(.content-card,.setup-card)[data-dlempty]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-height:0!important}
+@media (min-aspect-ratio:1/1){html body[data-gk=checkers]:not(.gk-play){--gkbg:linear-gradient(180deg,#1d030a66,#0000 30%,#16020644),url(../images/plateaux/dames-fond-ordinateur.jpg) 50% 100%/cover no-repeat}}
+/* enchères : grande image sur ordinateur, aperçus plus grands */
+@media (min-width:900px) and (orientation:landscape){html body.kitcfg #setup.kit-host>.gk-hero:not(#_):not(#_):not(#_):not(#_){display:block!important;position:absolute!important;grid-area:auto!important;left:0!important;top:calc(100% - 0px)!important;top:272px!important;width:calc(50% - 26px)!important;height:min(400px,calc(100dvh - 410px))!important;min-height:0!important;margin:0!important}html body.kitcfg #setup.kit-host{position:relative!important}html body.kitcfg #setup.kit-host:has(>.dl-modes[data-dloff])>.gk-hero:not(#_):not(#_):not(#_):not(#_){top:96px!important;height:min(470px,calc(100dvh - 240px))!important}}
+html body :is(#game,#onlineGame) .dl-build:not(#_) button img{object-fit:cover!important;background:none!important;aspect-ratio:1/1!important;max-height:min(25vh,230px)!important;height:auto!important;border-radius:13px!important}
+html body #connectFourGame#connectFourGame #c4Board .c4-cell.c4-winning-disc{z-index:4!important}
+html body #connectFourGame#connectFourGame #c4Board .c4-cell.c4-winning-disc span{width:82%!important;height:82%!important}
+@media (min-width:700px){html body #connectFourGame#connectFourGame .c4-score .ttt-turn{max-width:230px}}
+html body #connectFourGame#connectFourGame .c4-score>div:not(.ttt-turn){min-width:min(150px,42vw)}
+

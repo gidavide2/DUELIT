@@ -1,0 +1,15 @@
+
+.cfg-banner{height:150px;margin:14px 0 2px;border-radius:26px;background-size:cover;background-position:50% 55%;border:2px solid #ffffff55;box-shadow:0 14px 26px -8px #17045a99}
+html body :is(.duelit-mode-card,.db-mode-card,.mode-card){border-radius:22px!important;border:2px solid #825dff33!important;background:linear-gradient(170deg,#ffffff,#eee8ff)!important;box-shadow:0 5px 0 #b39cfa,0 10px 18px -8px #22038055!important;transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s!important}
+html body.dark-mode :is(.duelit-mode-card,.db-mode-card,.mode-card){background:linear-gradient(170deg,#321e80,#1c1155)!important;box-shadow:0 5px 0 #110939,0 10px 18px -8px #000a!important}
+html body.yellow-mode :is(.duelit-mode-card,.db-mode-card,.mode-card){background:linear-gradient(170deg,#fffdf4,#ffefbe)!important;box-shadow:0 5px 0 #f1c74d,0 10px 18px -8px #6b4a0055!important}
+html body :is(.duelit-mode-card.active,.db-mode-card.active,.mode-card.selected){background:linear-gradient(160deg,#8f6bff,#d244f7)!important;border-color:#fff!important;transform:translateY(-4px);box-shadow:0 6px 0 #4014c7,0 16px 24px -8px #6426ffaa!important}
+html body :is(.duelit-mode-card.active,.db-mode-card.active,.mode-card.selected) :is(strong,small,span,h4,p,b){color:#fff!important}
+:is(.duelit-mode-icon,.db-mode-icon){display:grid!important;place-items:center;width:48px!important;height:48px!important;margin-inline:auto;border-radius:16px!important;font-size:25px!important;background:linear-gradient(160deg,#ffe27a,#ff9f45)!important;box-shadow:0 4px 0 #d86900,inset 0 2px 0 #fff8}
+:is(#ticTacToe,#connectFour,#setup,#duelitBoardModal) :is(input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),select,textarea){min-height:52px;border-radius:17px!important;border:2px solid #825dff40!important;box-shadow:inset 0 2px 6px #2203801a}
+:is(#ticTacToe,#connectFour,#setup,#duelitBoardModal) :is(input,select,textarea):focus{border-color:#8f6bff!important;outline:3px solid #8f6bff44}
+input[type=color]{height:56px;padding:6px!important;border-radius:17px!important;cursor:pointer}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0;border-radius:12px}input[type=color]::-moz-color-swatch{border:0;border-radius:12px}
+.duelit-mode-card:not(.active) .duelit-mode-check{visibility:hidden}
+:is(#ticTacToe,#connectFour,#setup,#duelitBoardModal) :is(.cta,.primary-button,.db-start){min-height:60px;border-radius:40px!important;font-size:17px;font-weight:900;color:#3a1200!important;background:linear-gradient(180deg,#ffe27a,#ffab1f)!important;box-shadow:0 6px 0 #c26700,0 14px 22px -6px #0007,inset 0 2px 0 #fff9!important}
+:is(#ticTacToe,#connectFour,#setup,#duelitBoardModal) :is(.cta,.primary-button,.db-start):active{transform:translateY(4px);box-shadow:0 2px 0 #c26700!important}

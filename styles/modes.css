@@ -1,0 +1,236 @@
+
+/* Tous les sélecteurs de mode DUELIT restent sur une seule ligne, sans disposition 2+1. */
+.mode-picker{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%;}
+.mode-card{min-width:0!important;min-height:112px;padding:10px 7px!important;text-align:center!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden;}
+.mode-card .mode-icon{font-size:23px;margin:0 0 3px!important;}
+.mode-card strong{font-size:clamp(10px,1.15vw,13px)!important;line-height:1.2;overflow-wrap:anywhere;}
+.mode-card small{font-size:clamp(8px,.95vw,10px)!important;line-height:1.25;margin-top:2px!important;}
+.mode-card .mode-status{font-size:8px!important;margin-top:3px;}
+#duelitBoardPanel .db-mode-picker,#connectFour .db-mode-picker,.duelit-mode-picker{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:column;gap:8px!important;width:100%;margin:12px 0 16px;}
+#duelitBoardPanel .db-mode-card,#connectFour .db-mode-card,.duelit-mode-card{width:100%;min-width:0;min-height:112px!important;padding:10px 7px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;overflow:hidden;border:1px solid var(--border,#e5e7eb);border-radius:16px;background:var(--surface,#fff);color:var(--text,#1b233d);box-shadow:0 3px 12px #121e380a;}
+#duelitBoardPanel .db-mode-card.active,#connectFour .db-mode-card.active,.duelit-mode-card.active{border:2px solid #7a5bff!important;padding:9px 6px!important;background:color-mix(in srgb,#7a5bff 9%,var(--surface,#fff));}
+#duelitBoardPanel .db-mode-icon,#connectFour .db-mode-icon,.duelit-mode-icon{width:30px!important;height:30px!important;flex:0 0 30px!important;border-radius:10px;display:grid;place-items:center;background:var(--surface-soft,#f3f4f8);font-size:19px!important;}
+#duelitBoardPanel .db-mode-copy{display:contents!important;}
+#duelitBoardPanel .db-mode-copy strong,#connectFour .db-mode-copy strong,.duelit-mode-card strong{font-size:clamp(10px,1.1vw,13px)!important;line-height:1.2;overflow-wrap:anywhere;}
+#duelitBoardPanel .db-mode-copy small,#connectFour .db-mode-copy small,.duelit-mode-card small{font-size:clamp(8px,.9vw,10px)!important;line-height:1.25;color:var(--muted,#777f91);overflow-wrap:anywhere;}
+#duelitBoardPanel .db-mode-check,#connectFour .db-mode-check,.duelit-mode-check{width:18px!important;height:18px!important;flex:0 0 18px!important;font-size:11px!important;}
+#duelitBoardPanel #dbMode,#connectFour #c4Mode,#ticTacToe #tttMode,#unoSetup #unoMode{display:none!important;}
+
+.duelit-mode-card:disabled{opacity:.55;cursor:not-allowed;filter:saturate(.6);}
+@media(max-width:520px){
+ .mode-picker{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;}
+ .mode-card{min-height:102px;padding:8px 4px!important;border-radius:14px!important;}
+ .mode-card.selected{padding:7px 3px!important;}
+ #duelitBoardPanel .db-mode-picker,#connectFour .db-mode-picker,.duelit-mode-picker{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;}
+ #duelitBoardPanel .db-mode-card,#connectFour .db-mode-card,.duelit-mode-card{min-height:104px!important;padding:8px 4px!important;border-radius:14px!important;}
+ #duelitBoardPanel .db-mode-card.active,#connectFour .db-mode-card.active,.duelit-mode-card.active{padding:7px 3px!important;}
+}
+
+/* DUELIT responsive pass: one layout adapts to phone, tablet and desktop */
+#duelitPartyModal{width:min(680px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;padding:clamp(18px,3.2vw,34px)}
+#duelitPartyDigits{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1.4vw,12px)}
+#duelitPartyDigits input{width:100%;min-width:0;height:clamp(54px,8vw,82px);font-size:clamp(22px,4vw,36px);text-align:center}
+#duelitPartyJoinBtn,#duelitPartyCreateBtn{width:100%;min-height:clamp(54px,7vw,68px);white-space:normal}
+.party-join-hint{margin:10px 3px 14px;opacity:.82;font-size:clamp(13px,1.5vw,15px)}
+.party-create-choice{margin:18px 3px 8px;display:grid;gap:7px}.party-create-choice label{font-weight:800;font-size:13px}
+.party-create-choice select{width:100%;min-height:48px}
+#duelitBoardPanel{width:min(1100px,100%);min-height:100dvh;padding:clamp(12px,3vw,34px)}
+#duelitBoardPanel #dbSetup,#duelitBoardPanel #dbPlay{width:min(100%,760px)}
+#duelitBoardPanel .db-board{width:min(100%,min(72vh,620px));max-width:620px;aspect-ratio:1}
+#duelitBoardPanel .db-cell{min-width:0;min-height:0;font-size:clamp(17px, min(5.2vw,5.2vh), 48px)}
+#duelitBoardPanel .db-controls label{min-width:min(100%,190px)}
+#onlineGame,.screen{min-width:0}
+.auction-card,.players-box,.content-card{max-width:100%;box-sizing:border-box}
+@media(max-width:600px){
+ #duelitPartyOverlay{padding:10px;align-items:center}
+ #duelitPartyModal{width:100%;max-height:calc(100dvh - 20px);border-radius:24px;padding:18px 14px}
+ #duelitPartyDigits{gap:5px}
+ #duelitPartyDigits input{height:clamp(48px,13vw,64px);border-radius:12px}
+ #duelitBoardPanel{padding:12px 10px}
+ #duelitBoardPanel #dbSetup,#duelitBoardPanel #dbPlay{margin:12px auto;padding:13px;border-radius:17px}
+ #duelitBoardPanel .db-board{width:min(100%,calc(100vw - 42px));max-height:calc(100vw - 42px)}
+ .auction-header{gap:10px;flex-wrap:wrap}
+ .auction-card{padding:14px!important}
+ .custom-bid{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;gap:7px}
+ .custom-bid button{min-width:0;padding:10px 8px}
+}
+@media(min-width:601px) and (max-width:1024px){
+ #duelitPartyModal{width:min(720px,calc(100vw - 48px))}
+ #duelitBoardPanel .db-board{width:min(78vw,68vh,620px)}
+ .auction-card,.players-box{width:min(100%,900px);margin-inline:auto}
+}
+@media(min-width:1025px){
+ #duelitPartyModal{width:min(700px,calc(100vw - 80px))}
+ #duelitBoardPanel .db-board{width:min(60vh,620px)}
+ .auction-card,.players-box{max-width:1000px;margin-inline:auto}
+}
+
+/* DUELIT — responsive polish: no horizontal page/board/card scrolling */
+html,body{width:100%;max-width:100%;overflow-x:hidden!important}
+.app,.screen,.content-card,.auction-card,.players-box,#duelitBoardPanel,#duelitBoardPanel #dbPlay,#duelitBoardPanel #dbSetup{min-width:0;max-width:100%;box-sizing:border-box}
+#duelitBoardModal{padding:0!important;overflow-x:hidden!important}
+#duelitBoardPanel{width:100%!important;max-width:1040px!important;min-width:0!important;overflow-x:hidden!important;padding:clamp(12px,3vw,34px)!important}
+#duelitBoardPanel #dbPlay,#duelitBoardPanel #dbSetup{width:100%;}
+#duelitBoardPanel #dbBoard{width:min(100%,560px);max-width:100%;margin-inline:auto;}
+.orientation-game,.uno-game-screen,.skipbo-screen,.c4-game-screen{width:100%;max-width:100%;min-width:0;overflow-x:hidden!important;}
+.c4-board,.ttt-board,.db-board{max-width:100%;}
+.uno-hand{width:100%;max-width:100%;overflow:visible!important;overflow-x:clip!important;flex-wrap:wrap!important;justify-content:center;align-content:center;gap:clamp(3px,1vw,8px)!important;padding:6px 2px!important;}
+.uno-hand .uno-card{flex:0 1 clamp(34px,calc((100vw - 72px)/7),72px)!important;width:clamp(34px,calc((100vw - 72px)/7),72px)!important;min-width:0!important;height:clamp(54px,calc((100vw - 72px)*.19),104px)!important;font-size:clamp(17px,4vw,32px)!important;margin:0!important;transform:none!important;}
+.skip-hand,.skip-discards,.skip-buildings{max-width:100%;overflow:visible;flex-wrap:wrap;justify-content:center;}
+.auction-card .item-art,.auction-card img{max-width:100%;height:auto;object-fit:contain;}
+.hero-game-carousel{display:flex;align-items:center;min-height:330px;gap:8px;}
+.hero-slide-copy{position:relative;z-index:2;width:62%;min-width:0}
+.hero-game-carousel h1{font-size:clamp(34px,9vw,62px);overflow-wrap:anywhere;}
+.hero-game-art{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:36%;max-width:210px;aspect-ratio:1;display:grid;place-items:center;border:1px solid #ffffff70;border-radius:28px;background:linear-gradient(145deg,#ffffff55,#ffffff18);box-shadow:0 18px 34px #2b156635;backdrop-filter:blur(8px);font-size:clamp(64px,17vw,126px);}
+.hero-game-art span{filter:drop-shadow(0 10px 10px #351a6555);animation:homeArtFloat 2.8s ease-in-out infinite}
+.hero-carousel-dots{position:absolute;right:22px;bottom:18px;display:flex;gap:6px;z-index:3}
+.hero-carousel-dots button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:#ffffff75;min-width:7px;transition:width .2s,background .2s}
+.hero-carousel-dots button.active{width:22px;background:#fff}
+.hero-game-carousel.is-changing .hero-slide-copy,.hero-game-carousel.is-changing .hero-game-art{animation:homeSlideIn .35s ease both}
+@keyframes homeSlideIn{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes homeArtFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+@media(max-width:520px){
+ .app{padding-left:12px;padding-right:12px}
+ .hero-game-carousel{min-height:300px;padding:22px 16px 48px!important;border-radius:26px}
+ .hero-slide-copy{width:65%}
+ .hero-game-carousel h1{font-size:clamp(31px,9vw,45px);letter-spacing:-2px;margin:22px 0 12px}
+ .hero-game-carousel .desc{font-size:12px;max-width:100%;margin-bottom:12px}
+ .hero-game-carousel .cta{width:auto;max-width:100%;padding:13px 15px;font-size:12px}
+ .hero-game-art{right:4%;width:34%;border-radius:20px;font-size:clamp(52px,16vw,82px)}
+ .hero-carousel-dots{right:16px;bottom:15px}
+ #duelitBoardPanel{padding:12px!important}
+ #duelitBoardPanel #dbPlay{padding:10px!important;margin:12px auto!important}
+ #duelitBoardPanel #dbBoard{width:min(100%,calc(100vw - 52px));gap:1px}
+ .db-cell{font-size:clamp(15px,5vw,29px)!important}
+ .db-dots{padding:5px!important}
+ .db-dots .dot{width:8px;height:8px}
+ .db-dots .edge.h{height:4px}.db-dots .edge.v{width:4px}
+ .uno-game-screen{padding:8px 8px 14px!important}
+ .uno-center{gap:10px;min-height:90px}
+ .uno-players-bar{gap:5px}
+ .uno-player-chip{padding:6px 8px}
+ .uno-actions{gap:6px}
+ .uno-actions button{padding:10px 9px;font-size:11px}
+ .auction-card{padding:12px!important;border-radius:20px}
+}
+@media(min-width:700px){.hero-game-carousel{min-height:370px}.hero-slide-copy{width:58%}.hero-game-art{right:8%;width:34%}}
+@media(prefers-reduced-motion:reduce){.hero-game-art span,.hero-game-carousel.is-changing .hero-slide-copy,.hero-game-carousel.is-changing .hero-game-art{animation:none!important}}
+
+/* Vitrine d'accueil : illustration entière, sans vignette carrée, fondue vers le texte */
+#homeGameCarousel{
+  isolation:isolate;
+  overflow:hidden;
+}
+#homeGameCarousel .hero-slide-copy{
+  position:relative;
+  z-index:3;
+}
+#homeGameCarousel .hero-game-art{
+  position:absolute!important;
+  inset:0 0 0 auto!important;
+  top:0!important;
+  right:0!important;
+  width:72%!important;
+  height:100%!important;
+  max-width:none!important;
+  aspect-ratio:auto!important;
+  transform:none!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  z-index:1!important;
+  pointer-events:none!important;
+}
+#homeGameCarousel .hero-game-art img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:right center!important;
+  border-radius:0!important;
+  filter:saturate(1.3) contrast(1.06) drop-shadow(0 16px 18px #10053155)!important;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 38%,#000 100%)!important;
+  mask-image:linear-gradient(to right,transparent 0%,#000 38%,#000 100%)!important;
+}
+@media(max-width:520px){
+  #homeGameCarousel{min-height:350px!important;padding:22px 18px 22px!important;}
+  #homeGameCarousel .hero-slide-copy{width:66%!important;}
+  #homeGameCarousel .hero-game-art{
+    width:76%!important;
+    right:-2%!important;
+  }
+  #homeGameCarousel .hero-game-art img{
+    object-fit:contain!important;
+    object-position:right center!important;
+  }
+  #homeGameCarousel .hero-game-carousel .cta{position:relative;z-index:4;}
+}
+@media(min-width:700px){
+  #homeGameCarousel{min-height:390px!important;}
+  #homeGameCarousel .hero-slide-copy{width:56%!important;}
+  #homeGameCarousel .hero-game-art{width:68%!important;right:0!important;}
+}
+
+/* Vitrine accueil : fondu long et naturel, avec une vraie illustration entière */
+#homeGameCarousel{position:relative!important;isolation:isolate!important;overflow:hidden!important;touch-action:pan-y!important;}
+#homeGameCarousel .hero-slide-copy{position:relative!important;z-index:4!important;}
+#homeGameCarousel .hero-game-art{
+  inset:0 0 0 auto!important;top:0!important;right:0!important;
+  width:78%!important;height:100%!important;max-width:none!important;
+  aspect-ratio:auto!important;transform:none!important;
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  overflow:hidden!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
+  z-index:1!important;pointer-events:none!important;
+}
+#homeGameCarousel .hero-game-art img{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;
+  object-fit:contain!important;object-position:right center!important;
+  border:0!important;border-radius:0!important;
+  filter:saturate(1.34) contrast(1.07) drop-shadow(0 18px 22px #0f052366)!important;
+  -webkit-mask-image:linear-gradient(to right,
+    transparent 0%,rgba(0,0,0,.025) 15%,rgba(0,0,0,.10) 28%,
+    rgba(0,0,0,.28) 40%,rgba(0,0,0,.58) 54%,rgba(0,0,0,.84) 68%,
+    #000 82%,#000 100%)!important;
+  mask-image:linear-gradient(to right,
+    transparent 0%,rgba(0,0,0,.025) 15%,rgba(0,0,0,.10) 28%,
+    rgba(0,0,0,.28) 40%,rgba(0,0,0,.58) 54%,rgba(0,0,0,.84) 68%,
+    #000 82%,#000 100%)!important;
+}
+#homeGameCarousel #homeSlidePlay{position:relative!important;z-index:6!important;pointer-events:auto!important;}
+@media(max-width:520px){
+ #homeGameCarousel{min-height:350px!important;}
+ #homeGameCarousel .hero-slide-copy{width:69%!important;z-index:5!important;}
+ #homeGameCarousel .hero-game-art{width:82%!important;right:-3%!important;}
+ #homeGameCarousel .hero-game-art img{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;
+  object-fit:contain!important;object-position:right center!important;
+  border:0!important;border-radius:0!important;
+  filter:saturate(1.34) contrast(1.07) drop-shadow(0 18px 22px #0f052366)!important;
+  /* Transparence progressive : l’image disparaît doucement dans le fond violet. */
+  -webkit-mask-image:linear-gradient(to right,
+    transparent 0%,rgba(0,0,0,.025) 12%,rgba(0,0,0,.08) 24%,
+    rgba(0,0,0,.18) 36%,rgba(0,0,0,.34) 48%,
+    rgba(0,0,0,.56) 60%,rgba(0,0,0,.78) 72%,
+    rgba(0,0,0,.94) 84%,#000 94%,#000 100%)!important;
+  mask-image:linear-gradient(to right,
+    transparent 0%,rgba(0,0,0,.025) 12%,rgba(0,0,0,.08) 24%,
+    rgba(0,0,0,.18) 36%,rgba(0,0,0,.34) 48%,
+    rgba(0,0,0,.56) 60%,rgba(0,0,0,.78) 72%,
+    rgba(0,0,0,.94) 84%,#000 94%,#000 100%)!important;
+}
+@media(min-width:700px){
+ #homeGameCarousel .hero-slide-copy{width:57%!important;}
+ #homeGameCarousel .hero-game-art{width:75%!important;}
+}
+

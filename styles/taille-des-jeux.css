@@ -1,0 +1,57 @@
+
+/* bouton « Amis » */
+html body #duelitPartyFab{width:auto;height:62px;padding:0 18px 0 8px;border-radius:34px;display:flex;align-items:center;gap:9px;background:linear-gradient(180deg,#9b6bff,#641dff 55%,#ff0aa8);border:2px solid #ffffff8c;box-shadow:0 6px 0 #390291,0 16px 26px -8px #000b,inset 0 3px 0 #ffffff66;color:#fff}
+html body #duelitPartyFab:active{transform:translateY(4px);box-shadow:0 2px 0 #390291,0 8px 16px -8px #000b,inset 0 3px 0 #ffffff66}
+#duelitPartyFab .orb{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 26%,#fff,#ffe08a 45%,#ff9d1c);box-shadow:inset 0 -4px 6px #a8520066,0 3px 6px #0005}
+#duelitPartyFab svg{width:28px;height:28px}
+#duelitPartyFab b{font-size:16px;font-weight:900;letter-spacing:.3px;text-shadow:0 2px 3px #0007}
+/* salon */
+html body #duelitPartyModal:not(#_){background:radial-gradient(120% 60% at 50% 0,#6219f4,#22077f 55%,#100345)!important;border:2px solid #ffffff55!important;box-shadow:0 30px 60px -20px #000d,inset 0 2px 0 #ffffff44!important}
+#dlFaces{display:flex;justify-content:center;margin:2px 0 8px}
+#dlFaces img{width:50px;height:50px;border-radius:20px;object-fit:cover;border:3px solid #fff;box-shadow:0 10px 14px -6px #000c;margin:0 -7px}
+#dlFaces img:nth-child(1){transform:rotate(-12deg) translateY(6px)}#dlFaces img:nth-child(2){transform:scale(1.18);position:relative}#dlFaces img:nth-child(3){transform:rotate(12deg) translateY(6px)}
+html body #duelitPartyDigits input:not(#_){border-radius:16px;background:#fff!important;color:#270561!important;-webkit-text-fill-color:#270561;border:0;box-shadow:0 5px 0 #5a09b4,inset 0 3px 6px #0002;font-size:24px;font-weight:900;text-align:center}
+html body #duelitPartyDigits input:focus:not(#_){outline:4px solid #ffd23f;outline-offset:1px}
+html body :is(#duelitPartyJoinBtn,#duelitPartyCreateBtn):not(#_){background:linear-gradient(180deg,#ffe06b,#ffad1f)!important;color:#3a1d00!important;box-shadow:0 6px 0 #a85d00,0 14px 20px -10px #000b,inset 0 3px 0 #fff8!important;border:0;font-weight:900}
+html body :is(#duelitPartyJoinBtn,#duelitPartyCreateBtn):active:not(#_){transform:translateY(4px)}
+#duelitPartyGame.dl-hidden{display:none!important}
+#dlPartyGames{display:flex;gap:10px;overflow-x:auto;padding:10px 2px 12px;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+#dlPartyGames button{flex:0 0 84px;padding:5px 5px 7px;border-radius:19px;border:3px solid #ffffff30;background:#ffffff14;color:#fff;font-size:11px;line-height:1.2;font-weight:800;font-family:inherit;cursor:pointer}
+#dlPartyGames img{display:block;width:100%;aspect-ratio:1;border-radius:13px;object-fit:cover;margin-bottom:5px}
+#dlPartyGames button[aria-pressed=true]{border-color:#ffd23f;background:#ffd23f;color:#2a1400}
+/* vue dézoomée */
+html[data-dlzoom=out] #dl-rows .dl-row{margin-top:12px}
+html[data-dlzoom=out] #dl-rows .dl-row header{margin-bottom:4px}
+html[data-dlzoom=out] #dl-rows .dl-row h3{font-size:15px}
+html[data-dlzoom=out] #dl-rows .rail{gap:9px;padding-bottom:10px}
+html[data-dlzoom=out] #dl-rows .dl-card{flex-basis:clamp(84px,23.5vw,128px)}
+html[data-dlzoom=out] #dl-rows .dl-card .pic{border-radius:17px}
+html[data-dlzoom=out] #dl-rows .dl-card strong{font-size:11px;margin:8px 2px 0}
+html[data-dlzoom=out] #dl-rows .dl-card em{top:5px;left:5px;padding:2px 6px;font-size:8px}
+/* bandeau réduit : tout est mis à l'échelle, rien n'est coupé */
+html[data-dlzoom=out] #dlHero{--hh:140px}
+html[data-dlzoom=out] #dlHero article{height:var(--hh)!important}
+html[data-dlzoom=out] #dlHero .pic{height:var(--hh)!important;flex:0 0 var(--hh)!important}
+html[data-dlzoom=out] #dlHero .txt{padding:8px 0 20px 14px!important;gap:5px!important}
+html[data-dlzoom=out] #dlHero h2{font-size:19px!important}
+html[data-dlzoom=out] #dlHero p{font-size:11.5px!important}
+html[data-dlzoom=out] #dlHero .txt button{padding:7px 14px!important;font-size:12px!important;flex:none}
+html[data-dlzoom=out] #dlHero .pts{bottom:6px}
+html[data-dlzoom=out] #dlHero .fl{right:auto;bottom:auto;width:calc(100% / var(--k));height:calc(100% / var(--k));transform:scale(var(--k));transform-origin:0 0;--k:.61}
+@media (min-width:700px){html[data-dlzoom=out] #dlHero{--hh:170px}html[data-dlzoom=out] #dlHero .pic{flex-basis:222px!important}html[data-dlzoom=out] #dlHero .txt{padding-left:32px!important;gap:7px!important}html[data-dlzoom=out] #dlHero h2{font-size:23px!important}html[data-dlzoom=out] #dlHero p{font-size:13px!important}html[data-dlzoom=out] #dlHero .fl{--k:.74}}
+html[data-dlzoom=out] body #discover .discover-cards:not(#_){grid-template-columns:repeat(auto-fill,minmax(98px,1fr))!important;gap:9px!important}
+html[data-dlzoom=out] body #discover .tile.dl-tile:not(.dl-auction):not(#_){min-height:0!important}
+html[data-dlzoom=out] body #discover .tile:not(.dl-auction) .dl-art:not(#_){aspect-ratio:1!important;height:auto!important}
+html[data-dlzoom=out] body #discover .tile:not(.dl-auction) .dl-copy:not(#_){padding:6px 5px 8px!important}
+html[data-dlzoom=out] body #discover .tile:not(.dl-auction) .dl-copy :is(small,.soon-label):not(#_){display:none!important}
+html[data-dlzoom=out] body #discover .tile:not(.dl-auction) .dl-copy strong:not(#_){font-size:12px!important;line-height:1.2!important;margin:0!important}
+html[data-dlzoom=out] body #discover .tile.dl-auction .dl-art:not(#_){aspect-ratio:3!important}
+/* le bouton de vue */
+.dl-zoom-btn svg{width:22px;height:22px;display:block;margin:auto;fill:currentColor}
+#home header.top .brand{white-space:nowrap}
+@media (max-width:430px){#home header.top{gap:8px}#home header.top .sub{letter-spacing:2px;font-size:9px;white-space:nowrap}}
+#discover{position:relative}
+html body #discover>.dl-zoom-btn:not(#_){position:absolute!important;right:16px!important;left:auto!important;top:14px!important;display:grid!important;place-items:center;z-index:5;margin:0!important}
+.dl-zoom-set{display:flex;gap:6px;flex:none}
+.dl-zoom-set button{padding:9px 14px;border-radius:14px;border:2px solid #825dff55;background:#825dff22;color:inherit;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer}
+.dl-zoom-set button[aria-pressed=true]{border-color:#ffd23f;background:#ffd23f;color:#2a1400}

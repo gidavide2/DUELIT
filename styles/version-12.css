@@ -1,0 +1,29 @@
+
+/* paramètres : langues toujours lisibles, une carte = une couleur */
+html body #settings .setting-row.st-lang{flex-wrap:wrap!important}
+html body #settings .setting-row.st-lang .st-langs{flex:1 1 100%!important;width:100%!important;max-width:none!important;gap:10px;margin-top:10px}
+html body #settings .st-langs button{white-space:nowrap;overflow:hidden;font-size:13px;letter-spacing:-.1px;padding-inline:3px;width:100%}
+@media (min-width:700px){html body #settings .st-langs{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media (max-width:699px){html body #settings .st-langs button{font-size:11.6px;letter-spacing:-.35px}}
+html body #settings .setting-row.st-theme{flex-wrap:wrap!important}html body #settings .st-themes{flex:1 1 100%!important}
+#settings .st-card,#settings .st-card *{animation:none!important}
+/* le nom du jeu est écrit sur son image */
+html body .dl-card{position:relative}
+html body .dl-card strong,html body #dlFind#dlFind .it strong{position:absolute;left:0;right:0;z-index:2;margin:0!important;min-height:0!important;padding:26px 10px 10px!important;color:#fff!important;-webkit-text-fill-color:#fff;text-align:center;font-weight:900!important;font-size:15.5px!important;line-height:1.12!important;letter-spacing:-.1px;text-shadow:0 2px 0 #0009,0 0 9px #000c;background:linear-gradient(#0000,#0a0326b8 52%,#0a0326e8);border-radius:0 0 23px 23px;pointer-events:none;overflow-wrap:break-word;hyphens:manual}
+html body .dl-card strong{bottom:1px}
+html body #dlFind#dlFind .it{position:relative;gap:0}html body #dlFind#dlFind .it strong{bottom:0;font-size:13.5px!important;padding:22px 5px 8px!important;border-radius:0 0 18px 18px}
+html[data-dlzoom=out] body .dl-card strong{font-size:11px!important;padding:16px 4px 6px!important;border-radius:0 0 16px 16px}
+html[data-dlzoom=out] body #dlFind#dlFind .it strong{font-size:10px!important;padding:14px 2px 5px!important;border-radius:0 0 14px 14px}
+@media (min-width:600px){html body #dlFind#dlFind .it strong{font-size:14.5px!important}html[data-dlzoom=out] body #dlFind#dlFind .it strong{font-size:11.5px!important}}
+/* créations en 3D : la vue qui tourne */
+.dl3-host{position:relative;overflow:hidden;border-radius:26px;background:#2a0f6e;aspect-ratio:1;touch-action:none;box-shadow:0 18px 40px -12px #000c,inset 0 0 0 3px #ffffff30}
+.dl3-host .dl3-cv{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab;touch-action:none;outline:0}.dl3-host .dl3-cv:active{cursor:grabbing}.dl3-host .dl3-cv:focus-visible{outline:4px solid #ffd21e;outline-offset:-4px}
+.dl3-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;font:850 13.5px/1.2 inherit;font-family:inherit;font-style:normal;white-space:nowrap;color:#fff;background:#1a0a4ecc;border-radius:30px;padding:8px 15px;pointer-events:none;transition:opacity .4s}.dl3-host.used .dl3-hint,.dl3-host.photo .dl3-hint{opacity:0}
+.dl3-tags{position:absolute;inset:0;pointer-events:none;z-index:2}.dl3-tags span{position:absolute;right:3%;max-width:42%;transform:translateY(-50%);background:#1a0a4ee8;color:#fff;border-radius:11px;padding:3px 9px;font-size:12px;font-weight:800;line-height:1.25;text-align:left}
+#dlZoom.z3{padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}#dlZoom.z3 .z3b{width:100%;max-width:640px;margin:auto}
+html body #dlZoom.z3 .big{width:min(100%,58vh);margin:0 auto}#dlZoom.z3 .big>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#dlZoom.z3 h4{font-size:22px;margin:12px 0 2px}#dlZoom.z3 .z3a{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:8px 0 4px}
+#dlZoom.z3 .z3a button{margin:0;color:#25056d;-webkit-text-fill-color:#25056d;font-size:15px;padding:12px 18px;box-shadow:0 5px 0 #b9a6ee}#dlZoom.z3 .z3a button.on{background:#ffd21e;box-shadow:0 5px 0 #b98500}#dlZoom.z3 .z3a .z3x{background:#ff3f6e;color:#fff;-webkit-text-fill-color:#fff;box-shadow:0 5px 0 #a3123a}
+#dlItem .dl3-host{width:min(100%,60vh);margin:0 auto}
+@media (min-width:900px) and (orientation:landscape){#dlZoom.z3 .z3b{max-width:1080px;display:grid;grid-template-columns:min(76vh,58%) 1fr;gap:4px 26px;align-content:center;align-items:start}html body #dlZoom.z3 .big{width:100%;grid-row:1/5}#dlZoom.z3 h4{align-self:end}}
+

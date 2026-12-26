@@ -1,0 +1,42 @@
+
+/* connexion : boutons en relief, deux colonnes sur grand écran */
+html body #onlineAuthCard{position:relative;padding:26px 22px 24px!important;border-radius:32px!important;background:linear-gradient(165deg,#4a1fc4,#26107a 46%,#0c2a78)!important;border:2px solid #ffffff40!important;box-shadow:0 9px 0 #150848,0 26px 40px -10px #000c,inset 0 2px 0 #ffffff4d!important;color:#fff!important}
+html body #onlineAuthCard #authHeading{margin:0 0 16px;font-size:25px;font-weight:900;text-align:center;color:#fff!important;text-shadow:0 3px 0 #150848}
+html body #onlineAuthCard :is(label,.hint){color:#e6dcff!important}
+html body #onlineAuthCard .hint{text-align:center;margin:12px 0 0}html body #onlineAuthCard .hint:empty{display:none}
+html body #onlineAuthCard .auth-social-methods{margin:0}
+html body #onlineAuthCard .auth-social-methods button{min-height:56px;margin:0 0 13px!important;border-radius:20px!important;border:0!important;font-size:16.5px!important;font-weight:900!important;transition:transform .12s,box-shadow .12s;cursor:pointer}
+html body #onlineAuthCard .auth-social-methods button:nth-of-type(1){background:linear-gradient(180deg,#fff,#e4e7f2)!important;color:#1f2030!important;-webkit-text-fill-color:#1f2030;box-shadow:0 6px 0 #a3a9c0,0 12px 18px -4px #0009,inset 0 2px 0 #fff!important}
+html body #onlineAuthCard .auth-social-methods button:nth-of-type(2){background:linear-gradient(180deg,#3a3a42,#08080b)!important;color:#fff!important;-webkit-text-fill-color:#fff;box-shadow:0 6px 0 #000,0 12px 18px -4px #0009,inset 0 2px 0 #ffffff4d!important}
+html body #onlineAuthCard .auth-social-methods button:nth-of-type(3){background:linear-gradient(180deg,#36e0ff,#0a7cf0)!important;color:#fff!important;-webkit-text-fill-color:#fff;box-shadow:0 6px 0 #0848a8,0 12px 18px -4px #0009,inset 0 2px 0 #ffffff80!important}
+html body #onlineAuthCard :is(.auth-social-methods button,.cta):active{transform:translateY(5px);box-shadow:0 1px 0 #0008!important}
+html body #onlineAuthCard .auth-divider{color:#d7c9ff}
+html body #onlineAuthCard .auth-mode-switch{background:#0c0538b8!important;border:0!important;border-radius:20px!important;padding:6px!important;box-shadow:inset 0 3px 8px #000a}
+html body #onlineAuthCard .auth-mode-tab{border-radius:15px!important;color:#d7c9ff!important;-webkit-text-fill-color:currentColor;cursor:pointer}
+html body #onlineAuthCard .auth-mode-tab.is-active{background:linear-gradient(180deg,#a37bff,#6a2dfa)!important;color:#fff!important;box-shadow:0 4px 0 #3d12b8,inset 0 2px 0 #ffffff66!important}
+html body #onlineAuthCard input{min-height:54px;border-radius:17px!important;background:#0c0538cc!important;border:2px solid #ffffff2e!important;color:#fff!important;box-shadow:inset 0 3px 8px #0009!important}
+html body #onlineAuthCard input:focus{outline:none;border-color:#ffd36b!important}
+html body #onlineAuthCard input::placeholder{color:#b9aee0}
+html body #onlineAuthCard .cta{min-height:58px;border:0!important;border-radius:22px!important;background:linear-gradient(180deg,#ffe88a,#ffab1f)!important;color:#3a1200!important;-webkit-text-fill-color:#3a1200;font-size:17px!important;font-weight:900!important;box-shadow:0 6px 0 #c26700,0 12px 18px -4px #0009,inset 0 2px 0 #fff!important}
+html body :is(#onlineProfileSetup,#authNewPassword){border-radius:32px!important}
+body:has(#online.active) #duelitPartyFab{display:none!important}
+#profileGuestGate{margin-top:8px}#profileGuestGate .content-card{margin-top:12px}#profileGuestGate input{box-sizing:border-box;width:100%}#profileGuestGate .field-label{display:block;margin:14px 0 7px;font-weight:700}
+#profile:has(#profileGuestGate:not([style*=none])){padding-bottom:120px}
+@media (max-width:759px){
+ #profile:has(#profileGuestGate:not([style*=none])) .eyebrow{display:none!important}
+ #profile:has(#profileGuestGate:not([style*=none])) .page-title{margin:0 0 4px!important;font-size:27px!important}
+ html body #onlineAuthCard{padding:16px 16px 18px!important}html body #onlineAuthCard #authHeading{font-size:21px;margin-bottom:11px}
+ html body #onlineAuthCard .auth-social-methods button{min-height:47px;margin-bottom:10px!important;padding:0 10px!important;font-size:15.5px!important}
+ html body #onlineAuthCard .hint{margin:2px 0 0;font-size:11.5px}html body #onlineAuthCard .auth-divider{margin:9px 0}
+ html body #onlineAuthCard .auth-mode-tab{min-height:40px}html body #onlineAuthCard .field-label{margin:9px 0 5px}
+ html body #onlineAuthCard input{min-height:48px;margin-bottom:2px}html body #onlineAuthCard .cta{min-height:51px}html body #onlineAuthCard .setup-actions{margin-top:12px!important}
+}
+@media (min-width:760px){
+ html body #onlineAuthCard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:38px;align-items:start;padding:32px 34px 34px!important}
+ html body #onlineAuthCard[style*="none"]{display:none!important}
+ html body #onlineAuthCard>*{grid-column:2}html body #onlineAuthCard>#authHeading{grid-column:1/-1;font-size:31px;margin-bottom:22px}
+ html body #onlineAuthCard>#authSocialMethods{grid-column:1;grid-row:2/span 4;align-self:center}
+ html body #onlineAuthCard>#authSocialMethods button{min-height:64px}
+ html body #onlineAuthCard .auth-divider{display:none}
+ :is(#profile,#online):has(#onlineAuthCard:not([style*=none])){max-width:940px!important}
+}

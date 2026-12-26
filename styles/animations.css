@@ -1,0 +1,228 @@
+#dlHero{position:relative;margin:4px 0 18px;border-radius:24px;overflow:hidden;box-shadow:0 22px 40px -18px #17045a99,0 0 0 1px #ffffff40}
+#dlHero .trk{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+#dlHero .trk::-webkit-scrollbar{display:none}
+#dlHero article{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:row-reverse;align-items:stretch;height:172px;background:var(--t)}
+#dlHero .pic{flex:0 0 46%;height:172px;overflow:hidden;cursor:pointer;-webkit-mask:linear-gradient(90deg,#0000,#000 20%);mask:linear-gradient(90deg,#0000,#000 20%)}
+#dlHero .pic img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
+#dlHero .txt{flex:1;min-width:0;padding:10px 0 22px 16px;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:7px}
+#dlHero h2{margin:0;max-width:100%;font-size:clamp(19px,5.4vw,27px);line-height:1.08;font-weight:900;letter-spacing:-.4px;color:#fff;text-shadow:0 2px 0 #0003;overflow-wrap:anywhere;hyphens:auto}
+#dlHero p{margin:0;font-size:12px;line-height:1.3;opacity:.95;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#dlHero .txt button{border:0;border-radius:999px;padding:9px 16px;font:900 12.5px system-ui,sans-serif;color:#3a0e68;background:linear-gradient(180deg,#fff,#ffe58a);box-shadow:0 4px 0 #0000003d;cursor:pointer}
+#dlHero .pts{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px}
+#dlHero .pts button{width:7px;height:7px;min-width:0;padding:0;border:0;border-radius:9px;background:#ffffff70;transition:width .25s}
+#dlHero .pts button.on{width:20px;background:#fff}
+#dlHero .ar{display:none;position:absolute;bottom:8px;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid #fff8;background:#150f2a99;color:#fff;font-size:19px;line-height:1;cursor:pointer}
+#dlHero .ar.r{right:8px}#dlHero .ar.l{right:44px}
+@media (pointer:fine){#dlHero:hover .ar{display:block}}
+@media (min-width:700px){#dlHero article{height:230px}#dlHero .pic{flex-basis:300px;height:230px}#dlHero .txt{padding-left:32px;gap:10px}#dlHero p{font-size:15px}}
+@media (prefers-reduced-motion:no-preference){#dlHero .pic img{animation:fxBreathe 6s ease-in-out infinite alternate}}
+@keyframes fxBreathe{to{transform:scale(1.06)}}
+.dl-amb{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.dl-amb img{position:absolute;height:auto;opacity:.9;filter:drop-shadow(0 10px 8px #0005);will-change:transform}
+@media (prefers-reduced-motion:no-preference){.dl-amb img{animation:fxFloat 8s ease-in-out infinite}}
+@keyframes fxFloat{0%,100%{transform:translate(0,0) rotate(-9deg)}33%{transform:translate(7px,-20px) rotate(8deg)}66%{transform:translate(-8px,-6px) rotate(-3deg)}}
+.dl-has-amb{isolation:isolate}
+html body #connectFourGame#connectFourGame{background:transparent!important;min-height:100dvh}
+html body:has(#connectFourGame.active){background:linear-gradient(180deg,#22077f 0%,#5614be 38%,#c933ab 68%,#ff8a6b 100%) fixed #22077f!important}
+html body:has(#connectFourGame.active) #dl-bg{display:none!important}
+.dl-amb[data-g=connect] u{position:absolute;left:50%;top:34%;width:220vmax;height:220vmax;margin:-110vmax;background:repeating-conic-gradient(#ffffff14 0 9deg,#0000 9deg 22deg);border-radius:50%;-webkit-mask:radial-gradient(#000 8%,#0000 62%);mask:radial-gradient(#000 8%,#0000 62%)}
+.dl-amb[data-g=connect] s{position:absolute;left:-30%;right:-30%;bottom:-19vh;height:30vh;border-radius:50% 50% 0 0;background:linear-gradient(#1be38e,#029266);box-shadow:0 -7px 0 #70ffb8}
+@media (prefers-reduced-motion:no-preference){.dl-amb[data-g=connect] u{animation:fxSpin 70s linear infinite}
+ #c4Board .c4-cell.c4-winning-disc{animation:fxWin .7s ease-in-out infinite alternate}
+ .dl-chip{animation:fxBob 1.3s ease-in-out infinite alternate}}
+@keyframes fxSpin{to{transform:rotate(360deg)}}
+@keyframes fxWin{to{transform:scale(1.12)}}
+@keyframes fxBob{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+.dl-chip{position:absolute;z-index:1;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 34% 24%,color-mix(in srgb,var(--turn) 40%,#fff),var(--turn) 56%,color-mix(in srgb,var(--turn) 62%,#000));box-shadow:0 0 0 2px #ffffff55,0 -6px 18px var(--turn);transition:left .16s ease}
+.dl-chip::after{content:"";position:absolute;inset:18%;border-radius:50%;border:2px solid #ffffff70}
+.dl-slot{position:absolute;z-index:3;height:9px;border-radius:9px;pointer-events:none;background:#010632;box-shadow:0 2px 0 #9fc0ff,0 -1px 0 #020b49;transition:left .16s ease}
+#c4Board.c4-board{z-index:2}
+#c4Board .c4-hover-disc{display:none!important}
+#c4Board .c4-cell.preview span{background:radial-gradient(circle,color-mix(in srgb,var(--turn) 55%,#020b49) 0 58%,#020b49 62%)!important;box-shadow:0 0 0 3px var(--turn)!important}
+#connectFourGame .c4-score strong#c4P1{color:#ff7fae!important}#connectFourGame .c4-score strong#c4P2{color:#ffd75e!important}
+#connectFourGame .c4-board{margin-top:34px}
+#duelitBoardModal #dbTitle{color:#fff!important;text-shadow:0 2px 6px #0008}#duelitBoardModal .eyebrow{color:#ffe58a!important}
+
+#dlHero article{position:relative}
+#dlHero .txt{position:relative;z-index:2;text-shadow:0 1px 6px #0006}
+#dlHero .pic{position:relative;z-index:1}
+#dlHero .fl{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#dlHero .fl::before{content:"";position:absolute;inset:-40% -10%;background:radial-gradient(22% 30% at 30% 30%,#ffffff2e,#0000),radial-gradient(18% 26% at 55% 72%,#ffffff24,#0000),radial-gradient(12% 18% at 10% 78%,#ffffff1f,#0000);animation:hbGlow 5s ease-in-out infinite alternate paused}
+#dlHero .fl img{position:absolute;width:var(--w);height:var(--w);left:var(--x);top:var(--y);object-fit:contain;filter:drop-shadow(0 5px 4px #0007);animation:hbFloat var(--s,3s) ease-in-out var(--d,0s) infinite alternate paused}
+#dlHero .fl img.face{border-radius:50%;border:2px solid #ffd96a}
+#dlHero article.on .fl img,#dlHero article.on .fl::before{animation-play-state:running}
+#dlHero .fl .f0{--w:40px;--x:39%;--y:96px}
+#dlHero .fl .f1{--w:25px;--x:48%;--y:8px;--s:2.3s;--d:-1s}
+#dlHero .fl .f2{--w:27px;--x:30%;--y:131px;--s:2.7s;--d:-2s}
+#dlHero .fl .f3{--w:19px;--x:27%;--y:5px;--s:3.4s;--d:-.5s;opacity:.85}
+#dlHero .fl .f4{--w:23px;--x:4%;--y:134px;--s:3.1s;--d:-1.7s;opacity:.85}
+#dlHero .fl .f5{--w:21px;--x:53%;--y:132px;--s:2.5s;--d:-.8s}
+#dlHero .fl .f6,#dlHero .fl .f7,#dlHero .fl .f8,#dlHero .fl .f9{display:none}
+#dlHero .fl .f0,#dlHero .fl .f2{animation-name:hbTurn}
+@keyframes hbFloat{from{transform:translate(0,5px) rotate(-12deg)}to{transform:translate(4px,-7px) rotate(12deg)}}
+@keyframes hbTurn{from{transform:translate(-4px,3px) rotate(-18deg) scale(.94)}to{transform:translate(5px,-6px) rotate(20deg) scale(1.08)}}
+@keyframes hbGlow{to{transform:translate(9%,6%)}}
+@media (min-width:700px){
+#dlHero .fl .f0{--w:92px;--x:44%;--y:112px}
+#dlHero .fl .f1{--w:62px;--x:57%;--y:24px}
+#dlHero .fl .f2{--w:54px;--x:36%;--y:30px}
+#dlHero .fl .f3{--w:34px;--x:28%;--y:176px}
+#dlHero .fl .f4{--w:30px;--x:49%;--y:14px}
+#dlHero .fl .f5{--w:48px;--x:63%;--y:150px}
+#dlHero .fl .f6,#dlHero .fl .f7,#dlHero .fl .f8,#dlHero .fl .f9{display:block}
+#dlHero .fl .f6{--w:44px;--x:31%;--y:120px;--s:3.6s;--d:-2.2s}
+#dlHero .fl .f7{--w:28px;--x:24%;--y:16px;--s:2.9s;--d:-1.4s;opacity:.8}
+#dlHero .fl .f8{--w:38px;--x:53%;--y:92px;--s:2.6s;--d:-.3s}
+#dlHero .fl .f9{--w:24px;--x:40%;--y:188px;--s:3.2s;--d:-1.9s;opacity:.8}
+}
+/* enchères sur téléphone : l'objet et les boutons tiennent sur le même écran */
+@media (max-width:699px) and (orientation:portrait){
+html body #game.screen.active{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-content:start;column-gap:8px;row-gap:6px;padding-top:6px!important;--art:clamp(92px,calc((100dvh - 450px)*.56),170px);--bh:clamp(62px,calc((100dvh - 450px)*.42),132px)}
+html body #game>*{grid-column:1/-1;margin:0!important;min-width:0}
+html body #game>.back{grid-column:1;grid-row:1;align-self:center;padding:7px 11px!important;min-height:0!important;height:36px;font-size:13px!important}
+html body #game>.auction-header{grid-column:2;grid-row:1;display:flex;justify-content:flex-end;align-items:center;padding:0 46px 0 0!important;min-height:36px}
+html body #game>.auction-header>div:not(.timer-box){display:none}
+html body #game .timer-box{display:flex!important;align-items:center;gap:7px;padding:4px 10px!important;min-height:0!important;width:auto!important;height:36px}
+html body #game .timer-box small{display:none}
+html body #game .timer-box strong{font-size:19px!important;margin:0!important;line-height:1}
+html body #game>.auction-progress{font-size:11px!important;line-height:14px}
+html body #game>.dl-view{gap:8px}
+html body #game>.dl-view button{min-height:0!important;height:32px;padding:0 6px!important;font-size:12.5px!important;white-space:nowrap;border-width:2px!important}
+html body #game>.dl-build{position:static!important;padding:5px!important;gap:8px}
+html body #game .dl-build button{padding:4px!important;margin:0!important;border-width:2px}
+html body #game .dl-build button>:not(span){width:100%!important;height:var(--bh)!important;aspect-ratio:auto!important;object-fit:contain;margin:0!important;overflow:hidden}
+html body #game .dl-build button>span{display:block;margin:3px 0 0!important;padding:3px 4px!important;font-size:12px!important;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #game .dl-build button.turn>span::before{content:'👉 '!important;display:inline!important;font-size:12px!important;margin:0!important}
+html body #game .auction-card{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px 8px;padding:8px!important;align-content:start}
+html body #game .auction-card>*{grid-column:1/-1;margin:0!important;min-width:0}
+html body #game .auction-card>.dl-stage{gap:6px}
+html body #game .dl-stage>#itemArt,html body #game .dl-stage>#onlineItemIcon{width:var(--art)!important;height:var(--art)!important}
+html body #game .dl-stage>#itemArt img,html body #game .dl-stage>#onlineItemIcon img{width:100%!important;height:100%!important;object-fit:contain}
+html body #game .dl-now{padding:7px 5px!important}
+html body #game .dl-now strong{font-size:16px!important}
+html body #game .auction-card>.eyebrow,html body #game .auction-card>.price-label,html body #game .auction-card>.turn-box{display:none!important}
+html body #game .item-name-row{display:flex;justify-content:center;gap:8px;min-height:0}
+html body #game .item-name-row h2{font-size:19px!important;line-height:1.15;margin:0!important;text-align:center}
+html body #game .auction-card>.auction-price{grid-column:1;width:auto!important;height:46px!important;min-height:0!important;padding:0!important;display:flex;align-items:center;justify-content:center;font-size:28px!important;line-height:1}
+html body #game .auction-card>.leader-box{grid-column:2;height:46px;min-height:0!important;padding:3px 8px!important;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;text-align:center}
+html body #game .leader-box span{font-size:10.5px!important}
+html body #game .leader-box strong{font-size:12.5px!important;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #game .dl-quick{gap:8px;justify-items:center}
+html body #game .dl-quick button{width:58px!important;height:58px!important;min-height:0!important}
+html body #game .dl-quick button b{font-size:14px!important}
+html body #game .dl-quick button small{font-size:9px!important}
+html body #game .bid-controls{display:grid!important;grid-template-columns:128px minmax(0,1fr);gap:8px;align-items:stretch}
+html body #game .bid-stepper{height:48px!important;min-height:0!important;padding:4px!important;margin:0!important;gap:2px;display:flex;align-items:center;justify-content:space-between}
+html body #game .bid-stepper button{flex:0 0 36px;width:36px!important;height:38px!important;min-height:0!important;padding:0!important}
+html body #game .bid-stepper strong{font-size:14px!important;white-space:nowrap}
+html body #game .bid-submit{height:48px!important;min-height:0!important;margin:0!important;padding:2px 6px!important;font-size:14px!important;line-height:1.15}
+html body #game .skip-button{height:34px!important;min-height:0!important;padding:0!important;font-size:12.5px!important}
+html body #game .auction-message:empty{display:none}
+html body #game .auction-message{font-size:12px!important;line-height:1.2}
+
+html body #onlineGame.screen.active{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-content:start;column-gap:8px;row-gap:6px;padding-top:6px!important;--art:clamp(92px,calc((100dvh - 450px)*.56),170px);--bh:clamp(62px,calc((100dvh - 450px)*.42),132px)}
+html body #onlineGame>*{grid-column:1/-1;margin:0!important;min-width:0}
+html body #onlineGame>.back{grid-column:1;grid-row:1;align-self:center;padding:7px 11px!important;min-height:0!important;height:36px;font-size:13px!important}
+html body #onlineGame>.auction-header{grid-column:2;grid-row:1;display:flex;justify-content:flex-end;align-items:center;padding:0 46px 0 0!important;min-height:36px}
+html body #onlineGame>.auction-header>div:not(.timer-box){display:none}
+html body #onlineGame .timer-box{display:flex!important;align-items:center;gap:7px;padding:4px 10px!important;min-height:0!important;width:auto!important;height:36px}
+html body #onlineGame .timer-box small{display:none}
+html body #onlineGame .timer-box strong{font-size:19px!important;margin:0!important;line-height:1}
+html body #onlineGame>.auction-progress{font-size:11px!important;line-height:14px}
+html body #onlineGame>.dl-view{gap:8px}
+html body #onlineGame>.dl-view button{min-height:0!important;height:32px;padding:0 6px!important;font-size:12.5px!important;white-space:nowrap;border-width:2px!important}
+html body #onlineGame>.dl-build{position:static!important;padding:5px!important;gap:8px}
+html body #onlineGame .dl-build button{padding:4px!important;margin:0!important;border-width:2px}
+html body #onlineGame .dl-build button>:not(span){width:100%!important;height:var(--bh)!important;aspect-ratio:auto!important;object-fit:contain;margin:0!important;overflow:hidden}
+html body #onlineGame .dl-build button>span{display:block;margin:3px 0 0!important;padding:3px 4px!important;font-size:12px!important;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #onlineGame .dl-build button.turn>span::before{content:'👉 '!important;display:inline!important;font-size:12px!important;margin:0!important}
+html body #onlineGame .auction-card{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px 8px;padding:8px!important;align-content:start}
+html body #onlineGame .auction-card>*{grid-column:1/-1;margin:0!important;min-width:0}
+html body #onlineGame .auction-card>.dl-stage{gap:6px}
+html body #onlineGame .dl-stage>#itemArt,html body #onlineGame .dl-stage>#onlineItemIcon{width:var(--art)!important;height:var(--art)!important}
+html body #onlineGame .dl-stage>#itemArt img,html body #onlineGame .dl-stage>#onlineItemIcon img{width:100%!important;height:100%!important;object-fit:contain}
+html body #onlineGame .dl-now{padding:7px 5px!important}
+html body #onlineGame .dl-now strong{font-size:16px!important}
+html body #onlineGame .auction-card>.eyebrow,html body #onlineGame .auction-card>.price-label,html body #onlineGame .auction-card>.turn-box{display:none!important}
+html body #onlineGame .item-name-row{display:flex;justify-content:center;gap:8px;min-height:0}
+html body #onlineGame .item-name-row h2{font-size:19px!important;line-height:1.15;margin:0!important;text-align:center}
+html body #onlineGame .auction-card>.auction-price{grid-column:1;width:auto!important;height:46px!important;min-height:0!important;padding:0!important;display:flex;align-items:center;justify-content:center;font-size:28px!important;line-height:1}
+html body #onlineGame .auction-card>.leader-box{grid-column:2;height:46px;min-height:0!important;padding:3px 8px!important;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;text-align:center}
+html body #onlineGame .leader-box span{font-size:10.5px!important}
+html body #onlineGame .leader-box strong{font-size:12.5px!important;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #onlineGame .dl-quick{gap:8px;justify-items:center}
+html body #onlineGame .dl-quick button{width:58px!important;height:58px!important;min-height:0!important}
+html body #onlineGame .dl-quick button b{font-size:14px!important}
+html body #onlineGame .dl-quick button small{font-size:9px!important}
+html body #onlineGame .bid-controls{display:grid!important;grid-template-columns:128px minmax(0,1fr);gap:8px;align-items:stretch}
+html body #onlineGame .bid-stepper{height:48px!important;min-height:0!important;padding:4px!important;margin:0!important;gap:2px;display:flex;align-items:center;justify-content:space-between}
+html body #onlineGame .bid-stepper button{flex:0 0 36px;width:36px!important;height:38px!important;min-height:0!important;padding:0!important}
+html body #onlineGame .bid-stepper strong{font-size:14px!important;white-space:nowrap}
+html body #onlineGame .bid-submit{height:48px!important;min-height:0!important;margin:0!important;padding:2px 6px!important;font-size:14px!important;line-height:1.15}
+html body #onlineGame .skip-button{height:34px!important;min-height:0!important;padding:0!important;font-size:12.5px!important}
+html body #onlineGame .auction-message:empty{display:none}
+html body #onlineGame .auction-message{font-size:12px!important;line-height:1.2}
+}
+@media (max-width:699px) and (orientation:portrait){html body .dl-quick button,html body .dl-quick button *{white-space:nowrap}}
+@media (max-width:699px) and (orientation:portrait) and (max-height:620px){
+html body #game.screen.active,html body #onlineGame.screen.active{row-gap:4px;--art:84px;--bh:58px}
+html body #game>.auction-progress,html body #onlineGame>.auction-progress{display:none}
+html body #game .dl-quick button,html body #onlineGame .dl-quick button{width:48px!important;height:48px!important}
+html body #game .dl-view button,html body #onlineGame .dl-view button{height:28px}
+html body #game .item-name-row h2,html body #onlineGame .item-name-row h2{font-size:16px!important}
+html body #game .auction-card>.auction-price,html body #game .auction-card>.leader-box,html body #onlineGame .auction-card>.auction-price,html body #onlineGame .auction-card>.leader-box{height:38px}
+html body #game .bid-stepper,html body #game .bid-submit,html body #onlineGame .bid-stepper,html body #onlineGame .bid-submit{height:42px!important}
+html body #game .skip-button,html body #onlineGame .skip-button{height:30px!important}
+}
+@media (max-width:699px) and (orientation:portrait){
+html body #onlineGame .dl-view{gap:8px}
+html body #onlineGame .dl-view button{min-height:0!important;height:30px;padding:0 6px!important;font-size:12.5px!important;white-space:nowrap;border-width:2px!important}
+html body #onlineGame .dl-build{position:static!important;padding:5px!important;gap:8px}
+html body #onlineGame #onlineItemName{font-size:18px!important;line-height:1.15;text-align:center;margin:3px 0 0!important}
+html body #onlineGame #onlineCurrentTurn{display:none!important}
+html body #onlineGame .auction-card>.auction-price{grid-column:1/-1;height:40px!important}
+html body #onlineGame .custom-bid{display:grid!important;grid-template-columns:104px minmax(0,1fr);gap:8px;margin:0!important;padding:0!important}
+html body #onlineGame .custom-bid input{height:46px!important;min-height:0!important;margin:0!important;padding:4px 8px!important;text-align:center}
+html body #onlineGame .custom-bid button{height:46px!important;min-height:0!important;margin:0!important;padding:2px 6px!important;font-size:14px!important}
+}
+/* page Découvrir */
+#discover>*:not(#dlFind):not(.dl-amb){display:none!important}
+body:has(#discover.active) #duelitPartyFab{display:none!important}
+#dlFind{max-width:980px;margin:0 auto;padding:6px 0 110px}
+#dlFind h1{margin:6px 2px 14px;font-size:32px;font-weight:900;letter-spacing:-.6px;line-height:1.1;color:#26155f!important;-webkit-text-fill-color:currentColor;text-shadow:none!important}
+#dlFind .box{display:flex;align-items:center;gap:10px;margin:0;padding:0 8px 0 16px;height:52px;border-radius:18px;background:#fff;box-shadow:0 8px 22px -10px #26086666;border:2px solid transparent;cursor:text}
+#dlFind .box:focus-within{border-color:#8b6bff}
+#dlFind .box>span{font-size:24px;color:#734dff;line-height:1;transform:rotate(-10deg)}
+#dlFind .box input{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0!important;outline:0;background:transparent!important;box-shadow:none!important;font:600 16px system-ui,sans-serif;color:#201344!important}
+#dlFind .box input::placeholder{color:#8d86a3}
+#dlFind .x{width:34px;height:34px;flex:0 0 34px;padding:0;border:0;border-radius:12px;background:#efeaff;color:#4c26e9;font-size:20px;cursor:pointer}
+#dlFind .x[hidden]{display:none}
+#dlFind .cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px 0 4px;padding:2px 2px 6px}
+#dlFind .cats::-webkit-scrollbar{display:none}
+#dlFind .cats button{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:0;border-radius:999px;background:#ffffffc9;color:#352273;font:800 13px system-ui,sans-serif;box-shadow:0 3px 10px -5px #26086655;cursor:pointer}
+#dlFind .cats button i{font-style:normal;font-size:15px}
+#dlFind .cats button.on{background:linear-gradient(120deg,#7b5cff,#d238ef);color:#fff}
+#dlFind section{margin-top:14px;padding:12px 10px;border-radius:24px;background:#ffffffa6;box-shadow:0 10px 26px -18px #26086680,inset 0 0 0 1px #ffffffb0}
+#dlFind h2{display:flex;justify-content:space-between;align-items:center;margin:0 4px 10px;font-size:18px;font-weight:900;color:#26155f}
+#dlFind h2 em{font-style:normal;font-size:12px;min-width:26px;text-align:center;padding:3px 7px;border-radius:999px;background:#7b5cff22;color:#4c26e9}
+#dlFind .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 9px}
+#dlFind .it{display:flex;flex-direction:column;gap:6px;min-width:0;padding:0;border:0;background:none;cursor:pointer}
+#dlFind .pic{display:block;width:100%;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#311c88;box-shadow:0 7px 14px -7px #17045a99,inset 0 0 0 1px #ffffff40;transition:transform .15s}
+#dlFind .pic img{display:block;width:100%;height:100%;object-fit:cover}
+#dlFind .it:active .pic{transform:scale(.94)}
+#dlFind .it strong{font:800 12.5px/1.2 system-ui,sans-serif;color:#26155f;text-align:center;overflow-wrap:anywhere;hyphens:auto;min-height:30px}
+#dlFind .none{margin:18px 4px 0;text-align:center;font-weight:800;opacity:.85}
+@media (min-width:600px){#dlFind .grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px 14px}#dlFind section{padding:18px}#dlFind .it strong{font-size:14px}}
+body.dark-mode #dlFind .box{background:#1f1450}
+body.dark-mode #dlFind .box input{color:#fff!important}
+body.dark-mode #dlFind .x{background:#332476;color:#e4dcff}
+body.dark-mode #dlFind .cats button{background:#ffffff1c;color:#eae4ff}
+body.dark-mode #dlFind .cats button.on{background:linear-gradient(120deg,#7b5cff,#d238ef);color:#fff}
+body.dark-mode #dlFind section{background:#ffffff0f;box-shadow:inset 0 0 0 1px #ffffff1f}
+body.dark-mode #dlFind h2,body.dark-mode #dlFind .it strong,body.dark-mode #dlFind .none{color:#f4f0ff}
+body.dark-mode #dlFind h2 em{background:#ffffff22;color:#e4dcff}
+body.dark-mode #dlFind h1{color:#f4f0ff!important}
+/* les quatre pages principales s'affichent d'un coup : pas d'apparition progressive */
+html body :is(#home,#discover,#ideas,#profile).screen.active,html body :is(#home,#discover,#ideas,#profile) .discover-category{animation:none!important}
+@keyframes dlRise{from{}to{}}
+@keyframes dlSide{from{}to{}}

@@ -1,0 +1,27 @@
+{
+  "name": "duelit",
+  "version": "1.0.0",
+  "description": "DUELIT pour iPhone et Android",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preparer": "node preparer.mjs && cap sync"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/browser": "^9.0.3",
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/screen-orientation": "^9.0.3",
+    "@capacitor/share": "^9.0.3",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "esbuild": "^0.28.2"
+  }
+}

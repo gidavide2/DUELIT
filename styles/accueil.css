@@ -1,0 +1,26 @@
+
+#dl-rows{padding-bottom:30px}
+.dl-row{margin:22px 0 0}
+.dl-row header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.dl-row h3{margin:0;font-size:19px;font-weight:900}
+.dl-row header span{display:none;gap:6px}
+.dl-row header button{width:34px;height:34px;border-radius:50%;border:1px solid #825dff55;background:#825dff22;color:inherit;font-size:20px;font-weight:900;cursor:pointer}
+@media (hover:hover) and (pointer:fine){.dl-row header span{display:flex}}
+.dl-row .rail{display:flex;gap:13px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:4px 16px 16px;scroll-padding-left:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.dl-row .rail::-webkit-scrollbar,.dl-modes .rail::-webkit-scrollbar{display:none}
+.dl-card{flex:0 0 clamp(138px,40vw,190px);scroll-snap-align:start;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.dl-card:active{transform:scale(.95)}
+.dl-card .pic{background:linear-gradient(160deg,#351287,#170b3f);position:relative;display:block;aspect-ratio:1;border-radius:24px;overflow:hidden;border:1px solid #ffffff66;box-shadow:0 6px 0 #25125f66,0 14px 20px -10px #17045a99}
+.dl-card img{width:100%;height:100%;object-fit:cover;display:block}
+.dl-card em{position:absolute;top:9px;left:9px;padding:4px 10px;border-radius:20px;background:linear-gradient(180deg,#ffe27a,#ffab1f);color:#3a1200;font-style:normal;font-weight:900;font-size:11px}
+.dl-card strong{display:block;margin:12px 4px 0;font-size:14px;font-weight:850;line-height:1.25}
+.dl-modes{margin:14px 0 6px}
+.dl-modes h4{margin:0 0 8px;font-size:13px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#fff;text-shadow:0 2px 6px #000a}
+.dl-modes .rail{display:flex;gap:9px;overflow-x:auto;margin:0 -16px;padding:4px 16px 10px;scrollbar-width:none;position:relative;overscroll-behavior-x:contain}
+.dl-modes button{flex:0 0 92px;padding:5px;border-radius:20px;border:3px solid #ffffff38;background:#0005;color:#fff;cursor:pointer}
+.dl-modes img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:13px;display:block}
+.dl-modes span{display:block;font-size:11px;font-weight:850;line-height:1.2;margin-top:5px;min-height:27px;color:#fff;-webkit-text-fill-color:#fff}
+.dl-modes button[aria-pressed=true]{border-color:var(--gk,#ffd36b);background:var(--gk,#ffd36b);transform:translateY(-3px)}
+.dl-modes button[aria-pressed=true] span{color:var(--gkt,#2a1400);-webkit-text-fill-color:var(--gkt,#2a1400)}
+.tile.dl-auction{grid-column:1/-1}
+.tile.dl-auction .dl-art{aspect-ratio:1.7!important}

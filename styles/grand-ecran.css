@@ -1,0 +1,71 @@
+@media (min-width:900px) and (orientation:landscape){
+/* réglages : la grande image à gauche, les choix à droite */
+body.kitcfg .kit-host{max-width:1120px!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-content:start;grid-auto-rows:min-content}
+body.kitcfg .kit-host>*{grid-column:2;min-width:0}
+body.kitcfg .kit-host>button.back,body.kitcfg .kit-host>h2,body.kitcfg .kit-host>.dl-modes,body.kitcfg #duelitBoardPanel.kit-host>div:has(.eyebrow){grid-column:1/-1}
+body.kitcfg .kit-host>button.back{justify-self:start}
+body.kitcfg .kit-host>.gk-hero{grid-column:1;grid-row:3/span 30;position:sticky!important;top:16px;align-self:start;height:min(64vh,540px)!important}
+body.kitcfg #setup.kit-host>.gk-hero{grid-row:4/span 30;height:min(52vh,460px)!important}
+body.kitcfg #duelitBoardPanel.kit-host>.gk-hero{grid-row:2/span 30;height:min(66vh,560px)!important}
+body.kitcfg #duelitBoardPanel.kit-host{padding-left:max(24px,calc(50% - 544px))!important;padding-right:max(24px,calc(50% - 544px))!important}
+body.kitcfg .kit-host .gk-hero span{font-size:17px!important}
+body.kitcfg .kit-host :is(#c4StartButton,.ttt-start-button,#dbLocalStart,.setup-actions .cta){left:calc(50% + 20px)!important;right:auto!important;margin:0!important;transform:none!important;width:min(520px,calc(50% - 44px))!important}
+/* les plateaux tiennent entiers sur l'écran */
+#ticTacToeGame .page-title+.section-sub{display:none}
+#ticTacToeGame .ttt-board{width:min(100%,calc(100vh - 380px))!important;margin-left:auto!important;margin-right:auto!important;aspect-ratio:1}
+#dbPlay #dbBoard{width:min(620px,calc(100vh - 340px))!important;max-width:100%!important;margin-left:auto!important;margin-right:auto!important;aspect-ratio:1}
+/* enchères : les créations à gauche, la vente à droite */
+:is(#game,#onlineGame).active:has(#auctionPanel,.dl-sale){max-width:1200px!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-content:start;grid-auto-rows:min-content}
+:is(#game,#onlineGame).active:has(.dl-sale)>*{grid-column:1/-1;min-width:0}
+:is(#game,#onlineGame).active:has(.dl-sale)>:is(.dl-view,.dl-build,.players-box,.dl-prompt){grid-column:1}
+:is(#game,#onlineGame).active>.dl-sale{grid-column:2!important;grid-row:4/span 4;align-self:start;margin-top:0!important}
+:is(#game,#onlineGame) .dl-build{position:static!important}
+.dl-sale .dl-stage{grid-template-columns:136px minmax(0,1fr) 24px!important}
+.dl-sale .dl-now{min-width:0!important}
+:is(#game,#onlineGame) .players-box{width:100%}
+.dl-sale .dl-stage{height:170px!important;min-height:0!important}
+:is(#game,#onlineGame) .dl-sale .dl-stage .item-art{width:162px!important;height:162px!important;max-height:162px!important;min-height:0!important;font-size:97px!important;margin:0 auto!important;overflow:hidden!important}
+:is(#game,#onlineGame) .dl-sale .dl-stage .item-art>*{width:162px!important;height:162px!important;max-width:162px!important;max-height:162px!important;object-fit:cover!important}
+.dl-sale .auction-price{font-size:44px!important;line-height:1.1!important;margin:0!important;height:auto!important}
+.dl-sale .dl-quick button{height:56px!important;min-height:0!important}
+.dl-sale :is(.leader-box,.turn-box){margin-top:6px!important}
+.dl-sale .skip-button{margin-top:6px!important}
+}
+
+@media (min-width:900px) and (orientation:landscape) and (max-height:860px){
+:is(#game,#onlineGame).active:has(.dl-sale)>button.back{width:auto!important;justify-self:start;min-height:36px!important;padding-top:6px!important;padding-bottom:6px!important;margin:0!important}
+.dl-sale{padding-top:8px!important;padding-bottom:8px!important}
+.dl-sale .dl-stage{height:122px!important}
+:is(#game,#onlineGame) .dl-sale .dl-stage .item-art{width:118px!important;height:118px!important;max-height:118px!important;min-height:0!important;font-size:70px!important;margin:0 auto!important;overflow:hidden!important}
+:is(#game,#onlineGame) .dl-sale .dl-stage .item-art>*{width:118px!important;height:118px!important;max-width:118px!important;max-height:118px!important;object-fit:cover!important}
+.dl-sale :is(.price-label,.eyebrow){display:none!important}
+.dl-sale .item-name-row{margin:2px 0!important}
+.dl-sale .item-name-row h2{font-size:21px!important;margin:0!important}
+.dl-sale .auction-price{font-size:34px!important;padding-top:2px!important;padding-bottom:2px!important}
+.dl-sale :is(.leader-box,.turn-box){padding-top:6px!important;padding-bottom:6px!important}
+.dl-sale .dl-quick{margin-top:4px!important}
+.dl-sale .dl-quick button{height:46px!important}
+.dl-sale .bid-controls{margin-top:4px!important;gap:6px!important}
+.dl-sale .bid-stepper,.dl-sale .bid-stepper>*{min-height:40px!important;height:40px!important}
+.dl-sale .bid-submit{height:48px!important;min-height:0!important}
+}
+
+/* tablette debout : la créations, l'objet et les boutons sur le même écran */
+@media (min-width:700px) and (orientation:portrait){
+.dl-build img.pic{width:170px!important;height:170px!important}
+.dl-build{padding-top:6px!important;padding-bottom:6px!important}
+.dl-sale{padding-top:10px!important;padding-bottom:10px!important}
+.dl-sale .dl-stage{height:180px!important;min-height:0!important}
+:is(#game,#onlineGame) .dl-sale .dl-stage .item-art{width:172px!important;height:172px!important;max-height:172px!important;min-height:0!important;font-size:103px!important;margin:0 auto!important;overflow:hidden!important}
+:is(#game,#onlineGame) .dl-sale .dl-stage .item-art>*{width:172px!important;height:172px!important;max-width:172px!important;max-height:172px!important;object-fit:cover!important}
+.dl-sale :is(.price-label,.eyebrow,.turn-box){display:none!important}
+.dl-sale .item-name-row{margin:4px 0!important}
+.dl-sale .auction-price{font-size:42px!important;line-height:1.1!important;padding-top:4px!important;padding-bottom:4px!important;margin:0!important;height:auto!important}
+.dl-sale .leader-box{margin-top:6px!important}
+.dl-sale .dl-quick button{height:60px!important;min-height:0!important}
+}
+
+@media (min-width:700px){
+:is(#game,#onlineGame) .dl-sale .dl-stage #itemArt{background:transparent!important;border:0!important;box-shadow:none!important}
+:is(#game,#onlineGame) .dl-build img.pic{object-fit:cover!important;background:transparent!important}
+}

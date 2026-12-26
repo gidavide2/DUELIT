@@ -1,0 +1,103 @@
+
+/* ===== vignettes illustrées ===== */
+#home .tile.dl-tile,#discover .tile.dl-tile{height:204px;padding:0;justify-content:flex-end;isolation:isolate;border:0;border-radius:26px;box-shadow:0 2px 0 #ffffff66 inset,0 14px 26px -10px #250e6880;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.tile.dl-tile:before{display:none}
+.tile.dl-tile .dl-art{position:absolute;inset:0;z-index:0;margin:0;animation:none;filter:none;font-size:0}
+.tile.dl-tile .dl-art svg{width:100%;height:100%;display:block}
+.tile.dl-tile .dl-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:26px 12px 11px;background:linear-gradient(180deg,transparent,#0f0434cc 55%,#0f0434f2);border-radius:0}
+.tile.dl-tile .dl-copy strong{font-size:17px;line-height:1.12;margin:0;color:#fff;text-shadow:0 2px 6px #0008}
+.tile.dl-tile .dl-copy small{font-size:8.5px;letter-spacing:.12em;color:#ffe6a8;line-height:1.3}
+.tile.dl-tile .soon-label{margin-top:3px}
+.tile.dl-tile .ttt-ready-label{display:none}
+#duelitBoardPanel button[onclick*="closeDuelitBoardGame"]{background:var(--surface-soft);color:var(--text-main);border:1px solid var(--border);border-radius:14px;padding:9px 14px;font-weight:800;cursor:pointer}
+.tile.dl-tile:disabled{filter:saturate(.6) brightness(.93)}
+.tile.dl-tile:not(:disabled):hover{transform:translateY(-6px);box-shadow:0 24px 34px -12px #250e6899}
+.tile.dl-tile:not(:disabled):active{transform:scale(.95)}
+.tile.dl-tile:after{content:"";position:absolute;z-index:1;top:-60%;left:-80%;width:45%;height:220%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:dlShine 6s ease-in-out infinite;pointer-events:none}
+.tile.dl-tile:nth-child(2):after{animation-delay:1.1s}.tile.dl-tile:nth-child(3):after{animation-delay:2.2s}.tile.dl-tile:nth-child(4):after{animation-delay:3.3s}.tile.dl-tile:nth-child(5):after{animation-delay:4.4s}
+@keyframes dlShine{0%,70%{left:-80%}92%,100%{left:160%}}
+.dl-art .bob{animation:dlBob 3.4s ease-in-out infinite}
+.dl-art .bob2{animation:dlBob 3.4s ease-in-out -1.2s infinite}
+.dl-art .bob3{animation:dlBob 3.4s ease-in-out -2.3s infinite}
+.dl-art .tw{animation:dlTw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.dl-art .tw:nth-of-type(2n){animation-delay:-1.2s}
+.dl-art .drop{animation:dlDrop 3.2s cubic-bezier(.45,0,.7,1) infinite}
+@keyframes dlBob{50%{transform:translateY(-5px)}}
+@keyframes dlTw{50%{opacity:.25;transform:scale(.6)}}
+@keyframes dlDrop{0%{transform:translateY(-70px);opacity:0}12%{opacity:1}45%{transform:translateY(0)}55%{transform:translateY(-7px)}65%,88%{transform:translateY(0);opacity:1}100%{opacity:0}}
+
+/* ===== interface générale ===== */
+.cta,.db-action{position:relative;overflow:hidden}
+.cta:after,#duelitBoardPanel .db-action:after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#ffffffb0,transparent);animation:dlSweep 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes dlSweep{0%,60%{left:-40%}90%,100%{left:130%}}
+.nav-button span:first-child{transition:transform .25s cubic-bezier(.3,1.8,.4,1),background .25s;border-radius:14px;padding:3px 14px}
+.nav-button.active span:first-child{transform:translateY(-3px);background:#8764ff26}
+.bottom-nav{border-radius:26px 26px 0 0;box-shadow:0 -10px 30px -12px #3f23b355}
+.setup-card,.content-card{box-shadow:0 1px 0 #ffffffaa inset,0 18px 34px -18px #4022a066}
+.duelit-mode-card,.db-mode-card{transition:transform .2s cubic-bezier(.3,1.6,.4,1),box-shadow .2s!important}
+.duelit-mode-card:active,.db-mode-card:active{transform:scale(.95)}
+.discover-category-heading h3{background:linear-gradient(90deg,#643bff,#f73ea1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.screen.active .discover-category{animation:screenIn .55s both}
+
+/* ===== Duel 4 ===== */
+#c4Board.c4-board{background:linear-gradient(160deg,#4f8dff,#064af4 45%,#0227a3)!important;border:0!important;border-radius:24px!important;box-shadow:0 3px 0 #9fc0ff inset,0 -8px 0 #001b7f inset,0 20px 34px -12px #001469cc!important;padding:10px 10px 16px!important}
+#c4Board .c4-cell{background:transparent!important}
+#c4Board .c4-cell span{border-radius:50%;background:radial-gradient(circle at 50% 70%,#1d3486,#020b49 70%);box-shadow:0 4px 6px #00000080 inset,0 -2px 0 #ffffff30 inset,0 0 0 3px #2a6eff,0 2px 0 3px #6f9dff}
+#c4Board .c4-cell span[style]{box-shadow:0 3px 3px #ffffff80 inset,0 -5px 6px #00000055 inset,0 0 0 3px #2a6eff,0 2px 0 3px #6f9dff;position:relative}
+#c4Board .c4-cell span[style]:after{content:"";position:absolute;inset:17%;border-radius:50%;border:2px solid #ffffff55;box-shadow:0 2px 3px #00000040 inset}
+#c4Board .c4-cell.c4-winning-disc span{box-shadow:0 0 0 7px #ffb800,0 0 22px 9px #ffdf4d!important}
+.dl-c4-feet{display:flex;justify-content:space-between;align-items:flex-start;width:min(98vw,548px);max-width:100%;margin:-6px auto 14px;pointer-events:none}
+.dl-c4-feet i{width:17%;height:30px;background:linear-gradient(180deg,#0c52fe,#01208f);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);border-radius:0 0 10px 10px}
+.dl-c4-feet b{flex:1;height:9px;margin-top:8px;background:linear-gradient(180deg,#043acd,#001b7f);border-radius:6px}
+.orientation-game .c4-score,.c4-portrait-game .c4-score{background:var(--surface-card);border-radius:20px;padding:8px 14px;box-shadow:0 10px 22px -12px #30199b80}
+
+/* ===== échecs et dames ===== */
+#duelitBoardPanel #dbBoard.db-chess,#duelitBoardPanel #dbBoard.db-checkers{padding:13px!important;border:0!important;border-radius:18px!important;box-shadow:0 2px 0 #ffffff70 inset,0 -6px 0 #00000040 inset,0 22px 36px -14px #301000aa!important;background:repeating-linear-gradient(93deg,#0000 0 9px,#42180022 9px 11px),linear-gradient(145deg,#bd6828,#7d3912 50%,#542409)!important;aspect-ratio:auto!important;gap:0;outline:0}
+#duelitBoardPanel #dbBoard.db-chess .db-cell,#duelitBoardPanel #dbBoard.db-checkers .db-cell{aspect-ratio:1!important;height:auto!important}
+#duelitBoardPanel #dbBoard.db-chess .db-cell.light,#duelitBoardPanel #dbBoard.db-checkers .db-cell.light{background:linear-gradient(135deg,#ffebc6,#f5d092)!important}
+#duelitBoardPanel #dbBoard.db-chess .db-cell.dark,#duelitBoardPanel #dbBoard.db-checkers .db-cell.dark{background:linear-gradient(135deg,#cc7d3f,#a55e27)!important}
+#duelitBoardPanel #dbBoard .db-cell.selected{background:linear-gradient(135deg,#ffe98a,#ffc930)!important;outline:0!important}
+.dl-piece{width:90%;height:90%;overflow:visible;filter:drop-shadow(0 3px 2px #0007);pointer-events:none;transition:transform .2s cubic-bezier(.3,1.7,.4,1)}
+.dl-piece.w{fill:url(#dlIvory);stroke:#76532b;stroke-width:1.1}
+.dl-piece.b{fill:url(#dlEbony);stroke:#0c0816;stroke-width:1.1}
+.dl-piece .ln{fill:none;stroke-linecap:round;stroke-width:1.4}
+.dl-piece.w .ln{stroke:#976f3b}.dl-piece.b .ln{stroke:#a392cd}
+.db-cell.selected .dl-piece{transform:translateY(-12%) scale(1.1)}
+#duelitBoardPanel #dbBoard.db-checkers .db-piece{width:80%!important;height:80%!important;display:grid;place-items:center;border:0!important;position:relative;transform:translateY(-4%);transition:transform .2s cubic-bezier(.3,1.7,.4,1)}
+#duelitBoardPanel #dbBoard.db-checkers .db-piece:before{content:"";position:absolute;inset:14%;border-radius:50%;border:2px solid;opacity:.45;box-shadow:0 2px 2px #0004 inset,0 1px 0 #fff6}
+#duelitBoardPanel #dbBoard.db-checkers .db-piece.white{background:radial-gradient(circle at 35% 28%,#fff,#fceccc 55%,#e5c88e)!important;color:#976f3b!important;box-shadow:0 2px 0 #fff inset,0 5px 0 #c7a364,0 9px 8px #0007!important}
+#duelitBoardPanel #dbBoard.db-checkers .db-piece.black{background:radial-gradient(circle at 35% 28%,#8974b9,#37275d 52%,#1a102d)!important;color:#c5b2f5!important;box-shadow:0 2px 0 #b19be4 inset,0 5px 0 #0e071d,0 9px 8px #0008!important}
+#duelitBoardPanel #dbBoard.db-checkers .selected .db-piece{transform:translateY(-16%) scale(1.06)}
+.dl-crown{width:58%;height:58%;fill:#ffcf4d;stroke:#8a5a00;stroke-width:1;position:relative;z-index:1}
+
+/* ===== points et carrés, morpion ===== */
+#duelitBoardPanel #dbBoard.db-dots{background:radial-gradient(circle,#8063e722 1px,transparent 1.5px) 0 0/14px 14px,linear-gradient(160deg,#fffdf6,#f3ecff)!important;border-radius:22px;box-shadow:0 18px 30px -16px #30199b99;border:2px solid #fff}
+#duelitBoardPanel .db-dots .dot{box-shadow:0 2px 3px #0006;background:radial-gradient(circle at 35% 30%,#856dff,#25146c)!important;transform:scale(1.35);border-radius:50%}
+#duelitBoardModal .db-dots .edge{border-radius:9px}
+#duelitBoardModal .db-dots .edge.done{animation:dlDraw .3s ease-out}
+@keyframes dlDraw{from{transform:scale(.2);opacity:0}}
+.ttt-cell{border-radius:22px!important;box-shadow:0 2px 0 #fff inset,0 6px 0 #d2c5f9,0 12px 16px -8px #30199b66!important;transition:transform .15s}
+body.dark-mode .ttt-cell{box-shadow:0 2px 0 #ffffff18 inset,0 6px 0 #120e22,0 12px 16px -8px #000!important}
+.ttt-cell.x,.ttt-cell.o{animation:dlPop .35s cubic-bezier(.3,1.8,.4,1);text-shadow:0 4px 10px currentColor}
+.ttt-cell.winner{box-shadow:0 0 0 3px #1fe28d,0 0 24px #1fe28d99!important}
+@keyframes dlPop{from{transform:scale(.4)}}
+
+/* ===== DUNO : tapis et cartes ===== */
+#unoGame.screen{color:#fff}
+#unoGame.screen.active{background:radial-gradient(ellipse at 50% 40%,#1aa17b,#0a5d4a 55%,#043030)!important}
+#unoGame .page-title,#unoGame .eyebrow,#unoGame .ttt-turn,#unoGame .uno-player-chip{color:#fff!important}
+#unoGame .back,#unoGame .secondary-button{background:#ffffff1f!important;color:#fff!important;border:1px solid #ffffff40!important}
+#unoGame .uno-player-chip{background:#0004;border-radius:30px}
+#unoGame .uno-player-chip.active{background:#ffcf4d;color:#2b1a00!important;outline:0;box-shadow:0 0 18px #ffcf4d99}
+#unoGame .uno-card{position:relative;isolation:isolate;border:4px solid #fff!important;border-radius:13px;color:#fff;font-weight:1000;box-shadow:0 8px 14px -4px #000a;text-shadow:2px 2px 0 #0007;animation:dlDeal .3s ease-out}
+#unoGame .uno-card:before{content:"";position:absolute;z-index:-1;inset:13% 8%;border-radius:50%;background:#ffffffee;transform:rotate(32deg) scaleX(.78)}
+#unoGame .uno-card.red{background:linear-gradient(150deg,#ff6b6b,#e40227)!important;color:#f00228;text-shadow:1px 2px 0 #0003}
+#unoGame .uno-card.blue{background:linear-gradient(150deg,#4fa0ff,#023ed2)!important;color:#034be4;text-shadow:1px 2px 0 #0003}
+#unoGame .uno-card.green{background:linear-gradient(150deg,#2de883,#008845)!important;color:#009a4e;text-shadow:1px 2px 0 #0003}
+#unoGame .uno-card.yellow{background:linear-gradient(150deg,#ffe066,#eda400)!important;color:#b87700;text-shadow:1px 2px 0 #0002}
+#unoGame .uno-card.wild{background:#180f35!important;color:#fff;text-shadow:0 2px 3px #000}
+#unoGame .uno-card.wild:before{background:conic-gradient(#ff2e35 0 25%,#1368f2 0 50%,#f7ba00 0 75%,#0ab25a 0)}
+#unoGame button.uno-card:active{transform:translateY(-10px)!important}
+#unoGame .uno-deck{background:radial-gradient(ellipse 36% 26% at 50% 50%,#ffcf4d 98%,transparent),linear-gradient(150deg,#331d7b,#130939)!important;color:#2b1a00;text-shadow:none;font-size:10px;box-shadow:3px 3px 0 #d6cdf3,6px 6px 0 #a297cc,0 14px 18px -6px #000b}
+@keyframes dlDeal{from{opacity:0;transform:translateY(16px) rotate(-5deg)}}
+@media (prefers-reduced-motion:reduce){.tile.dl-tile:after,.cta:after,.db-action:after{display:none}.dl-art *,.uno-card,.ttt-cell{animation:none!important}}

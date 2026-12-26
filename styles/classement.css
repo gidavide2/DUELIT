@@ -1,0 +1,49 @@
+.rk-sub{margin:0 0 14px;font-size:13px;opacity:.8;line-height:1.45}
+.rk-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.rk-chips button{flex:none;display:flex;align-items:center;gap:7px;padding:6px 14px 6px 8px;min-height:40px;border-radius:22px;border:2px solid #ffffff2e;background:#ffffff14;color:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.rk-chips img{width:28px;height:28px;border-radius:9px;object-fit:cover}
+.rk-chips button[aria-pressed=true]{background:#ffd23f;border-color:#ffd23f;color:#2a1400}
+.rk-podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:14px 0 18px}
+.rk-step{flex:1;max-width:150px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.rk-step b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.rk-step span{min-height:18px}.rk-step em{font-style:normal;font-weight:900;font-size:16px}
+.rk-step u{text-decoration:none;display:grid;place-items:center;width:100%;border-radius:16px 16px 8px 8px;font:900 30px/1 system-ui;color:#fff;text-shadow:0 3px 5px #0007;box-shadow:inset 0 4px 0 #fff6,inset 0 -8px 0 #0002,0 12px 18px -10px #000c}
+.rk-step.p1 u{height:104px;background:linear-gradient(#ffd85c,#f09a00)}.rk-step.p2 u{height:78px;background:linear-gradient(#d4e1f7,#7b8fb7)}.rk-step.p3 u{height:62px;background:linear-gradient(#ffa25d,#cc5d06)}
+.rk-step.empty{opacity:.55}
+.rk-face{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;font-style:normal;font-weight:900;font-size:20px;color:#fff;background:radial-gradient(circle at 32% 26%,hsl(var(--h,260) 95% 76%),hsl(var(--h,260) 75% 45%));border:3px solid #fff;box-shadow:0 8px 12px -6px #000b}
+.rk-step.p1 .rk-face{width:62px;height:62px;font-size:27px;border-color:#ffd23f}
+.rk-row{display:flex;align-items:center;gap:11px;padding:10px 14px;margin-bottom:9px;border-radius:20px;background:#ffffff14;border:1px solid #ffffff26;box-shadow:0 4px 0 #0003}
+.rk-row strong{width:20px;text-align:center;font-size:15px}.rk-row .rk-face{width:40px;height:40px;font-size:17px;border-width:2px}
+.rk-row div{flex:1;min-width:0}.rk-row b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rk-row small{opacity:.75;font-size:11px}.rk-row small i{font-style:normal;font-weight:800}
+.rk-row em{font-style:normal;font-weight:900;font-size:19px;color:#ffc21f}
+.rk-empty{text-align:center;padding:12px 20px 16px;opacity:.85;line-height:1.5}
+.rk-play,.rk-open{display:block;margin:0 auto;border:0;border-radius:18px;padding:13px 22px;background:linear-gradient(#ffe06b,#ffad1f);color:#3a1d00;font-weight:900;box-shadow:0 5px 0 #a85d00;cursor:pointer}
+.rk-open{margin:0;flex:none;padding:10px 14px}
+.rk-reset{display:block;margin:14px auto 30px;background:none;border:0;color:inherit;opacity:.6;text-decoration:underline;font-size:12px;cursor:pointer}
+#ranking{padding-bottom:110px}
+/* idées */
+.id-hero{display:flex;gap:14px;align-items:center;padding:16px;margin:6px 0 16px;border-radius:26px;background:linear-gradient(135deg,#752cff,#f213a6 60%,#ff8a3d);color:#fff;box-shadow:0 6px 0 #39029188,0 18px 28px -16px #000c,inset 0 2px 0 #ffffff55}
+.id-hero b{display:block;font-size:18px;font-weight:900}.id-hero span{display:block;font-size:12.5px;line-height:1.45;margin-top:3px}
+.id-bulb{flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font-size:36px;background:radial-gradient(circle at 34% 26%,#fff,#fff0a8 45%,#ffb31f);box-shadow:0 0 28px #ffe06b,inset 0 -5px 8px #a8520066;animation:idglow 2.4s ease-in-out infinite}
+@keyframes idglow{50%{transform:translateY(-4px) scale(1.05)}}
+.id-chips{display:flex;gap:7px;flex-wrap:wrap;margin:4px 0 10px}
+.id-chips button{border:2px solid #825dff66;background:#825dff26;color:inherit;border-radius:18px;padding:8px 12px;font-weight:800;font-size:12.5px;cursor:pointer}
+#ideas textarea{width:100%;box-sizing:border-box;border-radius:18px;border:2px solid #825dff66;padding:14px;font-size:16px;resize:vertical}
+.id-count{display:block;text-align:right;opacity:.65;font-size:11px;margin:4px 4px 8px}
+#ideas .cta{background:linear-gradient(#ffe06b,#ffad1f)!important;color:#3a1d00!important;border-radius:20px;box-shadow:0 5px 0 #a85d00}
+#ideas .idea-row{display:flex;gap:10px;align-items:center;padding:13px;margin-top:10px;border-radius:18px;background:#825dff1f;border:1px solid #825dff44}
+#ideas .idea-text{flex:1;margin:0;line-height:1.45;overflow-wrap:anywhere}
+#ideas .idea-vote{flex:none;border:0;border-radius:16px;padding:9px 13px;background:#ffffff1f;color:inherit;font-weight:900;cursor:pointer}
+#ideas .idea-vote.liked{background:#ff3f7f;color:#fff}
+/* profil */
+#profile .pf-hero{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 16px 18px;border-radius:30px;background:radial-gradient(120% 90% at 50% 0,#8842ff,#410bbf 55%,#1d056b);color:#fff;border:1px solid #ffffff40;box-shadow:0 7px 0 #15025188,0 20px 30px -18px #000c}
+#profile .pf-hero .profile-avatar{width:92px;height:92px;margin:0;border-radius:50%;display:grid;place-items:center;font-size:42px;font-weight:900;color:#3a1d00;background:radial-gradient(circle at 34% 26%,#fff,#ffe08a 45%,#ff9d1c);border:4px solid #fff;box-shadow:0 0 0 5px #ffffff30,0 14px 20px -8px #000b}
+#profile .pf-hero .profile-name{color:#fff!important;-webkit-text-fill-color:#fff;font-size:23px;margin:10px 0 0}
+.pf-at{margin:0;opacity:.75;font-size:13px;min-height:16px}
+.pf-level{width:min(240px,100%);text-align:center;margin-top:6px}.pf-level b{font-size:13px}.pf-level i{font-style:normal}
+.pf-level u{display:block;height:10px;margin-top:6px;border-radius:8px;background:#0006;overflow:hidden;text-decoration:none}.pf-level s{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffe06b,#ff9d1c);border-radius:8px}
+.pf-act{display:flex;gap:10px;margin:14px 0}
+.pf-act button{flex:1;padding:13px 8px;border-radius:18px;border:2px solid #825dff55;background:#825dff22;color:inherit;font-weight:900;cursor:pointer}
+html body #profile .stats-grid .stat-card:not(#_){position:relative;border-radius:24px;padding:16px 10px;text-align:center;box-shadow:0 5px 0 #0003,inset 0 2px 0 #ffffff2e}
+#profile .pf-ic{display:block;font-style:normal;font-size:28px;margin-bottom:4px;filter:drop-shadow(0 5px 4px #0005)}
+html body:has(#ranking.active,#ideas.active,#profile.active,#settings.active) #duelitPartyFab{display:none!important}

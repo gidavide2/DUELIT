@@ -1,0 +1,74 @@
+
+#duelitBoardModal{position:fixed;inset:0;z-index:10050;background:var(--bg,#f7f7fb);display:none;align-items:stretch;justify-content:center;padding:0;overflow:auto}#duelitBoardModal.open{display:flex}#duelitBoardPanel{width:min(1040px,100%);min-height:100vh;overflow:auto;background:var(--bg,#f7f7fb);color:var(--text,#1b203f);border-radius:0;padding:clamp(18px,4vw,42px);box-shadow:none}#duelitBoardPanel #dbSetup{max-width:760px;margin:22px auto;padding:clamp(16px,3vw,28px);background:var(--card,#fff);border:1px solid var(--border,#e3e6f1);border-radius:22px}#duelitBoardPanel #dbPlay{max-width:760px;margin:22px auto;padding:clamp(14px,3vw,24px);background:var(--card,#fff);border:1px solid var(--border,#e3e6f1);border-radius:22px}#duelitBoardPanel .db-controls label{display:flex;flex-direction:column;gap:7px;flex:1;min-width:190px;font-weight:700}#duelitBoardPanel .db-controls select,#duelitBoardPanel .db-controls input{width:100%;background:var(--input-bg,#fff);color:var(--text,#1b203f)}#duelitBoardPanel .db-controls{align-items:stretch}#duelitBoardPanel .db-action{width:100%;padding:14px 18px;margin-top:12px}#duelitBoardPanel h2{margin:4px 0 12px}.db-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.db-controls select,.db-controls button,.db-action{border:1px solid #a8b2cf;border-radius:12px;padding:10px 13px;font:inherit}.db-action{background:#5241ff;color:white;border:0;font-weight:800}.db-status{padding:10px 13px;background:#eef0ff;border-radius:12px;margin:10px 0;font-weight:700;color:#211b54}.db-board{display:grid;gap:2px;max-width:560px;margin:12px auto;touch-action:manipulation}.db-cell{aspect-ratio:1;border:0;border-radius:4px;display:grid;place-items:center;font-size:clamp(19px,5.6vw,42px);padding:0;min-width:0}.db-chess .db-cell.light{background:#fadbab}.db-chess .db-cell.dark{background:#c58653}.db-checkers .db-cell.light{background:#f1debd}.db-checkers .db-cell.dark{background:#59627d}.db-cell.selected{outline:4px solid #ffcf10;outline-offset:-4px}.db-cell.hint:after{content:'';width:25%;height:25%;border-radius:50%;background:#0bb96e;opacity:.8}.db-piece{width:72%;height:72%;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 -4px 0 #0003,0 2px 4px #0004;font-size:clamp(16px,4vw,32px)}.db-piece.red{background:#fe354a;color:white}.db-piece.white{background:radial-gradient(circle at 32% 25%,#fff,#e5e9f2 62%,#b9c0cc);border:2px solid #fff;color:#20293f;box-sizing:border-box;text-shadow:0 1px 1px #fff;}.db-piece.black{background:radial-gradient(circle at 32% 25%,#555b66,#20293f 62%,#070c18);border:2px solid #111;color:#fff;box-sizing:border-box}.db-dots{background:#dbfbf2;padding:12px;border-radius:14px}.db-dots button{border:0;background:transparent;position:relative;aspect-ratio:1;padding:0}.db-dots .dot{width:12px;height:12px;border-radius:50%;background:#1c3054;position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:2}.db-dots .edge{position:absolute;background:#fff;border-radius:8px}.db-dots .edge.done{background:#3a58f7}.db-dots .edge.h{height:5px;width:100%;left:0;top:50%;transform:translateY(-50%)}.db-dots .edge.v{width:5px;height:100%;top:0;left:50%;transform:translateX(-50%)}.db-score{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800}.db-note{font-size:13px;opacity:.8}.db-mode{display:flex;gap:8px;flex-wrap:wrap}.db-mode label{padding:8px 11px;border:1px solid #b2bad6;border-radius:12px}
+
+/* THEME GLOBAL POUR LES NOUVEAUX MINI-JEUX : le panneau est hors de .app,
+   donc il doit lire explicitement les classes du body et les variables globales. */
+#duelitBoardModal{background:var(--page-bg)!important;color:var(--ink)!important;transition:background .25s,color .25s}
+#duelitBoardPanel{background:var(--page-bg)!important;color:var(--ink)!important}
+#duelitBoardPanel #dbSetup,#duelitBoardPanel #dbPlay{background:var(--surface-card)!important;border-color:var(--border)!important;color:var(--text-main)!important;box-shadow:var(--shadow)}
+#duelitBoardPanel h2,#duelitBoardPanel label{color:var(--text-main)!important}
+#duelitBoardPanel .db-note{color:var(--text-muted)!important}
+#duelitBoardPanel .db-controls select,#duelitBoardPanel .db-controls input{background:var(--surface-soft)!important;color:var(--text-main)!important;border:1px solid var(--border)!important}
+#duelitBoardPanel .db-controls button{background:var(--surface-soft);color:var(--text-main);border-color:var(--border)}
+#duelitBoardPanel .db-action{background:linear-gradient(100deg,#7a5bff,#b357fd)!important;color:#fff!important;border:0!important}
+#duelitBoardPanel .db-status{background:var(--surface-soft)!important;color:var(--text-main)!important;border:1px solid var(--border)}
+#duelitBoardPanel .db-dots{background:var(--surface-soft)!important}
+#duelitBoardPanel .db-dots .edge{background:var(--border)}
+#duelitBoardPanel .db-dots .edge.done{background:#7a5bff}
+body.dark-mode #duelitBoardModal,html[data-duelit-theme="dark"] #duelitBoardModal{--page-bg:#100e1a;--surface-card:#1e1b34;--surface-soft:#26203f;--text-main:#f1edff;--text-muted:#a69bc8;--border:#352c56;--ink:#f1edff;background:#100e1a!important;color:#f1edff!important}
+body.dark-mode #duelitBoardPanel,html[data-duelit-theme="dark"] #duelitBoardPanel{background:#100e1a!important;color:#f1edff!important}
+body.dark-mode #duelitBoardPanel #dbSetup,body.dark-mode #duelitBoardPanel #dbPlay,html[data-duelit-theme="dark"] #duelitBoardPanel #dbSetup,html[data-duelit-theme="dark"] #duelitBoardPanel #dbPlay{background:#1e1b34!important;border-color:#352c56!important;color:#f1edff!important}
+body.dark-mode #duelitBoardPanel h2,body.dark-mode #duelitBoardPanel label,html[data-duelit-theme="dark"] #duelitBoardPanel h2,html[data-duelit-theme="dark"] #duelitBoardPanel label{color:#f1edff!important}
+body.dark-mode #duelitBoardPanel .db-note,html[data-duelit-theme="dark"] #duelitBoardPanel .db-note{color:#a69bc8!important}
+body.dark-mode #duelitBoardPanel .db-controls select,body.dark-mode #duelitBoardPanel .db-controls input,html[data-duelit-theme="dark"] #duelitBoardPanel .db-controls select,html[data-duelit-theme="dark"] #duelitBoardPanel .db-controls input{background:#151325!important;color:#f1edff!important;border-color:#463965!important}
+body.dark-mode #duelitBoardPanel .db-controls button,html[data-duelit-theme="dark"] #duelitBoardPanel .db-controls button{background:#26203f;color:#f1edff;border-color:#463965}
+body.dark-mode #duelitBoardPanel .db-status,html[data-duelit-theme="dark"] #duelitBoardPanel .db-status{background:#26203f!important;color:#f1edff!important;border-color:#352c56}
+body.yellow-mode #duelitBoardModal,html[data-duelit-theme="yellow"] #duelitBoardModal{--page-bg:#fff7d6;--surface-card:#fffdf5;--surface-soft:#fff3c9;--text-main:#644611;--text-muted:#9f7c37;--border:#f7de8e;--ink:#523910;background:#fff7d6!important;color:#523910!important}
+body.yellow-mode #duelitBoardPanel,html[data-duelit-theme="yellow"] #duelitBoardPanel{background:#fff7d6!important;color:#523910!important}
+body.yellow-mode #duelitBoardPanel #dbSetup,body.yellow-mode #duelitBoardPanel #dbPlay,html[data-duelit-theme="yellow"] #duelitBoardPanel #dbSetup,html[data-duelit-theme="yellow"] #duelitBoardPanel #dbPlay{background:#fffdf5!important;border-color:#f7de8e!important;color:#644611!important}
+body.yellow-mode #duelitBoardPanel h2,body.yellow-mode #duelitBoardPanel label,html[data-duelit-theme="yellow"] #duelitBoardPanel h2,html[data-duelit-theme="yellow"] #duelitBoardPanel label{color:#644611!important}
+body.yellow-mode #duelitBoardPanel .db-note,html[data-duelit-theme="yellow"] #duelitBoardPanel .db-note{color:#9f7c37!important}
+body.yellow-mode #duelitBoardPanel .db-controls select,body.yellow-mode #duelitBoardPanel .db-controls input,html[data-duelit-theme="yellow"] #duelitBoardPanel .db-controls select,html[data-duelit-theme="yellow"] #duelitBoardPanel .db-controls input{background:#fffdf5!important;color:#644611!important;border-color:#f7de8e!important}
+body.yellow-mode #duelitBoardPanel .db-controls button,html[data-duelit-theme="yellow"] #duelitBoardPanel .db-controls button{background:#fff3c9;color:#644611;border-color:#f7de8e}
+body.yellow-mode #duelitBoardPanel .db-status,html[data-duelit-theme="yellow"] #duelitBoardPanel .db-status{background:#fff3c9!important;color:#644611!important;border-color:#f7de8e}
+
+
+/* Refonte visuelle des plateaux Échecs et Dames + stabilité du quadrillage sur ordinateur */
+#duelitBoardPanel #dbBoard.db-chess,#duelitBoardPanel #dbBoard.db-checkers{width:min( min(78vw, 620px), 100% );aspect-ratio:1;max-width:620px;box-sizing:border-box;gap:0;padding:clamp(7px,1.5vw,13px);border:1px solid #ffffff70;border-radius:22px;overflow:hidden;isolation:isolate;contain:layout paint;box-shadow:0 18px 45px #0b133135, inset 0 1px 0 #ffffffaa;background:linear-gradient(145deg,#d5e1f5,#7991b7 45%,#2b4267);}
+#duelitBoardPanel #dbBoard.db-chess{background:linear-gradient(145deg,#f1dab5,#c38a51 48%,#724324);}
+#duelitBoardPanel #dbBoard.db-checkers{background:linear-gradient(145deg,#fcd9b4,#ca6e45 48%,#6c342d);}
+#duelitBoardPanel #dbBoard .db-cell{width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:1;border:0;border-radius:0;margin:0;padding:0;box-sizing:border-box;display:grid;place-items:center;line-height:1;position:relative;transform:none!important;transition:background-color .14s ease,filter .14s ease;appearance:none;-webkit-appearance:none;box-shadow:none;outline-offset:-4px;overflow:visible}
+#duelitBoardPanel #dbBoard .db-cell:focus{z-index:2;outline:2px solid #ffcf10;outline-offset:-3px}
+#duelitBoardPanel #dbBoard.db-chess .db-cell.light{background:linear-gradient(145deg,#fbeacc,#e8c695)}
+#duelitBoardPanel #dbBoard.db-chess .db-cell.dark{background:linear-gradient(145deg,#b9763f,#8e5328)}
+#duelitBoardPanel #dbBoard.db-checkers .db-cell.light{background:linear-gradient(145deg,#fae4c9,#e3c199)}
+#duelitBoardPanel #dbBoard.db-checkers .db-cell.dark{background:linear-gradient(145deg,#79424b,#4f2c3e)}
+#duelitBoardPanel #dbBoard.db-chess .db-cell{font-family:Georgia,'Times New Roman',serif;font-size:clamp(24px,5.1vw,53px);text-shadow:0 2px 2px #0005;cursor:pointer}
+#duelitBoardPanel #dbBoard.db-chess .db-cell[style*="255, 255, 255"],#duelitBoardPanel #dbBoard.db-chess .db-cell[style*="#fff"]{text-shadow:0 2px 2px #121e38,0 0 2px #121e38}
+#duelitBoardPanel #dbBoard.db-checkers .db-piece{width:76%;height:76%;border-radius:50%;font-size:clamp(18px,4vw,36px);border:3px solid #ffffffa8;box-shadow:inset 0 4px 5px #ffffff55,inset 0 -7px 8px #0005,0 5px 8px #0005}
+#duelitBoardPanel #dbBoard.db-checkers .db-piece.red{background:radial-gradient(circle at 32% 24%,#ff9b9e,#f51a3d 58%,#a0042a);color:#fff}
+#duelitBoardPanel #dbBoard.db-checkers .db-piece.black{background:radial-gradient(circle at 32% 24%,#727b91,#2a3552 58%,#0d162b);color:#fff}
+#duelitBoardPanel #dbBoard .db-cell.hint:after{width:24%;height:24%;background:#06d78a;box-shadow:0 0 0 3px #ffffffb8,0 2px 8px #00432d88;pointer-events:none}
+#duelitBoardPanel #dbBoard .db-cell.db-capture-hint:after{width:72%;height:72%;border:4px solid #ffb02e;background:#ffb02e33;box-shadow:0 0 0 2px #fff9;pointer-events:none}
+#duelitBoardPanel #dbBoard .db-cell.selected{outline:4px solid #ffe066;outline-offset:-4px;z-index:1}
+#duelitBoardPanel .db-option-toggle{min-width:min(100%,260px);padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--surface-soft)}
+#duelitBoardPanel .db-toggle-line{display:flex;align-items:center;gap:8px;font-weight:500}
+#duelitBoardPanel .db-toggle-line input{width:18px;height:18px;accent-color:#7a5bff}
+@media(max-width:600px){#duelitBoardPanel #dbBoard.db-chess,#duelitBoardPanel #dbBoard.db-checkers{width:min(94vw,560px);padding:6px;border-radius:14px}#duelitBoardPanel #dbBoard.db-chess .db-cell{font-size:clamp(21px,8vw,42px)}}
+
+/* Aides visuelles : destinations légales aux échecs et aux dames */
+#dbBoard .db-cell.hint:after{content:"";width:30%;height:30%;border-radius:50%;background:#06d27d;opacity:.95;box-shadow:0 0 0 3px #ffffffaa}
+#dbBoard .db-cell.db-capture-hint:after{content:"";width:72%;height:72%;border-radius:50%;border:4px solid #ffb02e;background:#ffb02e33;box-sizing:border-box;box-shadow:0 0 0 2px #fff9}
+#dbBoard .db-cell.selected{outline:4px solid #ffd43b;outline-offset:-4px;z-index:1}
+
+/* Points et carrés : chaque joueur conserve la couleur de ses traits */
+#duelitBoardModal .db-dots .edge.done.owner-1{background:#ff2e4a!important;box-shadow:0 0 0 1px #fff,0 0 8px #ff2e4a99}
+#duelitBoardModal .db-dots .edge.done.owner-2{background:#3075ff!important;box-shadow:0 0 0 1px #fff,0 0 8px #3075ff99}
+#duelitBoardModal .db-dots .edge.done{opacity:1!important}
+#duelitBoardModal .db-dots .edge.done.owner-1,#duelitBoardModal .db-dots .edge.done.owner-2{z-index:3}
+#duelitBoardModal .db-dots button:focus-visible{outline:2px solid #1c3054;outline-offset:-2px}
+#duelitBoardModal .db-dots .edge.done{opacity:1}
+/* Mise en évidence de la ligne gagnante à Duel 4 */
+#c4Board .c4-cell.c4-winning-disc span{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px #ffb800,0 0 22px 9px #ffdf4d!important;animation:c4WinPulse .85s ease-in-out infinite alternate;z-index:2;position:relative}
+@keyframes c4WinPulse{from{transform:scale(1)}to{transform:scale(1.09)}}
+@media(prefers-reduced-motion:reduce){#c4Board .c4-cell.c4-winning-disc span{animation:none}}

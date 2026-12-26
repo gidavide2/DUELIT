@@ -1,0 +1,26 @@
+
+/* Choix des modes : trois cartes toujours visibles, empilées verticalement */
+#duelitBoardPanel .db-mode-picker{display:flex;flex-direction:column;gap:10px;margin:18px 0 16px;width:100%}
+#duelitBoardPanel .db-mode-card{width:100%;min-height:76px;display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border:1px solid var(--border, #e5e7eb);border-radius:18px;background:var(--surface, #fff);color:var(--text, #1b233d);cursor:pointer;transition:border-color .18s ease,background .18s ease,transform .18s ease;box-shadow:0 3px 12px #121e380a}
+#duelitBoardPanel .db-mode-card:hover{transform:translateY(-1px);border-color:#9582ff}
+#duelitBoardPanel .db-mode-card.active{border:2px solid #7a5bff;background:color-mix(in srgb,#7a5bff 9%,var(--surface, #fff));padding:13px 15px;box-shadow:0 5px 18px #7a5bff1c}
+#duelitBoardPanel .db-mode-icon{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:grid;place-items:center;background:var(--surface-soft, #f3f4f8);font-size:23px}
+#duelitBoardPanel .db-mode-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+#duelitBoardPanel .db-mode-copy strong{font-size:15px;font-weight:750;line-height:1.2}
+#duelitBoardPanel .db-mode-copy small{font-size:12px;line-height:1.35;color:var(--muted, #777f91)}
+#duelitBoardPanel .db-mode-check{width:23px;height:23px;flex:0 0 23px;border:1.5px solid var(--border, #d6d9e2);border-radius:50%;display:grid;place-items:center;color:transparent;font-size:13px}
+#duelitBoardPanel .db-mode-card.active .db-mode-check{background:#7a5bff;border-color:#7a5bff;color:#fff}
+#duelitBoardPanel #dbMode{display:none!important}
+@media(max-width:520px){#duelitBoardPanel .db-mode-card{min-height:70px;padding:12px}#duelitBoardPanel .db-mode-card.active{padding:11px}#duelitBoardPanel .db-mode-icon{width:40px;height:40px;flex-basis:40px}}
+
+#connectFour .db-mode-picker{display:flex;flex-direction:column;gap:10px;margin:12px 0 16px;width:100%}
+#connectFour .db-mode-card{width:100%;min-height:76px;display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border:1px solid var(--border,#e5e7eb);border-radius:18px;background:var(--surface,#fff);color:var(--text,#1b233d);cursor:pointer;transition:border-color .18s ease,background .18s ease,transform .18s ease;box-shadow:0 3px 12px #121e380a}
+#connectFour .db-mode-card:hover{transform:translateY(-1px);border-color:#9582ff}
+#connectFour .db-mode-card.active{border:2px solid #7a5bff;background:color-mix(in srgb,#7a5bff 9%,var(--surface,#fff));padding:13px 15px;box-shadow:0 5px 18px #7a5bff1c}
+#connectFour .db-mode-icon{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:grid;place-items:center;background:var(--surface-soft,#f3f4f8);font-size:23px}
+#connectFour .db-mode-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+#connectFour .db-mode-copy strong{font-size:15px;font-weight:750;line-height:1.2}
+#connectFour .db-mode-copy small{font-size:12px;line-height:1.35;color:var(--muted,#777f91)}
+#connectFour .db-mode-check{width:23px;height:23px;flex:0 0 23px;border:1.5px solid var(--border,#d6d9e2);border-radius:50%;display:grid;place-items:center;color:transparent;font-size:13px}
+#connectFour .db-mode-card.active .db-mode-check{background:#7a5bff;border-color:#7a5bff;color:#fff}
+@media(max-width:520px){#connectFour .db-mode-card{min-height:70px;padding:12px}#connectFour .db-mode-card.active{padding:11px}#connectFour .db-mode-icon{width:40px;height:40px;flex-basis:40px}}

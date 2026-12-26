@@ -1,0 +1,85 @@
+# DUELIT : fabrique les applications Android et iPhone à partir du site.
+# Mode d'emploi : GUIDE.md
+definitions:
+  commun: &commun
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    working_directory: application
+  preparer: &preparer
+    name: Préparer DUELIT
+    script: |
+      npm ci
+      npm run preparer
+  sdk: &sdk
+    name: Préparer Android
+    script: |
+      echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
+      chmod +x android/gradlew
+
+workflows:
+  android-essai:
+    name: 1. Android - essai (APK à installer)
+    <<: *commun
+    environment:
+      node: 24
+      java: 21
+      vars:
+        VERSION: "1.0.0"
+    scripts:
+      - *preparer
+      - *sdk
+      - name: Fabriquer l'APK d'essai
+        script: cd android && ./gradlew assembleDebug
+    artifacts:
+      - android/app/build/outputs/apk/debug/*.apk
+
+  android-play-store:
+    name: 2. Android - Play Store (AAB)
+    <<: *commun
+    environment:
+      node: 24
+      java: 21
+      android_signing:
+        - duelit
+      vars:
+        VERSION: "1.0.0"
+    scripts:
+      - *preparer
+      - *sdk
+      - name: Fabriquer le fichier du Play Store
+        script: cd android && ./gradlew bundleRelease
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
+
+  iphone-app-store:
+    name: 3. iPhone et iPad - TestFlight
+    <<: *commun
+    integrations:
+      app_store_connect: DUELIT
+    environment:
+      node: 24
+      xcode: 27.2
+      groups:
+        - signature-apple
+      vars:
+        VERSION: "1.0.0"
+        BUNDLE_ID: lu.duelit.app
+    scripts:
+      - *preparer
+      - name: Signature Apple
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+          keychain add-certificates
+          xcode-project use-profiles --project ios/App/App.xcodeproj
+      - name: Numéro de version
+        script: |
+          perl -pi -e 's/MARKETING_VERSION = [^;]+;/MARKETING_VERSION = $ENV{VERSION};/; s/CURRENT_PROJECT_VERSION = [^;]+;/CURRENT_PROJECT_VERSION = $ENV{PROJECT_BUILD_NUMBER};/' ios/App/App.xcodeproj/project.pbxproj
+      - name: Fabriquer l'application
+        script: xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
