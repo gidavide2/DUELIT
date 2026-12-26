@@ -323,12 +323,13 @@ addEventListener('pagehide',()=>leave());
 let finder=null,count=0,countT=null,status='';
 const matcher=()=>{try{return window.parent.DMatch}catch(e){return null}};
 function stopFind(){if(finder){finder.stop();finder=null}clearInterval(countT);countT=null;count=0}
-/* assez de joueurs : on laisse un peu de temps aux autres, puis on commence */
+/* dès que le minimum est atteint, on commence (5 secondes) ; un joueur de plus ne relance pas l'attente */
 function arm(){
  const R=room;if(!R||!R.isHost||R.started)return;
  const n=R.players.filter(p=>p.on!==false).length;
  if(n<cfg.min){clearInterval(countT);countT=null;count=0;R.n=n;return paint()}
- if(R.n!==n||!countT){R.n=n;count=n>=cfg.max?3:cfg.wait||15;clearInterval(countT);
+ R.n=n;if(n>=cfg.max&&count>3)count=3;
+ if(!countT){count=n>=cfg.max?3:Math.min(cfg.wait||5,5);
   countT=setInterval(()=>{if(room!==R)return stopFind();if(--count<=0){go();return}paint()},1000)}
  paint();
 }
@@ -401,10 +402,10 @@ function screen_(m,err){
   <div class="box"><label>Ton pseudo</label><input name="nick" maxlength="14" value="${esc(prof.name)}" placeholder="Ton pseudo" aria-label="Ton pseudo">
   <label>Ton personnage</label><button class="b alt moi" data-n="av">${img(prof.av)}<span>Changer de personnage</span></button></div>
   <p class="err" role="alert">${esc(err||'')}</p>
-  <button class="b world" data-n="quick">🌍 En ligne : joueurs au hasard</button>
+  ${cfg.amis?'':`<button class="b world" data-n="quick">🌍 En ligne : joueurs au hasard</button>
   <p>Règles classiques, les mêmes pour tout le monde.</p>
   <p>Évite de mettre ton vrai nom comme pseudo.</p>
-  <label>— ou entre amis, par code —</label>
+  <label>— ou entre amis, par code —</label>`}
   <button class="b" data-n="create">Créer un salon</button>
   <div class="box"><label>Ou rejoindre avec un code</label><input class="code" name="code" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="Code d’invitation"><button class="b alt" data-n="join">Rejoindre</button></div></div>`;
  else paint();
@@ -415,15 +416,15 @@ function paint(){
  const team=room&&(room.isHost?cfg.team&&cfg.team():room.team);
  const rows=()=>room.players.map((p,i)=>`<div class="pl ${p.on===false?'off':''}"><span>${img(p.av)}</span>${esc(p.name)}${team?`<i class="b${i%2}">Équipe ${i%2?'B':'A'}</i>`:''}<em>${p.on===false?'absent':i===0?'hôte':'prêt'}</em></div>`).join('');
  if(quick){
-  ui.innerHTML=`<div class="in"><button class="bk" data-n="quit" aria-label="Annuler">‹</button><h2>${esc(cfg.title)} en ligne</h2>${count?`<div class="dcode">${count}</div><p>La partie va commencer…</p>`:`<div class="spin"></div><p>${room?'En attente d’autres joueurs…':esc(status)}</p>`}
-  ${room?`<div class="box"><label>Joueurs ${n}/${cfg.max}</label>${rows()}</div>`:''}
+  ui.innerHTML=`<div class="in"><button class="bk" data-n="quit" aria-label="Annuler">‹</button><h2>${esc(cfg.title)} en ligne</h2>${count?`<div class="dcode">${count}</div><p>La partie va commencer…</p>`:`<div class="spin"></div><p>${room?'En attente de joueurs ('+cfg.min+' minimum)':esc(status)}</p>`}
+  ${room?`<div class="box"><label>Joueurs ${n}/${n<cfg.min?cfg.min:cfg.max}</label>${rows()}</div>`:''}
   ${room&&room.isHost&&n>=cfg.min?'<button class="b" data-n="start">Commencer maintenant</button>':''}<p>Règles classiques, les mêmes pour tout le monde.</p></div>`;
   return;
  }
  if(mode!=='wait'||!room)return;
  ui.innerHTML=`<div class="in"><button class="bk" data-n="quit" aria-label="Quitter le salon">‹</button><h2>Salon ${esc(cfg.title)}</h2>
   <div class="box"><label>Code d’invitation</label><div class="dcode">${room.code}</div><div class="two"><button class="b alt" data-n="copy">Copier</button><button class="b alt" data-n="share">Envoyer</button></div></div>
-  <div class="box"><label>Joueurs ${n}/${cfg.max}</label>${rows()}${team&&room.isHost&&n>2?'<button class="b alt" data-n="swap">Changer les équipes</button>':''}</div>
+  <div class="box"><label>Joueurs ${n}/${n<cfg.min?cfg.min:cfg.max}</label>${rows()}${team&&room.isHost&&n>2?'<button class="b alt" data-n="swap">Changer les équipes</button>':''}</div>
   ${room.isHost?`<button class="b" data-n="start" ${n<cfg.min?'disabled':''}>${n<cfg.min?'En attente de joueurs ('+cfg.min+' minimum)':'Lancer la partie'}</button><p>Garde l’application ouverte : ton téléphone fait tourner la partie.</p>`:'<p>En attente que l’hôte lance la partie…</p>'}</div>`;
 }
 let working=false;

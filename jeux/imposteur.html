@@ -305,12 +305,13 @@ addEventListener('pagehide',()=>leave());
 let finder=null,count=0,countT=null,status='';
 const matcher=()=>{try{return window.parent.DMatch}catch(e){return null}};
 function stopFind(){if(finder){finder.stop();finder=null}clearInterval(countT);countT=null;count=0}
-/* assez de joueurs : on laisse un peu de temps aux autres, puis on commence */
+/* dès que le minimum est atteint, on commence (5 secondes) ; un joueur de plus ne relance pas l'attente */
 function arm(){
  const R=room;if(!R||!R.isHost||R.started)return;
  const n=R.players.filter(p=>p.on!==false).length;
  if(n<cfg.min){clearInterval(countT);countT=null;count=0;R.n=n;return paint()}
- if(R.n!==n||!countT){R.n=n;count=n>=cfg.max?3:cfg.wait||15;clearInterval(countT);
+ R.n=n;if(n>=cfg.max&&count>3)count=3;
+ if(!countT){count=n>=cfg.max?3:Math.min(cfg.wait||5,5);
   countT=setInterval(()=>{if(room!==R)return stopFind();if(--count<=0){go();return}paint()},1000)}
  paint();
 }
@@ -383,10 +384,10 @@ function screen_(m,err){
   <div class="box"><label>Ton pseudo</label><input name="nick" maxlength="14" value="${esc(prof.name)}" placeholder="Ton pseudo" aria-label="Ton pseudo">
   <label>Ton personnage</label><button class="b alt moi" data-n="av">${img(prof.av)}<span>Changer de personnage</span></button></div>
   <p class="err" role="alert">${esc(err||'')}</p>
-  <button class="b world" data-n="quick">🌍 En ligne : joueurs au hasard</button>
+  ${cfg.amis?'':`<button class="b world" data-n="quick">🌍 En ligne : joueurs au hasard</button>
   <p>Règles classiques, les mêmes pour tout le monde.</p>
   <p>Évite de mettre ton vrai nom comme pseudo.</p>
-  <label>— ou entre amis, par code —</label>
+  <label>— ou entre amis, par code —</label>`}
   <button class="b" data-n="create">Créer un salon</button>
   <div class="box"><label>Ou rejoindre avec un code</label><input class="code" name="code" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="Code d’invitation"><button class="b alt" data-n="join">Rejoindre</button></div></div>`;
  else paint();
@@ -397,15 +398,15 @@ function paint(){
  const team=room&&(room.isHost?cfg.team&&cfg.team():room.team);
  const rows=()=>room.players.map((p,i)=>`<div class="pl ${p.on===false?'off':''}"><span>${img(p.av)}</span>${esc(p.name)}${team?`<i class="b${i%2}">Équipe ${i%2?'B':'A'}</i>`:''}<em>${p.on===false?'absent':i===0?'hôte':'prêt'}</em></div>`).join('');
  if(quick){
-  ui.innerHTML=`<div class="in"><button class="bk" data-n="quit" aria-label="Annuler">‹</button><h2>${esc(cfg.title)} en ligne</h2>${count?`<div class="dcode">${count}</div><p>La partie va commencer…</p>`:`<div class="spin"></div><p>${room?'En attente d’autres joueurs…':esc(status)}</p>`}
-  ${room?`<div class="box"><label>Joueurs ${n}/${cfg.max}</label>${rows()}</div>`:''}
+  ui.innerHTML=`<div class="in"><button class="bk" data-n="quit" aria-label="Annuler">‹</button><h2>${esc(cfg.title)} en ligne</h2>${count?`<div class="dcode">${count}</div><p>La partie va commencer…</p>`:`<div class="spin"></div><p>${room?'En attente de joueurs ('+cfg.min+' minimum)':esc(status)}</p>`}
+  ${room?`<div class="box"><label>Joueurs ${n}/${n<cfg.min?cfg.min:cfg.max}</label>${rows()}</div>`:''}
   ${room&&room.isHost&&n>=cfg.min?'<button class="b" data-n="start">Commencer maintenant</button>':''}<p>Règles classiques, les mêmes pour tout le monde.</p></div>`;
   return;
  }
  if(mode!=='wait'||!room)return;
  ui.innerHTML=`<div class="in"><button class="bk" data-n="quit" aria-label="Quitter le salon">‹</button><h2>Salon ${esc(cfg.title)}</h2>
   <div class="box"><label>Code d’invitation</label><div class="dcode">${room.code}</div><div class="two"><button class="b alt" data-n="copy">Copier</button><button class="b alt" data-n="share">Envoyer</button></div></div>
-  <div class="box"><label>Joueurs ${n}/${cfg.max}</label>${rows()}${team&&room.isHost&&n>2?'<button class="b alt" data-n="swap">Changer les équipes</button>':''}</div>
+  <div class="box"><label>Joueurs ${n}/${n<cfg.min?cfg.min:cfg.max}</label>${rows()}${team&&room.isHost&&n>2?'<button class="b alt" data-n="swap">Changer les équipes</button>':''}</div>
   ${room.isHost?`<button class="b" data-n="start" ${n<cfg.min?'disabled':''}>${n<cfg.min?'En attente de joueurs ('+cfg.min+' minimum)':'Lancer la partie'}</button><p>Garde l’application ouverte : ton téléphone fait tourner la partie.</p>`:'<p>En attente que l’hôte lance la partie…</p>'}</div>`;
 }
 let working=false;
@@ -902,7 +903,7 @@ function guestView(v){
  }else if(v.phase==='result'&&before!=='result'){Object.assign(R,{imps:v.imps,word:v.word,alt:v.alt,theme:v.theme});result()}
 }
 window.dlSalon=()=>openOnline();function openOnline(){
- DNet.lobby({prefs:()=>P,save,classic:()=>({themes:['simple'],custom:'',imp:1,random:false,hint:false,timed:true,mins:3,knows:false}),afk:AFK,playing,game:GAME,title:NAME,min:3,max:20,wait:20,avatars:AV,
+ DNet.lobby({prefs:()=>P,save,classic:()=>({themes:['simple'],custom:'',imp:1,random:false,hint:false,timed:true,mins:3,knows:false}),afk:AFK,playing,game:GAME,title:NAME,min:3,max:20,wait:20,amis:!UC,avatars:AV,
   onStart(){online='host';start()},
   onView(v){if(online!=='guest'){R=null;round='';online='guest'}guestView(v)},
   onAct:hostAct,onRejoin(){sendViews()},
@@ -919,7 +920,7 @@ try{if(parent.dlAutoResume===GAME){parent.dlAutoResume=null;resume()}}catch(e){}
 .dl-amb img{position:absolute;height:auto;opacity:.9;filter:drop-shadow(0 10px 8px #0005);will-change:transform}
 @media (prefers-reduced-motion:no-preference){.dl-amb img{animation:fxFloat 8s ease-in-out infinite}}
 @keyframes fxFloat{0%,100%{transform:translate(0,0) rotate(-9deg)}33%{transform:translate(7px,-20px) rotate(8deg)}66%{transform:translate(-8px,-6px) rotate(-3deg)}}
-.dl-amb img{opacity:.55}</style><script id="dl-amb-js">(()=>{const B=["images/decor/loupe.webp", "images/decor/chapeau.webp", "images/decor/point-interrogation.webp"],P=[[3,9,54,0],[84,6,40,1],[89,30,56,2],[-3,38,44,1],[2,70,60,2],[86,63,42,0],[10,89,38,0],[79,86,62,1]],d=document.createElement("div");d.className="dl-amb";d.setAttribute("aria-hidden","true");d.innerHTML=P.map(([x,y,w,n],i)=>`<img alt="" src="${B[n]}" style="left:${x}%;top:${y}%;width:${w}px;animation-duration:${6+(i*7)%5}s;animation-delay:-${i*1.3}s">`).join("");let w=0;const host=()=>{const W=innerWidth,H=innerHeight;let best=document.body;for(const e of document.body.querySelectorAll("div,main,section")){if(e===d||d.contains(e))continue;const r=e.getBoundingClientRect();if(r.width<W*.95||r.height<H*.9||r.left>2||r.top>2)continue;const s=getComputedStyle(e);if(s.visibility==="hidden"||+s.opacity<.9)continue;const c=s.backgroundColor.match(/[\d.]+/g);if(s.backgroundImage!=="none"||(c&&(c.length<4||+c[3]>.85)))best=e}return best};const put=()=>{w=0;const h=host();if(d.parentElement!==h){if(h!==document.body)h.style.isolation="isolate";h.prepend(d)}};put();setInterval(put,400)})()</script><style id="dl-lock-css">
+.dl-amb img{opacity:.55}</style><style>@media (pointer:coarse) and (max-width:600px),(pointer:coarse) and (max-height:600px){#bg b{display:none}}</style><script id="dl-amb-js">(()=>{/* pas de décor flottant sur téléphone */if(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<600)return;const B=["images/decor/loupe.webp", "images/decor/chapeau.webp", "images/decor/point-interrogation.webp"],P=[[3,9,54,0],[84,6,40,1],[89,30,56,2],[-3,38,44,1],[2,70,60,2],[86,63,42,0],[10,89,38,0],[79,86,62,1]],d=document.createElement("div");d.className="dl-amb";d.setAttribute("aria-hidden","true");d.innerHTML=P.map(([x,y,w,n],i)=>`<img alt="" src="${B[n]}" style="left:${x}%;top:${y}%;width:${w}px;animation-duration:${6+(i*7)%5}s;animation-delay:-${i*1.3}s">`).join("");let w=0;const host=()=>{const W=innerWidth,H=innerHeight;let best=document.body;for(const e of document.body.querySelectorAll("div,main,section")){if(e===d||d.contains(e))continue;const r=e.getBoundingClientRect();if(r.width<W*.95||r.height<H*.9||r.left>2||r.top>2)continue;const s=getComputedStyle(e);if(s.visibility==="hidden"||+s.opacity<.9)continue;const c=s.backgroundColor.match(/[\d.]+/g);if(s.backgroundImage!=="none"||(c&&(c.length<4||+c[3]>.85)))best=e}return best};const put=()=>{w=0;const h=host();if(d.parentElement!==h){if(h!==document.body)h.style.isolation="isolate";h.prepend(d)}};put();setInterval(put,400)})()</script><style id="dl-lock-css">
 html,body{touch-action:pan-x pan-y!important;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (any-pointer:fine){body{overscroll-behavior:auto!important}}
 @media (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea{font-size:16px!important}}
