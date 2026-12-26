@@ -12,7 +12,7 @@ window.startDuelitBoardGame=()=>{mode=$('dbMode').value;if(mode==='online'){retu
 
 const dbWatch={
  online:()=>mode==='online'&&dbOnlineRoom&&!$('dbPlay').hidden?dbOnlineRoom.code:null,
- over:()=>over,mine:()=>turn===dbOnlinePlayer,sig:()=>JSON.stringify(dbOnlineState()),
+ over:()=>over,mine:()=>turn===dbOnlinePlayer,side:()=>dbOnlinePlayer,sig:()=>JSON.stringify(dbOnlineState()),
  leave:()=>dbLeaveOnlineRoom(),
  play(){
   if(kind==='chess'){const ms=chess.moves({verbose:true});if(!ms.length)return;const white=chess.turn()==='w';

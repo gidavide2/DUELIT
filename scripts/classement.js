@@ -84,10 +84,10 @@ if(stored())setTimeout(()=>window.onlineRefreshAuth().catch(()=>{}),400);
 const member=$('#profileMemberContent');
 function head(){
  const name=(typeof onlineProfile!=='undefined'&&onlineProfile?.display_name)||'';
- const all=load(),mine=name||'Moi',played=all.length,won=all.filter(r=>r.w.includes(mine)||r.w.includes('Moi')||r.w.includes('Joueur 1')).length;
+ const all=load(),mine=name||'Moi',court=window.dlMoi&&dlMoi.nom()||mine,played=all.length,won=all.filter(r=>r.w.includes(mine)||r.w.includes(court)||r.w.includes('Moi')||r.w.includes('Joueur 1')).length;
  const set=(q,v)=>{const e=$(q);if(e&&e.textContent!==''+v)e.textContent=v};
  if(name)set('#profile .profile-name',name);
- set('#profile .profile-avatar',name?[...name][0].toUpperCase():'⚡');
+ window.dlMoi&&dlMoi.peindre();
  const at=$('#profile .pf-at');if(at)at.textContent=onlineProfile?.username?'@'+onlineProfile.username:'';
  set('#profileGames',played);set('#profileWins',won);
  const lv=1+Math.floor((played+won)/5);set('#pfLevel',lv);

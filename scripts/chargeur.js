@@ -45,6 +45,7 @@ addEventListener('load',()=>setTimeout(async()=>{
 const MSG={fr:'Le jeu n’a pas pu être chargé. Vérifie ta connexion internet et réessaie.',en:'The game could not be loaded. Check your internet connection and try again.',de:'Das Spiel konnte nicht geladen werden. Prüfe deine Internetverbindung und versuche es erneut.',es:'No se pudo cargar el juego. Comprueba tu conexión a internet e inténtalo de nuevo.',lb:'D’Spill konnt net geluede ginn. Kuck deng Internetverbindung no a probéier nach eng Kéier.'};
 window.dlJeu=(cadre,nom)=>{
  const f=document.getElementById(cadre),ecran=f.closest('.screen'),n=f.dlDemande=(f.dlDemande||0)+1,cle='jeu:'+cadre;
+ try{window.dlMoi&&dlMoi.preparer(nom,f)}catch(e){console.warn('DUELIT profil',e)}
  if(pret.has(nom)){f.srcdoc=pret.get(nom);return}
  const encore=()=>f.dlDemande===n&&ecran.classList.contains('active');
  /* logo et barre seulement si le jeu met du temps à arriver */

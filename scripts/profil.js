@@ -1,0 +1,184 @@
+/* DUELIT : un seul nom et un seul personnage pour tous les jeux.
+   Le nom vient du compte (il se change tous les 14 jours) ; sans compte, il est gardé sur l'appareil. */
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),D='images/personnages/',nn=n=>String(n).padStart(2,'0'),MAX=14;
+/* les 8 premiers sont les personnages présents partout ; leur ordre ne doit jamais changer (les numéros voyagent en ligne) */
+const FACES='abel ada agathe aicha ali alice amara anouk arthur ava axel basile ben bianca boris bruno capucine carla cedric chloe clara cyril dario david diane diego elena elise emile emma enzo eva farid fatou felix flora gaspard gina greta guy hana hector henri hugo igor ines ingrid iris ismael jade jeanne joris julie karim kenji kevin kiara kofi lea leila leo lina lola lou louis luca lucas lucie malik manon marco mateo max maya mei mia nadia nils nina nino noah nora olga omar ophelie oscar pablo paul paula pierre priya quentin rita robin romane rosa salma sam sarah simon sofia tao theo tina tom ulysse uma victor vincent violette walid wendy xavier yanis yara youri yuki zack zaza zoe'.split(' ');
+const PREMIERS=[1,2,6,7,9,21,12,14],AUTRES=Array.from({length:24},(_,i)=>i+1).filter(n=>!PREMIERS.includes(n));
+const ext=[...AUTRES.map(n=>D+'portrait-'+nn(n)+'.webp'),...FACES.map(n=>'images/qui-est-ce/'+n+'.webp')];
+window.dlPersos=ext;
+const TOUS=[...PREMIERS.map(n=>D+'portrait-'+nn(n)+'.webp'),...ext];
+const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const vieux=lire('duelit-net-profile',{})||{};
+const moi=Object.assign({name:String(vieux.name||''),av:vieux.av<8?vieux.av|0:0},lire('duelit-moi',{}));
+if(!(moi.av>=0&&moi.av<TOUS.length))moi.av=0;
+const garder=()=>ecrire('duelit-moi',{name:moi.name,av:moi.av});
+const compte=()=>{try{return !!(duelProfileAuthenticated&&onlineProfile&&onlineProfile.display_name)}catch(e){return false}};
+const nom=()=>compte()?onlineProfile.display_name.trim().slice(0,MAX).trim():moi.name;
+
+/* ---------- donner le nom et le personnage à chaque jeu ---------- */
+const N4=['Moi','Joueur 2','Joueur 3','Joueur 4'],duo={names:['Moi','Joueur 2'],avs:[0,3]},quatre={names:N4,avs:[0,3,1,6]},huit={names:['Moi',...Array.from({length:7},(_,i)=>'Joueur '+(i+2))],avs:[0,3,1,6,2,4,5,7]};
+const simple=(cle,base)=>(n,av)=>{const p=lire(cle,{})||{};for(const k in base){if(!Array.isArray(p[k]))p[k]=base[k].slice();}if(n&&p.names)p.names[0]=n;if(base.avs)p.avs[0]=av;ecrire(cle,p)};
+const bande=cle=>(n,av)=>{const p=lire(cle,{})||{};if(!Array.isArray(p.players)||p.players.length<3)p.players=[1,2,3,4].map((x,i)=>({name:'Joueur '+x,av:i}));if(n)p.players[0].name=n;p.players[0].av=av;ecrire(cle,p)};
+const JEUX={
+ 'bataille-navale':simple('duelit-sea',duo),billard:simple('duelit-pool',duo),go:simple('duelit-go',duo),'mini-foot':simple('duelit-foot',duo),moulin:simple('duelit-moulin',duo),'qui-est-ce':simple('duelit-who',duo),
+ 'qui-suis-je':simple('duelit-head',{names:duo.names}),bowling:simple('duelit-bowl',quatre),ludo:simple('duelit-ludo',quatre),magnat:simple('duelit-mag',quatre),
+ 'qui-entre-nous':simple('duelit-qui',huit),'tu-preferes':simple('duelit-pref',huit),imposteur:bande('duelit-imposteur'),undercover:bande('duelit-undercover'),
+ duno(n,av){const p=lire('duno-prefs',{})||{};if(!Array.isArray(p.names))p.names=['Toi','Joueur 2','Joueur 3','Joueur 4'];if(n)p.names[0]=n;p.avatar=av;ecrire('duno-prefs',p)},
+ skipolit(n,av){const p=lire('skipolit-v2-prefs',{})||{};if(!Array.isArray(p.names))p.names=['Joueur 1','Joueur 2','Joueur 3','Joueur 4'];if(n)p.names[0]=n;p.av=av;ecrire('skipolit-v2-prefs',p)},
+ 'loup-garou'(n,av){const p=lire('duelit-loup',{})||{};if(!Array.isArray(p.names))p.names=['','','','','',''];if(!Array.isArray(p.avs))p.avs=[0,1,2,3,4,5];if(n)p.me=p.names[0]=n;p.av=p.avs[0]=av;ecrire('duelit-loup',p)}
+};
+/* les cases où s'écrit mon nom */
+const MES_CASES='.dnet input[name=nick],input[data-name="0"],input[data-name="me"]';
+function preparer(jeu,cadre){
+ const n=nom();if(JEUX[jeu])JEUX[jeu](n,moi.av);ecrire('duelit-net-profile',{name:n,av:moi.av});
+ if(!cadre||cadre.dlSuivi)return;cadre.dlSuivi=true;
+ cadre.addEventListener('load',()=>{
+  let d;try{d=cadre.contentDocument}catch(e){}if(!d||!d.body)return;
+  const verrou=()=>{if(compte())d.querySelectorAll(MES_CASES).forEach(i=>{if(!i.readOnly){i.readOnly=true;i.value=nom();i.style.opacity='.85'}})};
+  verrou();new MutationObserver(verrou).observe(d.body,{childList:true,subtree:true});
+  d.addEventListener('click',e=>{if(e.target.matches&&e.target.matches(MES_CASES)&&e.target.readOnly)info(T('Ton nom est le même dans tous les jeux. Tu peux le changer dans ton profil.'))},true);
+  /* sans compte : le nom écrit une fois sert ensuite partout */
+  d.addEventListener('change',e=>{if(e.target.matches&&e.target.matches(MES_CASES)&&!compte()){const v=e.target.value.trim();if(v&&v!=='Moi'){moi.name=v.slice(0,MAX);garder();cases()}}},true);
+ });
+}
+/* morpion, Duel 4, plateaux et enchères */
+const CASES=['tttPlayer1Name','c4Player1Name','dbP1'];
+let pose='';
+function cases(){
+ const n=nom();if(!n||salon())return;
+ for(const id of CASES){const i=document.getElementById(id);if(i&&(compte()||!i.value||i.value==='Joueur 1'||i.value===pose)){i.value=n;i.readOnly=compte()}}
+ try{const v=playerNameValues[0];if(compte()||!v||/^(Joueur|Player|Spieler|Jugador|Spiller) 1$/.test(v)||v===pose){playerNameValues[0]=n;const i=document.getElementById('playerName0');if(i){i.value=n;i.readOnly=compte()}}}catch(e){}
+ pose=n;
+}
+const joueurs0=window.renderPlayers;
+if(joueurs0)window.renderPlayers=function(){const r=joueurs0.apply(this,arguments);cases();return r};
+
+/* ---------- petits messages et fenêtres ---------- */
+const T=s=>{try{return window.dlI18n?dlI18n.t(s):s}catch(e){return s}};
+function info(t){$('#dlInfo')?.remove();const d=document.createElement('div');d.id='dlInfo';d.setAttribute('role','status');d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),3800)}
+function fenetre(html,cls){
+ $('#dlFen')?.remove();const d=document.createElement('div');d.id='dlFen';d.className=cls||'';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ d.innerHTML='<div class="in">'+html+'</div>';document.body.append(d);
+ d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.remove()});
+ const k=e=>{if(!d.isConnected)return removeEventListener('keydown',k,true);if(e.key==='Escape'){e.stopPropagation();d.remove()}};addEventListener('keydown',k,true);
+ return d;
+}
+/* le choix du personnage ; à moi = 0 : il est gardé pour tous les jeux */
+window.dlChoix=(actuel,fait,qui)=>{
+ const d=fenetre(`<div class="top"><h3>Choisis ton personnage</h3><button type="button" class="x" data-x aria-label="Fermer">✕</button></div>${qui?'':'<p>Il sera le même dans tous les jeux.</p>'}<div class="grille">${TOUS.map((u,i)=>`<button type="button" data-k="${i}" aria-label="Personnage ${i+1}" aria-pressed="${i===actuel}"><img src="${u}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`,'choix');
+ if(qui)d.querySelector('h3').textContent='Choisis un personnage';
+ d.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'center'});
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=+b.dataset.k;d.remove();if(!qui)choisir(k);fait&&fait(k)});
+};
+async function choisir(k){
+ moi.av=k;garder();peindre();
+ try{if(compte()){const {error}=await duelSupabase.auth.updateUser({data:{av:k}});if(error)throw error}}catch(e){console.warn('DUELIT personnage:',e)}
+}
+
+/* ---------- la page Profil ---------- */
+const DELAI=14*864e5;let quand=0;
+function peindre(){
+ const a=$('#profile .profile-avatar');if(a&&a.dataset.k!==String(moi.av)){a.dataset.k=moi.av;a.innerHTML=`<img src="${TOUS[moi.av]}" alt="">`}
+}
+const jourDe=t=>new Date(t).toLocaleDateString(document.documentElement.lang||'fr',{day:'numeric',month:'long'});
+const act=$('#profile .pf-act');
+if(act){
+ const b=document.createElement('div');b.className='pf-act pf-moi';
+ b.innerHTML='<button type="button" data-m="av">🙂 <span>Changer de personnage</span></button><button type="button" data-m="nom">✏️ <span>Changer de nom</span></button>';
+ act.before(b);b.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(!m)return;m.dataset.m==='av'?dlChoix(moi.av):changerNom()});
+ const a=$('#profile .profile-avatar');a.style.cursor='pointer';a.addEventListener('click',()=>dlChoix(moi.av));
+}
+async function changerNom(){
+ if(!compte())return;
+ await dernier();
+ const libre=quand+DELAI;
+ if(quand&&Date.now()<libre)return void fenetre(`<div class="top"><h3>Changer de nom</h3><button type="button" class="x" data-x aria-label="Fermer">✕</button></div><p>Tu peux changer de nom toutes les 2 semaines.</p><p class="gros"><span>Prochain changement :</span> <b translate="no">${esc(jourDe(libre))}</b></p><button type="button" class="ok" data-x>OK</button>`);
+ const d=fenetre(`<div class="top"><h3>Changer de nom</h3><button type="button" class="x" data-x aria-label="Fermer">✕</button></div><p>Ce nom sera visible dans tous les jeux.</p><input maxlength="${MAX}" autocomplete="off" aria-label="Ton nom" value="${esc(nom())}"><p>Après, tu ne pourras plus le changer pendant 2 semaines.</p><p class="err" role="alert"></p><button type="button" class="ok" data-ok>Enregistrer</button>`);
+ const i=d.querySelector('input'),err=d.querySelector('.err'),ok=d.querySelector('[data-ok]');i.focus();
+ const go=async()=>{
+  const v=i.value.replace(/\s+/g,' ').trim();if(v===onlineProfile.display_name)return d.remove();
+  if(v.length<2){err.textContent='Ton nom doit contenir au moins 2 caractères.';return}
+  ok.disabled=true;err.textContent='';
+  try{
+   const {data,error}=await duelSupabase.rpc('duelit_save_profile',{p_display_name:v,p_username:onlineProfile.username,p_avatar_url:onlineProfile.avatar_url||null});if(error)throw error;
+   onlineProfile=Object.assign({},onlineProfile,data&&data.display_name?data:{display_name:v});quand=0;d.remove();suivre();try{updateSettingsAccount();renderProfile()}catch(e){}
+   info(T('Ton nom a été changé.'));
+  }catch(e){ok.disabled=false;err.textContent=/NAME_TOO_SOON/.test(e.message||'')?'Tu peux changer de nom toutes les 2 semaines.':onlineError(e);console.warn('DUELIT nom:',e)}
+ };
+ ok.onclick=go;i.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+}
+async function dernier(){
+ try{const {data:{session}}=await duelSupabase.auth.getSession(),{data,error}=await duelSupabase.from('duelit_profiles').select('name_changed_at').eq('user_id',session.user.id).maybeSingle();if(!error)quand=data&&data.name_changed_at?+new Date(data.name_changed_at):0}catch(e){}
+}
+/* à la connexion : le nom et le personnage du compte arrivent sur l'appareil */
+let vu='';
+async function suivre(){
+ const n=$('#onlineDisplayName');if(n)n.maxLength=MAX;
+ if(!compte()){vu='';CASES.concat('playerName0').forEach(id=>{const i=document.getElementById(id);if(i)i.readOnly=false});return peindre()}
+ moi.name=nom();garder();cases();peindre();
+ try{
+  const {data:{session}}=await duelSupabase.auth.getSession();if(!session||vu===session.user.id)return;vu=session.user.id;
+  const {data}=await duelSupabase.auth.getUser(),av=data&&data.user&&data.user.user_metadata&&data.user.user_metadata.av;
+  if(Number.isInteger(av)&&av>=0&&av<TOUS.length){moi.av=av;garder();peindre()}
+ }catch(e){}
+}
+const auth0=window.onlineRefreshAuth;
+if(auth0)window.onlineRefreshAuth=function(){const p=auth0.apply(this,arguments);Promise.resolve(p).then(suivre,()=>{});return p};
+const ecran0=window.showScreen;
+if(ecran0)window.showScreen=function(){const r=ecran0.apply(this,arguments);cases();return r};
+
+/* ---------- morpion, Duel 4 et plateaux en ligne : le vrai nom de l'adversaire ---------- */
+function salon(){
+ try{if(tttOnlineRoom)return{k:'ttt',code:tttOnlineRoom.code,s:tttOnlineSymbol==='O'?1:2}}catch(e){}
+ try{if(c4OnlineRoom)return{k:'c4',code:c4OnlineRoom.code,s:+c4OnlineSymbol}}catch(e){}
+ try{const c=window.dlBoard&&dlBoard.online();if(c)return{k:'board',code:c,s:dlBoard.side()}}catch(e){}
+ return null;
+}
+let lien=null;
+function fermer(){if(!lien)return;const l=lien;lien=null;try{duelSupabase.removeChannel(l.ch)}catch(e){}
+ for(const id of ['dbP1','dbP2']){const i=document.getElementById(id);if(i&&l.k==='board')i.value=id==='dbP1'?'Joueur 1':'Joueur 2'}cases()}
+setInterval(()=>{
+ const s=salon();if(!s||!s.code||!s.s)return fermer();
+ const cle=s.k+':'+s.code;
+ if(!lien||lien.cle!==cle){fermer();
+  try{const l=lien={cle,k:s.k,noms:{},t:0};l.ch=duelSupabase.channel('duelit-noms:'+cle,{config:{broadcast:{self:false}}});
+   l.ch.on('broadcast',{event:'n'},e=>{const p=e.payload;if(p&&(p.s===1||p.s===2)&&p.s!==s.s){if(!l.noms[p.s])l.t=0;l.noms[p.s]=String(p.n).slice(0,MAX)}});l.ch.subscribe(x=>{l.ok=x==='SUBSCRIBED'})}catch(e){lien=null;return}}
+ lien.noms[s.s]=nom()||'Joueur';
+ if(lien.ok&&Date.now()-lien.t>4000){lien.t=Date.now();try{lien.ch.send({type:'broadcast',event:'n',payload:{s:s.s,n:lien.noms[s.s]}})}catch(e){}}
+ const mettre=(id,n,suite='')=>{const e=document.getElementById(id);if(!e||!n)return;if('value'in e){if(e.value!==n)e.value=n}else if(e.textContent!==n+suite&&!/attente/i.test(e.textContent)){e.setAttribute('translate','no');e.textContent=n+suite}};
+ const [a,b]=[lien.noms[1],lien.noms[2]];
+ if(s.k==='ttt'){mettre('tttOName',a,' · ◯');mettre('tttXName',b,' · ×')}
+ else if(s.k==='c4'){mettre('c4P1',a);mettre('c4P2',b)}
+ else{mettre('dbP1',a);mettre('dbP2',b)}
+},400);
+
+/* ---------- rejoindre n'importe quel jeu avec son code (bouton « Amis ») ---------- */
+const OUVRE={sea:['openSea','seaFrame'],pool:['openPool','poolFrame'],bowl:['openBowl','bowlFrame'],duno:['openUnoSetup','dunoFrame'],go:['openGo','goFrame'],imposteur:['openImposteur','imposteurFrame'],undercover:['openUndercover','undercoverFrame'],loup:['openLoup','loupFrame'],ludo:['openLudo','ludoFrame'],mag:['openMag','magFrame'],foot:['openFoot','footFrame'],moulin:['openMoulin','moulinFrame'],qui:['openQui','quiFrame'],pref:['openPref','prefFrame'],who:['openWho','whoFrame'],skipolit:['openSkipBo','skipolitFrame']};
+/* on appelle le salon : le téléphone de l'hôte répond avec le nom du jeu */
+window.dlTrouverSalon=async code=>{
+ const sb=await initializeDuelSupabase()||duelSupabase;let ch,rep,fin;
+ const attente=new Promise(ok=>{fin=ok});
+ ch=sb.channel('duelit-salon:'+code,{config:{broadcast:{self:false}}});
+ ch.on('broadcast',{event:'m'},e=>{const p=e.payload;if(p&&p.k==='ici'&&OUVRE[p.game])fin(p.game)});
+ const crier=()=>{try{ch.send({type:'broadcast',event:'m',payload:{k:'ou'}})}catch(e){}};
+ ch.subscribe(s=>{if(s==='SUBSCRIBED'&&!rep){crier();rep=setInterval(crier,800)}});
+ const t=setTimeout(()=>fin(''),6500);
+ try{return await attente}finally{clearTimeout(t);clearInterval(rep);try{sb.removeChannel(ch)}catch(e){}}
+};
+window.dlEntrerSalon=async(jeu,code)=>{
+ const [ouvrir,id]=OUVRE[jeu];closeDuelitParty();window.dlCode=code;window[ouvrir]();
+ const f=document.getElementById(id),fin=Date.now()+60000;
+ while(Date.now()<fin){
+  await new Promise(r=>setTimeout(r,120));
+  if(!f.closest('.screen').classList.contains('active')||window.dlCode!==code)return;
+  try{const w=f.contentWindow;if(f.hasAttribute('srcdoc')&&w.dlSalon&&w.document.readyState==='complete'){w.dlSalon();return}}catch(e){}
+ }
+ window.dlCode='';
+};
+window.dlMoi={preparer,peindre,nom,get av(){return moi.av}};
+peindre();cases();if(typeof duelProfileAuthenticated!=='undefined'&&duelProfileAuthenticated)suivre();
+})();

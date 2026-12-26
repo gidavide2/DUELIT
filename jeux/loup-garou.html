@@ -215,9 +215,9 @@ async function client(){
  let t;const late=new Promise((_,no)=>t=setTimeout(()=>no(new Error('Pas de connexion au serveur. Vérifie internet.')),12000));
  try{return await Promise.race([host.initializeDuelSupabase(),late])}catch(e){throw new Error('Pas de connexion au serveur. Vérifie internet.')}finally{clearTimeout(t)}
 }
-async function open(code,onMsg){
+async function open(code,onMsg,nom){
  const sb=await client();
- const ch=sb.channel('duelit-party:'+cfg.game+':'+code,{config:{broadcast:{self:false}}});
+ const ch=sb.channel(nom||'duelit-party:'+cfg.game+':'+code,{config:{broadcast:{self:false}}});
  ch.on('broadcast',{event:'m'},e=>onMsg(e.payload));
  await new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error('Le serveur ne répond pas.')),12000);
   ch.subscribe(s=>{if(s==='SUBSCRIBED'){clearTimeout(t);ok()}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){clearTimeout(t);no(new Error('Connexion au salon impossible.'))}})});
@@ -258,6 +258,8 @@ async function host(me){
   ch?changed():lobby();
  },3000);
  miss={};auto={};watch={};R.afk=setInterval(()=>tick(R),1000);
+ /* annonce : le bouton « Amis » trouve ce salon avec le code seul */
+ const jeu=cfg.game;open(code,m=>{if(m&&m.k==='ou'&&room===R&&!R.quick&&R.annonce)R.annonce.send({k:'ici',game:jeu})},'duelit-salon:'+code).then(l=>{R.annonce=l;if(room!==R)l.close()}).catch(()=>{});
  room=R;return R;
 }
 
@@ -341,7 +343,7 @@ function leave(silent){
  if(!finder)classic(false);
  const R=room;room=null;if(!R)return;clearInterval(R.timer);clearInterval(R.afk);auto={};banner(false);
  if(!silent){try{R.link.send(R.isHost?{k:'end'}:{k:'bye',id:myId})}catch(e){}}
- setTimeout(()=>R.link.close(),300);
+ setTimeout(()=>{R.link.close();R.annonce&&R.annonce.close()},300);
 }
 addEventListener('pagehide',()=>leave());
 
@@ -393,6 +395,7 @@ const CSS=`.dnet{position:fixed;inset:0;z-index:200;overflow:auto;padding:max(14
 .dnet .avs button[aria-pressed=true]{border-color:#ffd36b}
 .dnet img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
 .dnet .dcode{font-size:52px;font-weight:900;letter-spacing:8px;color:#ffd36b;line-height:1.1}
+.dnet .moi{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 14px}.dnet .moi img{width:62px;height:62px;border-radius:16px;flex:none}
 .dnet .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .dnet .pl{display:flex;align-items:center;gap:11px;background:#0a032b66;border-radius:17px;padding:8px 10px;font-weight:800;text-align:left}
 .dnet .pl span{width:42px;height:42px;border-radius:13px;overflow:hidden;flex:none}
@@ -424,7 +427,7 @@ function screen_(m,err){
  mode=m;const u=el();u.hidden=false;u.style.display='';
  if(m==='entry')u.innerHTML=`<div class="in"><button class="bk" data-n="close" aria-label="Retour">‹</button><h2>${esc(cfg.title)} en ligne</h2><p>Chacun joue sur son téléphone.</p>
   <div class="box"><label>Ton pseudo</label><input name="nick" maxlength="14" value="${esc(prof.name)}" placeholder="Ton pseudo" aria-label="Ton pseudo">
-  <label>Ton personnage</label><div class="avs">${cfg.avatars.map((_,i)=>`<button data-n="av" data-i="${i}" aria-pressed="${prof.av===i}" aria-label="Personnage ${i+1}">${img(i)}</button>`).join('')}</div></div>
+  <label>Ton personnage</label><button class="b alt moi" data-n="av">${img(prof.av)}<span>Changer de personnage</span></button></div>
   <p class="err" role="alert">${esc(err||'')}</p>
   <button class="b world" data-n="quick">🌍 En ligne : joueurs au hasard</button>
   <p>Règles classiques, les mêmes pour tout le monde.</p>
@@ -454,7 +457,7 @@ function paint(){
 let working=false;
 async function click(e){
  const b=e.target.closest('[data-n]');if(!b||b.disabled)return;const n=b.dataset.n;
- if(n==='av'){prof.av=+b.dataset.i;keep();ui.querySelectorAll('[data-n=av]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(n==='av'){parent.dlChoix(prof.av,k=>{prof.av=k;keep();const q=b.querySelector('img');if(q)q.src=cfg.avatars[k%cfg.avatars.length]});return}
  if(n==='swap'){const p=room.players.splice(1,1)[0];room.players.push(p);room.lobby();paint();return}
  if(n==='close'){hide();cfg.onCancel&&cfg.onCancel();return}
  if(n==='quit'){stopFind();leave();working=false;return screen_('entry')}
@@ -474,7 +477,7 @@ async function click(e){
 function hide(){if(ui)ui.style.display='none'}
 return {
  /* cfg : game,title,min,max,avatars,onStart,onView,onAct,onPlayers,onRejoin,onClose,onCancel */
- lobby(c){stopFind();leave();cfg=c;if(!prof.name&&c.name)prof.name=c.name;screen_('entry')},
+ lobby(c){stopFind();leave();cfg=c;if(!prof.name&&c.name)prof.name=c.name;screen_('entry');const q=parent.dlCode;if(q){parent.dlCode='';ui.querySelector('[name=code]').value=q;if((prof.name||'').trim())ui.querySelector('[data-n=join]').click()}},
  back(){if(room){stopFind();room.played=true;room.quick=false;mode='wait';room.started=false;const u=el();u.style.display='';paint();room.isHost&&room.link.send({k:'lobby',h:room.id,started:false,players:room.list()})}},
  leave(){stopFind();leave();hide()},
  get quick(){return !!(room&&room.quick)},
@@ -486,7 +489,7 @@ return {
 <script>
 (()=>{
 'use strict';
-const AV=["images/personnages/petit-01.webp", "images/personnages/petit-02.webp", "images/personnages/petit-03.webp", "images/personnages/petit-04.webp", "images/personnages/petit-05.webp", "images/personnages/petit-06.webp", "images/personnages/petit-07.webp", "images/personnages/petit-08.webp"];
+const AV=["images/personnages/petit-01.webp", "images/personnages/petit-02.webp", "images/personnages/petit-03.webp", "images/personnages/petit-04.webp", "images/personnages/petit-05.webp", "images/personnages/petit-06.webp", "images/personnages/petit-07.webp", "images/personnages/petit-08.webp"].concat(parent.dlPersos||[]);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const pick=a=>a[Math.random()*a.length|0];
@@ -556,9 +559,9 @@ function setup(){
  app.innerHTML=top('<span class="pill">🐺 Nouvelle partie</span>')+`<div class="scroll">
  <h1>Loup-Garou</h1><p style="text-align:center;margin-top:-8px;color:#ded6ff">La nuit tombe sur le village…</p>
  <div class="box"><label>Comment jouer ?</label><div class="seg">${[['solo','🤖','Contre des robots'],['phone','📱','Même téléphone'],['online','🌍','En ligne']].map(([m,i,t])=>`<button data-act="mode" data-v="${m}" aria-pressed="${P.mode===m}"><b>${i}</b>${t}</button>`).join('')}</div></div>
- ${P.mode==='solo'?`<div class="box"><label>Toi</label><div class="who"><button data-act="myav" aria-label="Changer de personnage"><img src="${AV[P.av%8]}" alt=""></button><input class="field" data-name="me" maxlength="14" value="${esc(P.me)}" aria-label="Ton nom"></div>
+ ${P.mode==='solo'?`<div class="box"><label>Toi</label><div class="who"><button data-act="myav" aria-label="Changer de personnage"><img src="${AV[P.av%AV.length]}" alt=""></button><input class="field" data-name="me" maxlength="14" value="${esc(P.me)}" aria-label="Ton nom"></div>
   <div class="step"><span>Joueurs au village</span><button data-act="total" data-v="-1">−</button><strong>${P.total}</strong><button data-act="total" data-v="1">+</button></div></div>`:''}
- ${P.mode==='phone'?`<div class="box"><label>Joueurs (${P.names.length})</label>${P.names.map((v,i)=>`<div class="who"><button data-act="av" data-i="${i}" aria-label="Changer de personnage"><img src="${AV[P.avs[i]%8]}" alt=""></button><input class="field" data-name="${i}" maxlength="14" placeholder="Joueur ${i+1}" value="${esc(v)}" aria-label="Nom du joueur ${i+1}">${P.names.length>MIN?`<button data-act="del" data-i="${i}" aria-label="Retirer">✕</button>`:''}</div>`).join('')}${P.names.length<MAX?'<button class="go alt" data-act="add">+ Ajouter un joueur</button>':''}</div>`:''}
+ ${P.mode==='phone'?`<div class="box"><label>Joueurs (${P.names.length})</label>${P.names.map((v,i)=>`<div class="who"><button data-act="av" data-i="${i}" aria-label="Changer de personnage"><img src="${AV[P.avs[i]%AV.length]}" alt=""></button><input class="field" data-name="${i}" maxlength="14" placeholder="Joueur ${i+1}" value="${esc(v)}" aria-label="Nom du joueur ${i+1}">${P.names.length>MIN?`<button data-act="del" data-i="${i}" aria-label="Retirer">✕</button>`:''}</div>`).join('')}${P.names.length<MAX?'<button class="go alt" data-act="add">+ Ajouter un joueur</button>':''}</div>`:''}
  <div class="box"><label>Rôles spéciaux</label><div class="roles">${['seer','witch','hunter','cupid'].map(r=>`<button data-act="role" data-v="${r}" aria-pressed="${!!P.roles[r]}"><b>${ROLES[r].i}</b><span><strong>${ROLES[r].n}</strong>${ROLES[r].d}</span></button>`).join('')}</div>
   <div class="step"><span>🐺 Loups-Garous</span><button data-act="wolves" data-v="-1">−</button><strong>${P.wolves||'Auto'+(P.mode!=='online'?' ('+autoWolves(n)+')':'')}</strong><button data-act="wolves" data-v="1">+</button></div>
   <div class="step"><span>☀️ Temps de discussion</span><button data-act="mins" data-v="-1">−</button><strong>${P.mins} min</strong><button data-act="mins" data-v="1">+</button></div></div>
@@ -748,7 +751,7 @@ const CAULDRON=`<svg viewBox="0 0 120 110"><ellipse cx="60" cy="100" rx="42" ry=
 const bottle=c=>`<svg viewBox="0 0 40 60"><path d="M15 4h10v16Q38 28 36 44T20 58T4 44Q2 28 15 20Z" fill="#dfe8ff55" stroke="#eef" stroke-width="2"/><path d="M7 36Q20 30 33 36Q36 55 20 55T7 36Z" fill="${c}"/><rect x="14" y="0" width="12" height="7" rx="2" fill="#b8762c"/></svg>`;
 const ORB=`<div class="orb"><i></i><b></b></div>`;
 function actors(g,fallen){
- const pl=(online==='guest'?view&&view.pl:S&&S.pl)||[],face=(p,cls,k)=>`<span class="v ${cls||''}" style="--i:${k||0}"><img src="${AV[p.av%8]}" alt="">${cls==='rip'?`<em>${esc(p.name)}</em>`:''}</span>`;
+ const pl=(online==='guest'?view&&view.pl:S&&S.pl)||[],face=(p,cls,k)=>`<span class="v ${cls||''}" style="--i:${k||0}"><img src="${AV[p.av%AV.length]}" alt="">${cls==='rip'?`<em>${esc(p.name)}</em>`:''}</span>`;
  const live=pl.filter(p=>p.alive!==false).slice(0,7);let h='';
  if(g.includes('wolves')||g.includes('wolf'))h+=`<div class="pack">${[0,1,2].slice(0,g.includes('wolves')?3:1).map(i=>`<span style="--i:${i}">${WOLF}</span>`).join('')}</div>`;
  if(g.includes('seer'))h+=`<div class="mid">${ORB}</div>`;
@@ -952,7 +955,7 @@ async function end(){
  S.title=T[0];broadcast();await tell(T[1]);endScreen(S.pl.map(p=>({name:p.name,av:p.av,role:p.role,alive:p.alive})),T[0],S.mode!=='online'||online==='host');
 }
 function endScreen(pl,title,again){
- openVeil(`<h2>${title}</h2><div class="endlist" style="width:100%;max-width:520px">${pl.map(p=>`<div class="${p.alive?'':'d'}"><i><img src="${AV[p.av%8]}" alt=""></i>${esc(p.name)}<br>${ROLES[p.role].i} ${ROLES[p.role].n}${p.alive?'':' 🪦'}</div>`).join('')}</div>
+ openVeil(`<h2>${title}</h2><div class="endlist" style="width:100%;max-width:520px">${pl.map(p=>`<div class="${p.alive?'':'d'}"><i><img src="${AV[p.av%AV.length]}" alt=""></i>${esc(p.name)}<br>${ROLES[p.role].i} ${ROLES[p.role].n}${p.alive?'':' 🪦'}</div>`).join('')}</div>
  ${again?'<button class="go" data-act="start">Rejouer 🌙</button><button class="go alt" data-act="setup">Changer les réglages</button>':'<p>L’hôte peut relancer une partie.</p><button class="go alt" data-act="exitroom">Quitter le salon</button>'}`);
 }
 function howl(){
@@ -1052,7 +1055,7 @@ function paint(){
  const rx=50-(size/2+8)/W*100,ry=50-(size/2+14)/H*100;
  const picking=m.ask&&(m.ask.kind==='pick'||m.ask.kind==='vote'||m.ask.kind==='witchpick');
  ring.innerHTML=m.pl.map((p,i)=>{const a=Math.PI/2+i/n*Math.PI*2,can=picking&&m.ask.options.includes(i);
-  return `<div class="p ${p.alive?'':'dead'} ${can?'can':''} ${sel.includes(i)?'sel':''} ${i===m.me?'me':''}" data-act="seat" data-i="${i}" style="left:${50+Math.cos(a)*rx}%;top:${50+Math.sin(a)*ry}%"><div class="a"><img src="${AV[p.av%8]}" alt=""></div>${p.badge?`<em>${p.badge}</em>`:''}${m.counts&&m.counts[i]?`<u>${m.counts[i]}</u>`:''}<span>${esc(p.name)}</span></div>`}).join('')+`<div class="hub">${hubHTML}</div>`;
+  return `<div class="p ${p.alive?'':'dead'} ${can?'can':''} ${sel.includes(i)?'sel':''} ${i===m.me?'me':''}" data-act="seat" data-i="${i}" style="left:${50+Math.cos(a)*rx}%;top:${50+Math.sin(a)*ry}%"><div class="a"><img src="${AV[p.av%AV.length]}" alt=""></div>${p.badge?`<em>${p.badge}</em>`:''}${m.counts&&m.counts[i]?`<u>${m.counts[i]}</u>`:''}<span>${esc(p.name)}</span></div>`}).join('')+`<div class="hub">${hubHTML}</div>`;
 }
 let hubHTML='';
 function hubText(h){hubHTML=h;const e=$('.hub');if(e)e.innerHTML=h}
@@ -1172,8 +1175,8 @@ function click(e){
   case'wolves':P.wolves=Math.max(0,Math.min(5,P.wolves+ +v));redo();break;
   case'mins':P.mins=Math.max(1,Math.min(10,P.mins+ +v));redo();break;
   case'role':P.roles[v]=!P.roles[v];redo();break;
-  case'myav':P.av=(P.av+1)%8;redo();break;
-  case'av':P.avs[i]=(P.avs[i]+1)%8;redo();break;
+  case'myav':parent.dlChoix(P.av,k=>{P.av=P.avs[0]=k;redo()});break;
+  case'av':parent.dlChoix(P.avs[i],k=>{P.avs[i]=k;redo()},i);break;
   case'add':P.names.push('');P.avs.push(P.names.length%8);redo();break;
   case'del':P.names.splice(i,1);P.avs.splice(i,1);redo();break;
   case'start':if(online==='host'){closeVeil();stop();app.innerHTML='';start()}else if(P.mode==='online')lobby();else{app.innerHTML='';story='La nuit tombe…';start()}break;
@@ -1221,7 +1224,7 @@ function guestView(v){
  if(v.end&&!endShown){endShown=true;endScreen(v.end,v.title,false)}
  if(!v.end&&endShown){endShown=false;closeVeil()}
 }
-function lobby(){
+window.dlSalon=()=>lobby();function lobby(){
  DNet.lobby({prefs:()=>P,save:savePrefs,classic:()=>({roles:{seer:true,witch:true,hunter:true,cupid:false},wolves:0,mins:2}),playing:()=>!!((online==='host'?S:view)&&(online==='host'?S:view).phase!=='end'),game:GAME,title:'Loup-Garou',min:MIN,max:MAX,wait:30,avatars:AV,
   onStart(){online='host';closeVeil();stop();app.innerHTML='';story='La nuit tombe…';start()},
   onView(v){if(online!=='guest'){stop();S=null;view=null;online='guest';seenSid=0;seenQ='';endShown=false;app.innerHTML=''}guestView(v)},

@@ -74,12 +74,14 @@ function snow(cv,night){
  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.45,'rgba(255,255,255,.95)');g.addColorStop(.7,night?'rgba(220,235,255,.35)':'rgba(91,158,239,.55)');g.addColorStop(1,'rgba(101,168,249,0)');s.fillStyle=g;s.fillRect(0,0,32,32);
  let W=0,H=0,d=1,fl=[],raf=0,last=0;
  const size=()=>{d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;fl=Array.from({length:Math.min(150,W*H/4200|0)},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random(),p:Math.random()*TAU}))};
- const tick=t=>{raf=requestAnimationFrame(tick);const dt=Math.min(.05,(t-last)/1000||0);if(t-last<30)return;last=t;
+ /* « réduire les animations » activé sur l'appareil : la neige tombe plus lentement, sans se balancer */
+ const doux=matchMedia('(prefers-reduced-motion:reduce)');
+ const tick=t=>{raf=requestAnimationFrame(tick);const lent=doux.matches?.35:1,dt=Math.min(.05,(t-last)/1000||0)*lent;if(t-last<30)return;last=t;
   if(innerWidth!==W||innerHeight!==H)size();x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);
   const play=cv.parentNode&&cv.parentNode.classList.contains('playing')&&!document.documentElement.classList.contains('dl-loading');
-  fl.forEach((f,i)=>{if(play&&i%3)return;f.y+=(18+f.z*f.z*55)*dt;f.p+=dt*(.6+f.z);f.x+=Math.sin(f.p)*(6+f.z*10)*dt;if(f.y>H+8){f.y=-8;f.x=Math.random()*W}
+  fl.forEach((f,i)=>{if(play&&i%3)return;f.y+=(18+f.z*f.z*55)*dt;f.p+=dt*(.6+f.z);if(lent===1)f.x+=Math.sin(f.p)*(6+f.z*10)*dt;if(f.y>H+8){f.y=-8;f.x=Math.random()*W}
    const r=1.6+f.z*f.z*f.z*6.5;x.globalAlpha=play?.45:(f.z>.85?.6:.9);x.drawImage(sp,f.x-r,f.y-r,r*2,r*2)})};
- size();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)raf=requestAnimationFrame(tick);
+ size();raf=requestAnimationFrame(tick);
  return()=>cancelAnimationFrame(raf);
 }
 return{scene:night_or_day,garland,snow};

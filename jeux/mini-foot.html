@@ -173,9 +173,9 @@ async function client(){
  let t;const late=new Promise((_,no)=>t=setTimeout(()=>no(new Error('Pas de connexion au serveur. Vérifie internet.')),12000));
  try{return await Promise.race([host.initializeDuelSupabase(),late])}catch(e){throw new Error('Pas de connexion au serveur. Vérifie internet.')}finally{clearTimeout(t)}
 }
-async function open(code,onMsg){
+async function open(code,onMsg,nom){
  const sb=await client();
- const ch=sb.channel('duelit-party:'+cfg.game+':'+code,{config:{broadcast:{self:false}}});
+ const ch=sb.channel(nom||'duelit-party:'+cfg.game+':'+code,{config:{broadcast:{self:false}}});
  ch.on('broadcast',{event:'m'},e=>onMsg(e.payload));
  await new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error('Le serveur ne répond pas.')),12000);
   ch.subscribe(s=>{if(s==='SUBSCRIBED'){clearTimeout(t);ok()}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){clearTimeout(t);no(new Error('Connexion au salon impossible.'))}})});
@@ -216,6 +216,8 @@ async function host(me){
   ch?changed():lobby();
  },3000);
  miss={};auto={};watch={};R.afk=setInterval(()=>tick(R),1000);
+ /* annonce : le bouton « Amis » trouve ce salon avec le code seul */
+ const jeu=cfg.game;open(code,m=>{if(m&&m.k==='ou'&&room===R&&!R.quick&&R.annonce)R.annonce.send({k:'ici',game:jeu})},'duelit-salon:'+code).then(l=>{R.annonce=l;if(room!==R)l.close()}).catch(()=>{});
  room=R;return R;
 }
 
@@ -299,7 +301,7 @@ function leave(silent){
  if(!finder)classic(false);
  const R=room;room=null;if(!R)return;clearInterval(R.timer);clearInterval(R.afk);auto={};banner(false);
  if(!silent){try{R.link.send(R.isHost?{k:'end'}:{k:'bye',id:myId})}catch(e){}}
- setTimeout(()=>R.link.close(),300);
+ setTimeout(()=>{R.link.close();R.annonce&&R.annonce.close()},300);
 }
 addEventListener('pagehide',()=>leave());
 
@@ -351,6 +353,7 @@ const CSS=`.dnet{position:fixed;inset:0;z-index:200;overflow:auto;padding:max(14
 .dnet .avs button[aria-pressed=true]{border-color:#ffd36b}
 .dnet img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
 .dnet .dcode{font-size:52px;font-weight:900;letter-spacing:8px;color:#ffd36b;line-height:1.1}
+.dnet .moi{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 14px}.dnet .moi img{width:62px;height:62px;border-radius:16px;flex:none}
 .dnet .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .dnet .pl{display:flex;align-items:center;gap:11px;background:#0a032b66;border-radius:17px;padding:8px 10px;font-weight:800;text-align:left}
 .dnet .pl span{width:42px;height:42px;border-radius:13px;overflow:hidden;flex:none}
@@ -382,7 +385,7 @@ function screen_(m,err){
  mode=m;const u=el();u.hidden=false;u.style.display='';
  if(m==='entry')u.innerHTML=`<div class="in"><button class="bk" data-n="close" aria-label="Retour">‹</button><h2>${esc(cfg.title)} en ligne</h2><p>Chacun joue sur son téléphone.</p>
   <div class="box"><label>Ton pseudo</label><input name="nick" maxlength="14" value="${esc(prof.name)}" placeholder="Ton pseudo" aria-label="Ton pseudo">
-  <label>Ton personnage</label><div class="avs">${cfg.avatars.map((_,i)=>`<button data-n="av" data-i="${i}" aria-pressed="${prof.av===i}" aria-label="Personnage ${i+1}">${img(i)}</button>`).join('')}</div></div>
+  <label>Ton personnage</label><button class="b alt moi" data-n="av">${img(prof.av)}<span>Changer de personnage</span></button></div>
   <p class="err" role="alert">${esc(err||'')}</p>
   <button class="b world" data-n="quick">🌍 En ligne : joueurs au hasard</button>
   <p>Règles classiques, les mêmes pour tout le monde.</p>
@@ -412,7 +415,7 @@ function paint(){
 let working=false;
 async function click(e){
  const b=e.target.closest('[data-n]');if(!b||b.disabled)return;const n=b.dataset.n;
- if(n==='av'){prof.av=+b.dataset.i;keep();ui.querySelectorAll('[data-n=av]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(n==='av'){parent.dlChoix(prof.av,k=>{prof.av=k;keep();const q=b.querySelector('img');if(q)q.src=cfg.avatars[k%cfg.avatars.length]});return}
  if(n==='swap'){const p=room.players.splice(1,1)[0];room.players.push(p);room.lobby();paint();return}
  if(n==='close'){hide();cfg.onCancel&&cfg.onCancel();return}
  if(n==='quit'){stopFind();leave();working=false;return screen_('entry')}
@@ -432,7 +435,7 @@ async function click(e){
 function hide(){if(ui)ui.style.display='none'}
 return {
  /* cfg : game,title,min,max,avatars,onStart,onView,onAct,onPlayers,onRejoin,onClose,onCancel */
- lobby(c){stopFind();leave();cfg=c;if(!prof.name&&c.name)prof.name=c.name;screen_('entry')},
+ lobby(c){stopFind();leave();cfg=c;if(!prof.name&&c.name)prof.name=c.name;screen_('entry');const q=parent.dlCode;if(q){parent.dlCode='';ui.querySelector('[name=code]').value=q;if((prof.name||'').trim())ui.querySelector('[data-n=join]').click()}},
  back(){if(room){stopFind();room.played=true;room.quick=false;mode='wait';room.started=false;const u=el();u.style.display='';paint();room.isHost&&room.link.send({k:'lobby',h:room.id,started:false,players:room.list()})}},
  leave(){stopFind();leave();hide()},
  get quick(){return !!(room&&room.quick)},
@@ -682,7 +685,7 @@ function paintBall(c,x,y,r,a,kind){
 /* ---------- l'écran ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const AV=["images/personnages/petit-01.webp", "images/personnages/petit-02.webp", "images/personnages/petit-03.webp", "images/personnages/petit-04.webp", "images/personnages/petit-05.webp", "images/personnages/petit-06.webp", "images/personnages/petit-07.webp", "images/personnages/petit-08.webp"];
+const AV=["images/personnages/petit-01.webp", "images/personnages/petit-02.webp", "images/personnages/petit-03.webp", "images/personnages/petit-04.webp", "images/personnages/petit-05.webp", "images/personnages/petit-06.webp", "images/personnages/petit-07.webp", "images/personnages/petit-08.webp"].concat(parent.dlPersos||[]);
 const GAME='foot',RK='duelit-resume-foot';
 const app=$('#app');
 const P=Object.assign({mode:'bot',level:1,time:15,goals:3,stade:0,names:['Moi','Joueur 2'],avs:[0,3],teams:['fr','be'],atk:['132','132'],def:['132','132'],pass:true,max:3},(()=>{try{return JSON.parse(localStorage.getItem('duelit-foot'))}catch(e){return null}})()||{});
@@ -692,7 +695,7 @@ const RIMS=[['#4aa0ff','#003b9e'],['#ff6a5a','#9e0800']];
 const EMO=['👍','😂','😮','😠','😢','👏'];
 let tab=0,G=null,online=null,me=0,run=0,raf=0,anim=null,drag=null,ticker=null,left=0,queue=null,bg=null,bgKey='',party=null,lastEmo=0,sentTeam=false;
 const bar=()=>`<div class="top"><button class="rb" data-act="quit" aria-label="Quitter">✕</button><span class="pill">Mini Foot</span><span class="spacer"></span></div>`;
-const who=(i,label)=>`<div class="who" style="--c:${RIMS[i][0]}"><button data-act="av" data-i="${i}" aria-label="Changer de personnage"><img src="${AV[P.avs[i]%8]}" alt=""></button><input class="field" data-name="${i}" maxlength="14" value="${esc(P.names[i])}" aria-label="${label}"></div>`;
+const who=(i,label)=>`<div class="who" style="--c:${RIMS[i][0]}"><button data-act="av" data-i="${i}" aria-label="Changer de personnage"><img src="${AV[P.avs[i]%AV.length]}" alt=""></button><input class="field" data-name="${i}" maxlength="14" value="${esc(P.names[i])}" aria-label="${label}"></div>`;
 const seg=(act,cur,list)=>`<div class="seg">${list.map(([v,i,t])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${String(cur)===String(v)}"><b>${i}</b><span>${t}</span></button>`).join('')}</div>`;
 const tname=id=>(TEAMS.find(t=>t[0]===id)||TEAMS[0])[1];
 const mini=(f,set)=>`<svg viewBox="0 0 1000 800" aria-hidden="true"><rect width="1000" height="800" fill="#1f9a25"/><g fill="none" stroke="#fff" stroke-width="12" opacity=".7"><rect x="260" y="570" width="480" height="230"/><circle cx="500" cy="0" r="175"/></g>${set[f].map(([x,y])=>`<circle cx="${x}" cy="${y-720}" r="66" fill="#3a9cff" stroke="#fff" stroke-width="16"/>`).join('')}</svg>`;
@@ -864,7 +867,7 @@ function hud(){
  for(const [cls,p] of [['a',low],['b',1-low]]){
   const el=$('.pp.'+cls),pl=G.pl[p],on=s.win===null&&s.turn===p,you=online?p===me:!isBot(p);
   el.className='pp '+cls+(on?' on':'');el.style.setProperty('--c',RIMS[p][0]);
-  el.innerHTML=`<span class="face"><img src="${AV[pl.av%8]}" alt=""><img class="fl" src="${flagURL(pl.team)}" alt=""></span><div><b>${esc(pl.name)}</b><i class="clock"><u></u></i></div>${on?`<span class="tag">${you?'À toi de jouer':'À son tour'}</span>`:''}`;
+  el.innerHTML=`<span class="face"><img src="${AV[pl.av%AV.length]}" alt=""><img class="fl" src="${flagURL(pl.team)}" alt=""></span><div><b>${esc(pl.name)}</b><i class="clock"><u></u></i></div>${on?`<span class="tag">${you?'À toi de jouer':'À son tour'}</span>`:''}`;
  }
  $('.score').textContent=s.score[low]+' - '+s.score[1-low];
  $('.mid small').innerHTML=`<span>Buts pour gagner</span> : ${s.goals}`;
@@ -1016,7 +1019,7 @@ document.addEventListener('click',e=>{
   case'team':P.teams[i]=v;redo();break;
   case'atk':P.atk[i]=v;redo();break;
   case'def':P.def[i]=v;redo();break;
-  case'av':P.avs[i]=(P.avs[i]+1)%8;redo();break;
+  case'av':parent.dlChoix(P.avs[i],k=>{P.avs[i]=k;redo()},i);break;
   case'start':if(online==='host'){$('.veil')?.remove();if(DNet.room&&DNet.room.players.length>1)start();else{DNet.back();online=null;setup()}}else if(P.mode==='online')lobby();else start();break;
   case'setup':if(online==='host'){stop();online=null;DNet.back();G=null;setup()}else setup();break;
   case'look':$('.veil').remove();break;
@@ -1035,7 +1038,7 @@ function apply(v){
  if(!old||old.seq!==G.s.seq)clockRun();
  hud();draw();if(G.s.win!==null)end();
 }
-function lobby(){
+window.dlSalon=()=>lobby();function lobby(){
  let played=0,emoSeen=0;
  DNet.lobby({prefs:()=>P,save:savePrefs,classic:()=>({goals:3,time:15,pass:true,max:3}),game:GAME,title:'Mini Foot',min:2,max:2,wait:3,avatars:AV,name:P.names[0]!=='Moi'?P.names[0]:'',
   onStart(){online='host';me=0;G=null;start()},

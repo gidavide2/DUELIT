@@ -732,10 +732,17 @@ async function duelitPartyJoin(){
   try{
     await initializeDuelSupabase();
     const {data:{session},error:se}=await duelSupabase.auth.getSession();if(se)throw se;
-    if(!session)throw new Error('Connecte-toi à ton compte DUELIT avant de rejoindre une partie.');
-    const {data:resolved,error}=await duelSupabase.rpc('duelit_resolve_lobby_code',{p_code:code});
-    if(error)throw error;
-    if(!resolved||!resolved.game_key)throw new Error('Aucun salon actif ne correspond à ce code. Vérifie les 6 chiffres.');
+    /* deux sortes de salons : ceux du serveur, et ceux tenus par l'appareil de l'hôte (Duno, Ludo, Magnat…) */
+    const direct=window.dlTrouverSalon?dlTrouverSalon(code).catch(()=>''):Promise.resolve('');
+    let resolved=null,refus=null;
+    if(session){const r=await duelSupabase.rpc('duelit_resolve_lobby_code',{p_code:code});resolved=r.data;refus=r.error}
+    if(refus||!resolved||!resolved.game_key){
+      const jeu=await direct;
+      if(jeu){duelitPartyStatus('');dlEntrerSalon(jeu,code);return}
+      if(!session)throw new Error('Connecte-toi à ton compte DUELIT avant de rejoindre une partie.');
+      if(refus)throw refus;
+      throw new Error('Aucun salon actif ne correspond à ce code. Vérifie les 6 chiffres.');
+    }
     const game=resolved.game_key;
     if(game==='auction'){
       closeDuelitParty();showScreen('online');await onlineRefreshAuth();
@@ -2020,7 +2027,14 @@ async function onlineLoadRoom(){
 function escapeOnline(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function onlineCopyCode(){try{await navigator.clipboard.writeText(onlineRoom.code);onlineMessage("onlineLobbyStatus","Code copié : "+onlineRoom.code)}catch(e){onlineMessage("onlineLobbyStatus","Code du salon : "+onlineRoom.code)}}
 async function onlineStartGame(){try{const {error}=await duelSupabase.rpc("duelit_online_start_room",{p_room_id:onlineRoom.id});if(error)throw error;await onlineLoadRoom()}catch(e){onlineMessage("onlineLobbyStatus",onlineError(e))}}
+/* tout le monde voit le thème choisi par l'hôte */
+function onlineUseTheme(room,items){
+  let theme=itemCatalog[room.game_key]?room.game_key:'';
+  if(!theme&&items&&items.length)theme=Object.keys(itemCatalog).find(k=>items.every(i=>itemCatalog[k].some(x=>x[1]===i.item_name)))||'';
+  if(theme&&theme!==selectedTheme){selectedTheme=theme;selectedThemeArt=themeIcons[theme]||selectedThemeArt}
+}
 function onlineRenderGame(room,players,items){
+  onlineUseTheme(room,items);
   const item=items.find(i=>i.item_index===room.current_item_index);document.getElementById("onlineGameTitle").textContent=selectedTheme||"DUELIT";document.getElementById("onlineItemIcon").textContent=item?.icon||"🎁";document.getElementById("onlineItemName").textContent=item?.item_name||"Fin de la partie";document.getElementById("onlineCurrentPrice").textContent=(room.current_price||0)+" €";const turn=players.find(p=>p.id===room.turn_player_id),leader=players.find(p=>p.id===room.leader_player_id);document.getElementById("onlineCurrentTurn").textContent=turn?("C’est au tour de "+turn.nickname):"Enchère terminée";document.getElementById("onlineGamePlayers").innerHTML=players.map(p=>`<div class="player-chip ${p.id===turn?.id?"current-player":""} ${p.id===leader?.id?"leading-player":""}"><strong>${escapeOnline(p.nickname)}</strong><small>💰 ${p.budget} € · ${p.items_won} objet(s)${p.passed?" · Passé":""}</small></div>`).join("");const myTurn=turn&&onlinePlayer&&turn.id===onlinePlayer.id;document.getElementById("onlinePassButton").disabled=!myTurn;document.querySelectorAll("#onlineGame .custom-bid button").forEach(b=>b.disabled=!myTurn);document.getElementById("onlineTurnTimer").textContent=room.turn_deadline_at?new Date(room.turn_deadline_at).toLocaleTimeString():"∞";if(room.status==="finished")onlineMessage("onlineGameMessage","Partie terminée.")
 }
 async function onlineRefreshGame(){if(!onlineRoom)return;try{const [{data:room,error},{data:players},{data:items}]=await Promise.all([duelSupabase.from("duelit_online_rooms").select("*").eq("id",onlineRoom.id).single(),duelSupabase.from("duelit_online_players").select("*").eq("room_id",onlineRoom.id).order("turn_order"),duelSupabase.from("duelit_online_items").select("*").eq("room_id",onlineRoom.id).order("item_index")]);if(error)throw error;onlineRenderGame(room,players,items)}catch(e){onlineMessage("onlineGameMessage",onlineError(e))}}
