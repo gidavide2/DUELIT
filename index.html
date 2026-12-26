@@ -570,13 +570,12 @@ html.dl-loading #dlFest.playing .gar{display:block}
           <button class="text-button" type="button" onclick="authShow('mail')">Changer d’adresse</button>
         </form>
       </div>
-      <button class="text-button" id="authPasswordToggle" type="button" hidden aria-expanded="true" aria-controls="authPasswordPanel" onclick="authKind='email';authShow('password')">Utiliser un mot de passe</button>
-      <div id="authPasswordPanel">
       <div class="auth-divider" aria-hidden="true"><span>OU AVEC UN MOT DE PASSE</span></div>
       <div class="auth-mode-switch" role="group" aria-label="Choisir connexion ou inscription">
-        <button class="auth-mode-tab is-active" id="authLoginTab" type="button" aria-pressed="true" onclick="setAuthMode('login')">Connexion</button>
-        <button class="auth-mode-tab" id="authSignupTab" type="button" aria-pressed="false" onclick="setAuthMode('signup')">Inscription</button>
+        <button class="auth-mode-tab is-active" id="authLoginTab" type="button" aria-pressed="true" onclick="setAuthMode('login');authShow('password')">Connexion</button>
+        <button class="auth-mode-tab" id="authSignupTab" type="button" aria-pressed="false" onclick="setAuthMode('signup');authShow('password')">Inscription</button>
       </div>
+      <div id="authPasswordPanel">
       <label class="field-label" for="onlineEmail" id="onlineEmailLabel">E-mail ou pseudo</label>
       <input id="onlineEmail" class="money-input" type="email" autocomplete="email" placeholder="E-mail ou @pseudo">
       <label class="field-label" for="onlinePassword">Mot de passe</label>

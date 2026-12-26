@@ -1776,8 +1776,9 @@ function initializeDuelSupabase(){
 }
 
 let onlineProfile=null,usernameCheckTimer=null,usernameAvailable=false;
+let authTab='login';
 function setAuthMode(mode){
-  const signup=mode==='signup';
+  const signup=mode==='signup';authTab=signup?'signup':'login';
   document.getElementById('authConfirmWrap').style.display=signup?'block':'none';
   document.getElementById('authSubmitButton').textContent=signup?'CRÉER MON COMPTE':'SE CONNECTER';
   document.getElementById('authSubmitButton').onclick=signup?onlineSignUp:onlineSignIn;
@@ -1811,8 +1812,12 @@ function authShow(what,quiet){
   const $=id=>document.getElementById(id),mail=what!=='password';
   $('authMailPanel').hidden=!mail;$('authPasswordPanel').hidden=mail;
   $('authMailForm').hidden=what!=='mail';$('authCodeForm').hidden=what!=='code';
-  $('authMailButton').setAttribute('aria-expanded',String(mail));$('authPasswordToggle').setAttribute('aria-expanded',String(!mail));
-  $('authPasswordToggle').hidden=!mail;$('authForgotHint').hidden=!(what==='mail'&&authKind==='recovery');
+  $('authMailButton').setAttribute('aria-expanded',String(mail));
+  /* Connexion et Inscription restent toujours visibles, même pendant la connexion par e-mail */
+  for(const [id,m] of [['authLoginTab','login'],['authSignupTab','signup']]){const on=!mail&&authTab===m;$(id).classList.toggle('is-active',on);$(id).setAttribute('aria-pressed',String(on))}
+  if(!mail)authKind='email';
+  const sep=document.querySelector('#onlineAuthCard .auth-divider');sep.style.display=mail?'flex':'';sep.style.margin=mail?'20px 0 10px':'';
+  $('authForgotHint').hidden=!(what==='mail'&&authKind==='recovery');
   onlineMessage('onlineAuthMessage','');
   if(!quiet)$(what==='mail'?'authMail':what==='code'?'authCode':'onlineEmail').focus();
 }
