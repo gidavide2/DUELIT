@@ -2,6 +2,13 @@
    Jeux : dossier « jeux ». Modèles 3D des enchères : dossier « modeles-3d ». */
 (()=>{
 'use strict';
+/* une image n'est pas arrivée (coupure, site juste mis à jour) : on la redemande, trois fois au plus */
+document.addEventListener('error',e=>{
+ const i=e.target;if(!(i instanceof HTMLImageElement))return;
+ const u=(i.getAttribute('src')||'').replace(/[?]r=\d+$/,''),n=+(i.dataset.essai||0)+1;
+ if(!/(^|\/)images\//.test(u)||n>3)return;
+ i.dataset.essai=n;setTimeout(()=>{if((i.getAttribute('src')||'').replace(/[?]r=\d+$/,'')===u)i.src=u+'?r='+n},n*1200);
+},true);
 const pret=new Map(),pause=ms=>new Promise(r=>setTimeout(r,ms));
 /* poids de chaque fichier, pour la barre de chargement (une valeur approchée suffit) */
 const POIDS={"jeux/bataille-navale.html":395748,"jeux/billard.html":419825,"jeux/bowling.html":1774352,"jeux/duno.html":418434,"jeux/go.html":398851,"jeux/imposteur.html":450246,"jeux/loup-garou.html":465288,"jeux/ludo.html":418061,"jeux/magnat.html":1044965,"jeux/mini-foot.html":420867,"jeux/moulin.html":387106,"jeux/qui-entre-nous.html":455792,"jeux/qui-est-ce.html":431492,"jeux/qui-suis-je.html":397988,"jeux/skipolit.html":411396,"jeux/solitaire.html":388320,"jeux/tu-preferes.html":509358,"jeux/undercover.html":450242,"modeles-3d/burger.json":1494969,"modeles-3d/chambre.json":1031844,"modeles-3d/crepe.json":863653,"modeles-3d/fast-food.json":1640266,"modeles-3d/gateau.json":1246620,"modeles-3d/ile.json":1676071,"modeles-3d/jardin.json":1624713,"modeles-3d/kebab.json":897013,"modeles-3d/maison.json":1165160,"modeles-3d/pizza.json":1021771};
