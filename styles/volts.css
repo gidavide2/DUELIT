@@ -1,6 +1,5 @@
-.dl-voltbar{display:flex;align-items:center;gap:12px;width:100%;margin:2px 0 14px;padding:9px 16px 9px 10px;border:1px solid #ffffff3d;border-radius:40px;background:linear-gradient(100deg,#4a16c9,#8a1fd0 60%,#c9259c);color:#fff;font:inherit;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #26077a}
-.dl-voltbar b{background:#140536;color:#ffe14d;border-radius:30px;padding:6px 14px;font-size:16px}
-.dl-voltbar span{flex:1;text-align:left;font-size:15px}.dl-voltbar i{font-style:normal;font-size:22px;line-height:1}
+.nav-shop>span:first-child{position:relative}.nav-shop .dl-solde{position:absolute;left:58%;top:-7px;padding:2px 6px;border-radius:12px;background:#ffd23a;color:#2a0d00;font:900 11px/1.2 system-ui,sans-serif;white-space:nowrap}
+html.dl-shop #bottomNav{z-index:2147483100}html.dl-shop #dlShop .corps{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .pf-moi .dl-shopb{grid-column:1/-1}.dl-shopb b{color:#ffd23a;background:#140536;border-radius:20px;padding:3px 10px;margin-left:4px}
 #dlShop{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:radial-gradient(90% 50% at 10% 0,#a91bb866,transparent),linear-gradient(170deg,#2c0b86,#0c1257 60%,#013b4b);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:max(12px,env(safe-area-inset-top)) 14px 0}
 #dlShop>*{width:min(720px,100%);margin-inline:auto}

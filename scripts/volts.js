@@ -86,8 +86,11 @@ async function mettreCadre(k){ecrire('duelit-cadre',k);cadrer();dessiner();try{i
 
 /* ---------- la boutique ---------- */
 let page='persos';
-const fermer=()=>$('#dlShop')?.remove();
-function ouvrir(p){if(p)page=p;if(!$('#dlShop')){const d=document.createElement('div');d.id='dlShop';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.addEventListener('click',clic);document.body.append(d)}dessiner();charger()}
+/* la boutique est un onglet de la barre du bas : la barre reste visible, l'onglet quitté est retrouvé en fermant */
+const barre=$('#bottomNav'),onglet=barre&&barre.querySelector('.nav-shop');let avant=null;
+const fermer=()=>{if(!$('#dlShop'))return;$('#dlShop').remove();document.documentElement.classList.remove('dl-shop');if(onglet){onglet.classList.remove('active');avant&&avant.classList.add('active');avant=null}};
+if(barre)barre.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b===onglet)return $('#dlShop')?0:ouvrir();fermer()},true);
+function ouvrir(p){if(p)page=p;if(!$('#dlShop')){const d=document.createElement('div');d.id='dlShop';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.addEventListener('click',clic);document.body.append(d);document.documentElement.classList.add('dl-shop');if(onglet){avant=barre.querySelector('.active');avant&&avant.classList.remove('active');onglet.classList.add('active')}}dessiner();charger()}
 const prixH=item=>a(item)?'<em class="eu">✓</em>':`<em translate="no">⚡ ${PRIX(item)}</em>`;
 function dessiner(){
  const d=$('#dlShop');if(!d)return;const y=d.querySelector('.corps')?.scrollTop||0,av=window.dlMoi?dlMoi.av:0;
@@ -111,12 +114,10 @@ async function clic(e){
 }
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dlShop')&&!$('.dlAchat'))fermer()});
 
-/* ---------- les entrées : accueil et profil ---------- */
+/* ---------- l'entrée du profil ---------- */
 function afficher(){
- document.querySelectorAll('.dl-solde').forEach(b=>{b.textContent='⚡ '+(connecte()?W.volts:0)});cadrer();dessiner();
+ document.querySelectorAll('.dl-solde').forEach(b=>{if(b.closest('.nav-shop')){b.hidden=!(connecte()&&pret);b.textContent=W.volts}else b.textContent='⚡ '+(connecte()?W.volts:0)});cadrer();dessiner();
 }
-const tete=$('#home .top');
-if(tete){const b=document.createElement('button');b.type='button';b.className='dl-voltbar';b.innerHTML='<b class="dl-solde" translate="no">⚡ 0</b><span>Boutique</span><i aria-hidden="true">›</i>';b.onclick=()=>ouvrir();tete.after(b)}
 const pm=$('#profile .pf-moi');
 if(pm){const b=document.createElement('button');b.type='button';b.className='dl-shopb';b.innerHTML='🛍️ <span>Boutique</span> <b class="dl-solde" translate="no">⚡ 0</b>';b.onclick=()=>ouvrir();pm.append(b)}
 const auth0=window.onlineRefreshAuth;let dernier=null;
