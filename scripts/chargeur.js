@@ -39,6 +39,8 @@ const jeu=nom=>{if(!demandes.has(nom))demandes.set(nom,lire('jeux/'+nom+'.html')
 const JEUX=['duno','skipolit','loup-garou','imposteur','undercover','ludo','moulin','qui-est-ce','qui-suis-je','tu-preferes','qui-entre-nous','mini-foot','billard','bataille-navale','solitaire','go','magnat','bowling'];
 addEventListener('load',()=>setTimeout(async()=>{
  if(navigator.connection&&navigator.connection.saveData)return;
+ /* dans l'application, tout est déjà sur le téléphone : on garde la mémoire libre */
+ if(window.dlQ&&dlQ.appli())return;
  for(const n of JEUX)await jeu(n).catch(()=>{});
  for(const e of document.querySelectorAll('script[data-src^="modeles-3d/"]'))await modele(e.dataset.src).catch(()=>{});
 },1500));
@@ -46,11 +48,12 @@ const MSG={fr:'Le jeu n’a pas pu être chargé. Vérifie ta connexion internet
 window.dlJeu=(cadre,nom)=>{
  const f=document.getElementById(cadre),ecran=f.closest('.screen'),n=f.dlDemande=(f.dlDemande||0)+1,cle='jeu:'+cadre;
  try{window.dlMoi&&dlMoi.preparer(nom,f)}catch(e){console.warn('DUELIT profil',e)}
- if(pret.has(nom)){f.srcdoc=pret.get(nom);return}
+ const page=t=>window.dlQ?t.replace('<head>',()=>'<head>'+dlQ.entete()):t;
+ if(pret.has(nom)){f.srcdoc=page(pret.get(nom));return}
  const encore=()=>f.dlDemande===n&&ecran.classList.contains('active');
  /* logo et barre seulement si le jeu met du temps à arriver */
  dlLoad.start(cle,()=>dlPart('jeux/'+nom+'.html'));
- jeu(nom).then(t=>{if(encore())f.srcdoc=t;else if(f.dlDemande===n)dlLoad.end(cle)})
+ jeu(nom).then(t=>{if(encore())f.srcdoc=page(t);else if(f.dlDemande===n)dlLoad.end(cle)})
   .catch(e=>{console.warn('DUELIT jeu',e);if(f.dlDemande===n)dlLoad.end(cle);if(encore()){navigateTo('discover');alert(MSG[document.documentElement.lang]||MSG.fr)}});
 };
 })();

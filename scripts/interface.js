@@ -114,7 +114,7 @@ body.dl-dragging,body.dl-dragging *{cursor:grabbing!important;user-select:none!i
  .dl-row.dl-in h3{animation:dlSide .6s cubic-bezier(.2,1.3,.4,1) backwards}
  .dl-row.dl-in .dl-card{animation:dlRise .7s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(var(--i)*90ms)}
  .dl-card .pic img{animation:dlKen 7s ease-in-out infinite alternate;animation-delay:calc(var(--i,0)*-1.3s)}
- .dl-card .pic::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#0000 38%,#ffffff66 50%,#0000 62%) 0 0/260% 100%;animation:dlShine 5.5s ease-in-out infinite;animation-delay:calc(var(--i,0)*.35s)}
+ .dl-card .pic::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#0000 38%,#ffffff66 50%,#0000 62%);translate:-110% 0;animation:dlShineC 5.5s ease-in-out infinite;animation-delay:calc(var(--i,0)*.35s)}
  .dl-card .pic{animation:dlFloat 4.2s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.7s)}
  .dl-card em{animation:dlPulse 1.6s ease-in-out infinite}
  .dl-tilt .pic,.dl-tilt .dl-art{transform:perspective(600px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.05);animation:none!important}
@@ -126,7 +126,7 @@ body.dl-dragging,body.dl-dragging *{cursor:grabbing!important;user-select:none!i
 @keyframes dlSide{from{opacity:0;transform:translateX(-28px)}}
 @keyframes dlRise{from{opacity:0;transform:translateY(34px) rotateY(-35deg) scale(.8)}}
 @keyframes dlKen{from{scale:1;translate:0 0}to{scale:1.13;translate:0 -3%}}
-@keyframes dlShine{0%,55%{background-position:120% 0}85%,100%{background-position:-60% 0}}
+@keyframes dlShineC{0%,55%{translate:-110% 0}85%,100%{translate:110% 0}}
 @keyframes dlFloat{50%{transform:translateY(-5px)}}
 @keyframes dlPulse{50%{scale:1.14}}
 @keyframes dlGlow{0%,100%{box-shadow:0 14px 34px -10px #8653ff99}50%{box-shadow:0 18px 44px -8px #ff5fb4aa}}

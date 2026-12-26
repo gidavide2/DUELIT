@@ -13,9 +13,9 @@
 .tile.dl-tile:disabled{filter:saturate(.6) brightness(.93)}
 .tile.dl-tile:not(:disabled):hover{transform:translateY(-6px);box-shadow:0 24px 34px -12px #250e6899}
 .tile.dl-tile:not(:disabled):active{transform:scale(.95)}
-.tile.dl-tile:after{content:"";position:absolute;z-index:1;top:-60%;left:-80%;width:45%;height:220%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:dlShine 6s ease-in-out infinite;pointer-events:none}
+.tile.dl-tile:after{content:"";position:absolute;z-index:1;top:-60%;left:-80%;width:45%;height:220%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:dlShineT 6s ease-in-out infinite;pointer-events:none}
 .tile.dl-tile:nth-child(2):after{animation-delay:1.1s}.tile.dl-tile:nth-child(3):after{animation-delay:2.2s}.tile.dl-tile:nth-child(4):after{animation-delay:3.3s}.tile.dl-tile:nth-child(5):after{animation-delay:4.4s}
-@keyframes dlShine{0%,70%{left:-80%}92%,100%{left:160%}}
+@keyframes dlShineT{0%,70%{translate:0 0}92%,100%{translate:534% 0}}
 .dl-art .bob{animation:dlBob 3.4s ease-in-out infinite}
 .dl-art .bob2{animation:dlBob 3.4s ease-in-out -1.2s infinite}
 .dl-art .bob3{animation:dlBob 3.4s ease-in-out -2.3s infinite}
