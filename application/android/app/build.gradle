@@ -23,6 +23,14 @@ android {
         }
     }
     signingConfigs {
+        // Version d'essai : toujours la même clé, pour installer une nouvelle version par-dessus l'ancienne.
+        // Clé sans valeur, jamais utilisée pour le Play Store.
+        debug {
+            storeFile = file("essai.keystore")
+            storePassword = "android"
+            keyAlias = "essai"
+            keyPassword = "android"
+        }
         release {
             if (System.getenv("CM_KEYSTORE_PATH")) {
                 storeFile = file(System.getenv("CM_KEYSTORE_PATH"))
