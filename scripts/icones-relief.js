@@ -8,10 +8,10 @@ const SW={auction:'medal',takeover:'swords',exact:'flag',first:'timer',six:'dice
 const LV={easy:'easy',medium:'medium',hard:'hard',extreme:'extreme',expert:'extreme'},VA={standard:'trophy',rapid:'timer',blitz:'bolt',bullet:'extreme',random:'dice'};
 const DU={mode:{bot:'robot',local:'phone',online:'globe'},level:['easy','medium','hard'],count:{2:'duo',3:'trio',4:'party'},turn:{0:'free',20:'timer',40:'hourglass'},match:{0:'free',3:'timer',5:'hourglass'},team:{false:'trophy',true:'duo'}};
 const sheet=CSS+'\n'+Object.entries(IMG).map(([k,v])=>`.i-${k}{--im:url(${v})}`).join('\n');
-const FR=['footFrame','headFrame','soliFrame','whoFrame','seaFrame','poolFrame','goFrame','ludoFrame','moulinFrame','dunoFrame','bowlFrame','magFrame','prefFrame','quiFrame','imposteurFrame','undercoverFrame','loupFrame'];
+const FR=['footFrame','dunkFrame','shootFrame','headFrame','soliFrame','whoFrame','seaFrame','poolFrame','goFrame','ludoFrame','moulinFrame','dunoFrame','bowlFrame','magFrame','prefFrame','quiFrame','imposteurFrame','undercoverFrame','loupFrame'];
 const WIDE={prefFrame:'images/vignettes/tu-preferes-large.webp',quiFrame:'images/vignettes/qui-entre-nous-large.webp'};
 for(const k in WIDE)WIDE[k]=new URL(WIDE[k],document.baseURI).href;
-const HY={'game-pref':'32%','game-qui':'10%','game-mag':'70%','game-pool':'60%','game-sea':'42%','game-who':'46%','game-head':'34%','game-bowl':'60%','game-foot':'58%','game-soli':'50%'};
+const HY={'game-pref':'32%','game-qui':'10%','game-mag':'70%','game-pool':'60%','game-sea':'42%','game-who':'46%','game-head':'34%','game-bowl':'60%','game-foot':'58%','game-dunk':'14%','game-shoot':'66%','game-soli':'50%'};
 function put(d){if(d.getElementById('dl-relief-css'))return;const s=d.createElement('style');s.id='dl-relief-css';s.textContent=sheet;d.head.append(s)}
 const tag=(e,k,c)=>{const n='i-'+k;if(e.classList.contains(n)&&e.classList.contains(c))return;for(const x of [...e.classList])if(x.startsWith('i-'))e.classList.remove(x);e.classList.add(c,n)};
 function dress(d){
@@ -32,7 +32,7 @@ function tick(){
  for(const id of FR){const f=document.getElementById(id);if(!f||!f.getClientRects().length)continue;
   try{const d=f.contentDocument;if(!d||!d.body||!d.head)continue;put(d);
    const go=()=>{if(id==='dunoFrame')duno(d);dress(d)};
-   if(!d.dlRelief){d.dlRelief=true;new f.contentWindow.MutationObserver(go).observe(d.body,{childList:true,subtree:true});const t='game-'+({footFrame:'foot',headFrame:'head',soliFrame:'soli',whoFrame:'who',seaFrame:'sea',poolFrame:'pool',bowlFrame:'bowl',magFrame:'mag',prefFrame:'pref',quiFrame:'qui'}[id]||'');if(HY[t])d.body.style.setProperty('--hy',HY[t])}
+   if(!d.dlRelief){d.dlRelief=true;new f.contentWindow.MutationObserver(go).observe(d.body,{childList:true,subtree:true});const t='game-'+({footFrame:'foot',dunkFrame:'dunk',shootFrame:'shoot',headFrame:'head',soliFrame:'soli',whoFrame:'who',seaFrame:'sea',poolFrame:'pool',bowlFrame:'bowl',magFrame:'mag',prefFrame:'pref',quiFrame:'qui'}[id]||'');if(HY[t])d.body.style.setProperty('--hy',HY[t])}
    if(WIDE[id]){const im=d.querySelector('.khero img');if(im&&im.clientHeight){const w=im.clientWidth/im.clientHeight>1.8;if(!im.dlSq&&im.src!==WIDE[id])im.dlSq=im.src;const u=w?WIDE[id]:im.dlSq;if(u&&im.src!==u)im.src=u}}
    go()}catch(e){}}
 }

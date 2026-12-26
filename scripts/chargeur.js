@@ -11,7 +11,7 @@ document.addEventListener('error',e=>{
 },true);
 const pret=new Map(),pause=ms=>new Promise(r=>setTimeout(r,ms));
 /* poids de chaque fichier, pour la barre de chargement (une valeur approchée suffit) */
-const POIDS={"jeux/bataille-navale.html":395748,"jeux/billard.html":419825,"jeux/bowling.html":1774352,"jeux/duno.html":418434,"jeux/go.html":398851,"jeux/imposteur.html":450246,"jeux/loup-garou.html":465288,"jeux/ludo.html":418061,"jeux/magnat.html":1044965,"jeux/mini-foot.html":420867,"jeux/moulin.html":387106,"jeux/qui-entre-nous.html":455792,"jeux/qui-est-ce.html":431492,"jeux/qui-suis-je.html":397988,"jeux/skipolit.html":411396,"jeux/solitaire.html":388320,"jeux/tu-preferes.html":509358,"jeux/undercover.html":450242,"modeles-3d/burger.json":1494969,"modeles-3d/chambre.json":1031844,"modeles-3d/crepe.json":863653,"modeles-3d/fast-food.json":1640266,"modeles-3d/gateau.json":1246620,"modeles-3d/ile.json":1676071,"modeles-3d/jardin.json":1624713,"modeles-3d/kebab.json":897013,"modeles-3d/maison.json":1165160,"modeles-3d/pizza.json":1021771};
+const POIDS={"jeux/bataille-navale.html":397615,"jeux/billard.html":422070,"jeux/bowling.html":1776243,"jeux/duel-dunk.html":404527,"jeux/duel-shoot.html":405043,"jeux/duno.html":420461,"jeux/go.html":400710,"jeux/imposteur.html":452184,"jeux/loup-garou.html":467197,"jeux/ludo.html":419936,"jeux/magnat.html":1046944,"jeux/mini-foot.html":422726,"jeux/moulin.html":388965,"jeux/qui-entre-nous.html":457537,"jeux/qui-est-ce.html":433359,"jeux/qui-suis-je.html":399793,"jeux/skipolit.html":413255,"jeux/solitaire.html":390125,"jeux/tu-preferes.html":511130,"jeux/undercover.html":451915,"modeles-3d/burger.json":1494969,"modeles-3d/chambre.json":1031844,"modeles-3d/crepe.json":863653,"modeles-3d/fast-food.json":1640266,"modeles-3d/gateau.json":1246620,"modeles-3d/ile.json":1676071,"modeles-3d/jardin.json":1624713,"modeles-3d/kebab.json":897013,"modeles-3d/maison.json":1165160,"modeles-3d/pizza.json":1021771};
 const avance=new Map();
 window.dlPart=url=>avance.get(url)||0;
 async function lire(url){
@@ -36,7 +36,7 @@ const demandes=new Map();
 const jeu=nom=>{if(!demandes.has(nom))demandes.set(nom,lire('jeux/'+nom+'.html').then(b=>b.text()).then(t=>{pret.set(nom,t);return t}).catch(e=>{demandes.delete(nom);throw e}));return demandes.get(nom)};
 /* une fois l'accueil affiché, le reste arrive discrètement : les jeux d'abord, puis la 3D.
    Rien à l'avance si le téléphone est en économie de données. */
-const JEUX=['duno','skipolit','loup-garou','imposteur','undercover','ludo','moulin','qui-est-ce','qui-suis-je','tu-preferes','qui-entre-nous','mini-foot','billard','bataille-navale','solitaire','go','magnat','bowling'];
+const JEUX=['duno','skipolit','loup-garou','imposteur','undercover','ludo','moulin','qui-est-ce','qui-suis-je','tu-preferes','qui-entre-nous','mini-foot','duel-dunk','duel-shoot','billard','bataille-navale','solitaire','go','magnat','bowling'];
 addEventListener('load',()=>setTimeout(async()=>{
  if(navigator.connection&&navigator.connection.saveData)return;
  /* dans l'application, tout est déjà sur le téléphone : on garde la mémoire libre */

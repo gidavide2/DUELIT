@@ -107,6 +107,8 @@ html.dl-loading #dlFest.playing .gar{display:block}
         <button class="tile dl-tile game-qui" type="button" onclick="openQui()" data-search="qui entre nous de nous vote soiree amis question which of us wer von uns quien de nosotros wien vun eis"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/qui-entre-nous.webp"></span><span class="dl-copy"><small>JEU ENTRE AMIS</small><strong>Qui entre nous ?</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-mag" type="button" onclick="openMag()" data-search="magnat ile argent acheter quartiers loyer des plateau immobilier island money rent insel geld miete isla dinero alquiler insel geld loyer"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/magnat.webp"></span><span class="dl-copy"><small>STRATÉGIE</small><strong>Magnat</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-bowl" type="button" onclick="openBowl()" data-search="bowling quilles boule kegeln bolos bowlen keelen strike spare"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/bowling.webp"></span><span class="dl-copy"><small>ADRESSE</small><strong>Bowling</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
+        <button class="tile dl-tile game-dunk" type="button" onclick="openDunk()" data-search="duel dunk basket basketball ballon anneau panier voler flappy fly hoop korb canasta kuerf sport"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/duel-dunk.webp"></span><span class="dl-copy"><small>SPORT</small><strong translate="no">Duel Dunk</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
+        <button class="tile dl-tile game-shoot" type="button" onclick="openShoot()" data-search="duel shoot basket basketball panier tir viser lancer korb canasta kuerf sport"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/duel-shoot.webp"></span><span class="dl-copy"><small>SPORT</small><strong translate="no">Duel Shoot</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-foot" type="button" onclick="openFoot()" data-search="mini foot football soccer fussball futbol palets ballon but sport"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/mini-foot.webp"></span><span class="dl-copy"><small>SPORT</small><strong>Mini Foot</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-head" type="button" onclick="openHead()" data-search="qui suis je who am i wer bin ich quien soy front mot charade deviner"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/qui-suis-je.jpg"></span><span class="dl-copy"><small>SOIRÉE</small><strong>Qui suis-je ?</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-soli" type="button" onclick="openSoli()" data-search="solitaire klondike cartes patience cards karten cartas"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/solitaire.webp"></span><span class="dl-copy"><small>CARTES</small><strong>Solitaire</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
@@ -321,6 +323,8 @@ html.dl-loading #dlFest.playing .gar{display:block}
   <section id="whoScreen" class="screen"><iframe id="whoFrame" title="Qui est-ce ?" allow="autoplay"></iframe></section>
   <section id="soliScreen" class="screen"><iframe id="soliFrame" title="Solitaire" allow="autoplay"></iframe></section>
   <section id="headScreen" class="screen"><iframe id="headFrame" title="Qui suis-je ?" allow="autoplay; accelerometer; gyroscope"></iframe></section>
+  <section id="dunkScreen" class="screen"><iframe id="dunkFrame" title="Duel Dunk" allow="autoplay"></iframe></section>
+  <section id="shootScreen" class="screen"><iframe id="shootFrame" title="Duel Shoot" allow="autoplay"></iframe></section>
   <section id="footScreen" class="screen"><iframe id="footFrame" title="Mini Foot" allow="autoplay"></iframe></section>
   <section id="skipBo" class="screen skipbo-screen"><iframe id="skipolitFrame" title="SkiPolit"></iframe></section>
   <section id="ranking" class="screen"><button class="back" type="button" onclick="navigateTo('home')">← Accueil</button><h2 class="page-title">Classement 🏆</h2><div id="rkBody"></div></section>
@@ -888,6 +892,24 @@ addEventListener("message",e=>{const f=document.getElementById("footFrame");if(e
 #footFrame{width:100%;height:100%;border:0;display:block}
 body:has(#footScreen.active) #duelitPartyFab,body:has(#footScreen.active) .bottom-nav{display:none!important}
 </style>
+<script id="dunk-host">
+window.openDunk=function(){showScreen("dunkScreen");dlJeu("dunkFrame","duel-dunk")};
+addEventListener("message",e=>{const f=document.getElementById("dunkFrame");if(e.data==="dunk:exit"&&e.source===f.contentWindow){f.removeAttribute("srcdoc");navigateTo("discover")}});
+</script>
+<style id="dunk-host-css">
+#dunkScreen.screen.active{position:fixed;inset:0;z-index:5000;display:block;margin:0;padding:0;max-width:none!important;animation:none;background:#170b3f}
+#dunkFrame{width:100%;height:100%;border:0;display:block}
+body:has(#dunkScreen.active) #duelitPartyFab,body:has(#dunkScreen.active) .bottom-nav{display:none!important}
+</style>
+<script id="shoot-host">
+window.openShoot=function(){showScreen("shootScreen");dlJeu("shootFrame","duel-shoot")};
+addEventListener("message",e=>{const f=document.getElementById("shootFrame");if(e.data==="shoot:exit"&&e.source===f.contentWindow){f.removeAttribute("srcdoc");navigateTo("discover")}});
+</script>
+<style id="shoot-host-css">
+#shootScreen.screen.active{position:fixed;inset:0;z-index:5000;display:block;margin:0;padding:0;max-width:none!important;animation:none;background:#170b3f}
+#shootFrame{width:100%;height:100%;border:0;display:block}
+body:has(#shootScreen.active) #duelitPartyFab,body:has(#shootScreen.active) .bottom-nav{display:none!important}
+</style>
 <script id="gk-skins" src="scripts/configurations-couleurs.js"></script>
 <link rel="stylesheet" id="gk-css" href="styles/configurations-couleurs.css">
 <script id="dl-resume" src="scripts/reprendre-partie.js"></script>
@@ -955,6 +977,8 @@ window.dlPiece=(t,c)=>'<img class="dl3" alt="" draggable="false" src="'+I[c+t]+'
 <link rel="stylesheet" href="styles/profil.css">
 <link rel="stylesheet" href="styles/qualite.css">
 <script src="scripts/profil.js"></script>
+<link rel="stylesheet" href="styles/volts.css">
+<script src="scripts/volts.js"></script>
 <link rel="stylesheet" id="dl-set-css" href="styles/parametres.css">
 <script id="dl-set" src="scripts/parametres.js"></script>
 <link rel="stylesheet" id="sk-port-css" href="styles/skipolit-vertical.css">

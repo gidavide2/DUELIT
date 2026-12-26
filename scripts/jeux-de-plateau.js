@@ -12,7 +12,7 @@ window.startDuelitBoardGame=()=>{mode=$('dbMode').value;if(mode==='online'){retu
 
 const dbWatch={
  online:()=>mode==='online'&&dbOnlineRoom&&!$('dbPlay').hidden?dbOnlineRoom.code:null,
- over:()=>over,mine:()=>turn===dbOnlinePlayer,side:()=>dbOnlinePlayer,sig:()=>JSON.stringify(dbOnlineState()),
+ over:()=>over,mine:()=>turn===dbOnlinePlayer,side:()=>dbOnlinePlayer,gagnant:()=>dbGagnant,sig:()=>JSON.stringify(dbOnlineState()),
  leave:()=>dbLeaveOnlineRoom(),
  play(){
   if(kind==='chess'){const ms=chess.moves({verbose:true});if(!ms.length)return;const white=chess.turn()==='w';
@@ -59,7 +59,7 @@ window.dlKindNow=()=>kind;window.dlBoard={
 window.dbCreateOnlineRoom=dbCreateOnlineRoom;window.dbJoinOnlineRoom=dbJoinOnlineRoom;window.dbStartOnlineRoom=dbStartOnlineRoom;window.dbLeaveOnlineRoom=dbLeaveOnlineRoom;
 
 function botTurn(){return mode==='bot'&&turn===2;}function mandatoryCaptures(){return $('dbMandatoryCapture')?.checked!==false;}
-function finish(text){if(!over)try{const n=[1,2].map(i=>({name:($('dbP'+i)?.value||'Joueur '+i).trim(),bot:i===2&&mode==='bot'}));const w=/nul/i.test(text)?-1:/Blancs gagnent|Joueur 1 gagne/.test(text)?0:/Noirs gagnent|Joueur 2 gagne/.test(text)?1:-2;if(w>-2)window.dlRank&&dlRank(kind,n.filter(p=>!p.bot).map(p=>p.name),w<0?[]:[n[w].name])}catch(e){}over=true;status(text);}
+let dbGagnant=0;function finish(text){dbGagnant=/Blancs gagnent|Joueur 1 gagne/.test(text)?1:/Noirs gagnent|Joueur 2 gagne/.test(text)?2:0;if(!over)try{const n=[1,2].map(i=>({name:($('dbP'+i)?.value||'Joueur '+i).trim(),bot:i===2&&mode==='bot'}));const w=/nul/i.test(text)?-1:/Blancs gagnent|Joueur 1 gagne/.test(text)?0:/Noirs gagnent|Joueur 2 gagne/.test(text)?1:-2;if(w>-2)window.dlRank&&dlRank(kind,n.filter(p=>!p.bot).map(p=>p.name),w<0?[]:[n[w].name])}catch(e){}over=true;status(text);}
 // ÉCHECS : moteur légal chess.js chargé depuis CDN pour appliquer les règles complètes.
 let chess=null;
 function initChess(){const launch=()=>{if(!window.Chess){status('Impossible de charger le moteur d’échecs. Vérifie ta connexion internet puis réessaie.');return;}chess=new window.Chess();if(window.dlPgn){chess.load_pgn(window.dlPgn);window.dlPgn=null}const cadence=$('dbVariant').value;seconds=cadence==='rapid'?600:cadence==='blitz'?300:cadence==='bullet'?60:0;renderChess();if(seconds){let white=window.dlClock?.[0]??seconds,black=window.dlClock?.[1]??seconds;window.dlClock=null;window.dlTimes=()=>[white,black];clock=setInterval(()=>{if(over)return; if(chess.turn()==='w')white--;else black--;status(`${chess.turn()==='w'?'Blancs':'Noirs'} à jouer · ${fmt(chess.turn()==='w'?white:black)}`);if(white<=0||black<=0)finish(`${white<=0?'Les Noirs':'Les Blancs'} gagnent au temps.`);},1000);}};if(window.Chess){launch();return;}let s=document.createElement('script');s.src='bibliotheques/chess.js';s.onload=launch;s.onerror=()=>status('Moteur indisponible : connexion internet requise.');document.head.appendChild(s);}

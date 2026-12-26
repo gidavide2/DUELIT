@@ -177,9 +177,9 @@ async function open(code,onMsg,nom){
 /* ---------- hôte ---------- */
 async function host(me){
  const code=newCode();
- const R={code,isHost:true,id:myId,started:false,players:[{id:myId,name:me.name,av:me.av,on:true,seen:Date.now()}]};
+ const R={code,isHost:true,id:myId,pt:code+'-'+Math.random().toString(36).slice(2,12),vt:0,started:false,players:[{id:myId,name:me.name,av:me.av,on:true,seen:Date.now()}]};
  const list=()=>R.players.map(({id,name,av,on})=>({id,name,av,on}));
- const lobby=()=>R.link.send({k:'lobby',h:myId,auto:Object.keys(auto),started:R.started,players:list(),team:!!(cfg.team&&cfg.team())});
+ const lobby=()=>R.link.send({k:'lobby',h:myId,auto:Object.keys(auto),started:R.started,pt:R.pt,vt:R.vt,players:list(),team:!!(cfg.team&&cfg.team())});
  R.lobby=lobby;
  const changed=()=>{lobby();cfg.onPlayers&&cfg.onPlayers(list());paint();R.quick&&arm()};
  R.link=await open(code,m=>{
@@ -219,7 +219,8 @@ async function join(code,me){
  let answer;const first=new Promise((ok,no)=>answer={ok,no});
  R.link=await open(code,m=>{
   if(!m)return;
-  if(m.k==='lobby'){R.last=Date.now();banner(!!m.auto&&m.auto.includes(myId));R.players=m.players;R.team=!!m.team;const was=R.started;R.started=m.started;if(was&&!m.started&&room===R){mode='wait';el().style.display='';cfg.onLobbyBack&&cfg.onLobbyBack()}if(m.players.some(p=>p.id===myId)){answer.ok();if(room===R){paint();cfg.onPlayers&&cfg.onPlayers(m.players)}}}
+  if(m.k==='lobby'){R.last=Date.now();banner(!!m.auto&&m.auto.includes(myId));R.players=m.players;R.team=!!m.team;const was=R.started;R.started=m.started;if(m.pt)R.pt=m.pt;if(!was&&m.started){R.vt=m.vt|0;debut(R)}if(was&&!m.started&&room===R){mode='wait';el().style.display='';cfg.onLobbyBack&&cfg.onLobbyBack()}if(m.players.some(p=>p.id===myId)){answer.ok();if(room===R){paint();cfg.onPlayers&&cfg.onPlayers(m.players)}}}
+  else if(m.k==='fin'&&room===R){R.vt=m.vt|0;fin(m.w||[])}
   else if(m.k==='no'&&m.to===myId)answer.no(new Error(m.why));
   else if(m.k==='views'&&m.v[myId]&&room===R){R.played=true;R.last=Date.now();if(m.n<=R.seq)return;R.seq=m.n;hide();cfg.onView&&cfg.onView(m.v[myId])}
   else if(m.k==='kick'&&m.to===myId&&room===R){R.quick=false;lost('Tu as manqué deux tours : la partie continue sans toi.')}
@@ -237,6 +238,19 @@ function lost(why){
  if(room&&room.quick&&room.played&&cfg.playing&&cfg.playing())return won();
  stopFind();leave(true);screen_('entry',why);cfg.onClose&&cfg.onClose(why);
 }
+
+/* ---------- Volts : début et fin d'une partie, annoncés à DUELIT ---------- */
+const bourse=()=>{try{return window.parent.dlVolts}catch(e){return null}};
+let finie='';
+function debut(R){const b=bourse();if(b&&R.pt)b.debut(R.pt+'-'+R.vt,cfg.game)}
+function fin(noms,seul){
+ const R=room;if(!R||!R.started||!R.pt)return;const m=R.pt+'-'+R.vt;if(finie===m)return;finie=m;
+ const moi=R.players.find(p=>p.id===myId),b=bourse();
+ if(R.isHost&&!seul){R.link.send({k:'fin',vt:R.vt,w:noms});R.vt++;setTimeout(()=>{if(room===R&&R.started)debut(R)},1500)}
+ else if(!R.isHost){const v=R.vt+1;setTimeout(()=>{if(room===R&&R.started){R.vt=v;debut(R)}},1500)}
+ if(b)b.fin(m,!!(moi&&noms.includes(moi.name)));
+}
+{const r0=window.dlR;window.dlR=(g,pl,w)=>{r0&&r0(g,pl,w);if(room&&room.isHost)fin((w||[]).slice())}}
 
 /* ---------- absents ----------
    entre amis : un premier tour manqué passe, au deuxième le robot joue jusqu'à « Annuler le robot » ;
@@ -278,6 +292,7 @@ function banner(on){
  document.body.append(b);
 }
 function won(){
+ if(room){const m=room.players.find(p=>p.id===myId);if(m)fin([m.name],true)}
  banner(false);stopFind();leave(true);hide();cfg.onClose&&cfg.onClose('');
  const v=document.createElement('div');v.className='dnwin';v.setAttribute('role','dialog');
  v.innerHTML='<div><b>🏆</b><h2>Tu as gagné !</h2><p>Ton adversaire a quitté la partie.</p><button type="button">Continuer</button></div>';
@@ -311,7 +326,7 @@ function arm(){
   countT=setInterval(()=>{if(room!==R)return stopFind();if(--count<=0){go();return}paint()},1000)}
  paint();
 }
-function go(){const R=room;if(!R||R.started||R.players.length<cfg.min)return;stopFind();R.started=true;R.lobby();hide();cfg.onStart(R.list())}
+function go(){const R=room;if(!R||R.started||R.players.length<cfg.min)return;stopFind();R.started=true;R.lobby();debut(R);hide();cfg.onStart(R.list())}
 function quickSearch(me){
  const M=matcher();if(!M)throw new Error('Le mode en ligne fonctionne dans l’application DUELIT.');
  classic(true);mode='search';status='Connexion…';paint();
@@ -414,7 +429,7 @@ async function click(e){
  if(n==='quit'){stopFind();leave();working=false;return screen_('entry')}
  if(n==='copy'){const c=room.code;try{await navigator.clipboard.writeText(c)}catch(x){const t=document.createElement('textarea');t.value=c;ui.append(t);t.select();document.execCommand('copy');t.remove()}b.textContent='Copié ✓';return}
  if(n==='share'){const text=`Rejoins ma partie ${cfg.title} sur DUELIT avec le code ${room.code}`;try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);b.textContent='Message copié ✓'}}catch(x){}return}
- if(n==='start'){if(room.players.length<cfg.min)return;stopFind();room.started=true;hide();cfg.onStart(room.list());return}
+ if(n==='start'){if(room.players.length<cfg.min)return;stopFind();room.started=true;room.lobby();debut(room);hide();cfg.onStart(room.list());return}
  if(working)return;
  const name=(prof.name||'').trim();
  const fail=m=>{const p=ui.querySelector('.err');if(p)p.textContent=m};
@@ -771,6 +786,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const AV=["images/personnages/petit-01.webp", "images/personnages/petit-02.webp", "images/personnages/petit-03.webp", "images/personnages/petit-04.webp", "images/personnages/petit-05.webp", "images/personnages/petit-06.webp", "images/personnages/petit-07.webp", "images/personnages/petit-08.webp"].concat(parent.dlPersos||[]);
 const GAME='pool',RK='duelit-resume-pool';
 const app=$('#app');
+/* la longue visée se débloque avec des Volts */
+const longue=()=>{try{return !parent.dlVolts||parent.dlVolts.a('pool:longue')}catch(e){return true}};
 const P=Object.assign({mode:'bot',level:1,time:0,guide:2,felt:0,view:'top',names:['Moi','Joueur 2'],avs:[0,3]},(()=>{try{return JSON.parse(localStorage.getItem('duelit-pool'))}catch(e){return null}})()||{});
 const savePrefs=()=>{try{localStorage.setItem('duelit-pool',JSON.stringify(P))}catch(e){}};
 const exit=()=>parent.postMessage(GAME+':exit','*');
@@ -808,7 +825,7 @@ function setup(){
  ${P.mode==='bot'?`<div class="box"><label>Toi</label>${who(0,'Ton nom')}</div><div class="box"><label>Niveau du robot</label>${seg('level',P.level,[[0,'🌱','Facile'],[1,'🌿','Moyen'],[2,'🌳','Difficile']])}</div>`:''}
  ${P.mode==='phone'?`<div class="box"><label>Les deux joueurs</label>${who(0,'Ton nom')}${who(1,'Nom du second joueur')}</div>`:''}
  <div class="box"><label>Couleur du tapis</label>${seg('felt',P.felt,[[0,'🟩','Vert'],[1,'🟦','Bleu'],[2,'🟥','Rouge']])}</div>
- <div class="box"><label>Aide à la visée</label>${seg('guide',P.guide,[[0,'🙈','Aucune'],[1,'📏','Courte'],[2,'🎯','Longue']])}</div>
+ <div class="box"><label>Aide à la visée</label>${seg('guide',longue()?P.guide:Math.min(P.guide,1),[[0,'🙈','Aucune'],[1,'📏','Courte'],[2,longue()?'🎯':'🔒',longue()?'Longue':'⚡ 400']])}</div>
  <div class="box"><label>Temps par coup</label>${seg('time',P.time,[[0,'♾️','Libre'],[60,'⏳','60 s'],[30,'⏱️','30 s']])}</div>
  <div class="box"><label>Vue au début</label>${seg('view',P.view,[['top','🗺️','Vue de dessus'],['in','👁️','Dans le jeu']])}</div>
  <div class="box rules"><label>Comment on gagne ?</label><p>Casse, puis la première boule rentrée choisit ta famille : pleines ou rayées.</p><p>Tant que tu rentres une de tes boules, tu rejoues.</p><p>Quand toutes tes boules sont rentrées, rentre la noire pour gagner.</p><p>Si la blanche tombe ou si tu touches la mauvaise boule, l’adversaire place la blanche où il veut.</p></div>
@@ -916,7 +933,7 @@ function viewNow(){
  if(showCue&&!c.in){
   const ang=anim&&anim.lead?anim.lead.ang:aim.ang;
   let ok=true;if(live){const r=cast(s,c.x,c.y,Math.cos(ang),Math.sin(ang));if(r.ball)ok=targets(s).includes(r.ball)}
-  v.aim={ang,pull:anim&&anim.lead?anim.lead.pull:aim.pull,guide:live&&mine()?+P.guide:0,ok};
+  v.aim={ang,pull:anim&&anim.lead?anim.lead.pull:aim.pull,guide:live&&mine()?Math.min(+P.guide,longue()?2:1):0,ok};
  }
  /* la vue « dans le jeu » : la caméra est derrière la queue */
  if(P.view==='in'){
@@ -1097,7 +1114,7 @@ document.addEventListener('click',e=>{
   case'level':P.level=+v;redo();break;
   case'time':P.time=+v;redo();break;
   case'felt':P.felt=+v;redo();break;
-  case'guide':P.guide=+v;redo();break;
+  case'guide':if(+v===2&&!longue()){parent.dlVolts.acheter('pool:longue','<i class="gros">🎯</i>','Longue visée').then(ok=>{if(ok){P.guide=2;redo()}});break}P.guide=+v;redo();break;
   case'view':P.view=v;redo();break;
   case'opt':P[v]=!P[v];redo();break;
   case'av':parent.dlChoix(P.avs[i],k=>{P.avs[i]=k;redo()},i);break;

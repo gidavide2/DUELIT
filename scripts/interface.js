@@ -32,7 +32,7 @@ window.clearHistory=async()=>{
 };
 window.confirmDuelitSignOut=async()=>{if(await yesNo(accountText('confirm'),'',T(['Se déconnecter','Sign out','Abmelden','Cerrar sesión','Ofmellen']),'👋'))await onlineSignOut(true)};
 window.dlQuit=g=>{
- const frames={quiFrame:1,prefFrame:1,magFrame:1,bowlFrame:1,dunoFrame:1,skipolitFrame:1,imposteurFrame:1,undercoverFrame:1,loupFrame:1,moulinFrame:1,ludoFrame:1,goFrame:1,poolFrame:1,seaFrame:1,whoFrame:1,soliFrame:1,headFrame:1,footFrame:1};
+ const frames={quiFrame:1,prefFrame:1,magFrame:1,bowlFrame:1,dunoFrame:1,skipolitFrame:1,imposteurFrame:1,undercoverFrame:1,loupFrame:1,moulinFrame:1,ludoFrame:1,goFrame:1,poolFrame:1,seaFrame:1,whoFrame:1,soliFrame:1,headFrame:1,footFrame:1,dunkFrame:1,shootFrame:1};
  if(frames[g]){$(g).removeAttribute('srcdoc');navigateTo('discover');return}
  window.dlSave?.();
  try{
@@ -45,7 +45,7 @@ window.dlQuit=g=>{
 };
 
 /* ---------- « continuer ou nouvelle partie ? » à l'entrée d'un jeu ---------- */
-const NAMES={connect:'Duel 4',ttt:'Morpion',chess:'Échecs',checkers:'Dames',dots:'Points et carrés',skip:'SkiPolit',duno:'DUNO',imposteur:'Imposteur',undercover:'Undercover',loup:'Loup-Garou',go:'Go',foot:'Mini Foot',head:'Qui suis-je ?',soli:'Solitaire',who:'Qui est-ce ?',sea:'Bataille navale',bowl:'Bowling',mag:'Magnat',qui:'Qui entre nous ?',pref:'Tu préfères ?',pool:'Duel Pool',moulin:'Moulin',ludo:'Ludo'};
+const NAMES={connect:'Duel 4',ttt:'Morpion',chess:'Échecs',checkers:'Dames',dots:'Points et carrés',skip:'SkiPolit',duno:'DUNO',imposteur:'Imposteur',undercover:'Undercover',loup:'Loup-Garou',go:'Go',foot:'Mini Foot',dunk:'Duel Dunk',shoot:'Duel Shoot',head:'Qui suis-je ?',soli:'Solitaire',who:'Qui est-ce ?',sea:'Bataille navale',bowl:'Bowling',mag:'Magnat',qui:'Qui entre nous ?',pref:'Tu préfères ?',pool:'Duel Pool',moulin:'Moulin',ludo:'Ludo'};
 const KEY=g=>g==='skip'?'skipolit-v2':'duelit-resume-'+g;
 const has=g=>{try{return !!JSON.parse(localStorage.getItem(KEY(g)))}catch(e){return false}};
 let quiet=false;
@@ -60,7 +60,7 @@ async function offer(g){
 }
 const inner=window.dlResume;window.dlResume=g=>{const q=quiet;quiet=true;try{inner(g)}finally{quiet=q}};
 const hook=(fn,key)=>{const f=window[fn];if(!f)return;window[fn]=function(...a){const out=f.apply(this,a);if(!quiet){const k=typeof key==='function'?key(...a):key;setTimeout(()=>offer(k),60)}return out}};
-[['openConnectFour','connect'],['openTicTacToe','ttt'],['openSkipBo','skip'],['openUnoSetup','duno'],['openImposteur','imposteur'],['openUndercover','undercover'],['openLoup','loup'],['openMoulin','moulin'],['openLudo','ludo'],['openGo','go'],['openPool','pool'],['openSea','sea'],['openBowl','bowl'],['openMag','mag'],['openQui','qui'],['openPref','pref'],['openWho','who'],['openSoli','soli'],['openHead','head'],['openFoot','foot'],['openDuelitBoardGame',k=>k],['pick',n=>'auction:'+n]].forEach(a=>hook(...a));
+[['openConnectFour','connect'],['openTicTacToe','ttt'],['openSkipBo','skip'],['openUnoSetup','duno'],['openImposteur','imposteur'],['openUndercover','undercover'],['openLoup','loup'],['openMoulin','moulin'],['openLudo','ludo'],['openGo','go'],['openPool','pool'],['openSea','sea'],['openBowl','bowl'],['openMag','mag'],['openQui','qui'],['openPref','pref'],['openWho','who'],['openSoli','soli'],['openHead','head'],['openFoot','foot'],['openDunk','dunk'],['openShoot','shoot'],['openDuelitBoardGame',k=>k],['pick',n=>'auction:'+n]].forEach(a=>hook(...a));
 
 /* ---------- glisser à la souris (ordinateur) ---------- */
 const scroller=el=>{for(;el&&el!==document.body;el=el.parentElement){if(el.scrollWidth>el.clientWidth+4&&/auto|scroll/.test(getComputedStyle(el).overflowX))return el}return null};

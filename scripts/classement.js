@@ -7,7 +7,7 @@ window.dlRank=(g,p,w)=>{p=(p||[]).map(x=>String(x).trim()).filter(Boolean);if(!p
  if(last&&last.g===g&&r.t-last.t<4000&&String(last.p)===String(r.p))return;
  a.push(r);try{localStorage.setItem(KEY,JSON.stringify(a.slice(-600)))}catch(e){}};
 addEventListener('message',e=>{const r=e.data&&e.data.dlRes;if(r&&typeof r.g==='string')dlRank(r.g,r.p,r.w)});
-const NAMES={auction:'Enchères',connect:'Duel 4',ttt:'Morpion',chess:'Échecs',checkers:'Dames',dots:'Points et carrés',skip:'SkiPolit',duno:'DUNO',imposteur:'Imposteur',undercover:'Undercover',loup:'Loup-Garou',moulin:'Moulin',ludo:'Ludo',go:'Go',pool:'Duel Pool',sea:'Bataille navale',bowl:'Bowling',mag:'Magnat',qui:'Qui entre nous ?',pref:'Tu préfères ?',who:'Qui est-ce ?',soli:'Solitaire',foot:'Mini Foot'};
+const NAMES={auction:'Enchères',connect:'Duel 4',ttt:'Morpion',chess:'Échecs',checkers:'Dames',dots:'Points et carrés',skip:'SkiPolit',duno:'DUNO',imposteur:'Imposteur',undercover:'Undercover',loup:'Loup-Garou',moulin:'Moulin',ludo:'Ludo',go:'Go',pool:'Duel Pool',sea:'Bataille navale',bowl:'Bowling',mag:'Magnat',qui:'Qui entre nous ?',pref:'Tu préfères ?',who:'Qui est-ce ?',soli:'Solitaire',foot:'Mini Foot',dunk:'Duel Dunk',shoot:'Duel Shoot'};
 const art=k=>(window.dlArt||{})[k]||(()=>{try{return homeFeaturedGames.find(g=>g.key===k).image}catch(e){return ''}})();
 const hue=n=>[...n].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
 const face=n=>`<i class="rk-face" style="--h:${hue(n)}" translate="no">${esc([...n][0]||'?').toUpperCase()}</i>`;

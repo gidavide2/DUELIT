@@ -64,7 +64,7 @@ const R={
   renderAuction();scheduleBotTurn();
  }
 };
-const OPEN={skip:()=>openSkipBo(),duno:()=>openUnoSetup(),imposteur:()=>openImposteur(),undercover:()=>openUndercover(),loup:()=>openLoup(),moulin:()=>openMoulin(),ludo:()=>openLudo(),go:()=>openGo(),pool:()=>openPool(),sea:()=>openSea(),bowl:()=>openBowl(),mag:()=>openMag(),qui:()=>openQui(),pref:()=>openPref(),who:()=>openWho(),soli:()=>openSoli(),head:()=>openHead(),foot:()=>openFoot()};
+const OPEN={skip:()=>openSkipBo(),duno:()=>openUnoSetup(),imposteur:()=>openImposteur(),undercover:()=>openUndercover(),loup:()=>openLoup(),moulin:()=>openMoulin(),ludo:()=>openLudo(),go:()=>openGo(),pool:()=>openPool(),sea:()=>openSea(),bowl:()=>openBowl(),mag:()=>openMag(),qui:()=>openQui(),pref:()=>openPref(),who:()=>openWho(),soli:()=>openSoli(),head:()=>openHead(),foot:()=>openFoot(),dunk:()=>openDunk(),shoot:()=>openShoot()};
 window.dlResume=g=>{
  if(OPEN[g]){window.dlAutoResume=g;OPEN[g]();return}
  const sv=read(g);if(!sv)return;

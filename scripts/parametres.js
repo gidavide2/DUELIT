@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),root=document.documentElement;
 /* ---------- téléphone couché ---------- */
 const mq=matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 600px)');
-const FRAMES=['quiFrame','prefFrame','magFrame','bowlFrame','dunoFrame','footFrame','goFrame','headFrame','imposteurFrame','loupFrame','ludoFrame','moulinFrame','poolFrame','seaFrame','skipolitFrame','soliFrame','undercoverFrame','whoFrame'];
+const FRAMES=['quiFrame','prefFrame','magFrame','bowlFrame','dunoFrame','footFrame','dunkFrame','shootFrame','goFrame','headFrame','imposteurFrame','loupFrame','ludoFrame','moulinFrame','poolFrame','seaFrame','skipolitFrame','soliFrame','undercoverFrame','whoFrame'];
 const veil=document.createElement('div');veil.id='dlUp';veil.hidden=true;veil.innerHTML='<div class="ph"><i></i></div><b>Tiens ton téléphone à la verticale</b>';document.body.append(veil);
 let turned=null,last='';
 /* dans l'application Android ou iPhone, l'écran est bloqué à la verticale : jamais de message ni de rotation ici */

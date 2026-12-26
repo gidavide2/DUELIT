@@ -199,9 +199,9 @@ async function open(code,onMsg,nom){
 /* ---------- hôte ---------- */
 async function host(me){
  const code=newCode();
- const R={code,isHost:true,id:myId,started:false,players:[{id:myId,name:me.name,av:me.av,on:true,seen:Date.now()}]};
+ const R={code,isHost:true,id:myId,pt:code+'-'+Math.random().toString(36).slice(2,12),vt:0,started:false,players:[{id:myId,name:me.name,av:me.av,on:true,seen:Date.now()}]};
  const list=()=>R.players.map(({id,name,av,on})=>({id,name,av,on}));
- const lobby=()=>R.link.send({k:'lobby',h:myId,auto:Object.keys(auto),started:R.started,players:list(),team:!!(cfg.team&&cfg.team())});
+ const lobby=()=>R.link.send({k:'lobby',h:myId,auto:Object.keys(auto),started:R.started,pt:R.pt,vt:R.vt,players:list(),team:!!(cfg.team&&cfg.team())});
  R.lobby=lobby;
  const changed=()=>{lobby();cfg.onPlayers&&cfg.onPlayers(list());paint();R.quick&&arm()};
  R.link=await open(code,m=>{
@@ -241,7 +241,8 @@ async function join(code,me){
  let answer;const first=new Promise((ok,no)=>answer={ok,no});
  R.link=await open(code,m=>{
   if(!m)return;
-  if(m.k==='lobby'){R.last=Date.now();banner(!!m.auto&&m.auto.includes(myId));R.players=m.players;R.team=!!m.team;const was=R.started;R.started=m.started;if(was&&!m.started&&room===R){mode='wait';el().style.display='';cfg.onLobbyBack&&cfg.onLobbyBack()}if(m.players.some(p=>p.id===myId)){answer.ok();if(room===R){paint();cfg.onPlayers&&cfg.onPlayers(m.players)}}}
+  if(m.k==='lobby'){R.last=Date.now();banner(!!m.auto&&m.auto.includes(myId));R.players=m.players;R.team=!!m.team;const was=R.started;R.started=m.started;if(m.pt)R.pt=m.pt;if(!was&&m.started){R.vt=m.vt|0;debut(R)}if(was&&!m.started&&room===R){mode='wait';el().style.display='';cfg.onLobbyBack&&cfg.onLobbyBack()}if(m.players.some(p=>p.id===myId)){answer.ok();if(room===R){paint();cfg.onPlayers&&cfg.onPlayers(m.players)}}}
+  else if(m.k==='fin'&&room===R){R.vt=m.vt|0;fin(m.w||[])}
   else if(m.k==='no'&&m.to===myId)answer.no(new Error(m.why));
   else if(m.k==='views'&&m.v[myId]&&room===R){R.played=true;R.last=Date.now();if(m.n<=R.seq)return;R.seq=m.n;hide();cfg.onView&&cfg.onView(m.v[myId])}
   else if(m.k==='kick'&&m.to===myId&&room===R){R.quick=false;lost('Tu as manqué deux tours : la partie continue sans toi.')}
@@ -259,6 +260,19 @@ function lost(why){
  if(room&&room.quick&&room.played&&cfg.playing&&cfg.playing())return won();
  stopFind();leave(true);screen_('entry',why);cfg.onClose&&cfg.onClose(why);
 }
+
+/* ---------- Volts : début et fin d'une partie, annoncés à DUELIT ---------- */
+const bourse=()=>{try{return window.parent.dlVolts}catch(e){return null}};
+let finie='';
+function debut(R){const b=bourse();if(b&&R.pt)b.debut(R.pt+'-'+R.vt,cfg.game)}
+function fin(noms,seul){
+ const R=room;if(!R||!R.started||!R.pt)return;const m=R.pt+'-'+R.vt;if(finie===m)return;finie=m;
+ const moi=R.players.find(p=>p.id===myId),b=bourse();
+ if(R.isHost&&!seul){R.link.send({k:'fin',vt:R.vt,w:noms});R.vt++;setTimeout(()=>{if(room===R&&R.started)debut(R)},1500)}
+ else if(!R.isHost){const v=R.vt+1;setTimeout(()=>{if(room===R&&R.started){R.vt=v;debut(R)}},1500)}
+ if(b)b.fin(m,!!(moi&&noms.includes(moi.name)));
+}
+{const r0=window.dlR;window.dlR=(g,pl,w)=>{r0&&r0(g,pl,w);if(room&&room.isHost)fin((w||[]).slice())}}
 
 /* ---------- absents ----------
    entre amis : un premier tour manqué passe, au deuxième le robot joue jusqu'à « Annuler le robot » ;
@@ -300,6 +314,7 @@ function banner(on){
  document.body.append(b);
 }
 function won(){
+ if(room){const m=room.players.find(p=>p.id===myId);if(m)fin([m.name],true)}
  banner(false);stopFind();leave(true);hide();cfg.onClose&&cfg.onClose('');
  const v=document.createElement('div');v.className='dnwin';v.setAttribute('role','dialog');
  v.innerHTML='<div><b>🏆</b><h2>Tu as gagné !</h2><p>Ton adversaire a quitté la partie.</p><button type="button">Continuer</button></div>';
@@ -333,7 +348,7 @@ function arm(){
   countT=setInterval(()=>{if(room!==R)return stopFind();if(--count<=0){go();return}paint()},1000)}
  paint();
 }
-function go(){const R=room;if(!R||R.started||R.players.length<cfg.min)return;stopFind();R.started=true;R.lobby();hide();cfg.onStart(R.list())}
+function go(){const R=room;if(!R||R.started||R.players.length<cfg.min)return;stopFind();R.started=true;R.lobby();debut(R);hide();cfg.onStart(R.list())}
 function quickSearch(me){
  const M=matcher();if(!M)throw new Error('Le mode en ligne fonctionne dans l’application DUELIT.');
  classic(true);mode='search';status='Connexion…';paint();
@@ -436,7 +451,7 @@ async function click(e){
  if(n==='quit'){stopFind();leave();working=false;return screen_('entry')}
  if(n==='copy'){const c=room.code;try{await navigator.clipboard.writeText(c)}catch(x){const t=document.createElement('textarea');t.value=c;ui.append(t);t.select();document.execCommand('copy');t.remove()}b.textContent='Copié ✓';return}
  if(n==='share'){const text=`Rejoins ma partie ${cfg.title} sur DUELIT avec le code ${room.code}`;try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);b.textContent='Message copié ✓'}}catch(x){}return}
- if(n==='start'){if(room.players.length<cfg.min)return;stopFind();room.started=true;hide();cfg.onStart(room.list());return}
+ if(n==='start'){if(room.players.length<cfg.min)return;stopFind();room.started=true;room.lobby();debut(room);hide();cfg.onStart(room.list());return}
  if(working)return;
  const name=(prof.name||'').trim();
  const fail=m=>{const p=ui.querySelector('.err');if(p)p.textContent=m};
