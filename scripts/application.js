@@ -13,7 +13,13 @@ let gamePlayers=[],auctionItems=[],auctionIndex=0,currentPrice=0,currentLeader=n
 let passedPlayers=new Set(),auctionHistory=[],gameTimerInterval=null,gameEndTime=0;
 let auctionTransitionTimeout=null,gameFinished=false,gameSaved=false,lastGameSettings=null;
 let playerNameValues=Array.isArray(savedSetup.playerNameValues)?savedSetup.playerNameValues.slice(0,6):["Joueur 1","Joueur 2"];
-let currentLanguage=storageGet("duelit-language","fr");
+/* première visite : la langue du téléphone (la première de sa liste que DUELIT connaît), sinon l'anglais ; ensuite, celle des paramètres */
+let currentLanguage=storageGet("duelit-language","");
+if(!["fr","lb","de","en","es"].includes(currentLanguage)){
+  const list=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]).map(l=>String(l).toLowerCase().split(/[-_]/)[0]);
+  currentLanguage=list.find(l=>["fr","lb","de","en","es"].includes(l))||"en";
+  storageSet("duelit-language",currentLanguage);
+}
 let voiceModeEnabled=currentLanguage==="lb";
 let voiceModeUserChanged=false;
 let appearanceMode=storageGet("duelit-appearance",storageGet("duelit-theme","system"));
@@ -467,6 +473,7 @@ async function confirmDuelitSignOut(){if(!window.confirm(accountText('confirm'))
 function applyLanguage(lang){
   if(!LANG[lang])lang="fr";
   currentLanguage=lang;
+  window.setTimeout(()=>authLangChanged(),0);
   if(!voiceModeUserChanged)voiceModeEnabled=(lang==="lb");
   storageSet("duelit-language",lang);
   document.documentElement.lang=lang;
@@ -1847,7 +1854,7 @@ async function authSendCode(again=false){
   if(!again&&email===authMailAddress&&authSentKind===authKind&&Date.now()<authResendAt){authShow('code');return}
   onlineMessage('onlineAuthMessage','Envoi du code…');
   await authMailRequest(again?'authResend':'authMailSend',async()=>{
-    const {error}=authKind==='recovery'?await duelSupabase.auth.resetPasswordForEmail(email,{redirectTo:authRedirectUrl()}):await duelSupabase.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:authRedirectUrl()}});if(error)throw error;
+    const {error}=authKind==='recovery'?await duelSupabase.auth.resetPasswordForEmail(email,{redirectTo:authRedirectUrl()}):await duelSupabase.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:authRedirectUrl(),data:{lang:authLang()}}});if(error)throw error;
     authSentKind=authKind;authMailAddress=email;authResendAt=Date.now()+60000;
     document.getElementById('authCodeTo').textContent=email;document.getElementById('authCode').value='';
     authShow('code');onlineMessage('onlineAuthMessage',authKind==='recovery'?'Si un compte existe avec cette adresse, le code arrive. Regarde aussi les spams.':'Regarde ta boîte mail, et aussi les spams.');
@@ -1916,6 +1923,15 @@ async function onlineSaveProfile(){
 }
 function onlineMessage(id,message){const el=document.getElementById(id);if(el)el.textContent=message}
 function onlineError(error){const raw=error?.message||String(error||"Erreur inconnue");const map={AUTH_REQUIRED:"Connecte-toi d’abord.",INVALID_ROOM_CODE:"Le code doit contenir exactement 6 chiffres.",ROOM_CODE_AMBIGUOUS:"Ce code est associé à plusieurs salons. Demande à l’hôte de créer un nouveau salon.",INVALID_LOGIN_CREDENTIALS:"E-mail ou mot de passe incorrect.",EMAIL_NOT_CONFIRMED:"Confirme ton adresse e-mail avant de te connecter.",ROOM_NOT_FOUND:"Aucun salon ne correspond à ce code.",ROOM_CODE_EXPIRED:"Ce code a expiré. Demande à l’hôte de créer un nouveau salon.",ROOM_ALREADY_STARTED:"Cette partie a déjà commencé.",ROOM_FULL:"Ce salon contient déjà 20 joueurs.",AT_LEAST_TWO_PLAYERS_REQUIRED:"Il faut au moins deux joueurs pour commencer.",HOST_ONLY:"Seul l’hôte peut lancer la partie.",NOT_YOUR_TURN:"Ce n’est pas ton tour.",INSUFFICIENT_BUDGET:"Ton budget est insuffisant.",PLAYER_ALREADY_PASSED:"Tu as déjà passé ton tour pour cet objet."};return map[raw]||raw}
+/* la langue choisie est notée sur le compte : les e-mails (codes) arrivent dans cette langue */
+const authLang=()=>['fr','lb','de','en','es'].includes(currentLanguage)?currentLanguage:'fr';
+let authLangSaved='';
+async function authSaveLang(user){
+  const lang=authLang();if(!user||user.user_metadata?.lang===lang||authLangSaved===user.id+lang)return;
+  authLangSaved=user.id+lang;
+  try{const {error}=await duelSupabase.auth.updateUser({data:{lang}});if(error)throw error}catch(e){authLangSaved='';console.warn('DUELIT langue:',e)}
+}
+async function authLangChanged(){try{if(!duelSupabase||!duelProfileAuthenticated)return;const {data}=await duelSupabase.auth.getSession();if(data.session)authSaveLang(data.session.user)}catch(e){}}
 async function onlineRefreshAuth(eventSession=null){
   if(onlineAuthRefreshPromise)return onlineAuthRefreshPromise;
   onlineAuthRefreshPromise=(async()=>{
@@ -1928,7 +1944,7 @@ async function onlineRefreshAuth(eventSession=null){
   document.getElementById('authNewPassword').hidden=!(session&&authRecovery);
   if(session&&authRecovery){authCard.style.display='none';actions.style.display='none';setup.style.display='none';updateSettingsAccount();return;}
   if(!session){authCard.style.display='block';actions.style.display='none';setup.style.display='none';onlineProfile=null;updateSettingsAccount();return;}
-  authCard.style.display='none';
+  authCard.style.display='none';window.setTimeout(()=>authSaveLang(session.user),0);
   const {data:profile,error}=await duelSupabase.from('duelit_profiles').select('display_name,username,avatar_url').eq('user_id',session.user.id).maybeSingle();
   if(error)throw error;
   onlineProfile=profile;
@@ -1949,7 +1965,7 @@ async function onlineSignUp(){
     if(password!==password2)throw new Error('Les deux mots de passe ne correspondent pas.');
     onlineMessage('onlineAuthMessage','Création de ton compte…');await initializeDuelSupabase();
     const redirectTo=authRedirectUrl();
-    const {data,error}=await duelSupabase.auth.signUp({email,password,options:{emailRedirectTo:redirectTo}});if(error)throw error;
+    const {data,error}=await duelSupabase.auth.signUp({email,password,options:{emailRedirectTo:redirectTo,data:{lang:authLang()}}});if(error)throw error;
     if(data.session){await onlineRefreshAuth();}else{authMailAddress=email;authResendAt=Date.now()+60000;document.getElementById('authCodeTo').textContent=email;document.getElementById('authCode').value='';authKind=authSentKind='email';authShow('code');authResendTick();onlineMessage('onlineAuthMessage','Compte créé ! Entre le code reçu par e-mail pour confirmer ton adresse.');}
   }catch(e){console.error('DUELIT signup error:',e);onlineMessage('onlineAuthMessage',onlineError(e));}
 }
