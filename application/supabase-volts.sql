@@ -53,6 +53,12 @@ begin
     when 'cadre:neon' then 400 when 'cadre:or' then 600 when 'cadre:volt' then 1000
     when 'fond:ile' then 100 when 'fond:neige' then 100 when 'fond:foret' then 150 when 'fond:basket' then 150
     when 'fond:neon' then 200 when 'fond:espace' then 250 when 'fond:lave' then 300 when 'fond:or' then 600 when 'fond:volt' then 1000
+    when 'kart:moteur1' then 150 when 'kart:moteur2' then 300 when 'kart:moteur3' then 500 when 'kart:turbo1' then 100 when 'kart:turbo2' then 200
+    when 'kart:turbo3' then 400 when 'kart:volant1' then 100 when 'kart:volant2' then 200 when 'kart:volant3' then 400 when 'kart:flamme' then 200
+    when 'kart:glace' then 200 when 'kart:neon' then 300 when 'kart:or' then 600 when 'ballon:bleu' then 100 when 'ballon:rose' then 100
+    when 'ballon:or' then 400 when 'tapis:violet' then 100 when 'tapis:nuit' then 100 when 'queue:feu' then 150 when 'queue:glace' then 150
+    when 'queue:or' then 400 when 'boule:lave' then 150 when 'boule:galaxie' then 150 when 'boule:or' then 400 when 'dos:feu' then 100
+    when 'dos:glace' then 100 when 'dos:or' then 400
     else 0 end;
 end $$;
 
