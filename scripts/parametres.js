@@ -5,12 +5,14 @@ const mq=matchMedia('(orientation: landscape) and (pointer: coarse) and (max-hei
 const FRAMES=['quiFrame','prefFrame','magFrame','bowlFrame','dunoFrame','footFrame','goFrame','headFrame','imposteurFrame','loupFrame','ludoFrame','moulinFrame','poolFrame','seaFrame','skipolitFrame','soliFrame','undercoverFrame','whoFrame'];
 const veil=document.createElement('div');veil.id='dlUp';veil.hidden=true;veil.innerHTML='<div class="ph"><i></i></div><b>Tiens ton téléphone à la verticale</b>';document.body.append(veil);
 let turned=null,last='';
+/* dans l'application Android ou iPhone, l'écran est bloqué à la verticale : jamais de message ni de rotation ici */
+const appli=()=>{try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(e){return false}};
 const shown=f=>{if(!f||!f.getClientRects().length)return false;for(let p=f;p&&p!==document.body;p=p.parentElement){const c=getComputedStyle(p);if(c.display==='none'||c.visibility==='hidden'||(p.classList.contains('screen')&&!p.classList.contains('active')))return false}return true};
 /* seuls ces jeux se jouent couchés */
 const wide=f=>{try{const d=f.contentDocument;if(f.id==='dunoFrame')return !!d.querySelector('#game.on');if(f.id==='poolFrame')return d.body.classList.contains('play')||d.documentElement.classList.contains('play')}catch(e){}return false};
 function turn(){
  let f=null,up=false;
- if(mq.matches){f=FRAMES.map(id=>document.getElementById(id)).find(shown)||null;
+ if(mq.matches&&!appli()){f=FRAMES.map(id=>document.getElementById(id)).find(shown)||null;
   if(!f)up=true;else if(f.id==='skipolitFrame'||f.id==='headFrame'||wide(f))f=null}
  const a=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(window.orientation||0),deg=(a===270||a===-90)?90:-90;
  const sig=(f?f.id+deg+innerWidth+'x'+innerHeight:'')+up;
