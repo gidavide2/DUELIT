@@ -77,7 +77,7 @@ DUELIT réunit tes jeux préférés dans une seule application.
 - Enchères : remporte les objets et crée la meilleure pizza, l'île ou la maison de tes rêves, en 3D
 - Cartes : Duno, SkiPolit, Solitaire
 - Plateau : échecs, dames, Ludo, Moulin, Go, Magnat, bataille navale
-- Action : bowling, billard, Mini Foot, Duel Dunk, Duel Shoot
+- Action : bowling, billard, Mini Foot, Duel Kart, Duel Dunk, Duel Shoot
 - Entre amis : Loup-Garou, Imposteur, Undercover, Tu préfères ?, Qui suis-je ?
 
 Joue contre un robot, à plusieurs sur le même téléphone ou en ligne avec un code. Disponible en français, luxembourgeois, allemand, anglais et espagnol.

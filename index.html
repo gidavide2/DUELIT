@@ -109,6 +109,7 @@ html.dl-loading #dlFest.playing .gar{display:block}
         <button class="tile dl-tile game-bowl" type="button" onclick="openBowl()" data-search="bowling quilles boule kegeln bolos bowlen keelen strike spare"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/bowling.webp"></span><span class="dl-copy"><small>ADRESSE</small><strong>Bowling</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-dunk" type="button" onclick="openDunk()" data-search="duel dunk basket basketball ballon anneau panier voler flappy fly hoop korb canasta kuerf sport"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/duel-dunk.webp"></span><span class="dl-copy"><small>SPORT</small><strong translate="no">Duel Dunk</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-shoot" type="button" onclick="openShoot()" data-search="duel shoot basket basketball panier tir viser lancer korb canasta kuerf sport"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/duel-shoot.webp"></span><span class="dl-copy"><small>SPORT</small><strong translate="no">Duel Shoot</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
+        <button class="tile dl-tile game-kart" type="button" onclick="openKart()" data-search="duel kart course voiture karting race racing auto rennen carrera coche circuit bolide sport"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/duel-kart.webp"></span><span class="dl-copy"><small>SPORT</small><strong translate="no">Duel Kart</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-foot" type="button" onclick="openFoot()" data-search="mini foot football soccer fussball futbol palets ballon but sport"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/mini-foot.webp"></span><span class="dl-copy"><small>SPORT</small><strong>Mini Foot</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-head" type="button" onclick="openHead()" data-search="qui suis je who am i wer bin ich quien soy front mot charade deviner"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/qui-suis-je.jpg"></span><span class="dl-copy"><small>SOIRÉE</small><strong>Qui suis-je ?</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-soli" type="button" onclick="openSoli()" data-search="solitaire klondike cartes patience cards karten cartas"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/solitaire.webp"></span><span class="dl-copy"><small>CARTES</small><strong>Solitaire</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
@@ -325,6 +326,7 @@ html.dl-loading #dlFest.playing .gar{display:block}
   <section id="headScreen" class="screen"><iframe id="headFrame" title="Qui suis-je ?" allow="autoplay; accelerometer; gyroscope"></iframe></section>
   <section id="dunkScreen" class="screen"><iframe id="dunkFrame" title="Duel Dunk" allow="autoplay"></iframe></section>
   <section id="shootScreen" class="screen"><iframe id="shootFrame" title="Duel Shoot" allow="autoplay"></iframe></section>
+  <section id="kartScreen" class="screen"><iframe id="kartFrame" title="Duel Kart" allow="autoplay"></iframe></section>
   <section id="footScreen" class="screen"><iframe id="footFrame" title="Mini Foot" allow="autoplay"></iframe></section>
   <section id="skipBo" class="screen skipbo-screen"><iframe id="skipolitFrame" title="SkiPolit"></iframe></section>
   <section id="ranking" class="screen"><button class="back" type="button" onclick="navigateTo('home')">← Accueil</button><h2 class="page-title">Classement 🏆</h2><div id="rkBody"></div></section>
@@ -892,6 +894,15 @@ addEventListener("message",e=>{const f=document.getElementById("footFrame");if(e
 #footScreen.screen.active{position:fixed;inset:0;z-index:5000;display:block;margin:0;padding:0;max-width:none!important;animation:none;background:#08280d}
 #footFrame{width:100%;height:100%;border:0;display:block}
 body:has(#footScreen.active) #duelitPartyFab,body:has(#footScreen.active) .bottom-nav{display:none!important}
+</style>
+<script id="kart-host">
+window.openKart=function(){showScreen("kartScreen");dlJeu("kartFrame","duel-kart")};
+addEventListener("message",e=>{const f=document.getElementById("kartFrame");if(e.data==="kart:exit"&&e.source===f.contentWindow){f.removeAttribute("srcdoc");navigateTo("discover")}});
+</script>
+<style id="kart-host-css">
+#kartScreen.screen.active{position:fixed;inset:0;z-index:5000;display:block;margin:0;padding:0;max-width:none!important;animation:none;background:#170b3f}
+#kartFrame{width:100%;height:100%;border:0;display:block}
+body:has(#kartScreen.active) #duelitPartyFab,body:has(#kartScreen.active) .bottom-nav{display:none!important}
 </style>
 <script id="dunk-host">
 window.openDunk=function(){showScreen("dunkScreen");dlJeu("dunkFrame","duel-dunk")};

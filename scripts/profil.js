@@ -24,7 +24,7 @@ const N4=['Moi','Joueur 2','Joueur 3','Joueur 4'],duo={names:['Moi','Joueur 2'],
 const simple=(cle,base)=>(n,av)=>{const p=lire(cle,{})||{};for(const k in base){if(!Array.isArray(p[k]))p[k]=base[k].slice();}if(n&&p.names)p.names[0]=n;if(base.avs)p.avs[0]=av;ecrire(cle,p)};
 const bande=cle=>(n,av)=>{const p=lire(cle,{})||{};if(!Array.isArray(p.players)||p.players.length<3)p.players=[1,2,3,4].map((x,i)=>({name:'Joueur '+x,av:i}));if(n)p.players[0].name=n;p.players[0].av=av;ecrire(cle,p)};
 const JEUX={
- 'bataille-navale':simple('duelit-sea',duo),billard:simple('duelit-pool',duo),go:simple('duelit-go',duo),'mini-foot':simple('duelit-foot',duo),'duel-dunk':simple('duelit-dunk',duo),'duel-shoot':simple('duelit-shoot',duo),moulin:simple('duelit-moulin',duo),'qui-est-ce':simple('duelit-who',duo),
+ 'bataille-navale':simple('duelit-sea',duo),billard:simple('duelit-pool',duo),go:simple('duelit-go',duo),'mini-foot':simple('duelit-foot',duo),'duel-kart':simple('duelit-kart',{names:['Moi'],avs:[0]}),'duel-dunk':simple('duelit-dunk',duo),'duel-shoot':simple('duelit-shoot',duo),moulin:simple('duelit-moulin',duo),'qui-est-ce':simple('duelit-who',duo),
  'qui-suis-je':simple('duelit-head',{names:duo.names}),bowling:simple('duelit-bowl',quatre),ludo:simple('duelit-ludo',quatre),magnat:simple('duelit-mag',quatre),
  'qui-entre-nous':simple('duelit-qui',huit),'tu-preferes':simple('duelit-pref',huit),imposteur:bande('duelit-imposteur'),undercover:bande('duelit-undercover'),
  duno(n,av){const p=lire('duno-prefs',{})||{};if(!Array.isArray(p.names))p.names=['Toi','Joueur 2','Joueur 3','Joueur 4'];if(n)p.names[0]=n;p.avatar=av;ecrire('duno-prefs',p)},
@@ -173,7 +173,7 @@ setInterval(()=>{
 },400);
 
 /* ---------- rejoindre n'importe quel jeu avec son code (bouton « Amis ») ---------- */
-const OUVRE={sea:['openSea','seaFrame'],pool:['openPool','poolFrame'],bowl:['openBowl','bowlFrame'],duno:['openUnoSetup','dunoFrame'],go:['openGo','goFrame'],imposteur:['openImposteur','imposteurFrame'],undercover:['openUndercover','undercoverFrame'],loup:['openLoup','loupFrame'],ludo:['openLudo','ludoFrame'],mag:['openMag','magFrame'],foot:['openFoot','footFrame'],dunk:['openDunk','dunkFrame'],shoot:['openShoot','shootFrame'],moulin:['openMoulin','moulinFrame'],qui:['openQui','quiFrame'],pref:['openPref','prefFrame'],who:['openWho','whoFrame'],skipolit:['openSkipBo','skipolitFrame']};
+const OUVRE={sea:['openSea','seaFrame'],pool:['openPool','poolFrame'],bowl:['openBowl','bowlFrame'],duno:['openUnoSetup','dunoFrame'],go:['openGo','goFrame'],imposteur:['openImposteur','imposteurFrame'],undercover:['openUndercover','undercoverFrame'],loup:['openLoup','loupFrame'],ludo:['openLudo','ludoFrame'],mag:['openMag','magFrame'],foot:['openFoot','footFrame'],kart:['openKart','kartFrame'],dunk:['openDunk','dunkFrame'],shoot:['openShoot','shootFrame'],moulin:['openMoulin','moulinFrame'],qui:['openQui','quiFrame'],pref:['openPref','prefFrame'],who:['openWho','whoFrame'],skipolit:['openSkipBo','skipolitFrame']};
 /* on appelle le salon : le téléphone de l'hôte répond avec le nom du jeu */
 window.dlTrouverSalon=async code=>{
  const sb=await initializeDuelSupabase()||duelSupabase;let ch,rep,fin;

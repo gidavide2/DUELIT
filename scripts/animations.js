@@ -20,6 +20,7 @@ const GAMES=[
  ['who','Qui est-ce ?','Pose des questions et trouve le personnage mystère.',()=>openWho()],
  ['soli','Solitaire','Range les quatre couleurs, de l’as au roi.',()=>openSoli()],
  ['head','Qui suis-je ?','Le mot est sur ton front : fais-le deviner.',()=>openHead()],
+ ['kart','Duel Kart','Fonce, dérape et finis premier !',()=>openKart()],
  ['dunk','Duel Dunk','Fais voler le ballon et passe dans tous les anneaux.',()=>openDunk()],
  ['shoot','Duel Shoot','Vise, lance et marque le plus de paniers en 45 secondes.',()=>openShoot()],
  ['foot','Mini Foot','Tire tes palets et marque plus de buts que l’adversaire.',()=>openFoot()],
@@ -38,7 +39,7 @@ const GAMES=[
  ['duno','DUNO','Joue tes cartes et débarrasse-toi de ta main.',()=>openUnoSetup()],
 ];
 /* la couleur de chaque bandeau reprend celle de son image (valeurs fixes : sur iPhone, une image pas encore décodée se lisait comme du noir) */
-const TINT={"qui": "rgb(110,20,190)", "pref": "rgb(120,22,120)", "mag": "rgb(24,96,190)", "bowl": "rgb(92,20,160)", "foot": "rgb(33,146,24)", "dunk": "rgb(31,80,210)", "shoot": "rgb(206,66,24)", "head": "rgb(181,15,87)", "soli": "rgb(0,137,76)", "who": "rgb(0,103,218)", "sea": "rgb(0,93,160)", "pool": "rgb(5,125,85)", "go": "rgb(134,62,48)", "auction": "rgb(112,48,155)", "connect": "rgb(0,79,151)", "ludo": "rgb(69,66,135)", "moulin": "rgb(62,105,133)", "ttt": "rgb(144,78,39)", "chess": "rgb(94,51,145)", "checkers": "rgb(45,113,99)", "dots": "rgb(44,114,121)", "werewolf": "rgb(0,53,126)", "impostor": "rgb(134,0,70)", "undercover": "rgb(15,104,146)", "skip": "rgb(170,98,12)", "duno": "rgb(111,7,142)"};
+const TINT={"qui": "rgb(110,20,190)", "pref": "rgb(120,22,120)", "mag": "rgb(24,96,190)", "bowl": "rgb(92,20,160)", "foot": "rgb(33,146,24)", "kart": "rgb(196,32,84)", "dunk": "rgb(31,80,210)", "shoot": "rgb(206,66,24)", "head": "rgb(181,15,87)", "soli": "rgb(0,137,76)", "who": "rgb(0,103,218)", "sea": "rgb(0,93,160)", "pool": "rgb(5,125,85)", "go": "rgb(134,62,48)", "auction": "rgb(112,48,155)", "connect": "rgb(0,79,151)", "ludo": "rgb(69,66,135)", "moulin": "rgb(62,105,133)", "ttt": "rgb(144,78,39)", "chess": "rgb(94,51,145)", "checkers": "rgb(45,113,99)", "dots": "rgb(44,114,121)", "werewolf": "rgb(0,53,126)", "impostor": "rgb(134,0,70)", "undercover": "rgb(15,104,146)", "skip": "rgb(170,98,12)", "duno": "rgb(111,7,142)"};
 
 /* ---------- bandeau : des objets de chaque jeu qui bougent dans la partie libre ---------- */
 const svg=b=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+b+'<\/svg>');
@@ -215,6 +216,7 @@ const G=[
  ['who','mind','Qui est-ce ?',()=>openWho(),'qui est ce who am i wer bin ich quien soy deviner personnage'],
  ['soli','mind','Solitaire',()=>openSoli(),'solitaire klondike cartes patience cards karten cartas'],
  ['head','friends','Qui suis-je ?',()=>openHead(),'qui suis je who am i wer bin ich quien soy front mot charade deviner'],
+ ['kart','mind','Duel Kart',()=>openKart(),'duel kart course voiture karting race racing auto rennen carrera coche circuit bolide sport'],
  ['dunk','mind','Duel Dunk',()=>openDunk(),'duel dunk basket basketball ballon anneau panier voler flappy fly hoop korb canasta kuerf sport'],
  ['shoot','mind','Duel Shoot',()=>openShoot(),'duel shoot basket basketball panier tir viser lancer korb canasta kuerf sport'],
  ['foot','mind','Mini Foot',()=>openFoot(),'mini foot football soccer fussball futbol palets ballon but sport'],

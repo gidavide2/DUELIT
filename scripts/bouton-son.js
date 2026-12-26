@@ -10,7 +10,7 @@ const CSS=`.dl-mute{display:grid;place-items:center;flex:none;box-sizing:border-
 @media (min-width:700px){.top.dl-two>:is(.logo,.klogo) span{font-size:32px!important}}
 .top.dl-right>:nth-last-child(2){margin-left:auto}.top.dl-right>.dl-mute{margin-left:8px}`;
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.2v5.6h3.8L12 19V5L6.800 9.2z" fill="currentColor" stroke="currentColor" stroke-width="1.6"/><path class="waves" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.300a8 8 0 0 1 0 11.400" stroke="currentColor" stroke-width="2.200"/><path class="bar" d="M3 3l18 18" stroke="#fff" stroke-width="5"/><path class="bar" d="M3 3l18 18" stroke="#ff1f3d" stroke-width="3"/></svg>';
-const FRAMES=['quiFrame','prefFrame','magFrame','bowlFrame','footFrame','dunkFrame','shootFrame','headFrame','soliFrame','whoFrame','seaFrame','poolFrame','goFrame','ludoFrame','moulinFrame','dunoFrame','skipolitFrame','imposteurFrame','undercoverFrame','loupFrame'];
+const FRAMES=['quiFrame','prefFrame','magFrame','bowlFrame','footFrame','kartFrame','dunkFrame','shootFrame','headFrame','soliFrame','whoFrame','seaFrame','poolFrame','goFrame','ludoFrame','moulinFrame','dunoFrame','skipolitFrame','imposteurFrame','undercoverFrame','loupFrame'];
 const $=id=>document.getElementById(id),shown=e=>!!e&&e.getClientRects().length>0,put=(o,k,v)=>{if(o[k]!==v)o[k]=v};
 const known=new Set();
 function paint(b){const off=!!window.DAudio.muted,p=String(off),l=(window.dlI18n?dlI18n.t:x=>x)(off?'Remettre le son':'Couper le son');if(b.getAttribute('aria-pressed')!==p)b.setAttribute('aria-pressed',p);if(b.getAttribute('aria-label')!==l)b.setAttribute('aria-label',l)}
