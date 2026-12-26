@@ -20,3 +20,7 @@
 #dlFen .grille button[aria-pressed=true]{border-color:#ffd36b;box-shadow:0 0 0 3px #ffd36b66}
 #dlFen .grille img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
 #dlInfo{position:fixed;left:16px;right:16px;bottom:max(24px,env(safe-area-inset-bottom));z-index:2147483200;max-width:420px;margin:auto;padding:14px 18px;border-radius:20px;background:#13053af5;border:2px solid #ffd36b;color:#fff;font:800 15px/1.4 system-ui,sans-serif;text-align:center;pointer-events:none}
+.dl-mail{margin:10px 0 0;padding:11px 14px;border-radius:16px;background:#7c5cff24;border:1px solid #7c5cff4d;color:inherit}
+.dl-mail b{display:block;font-size:15px;font-weight:800;overflow-wrap:anywhere}
+.dl-mail small{display:block;margin-top:3px;font-size:12px;opacity:.8}
+#profile .dl-mail{display:inline-block;margin:10px auto;max-width:100%;padding:8px 14px}

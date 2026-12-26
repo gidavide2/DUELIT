@@ -114,10 +114,23 @@ async function changerNom(){
 async function dernier(){
  try{const {data:{session}}=await duelSupabase.auth.getSession(),{data,error}=await duelSupabase.from('duelit_profiles').select('name_changed_at').eq('user_id',session.user.id).maybeSingle();if(!error)quand=data&&data.name_changed_at?+new Date(data.name_changed_at):0}catch(e){}
 }
+/* paramètres et profil : l'adresse e-mail du compte et la façon de se connecter */
+const PAR={google:'Connecté avec Google',apple:'Connecté avec Apple',email:'Connecté par e-mail'};
+async function adresse(){
+ let u=null;try{if(compte())u=(await duelSupabase.auth.getSession()).data.session?.user||null}catch(e){}
+ for(const [ou,avant] of [['#settingsAccountStatus','after'],['#profile .profile-name','apres']]){
+  const c=$(ou);if(!c)continue;let d=c.parentNode.querySelector(':scope>.dl-mail');
+  if(!u||!u.email){d&&d.remove();continue}
+  if(!d){d=document.createElement('div');d.className='dl-mail';const id=avant==='apres'&&c.nextElementSibling&&/^@/.test(c.nextElementSibling.textContent.trim())?c.nextElementSibling:c;id.after(d)}
+  const m=(u.app_metadata&&u.app_metadata.provider)||'email',cle=u.email+m;if(d.dataset.k===cle)continue;d.dataset.k=cle;
+  d.innerHTML='<b translate="no"></b><small></small>';d.firstChild.textContent=/@privaterelay\.appleid\.com$/.test(u.email)?'Apple':u.email;d.lastChild.textContent=PAR[m]||PAR.email;
+ }
+}
 /* à la connexion : le nom et le personnage du compte arrivent sur l'appareil */
 let vu='';
 async function suivre(){
  const n=$('#onlineDisplayName');if(n)n.maxLength=MAX;
+ adresse();
  if(!compte()){vu='';CASES.concat('playerName0').forEach(id=>{const i=document.getElementById(id);if(i)i.readOnly=false});return peindre()}
  moi.name=nom();garder();cases();peindre();
  try{
