@@ -51,6 +51,8 @@ begin
     when 'pool:longue' then 400
     when 'cadre:bois' then 150 when 'cadre:glace' then 250 when 'cadre:feu' then 250
     when 'cadre:neon' then 400 when 'cadre:or' then 600 when 'cadre:volt' then 1000
+    when 'fond:ile' then 100 when 'fond:neige' then 100 when 'fond:foret' then 150 when 'fond:basket' then 150
+    when 'fond:neon' then 200 when 'fond:espace' then 250 when 'fond:lave' then 300 when 'fond:or' then 600 when 'fond:volt' then 1000
     else 0 end;
 end $$;
 

@@ -1,6 +1,6 @@
 .nav-shop>span:first-child{position:relative}.nav-shop .dl-solde{position:absolute;left:58%;top:-7px;padding:2px 6px;border-radius:12px;background:#ffd23a;color:#2a0d00;font:900 11px/1.2 system-ui,sans-serif;white-space:nowrap}
 html.dl-shop #bottomNav{z-index:2147483100}html.dl-shop #dlShop .corps{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
-.pf-moi .dl-shopb{grid-column:1/-1}.dl-shopb b{color:#ffd23a;background:#140536;border-radius:20px;padding:3px 10px;margin-left:4px}
+.dl-shopb b{color:#ffd23a;background:#140536;border-radius:20px;padding:3px 10px;margin-left:4px}
 #dlShop{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:radial-gradient(90% 50% at 10% 0,#a91bb866,transparent),linear-gradient(170deg,#2c0b86,#0c1257 60%,#013b4b);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:max(12px,env(safe-area-inset-top)) 14px 0}
 #dlShop>*{width:min(720px,100%);margin-inline:auto}
 #dlShop button{font:inherit;color:inherit;cursor:pointer}
@@ -8,8 +8,8 @@ html.dl-shop #bottomNav{z-index:2147483100}html.dl-shop #dlShop .corps{padding-b
 #dlShop h2{flex:1;margin:0;font-size:25px;font-weight:900;color:#fff}
 #dlShop .x{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff3d;background:#ffffff1f;font-size:18px}
 #dlShop .solde{background:#140536;color:#ffe14d;border:2px solid #ffd23a80;border-radius:30px;padding:8px 16px;font-size:18px}
-#dlShop nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;border-radius:24px;background:#0a032b99!important;position:static;height:auto}
-#dlShop nav button{border:0;border-radius:18px;background:none;padding:8px 2px;font-size:12px;font-weight:800;min-width:0}
+#dlShop nav{display:grid;grid-template-columns:1.42fr repeat(4,minmax(0,1fr));gap:3px;padding:5px;border-radius:24px;background:#0a032b99!important;position:static;height:auto}
+#dlShop nav button{border:0;border-radius:18px;background:none;padding:8px 1px;font-size:clamp(9.5px,2.75vw,12px);font-weight:800;min-width:0;overflow:hidden}
 #dlShop nav i{display:block;font-style:normal;font-size:22px;margin-bottom:2px}
 #dlShop nav button[aria-pressed=true]{background:#fff;color:#1f055b}
 #dlShop .corps{flex:1;min-height:0;overflow:auto;padding:14px 2px max(24px,env(safe-area-inset-bottom));overscroll-behavior:contain}
@@ -47,3 +47,14 @@ html.dl-shop #bottomNav{z-index:2147483100}html.dl-shop #dlShop .corps{padding-b
 .cadre-neon:not(#_){border:6px solid #ff3dd8!important;box-shadow:0 0 0 3px #2ff7ff,0 0 22px 4px #ff3dd8!important}
 .cadre-or:not(#_){border:6px solid #ffc93a!important;box-shadow:inset 0 0 0 2px #fff3b8,0 0 0 3px #a86a00,0 0 18px #ffd96a!important}
 .cadre-volt:not(#_){border:6px solid #ffe600!important;box-shadow:0 0 0 4px #6a1bff,0 0 0 7px #ffe600,0 0 28px 8px #8f4bff!important}
+
+.sg.fo{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.sg.fo>button{aspect-ratio:auto;display:flex;flex-direction:column;text-align:left}.sg.fo .vf{width:100%;height:auto;aspect-ratio:1.75;object-fit:cover;object-position:50% 60%;display:block}.sg.fo strong{padding:9px 10px 10px;font-size:14px}.sg.fo em{left:auto;right:6px;top:6px;bottom:auto;transform:none}
+i.vf{background:radial-gradient(90% 90% at 50% 0,#7c3aff,#3c0cb5 60%,#1e0660)}
+.dlAchat .vf{width:100%!important;height:auto!important;aspect-ratio:1.75;border-radius:20px}
+#profile .pf-hero.dl-fond:not(#_){background:linear-gradient(180deg,#0a032b00,#0a032b38 45%,#0a032b8c),var(--fond) 50% 60%/cover no-repeat!important}
+#profile .pf-hero.dl-fond:not(#_)::before,#profile .pf-hero.dl-fond:not(#_)::after{display:none!important}
+#profile .pf-hero.dl-fond .profile-name,#profile .pf-hero.dl-fond p,#profile .pf-hero.dl-fond .pf-lv,#profile .pf-hero.dl-fond :is(small,span){text-shadow:0 2px 6px #0a032b,0 0 3px #0a032b}
+#profile .pf-hero.dl-fond .dl-mail{background:#0a032ba6!important}
+#profile .pf-moi:not(#_){display:grid!important;grid-template-columns:1fr 1fr!important}#profile .pf-moi button{min-width:0}
+#profile .pf-act button:not(#_){background:#1b1156eb!important}body:not(.dark-mode) #profile .pf-act button:not(#_){color:#fff!important}
+.dl-shopb b{white-space:nowrap;display:inline-block}
