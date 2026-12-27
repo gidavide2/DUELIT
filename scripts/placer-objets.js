@@ -6,7 +6,7 @@ const SORTES=['house','bedroom','garden','island'],CLE='duelit-places';
 let M={};try{M=JSON.parse(localStorage.getItem(CLE))||{}}catch(e){}
 const garder=()=>{try{const k=Object.keys(M);while(k.length>6)delete M[k.shift()];localStorage.setItem(CLE,JSON.stringify(M))}catch(e){}};
 const lire=(s,j)=>M[s]&&M[s][j]||null;
-const net=o=>{const r={};let n=0;for(const [k,v] of Object.entries(o||{}))if(n<60&&typeof k==='string'&&k.length<60&&!k.includes('§')&&Array.isArray(v)&&v.length===3&&v.every(x=>Number.isFinite(x)&&Math.abs(x)<15)){r[k]=v.map(x=>Math.round(x*1000)/1000);n++}return n?r:null};
+const net=o=>{const r={};let n=0;for(const [k,v] of Object.entries(o||{}))if(n<60&&typeof k==='string'&&k.length<60&&!k.includes('§')&&Array.isArray(v)&&v.length>2&&v.length<7&&v.every(x=>Number.isFinite(x)&&Math.abs(x)<15)){r[k]=v.map(x=>Math.round(x*1000)/1000);n++}return n?r:null};
 function ecrire(s,j,o){const v=net(o);M[s]=M[s]||{};if(v)M[s][j]=v;else delete M[s][j];garder();window.dlRedraw&&dlRedraw()}
 const vider=s=>{if(M[s]){delete M[s];garder()}};
 
@@ -22,6 +22,70 @@ setInterval(()=>{try{
  if(typeof gamePlayers!=='undefined'&&gamePlayers.length&&M.local&&gamePlayers.every(p=>!p.items.length))vider('local');
 }catch(e){}},700);
 
+/* ---------- bien ranger : chaque chose à une place logique, rien par terre, rien l'un dans l'autre ---------- */
+/* une place = [décalage x, décalage y, rotation, hauteur, taille, largeur de l'étagère] */
+const BX={"bedroom":{"Lit simple":[-3.48,1.05,-2.42,3.1],"Grand lit double":[-1.26,1.03,0.36,3.13],"Lit king size premium":[0.75,0.52,2.75,3.1],"Petit canapé de chambre":[-0.37,-3.22,1.07,-2.32],"Grand canapé de chambre":[-2.99,-3.22,-0.81,-2.32],"Grand miroir":[2.92,-2.25,3.48,-1.45],"Lampe design":[-3.55,-2.95,-2.63,-2.34],"Gros coussin décoratif":[0.89,-1.71,1.81,-0.79],"Bureau gaming compact":[-3.58,-0.37,-2.91,0.67],"Grand bureau gaming":[-3.58,-2.17,-2.91,-0.53],"Petite chaise de bureau":[-2.88,-0.2,-2.22,0.44],"Chaise gaming confortable":[-2.76,-1.37,-1.97,-0.63],"Fauteuil gaming premium":[-2.3,-1.85,-1.17,-0.93],"Petite commode":[3.07,0.99,3.6,1.71],"Grande commode moderne":[3.04,-0.65,3.57,0.85],"Tableau mural":[-3.72,0.69,-3.66,1.61],"Panier à linge":[2.88,-1.28,3.72,-0.62],"Rideaux élégants":[-2.65,3.1,-0.75,3.28],"Lampe d’ambiance":[0.41,2.54,0.83,2.96],"Télévision":[3.61,-0.55,3.67,0.75],"Plante intérieure":[-2.75,2.13,-1.35,3.53],"Grande armoire":[3.03,1.93,3.59,3.17],"Console de jeux":[1.58,-1.27,2.35,-0.38],"Casque audio":[1.63,-3.08,2.27,-2.54],"Souris gaming":[-0.91,-1.25,-0.19,-0.65],"Clavier mécanique":[-0.13,-1.25,0.83,-0.75],"Peluche géante":[1.61,-2.31,2.47,-1.43],"Miroir lumineux":[2.86,-3.16,3.48,-2.34],"Grand tapis":[-1.25,-1.26,1.55,0.56],"Mini-frigo":[2.49,-3.25,3.01,-2.65]},"house":{"Petit canapé deux places":[-3.92,-1.18,-3.21,-0.06],"Grand canapé familial":[-3.11,-1.63,-1.29,-0.91],"Canapé d’angle":[-3.81,-1.67,-2.66,-0.37],"Canapé de luxe premium":[-0.89,-1.43,-0.18,0.19],"Petite télévision":[-3.32,0.97,-2.58,1.26],"Télévision géante":[-2.26,0.97,-0.84,1.26],"Lit simple":[-3.97,1.95,-3.13,3.59],"Lit king size":[-2.8,1.58,-1.2,3.64],"Grande plante":[-1.15,0.36,0.18,1.69],"Miroir design":[-0.96,3.04,-0.28,3.51],"Petite chaise":[0.51,-0.21,0.93,0.25],"Fauteuil classique":[-1.82,-0.3,-0.88,0.61],"Fauteuil de luxe":[-2.79,-0.18,-1.9,0.64],"Tableau artistique":[-0.22,3.68,0.46,3.72],"Réfrigérateur compact":[3.41,0.7,4.0,1.2],"Grand réfrigérateur américain":[2.32,0.75,3.18,1.4],"Petite table à manger":[0.37,0.43,1.13,1.07],"Grande table familiale":[0.95,-0.85,2.55,-0.05],"Suspension design":[1.36,-0.83,3.23,0.55],"Baignoire":[0.12,2.69,1.58,3.41],"Douche moderne":[1.87,2.67,2.63,3.43],"Lave-linge":[3.17,2.84,3.73,3.41],"Grande baie vitrée":[-4.14,-1.73,-4.0,0.23],"Terrasse aménagée":[4.11,-1.65,6.09,1.52],"Cheminée":[-3.97,-0.02,-3.42,1.12],"Cave à vin":[3.51,-1.11,3.93,0.01],"Salle de cinéma":[-3.82,-3.95,-1.68,-2.24],"Piscine intérieure":[-0.62,-3.74,1.72,-2.3],"Sauna":[2.26,-3.47,3.64,-2.23],"Décoration de luxe":[0.18,-1.42,0.52,-1.08]},"garden":{"Grande plante décorative":[-3.74,1.35,-2.4,2.55],"Petite chaise de jardin":[-1.28,-1.05,-0.58,-0.3],"Fauteuil de jardin classique":[0.8,-2.57,1.89,-1.42],"Fauteuil de jardin premium":[-1.1,-0.12,-0.02,0.96],"Piscine gonflable":[-0.69,-0.29,1.38,1.79],"Arbre décoratif":[-3.56,1.15,-1.53,3.14],"Parasol extérieur":[-2.87,-1.02,-0.63,1.22],"Petit canapé de jardin":[-3.41,-1.56,-2.69,-0.34],"Grand canapé de jardin":[-2.43,-2.9,-0.67,-2.2],"Canapé d’angle extérieur":[-3.06,0.07,-1.77,1.43],"Brasero":[-0.76,-1.96,0.06,-1.14],"Guirlande lumineuse":[-3.51,-3.04,3.49,3.11],"Fontaine de jardin":[1.47,-1.83,2.83,-0.47],"Petite table en bois":[-2.23,-0.98,-1.67,-0.26],"Grande table en bois":[-2.03,-1.81,-0.67,-1.09],"Massif de fleurs":[-3.47,-3.38,-2.0,-2.31],"Petit abri de jardin":[0.1,1.8,1.8,3.09],"Panier de pique-nique":[0.96,-0.64,2.34,0.74],"Toboggan extérieur":[2.2,-0.92,3.41,1.3],"Jardinière moderne":[-3.52,-2.67,-2.95,-1.46],"Bassin décoratif":[-0.37,-1.66,1.49,-0.24],"Rochers décoratifs":[-0.3,1.83,0.69,2.6],"Palmier":[1.61,1.24,4.09,3.74],"Parterre de lavande":[2.2,-3.22,3.49,-2.62],"Mur végétal":[-1.69,2.7,0.16,3.04],"Banc simple de jardin":[-1.45,1.58,-0.15,2.13],"Banc design de jardin":[2.89,-2.65,3.51,-1.25],"Barbecue":[2.68,0.93,3.73,2.07],"Petit transat":[1.28,-3.4,2.23,-2.08],"Grand transat premium":[-0.14,-3.41,1.25,-1.66]},"island":{}};
+/* dessus des meubles : ce qu'on peut poser dessus */
+const DESSUS={'Grand bureau gaming':.775,'Bureau gaming compact':.775,'Grande commode moderne':.876,'Petite commode':.776,'Mini-frigo':.733};
+const PETITS=['Clavier mécanique','Souris gaming','Casque audio','Console de jeux','Lampe d’ambiance'];
+/* ces objets sont au mur, au plafond ou au ras du sol : ils ne gênent personne */
+const LIBRES=/^(Tableau|Rideaux|Télévision$|Grand tapis|Suspension|Grande baie|Terrasse|Guirlande|Parasol|Miroir design$)/;
+const MINCE={'Plante intérieure':.42,'Lampe design':.2,'Grande plante':.42,'Grande plante décorative':.3,'Arbre décoratif':.45,'Palmier':.6,'Barbecue':.1};
+const SOLS={bedroom:()=>[-3.62,-3.3,3.62,3.28],garden:()=>[-3.6,-3.42,3.6,3.2],house:b=>{const x=(b[0]+b[2])/2,y=(b[1]+b[3])/2;return y<-1.8?[-4,-3.98,3.95,-1.95]:y>1.45?(x<-.1?[-4,1.45,-.25,3.66]:[.05,1.5,3.95,3.66]):x<-.05?[-4,-1.7,-.17,1.28]:[.05,-1.7,3.98,1.42]}};
+/* ceux-ci tiennent au mur : ils ne bougent jamais, ce sont les autres qui s'écartent */
+const ANCRES=/^(Lit |Grand lit|Bureau|Grand bureau|Petite commode|Grande commode|Grande armoire|Miroir|Grand miroir|Cheminée|Petite télévision|Télévision géante|Réfrigérateur|Grand réfrigérateur|Baignoire|Douche|Lave-linge|Cave|Salle de|Piscine intérieure|Sauna|Mur végétal|Petit abri|Arbre|Palmier)/;
+const plein=v=>[v[0]||0,v[1]||0,v[2]||0,v[3]||0,v[4]||1,v[5]||0];
+const rien=v=>!v[0]&&!v[1]&&!v[2]&&!v[3]&&v[4]===1;
+const mil=b=>[(b[0]+b[2])/2,(b[1]+b[3])/2];
+function chambre(noms,o,met){
+ const B=BX.bedroom,a=n=>noms.includes(n),va=(n,x,y,r=0,h=0,s=1,e=0)=>{const c=mil(B[n]);met(n,[x-c[0],y-c[1],r,h,s,e])};
+ /* sur un meuble : on suit le meuble s'il a été déplacé */
+ const sur=(m,n,x,y,r,s)=>{const p=o[m]||[0,0,0],c=mil(B[m]),q=Math.cos(p[2]),w=Math.sin(p[2]),i=x-c[0],j=y-c[1];va(n,c[0]+p[0]+i*q-j*w,c[1]+p[1]+i*w+j*q,r+p[2],DESSUS[m],s)};
+ const G=a('Grand bureau gaming'),P=a('Bureau gaming compact'),b=G?'Grand bureau gaming':P?'Bureau gaming compact':'',y=G?-1.35:.15;
+ const C='Clavier mécanique',S='Souris gaming',K='Casque audio',J='Console de jeux',L='Lampe d’ambiance';
+ if(b){if(a(C))sur(b,C,-3.1,y-.02,1.78,.5);if(a(S))sur(b,S,-3.1,y+.36,1.22,.44);if(a(K))sur(b,K,-3.12,y-(G?.52:.375),1.4,.42)}
+ else{if(a(C))va(C,-3.46,0,1.78,.95,.75,.86);if(a(S))va(S,-3.46,.7,1.22,.95,.62,.54);if(a(K))va(K,-3.46,-.72,1.4,.95,.62,.58)}
+ const M='Grande commode moderne',N='Petite commode',F='Mini-frigo';
+ if(a(J)){if(a(M))sur(M,J,3.3,.1,-1.33,.56);else if(a(N))sur(N,J,3.33,1.24,-1.33,.44);else va(J,3.4,.1,-1.33,.6,.56,.7)}
+ if(a(L)){if(a(N))sur(N,L,3.36,a(M)||!a(J)?1.35:1.57,0,.62);else if(a(M))sur(M,L,3.32,.62,0,.8);else if(a(F))sur(F,L,2.4,-2.95,0,.8)}
+ /* chaque siège devant un bureau, bien droit */
+ const T=[];if(G)T.push([-2.42,-1.35]);if(P)T.push([-2.5,.13]);const sieges=[['Chaise gaming confortable',-.1],['Petite chaise de bureau',0],['Fauteuil gaming premium',-.52]].filter(x=>a(x[0]));
+ if(T.length){if(G&&P&&a('Petite chaise de bureau')&&sieges.length>1){sieges.splice(sieges.findIndex(x=>x[0][0]==='P'),1);sieges.splice(1,0,['Petite chaise de bureau',0])}
+  if(G&&sieges.length>T.length){T[0]=[-2.42,-.95];T.push([-2.42,-1.78])}
+  sieges.forEach(([n,r],i)=>{const t=T[i]||[-1.6,.13];va(n,t[0]+(n[0]==='F'?.12:0),t[1],r)})}
+ else sieges.forEach(([n,r],i)=>va(n,-2.75,[-1.35,.1,-.6][i],r+Math.PI));
+ if(a('Mini-frigo'))va(F,2.42,-2.95);
+ /* le coussin sur le lit */
+ const LI=[['Lit king size premium',1.75,1.35],['Grand lit double',-.45,1.55],['Lit simple',-2.95,1.55]].find(x=>a(x[0]));
+ if(LI&&a('Gros coussin décoratif')){const p=o[LI[0]]||[0,0,0],c=mil(B[LI[0]]),q=Math.cos(p[2]),w=Math.sin(p[2]),i=LI[1]-c[0],j=LI[2]-c[1];va('Gros coussin décoratif',c[0]+p[0]+i*q-j*w,c[1]+p[1]+i*w+j*q,p[2]-.22,.55,.58)}
+}
+function tout(k,noms,fixe){
+ const B=BX[k],r={};fixe=fixe||{};
+ for(const n of noms)if(fixe[n])r[n]=plein(fixe[n]);
+ if(!B)return r;
+ noms=[...new Set(noms)].filter(n=>B[n]);
+ if(noms.every(n=>r[n]))return r;
+ const base={};if(k==='bedroom')chambre(noms,r,(n,v)=>{base[n]=v});
+ const pied=(n,v)=>{const b=B[n],c=mil(b),m=1-(MINCE[n]||.07),t=(v[4]||1)*m/2,q=Math.abs(Math.cos(v[2]||0)),w=Math.abs(Math.sin(v[2]||0)),W=b[2]-b[0],H=b[3]-b[1],x=c[0]+v[0],y=c[1]+v[1],i=(W*q+H*w)*t,j=(W*w+H*q)*t;return [x-i,y-j,x+i,y+j]};
+ const table=n=>/table/i.test(n),ami=(x,y)=>(/chaise/i.test(x)&&(table(y)||/bureau g/i.test(y)))||(/chaise/i.test(y)&&(table(x)||/bureau g/i.test(x)))||(/Fauteuil gaming/.test(x)&&/ureau gaming/.test(y))||(/Fauteuil gaming/.test(y)&&/ureau gaming/.test(x));
+ const haut=(n,v)=>LIBRES.test(n)||v[3]>.3;
+ const essai=ordre=>{const p={},l=[];let mal=0;const F=noms.filter(n=>r[n]);
+  for(const n of F)if(!haut(n,r[n]))l.push([n,pied(n,r[n])]);
+  const pese=(n,b)=>{let s=0;for(const [m,q] of l){const i=Math.min(b[2],q[2])-Math.max(b[0],q[0]),j=Math.min(b[3],q[3])-Math.max(b[1],q[1]);if(i>.03&&j>.03&&!ami(n,m))s+=i*j}return s};
+  for(const n of ordre){if(r[n])continue;const v=plein(base[n]||[]);p[n]=v;if(haut(n,v))continue;
+   let b=pied(n,v),s=pese(n,b);
+   if(s>.004&&!ANCRES.test(n)){const R=SOLS[k](B[n]),x0=v[0],y0=v[1];let best=[s*60,x0,y0];
+    for(let i=-46;i<=46;i++)for(let j=-46;j<=46;j++){const dx=i*.15,dy=j*.15,d=Math.hypot(dx,dy);if(d>=best[0])continue;const t=[b[0]+dx,b[1]+dy,b[2]+dx,b[3]+dy];if(t[0]<Math.min(R[0],b[0])||t[1]<Math.min(R[1],b[1])||t[2]>Math.max(R[2],b[2])||t[3]>Math.max(R[3],b[3]))continue;const z=pese(n,t)*60+d;if(z<best[0])best=[z,x0+dx,y0+dy]}
+    v[0]=best[1];v[1]=best[2];b=pied(n,v);mal+=pese(n,b)}
+   l.push([n,b])}
+  return [mal,p]};
+ const N=[...noms.filter(n=>ANCRES.test(n)),...noms.filter(n=>!ANCRES.test(n)&&!/chaise|Fauteuil/i.test(n)),...noms.filter(n=>!ANCRES.test(n)&&/chaise|Fauteuil/i.test(n))];let a=essai(N);if(a[0]>.01){const c=essai([...N].sort((x,y)=>{const f=n=>(ANCRES.test(n)?99:0)+(B[n][2]-B[n][0])*(B[n][3]-B[n][1]);return f(y)-f(x)}));if(c[0]<a[0])a=c}
+ for(const n in a[1])if(!rien(a[1][n]))r[n]=a[1][n].map(x=>Math.round(x*1000)/1000);
+ return r}
+/* le moteur retient la hauteur de départ de chaque objet : on la met à jour aussi */
+const bouger=(v,x,z)=>{const c=dl3D.move(x.g,z),i=v.L.indexOf(x);if(v.base&&v.base[i])v.base[i][0]=x.g.position.z;return c};
+const memo=new Map,rangee=(k,n,p)=>{const c=JSON.stringify([k,n,p||0]);let v=memo.get(c);if(!v){v=tout(k,n,p);if(memo.size>60)memo.clear();memo.set(c,v)}return JSON.parse(JSON.stringify(v))};
+
 /* ---------- en direct : une petite fenêtre montre l'autre qui déplace ses objets ---------- */
 let direct=null;
 const finDirect=()=>{if(!direct)return;const x=direct;direct=null;clearInterval(x.t);try{x.G.close()}catch(e){}x.d.remove()};
@@ -33,13 +97,13 @@ function regarder(m){
  if(!direct||direct.cle!==cle){
   finDirect();const d=document.createElement('div');d.id='dlDirect';d.setAttribute('role','status');
   d.innerHTML='<p><b translate="no"></b> <span>déplace ses objets</span></p><div class="dl3-host"></div><button type="button" aria-label="Fermer">✕</button>';d.querySelector('b').textContent=String(m.nom||'').slice(0,20);document.body.append(d);
-  const G=dl3D.view(d.querySelector('.dl3-host'),m.k,dlBuild.mis(m.k,{names:m.v,pos:Object.fromEntries(m.v.map(n=>[n,o[n]||[0,0,0]]))}),{});if(!G){d.remove();return}
+  const G=dl3D.view(d.querySelector('.dl3-host'),m.k,dlBuild.mis(m.k,{names:m.v,pos:Object.fromEntries(m.v.map(n=>[n,plein(o[n]||[])]))}),{});if(!G){d.remove();return}
   G.turn(0);d.querySelector('button').onclick=()=>{const c=direct;finDirect();if(c)regarder.non=Date.now()};
   if(regarder.non&&Date.now()-regarder.non<8000){G.close();d.remove();return}
-  const x=direct={j:m.j,cle,d,G,but:{},la:{},t:0};for(const n of m.v)x.la[n]=(o[n]||[0,0,0]).slice();
-  x.t=setInterval(()=>{if(Date.now()-x.vu>5000||ouvert)return finDirect();let b=false;for(const q of x.G.v.L){const v=x.but[q.n],l=x.la[q.n];if(!v||!l)continue;let ch=false;for(let i=0;i<3;i++){const e=v[i]-l[i];if(Math.abs(e)>.002){l[i]+=e*.35;ch=true}else l[i]=v[i]}if(ch||!q.dlvu){q.dlvu=1;dl3D.move(q.g,l);b=true}}if(b)x.G.dirty()},33);
+  const x=direct={j:m.j,cle,d,G,but:{},la:{},t:0};for(const n of m.v)x.la[n]=plein(o[n]||[]);
+  x.t=setInterval(()=>{if(Date.now()-x.vu>5000||ouvert)return finDirect();let b=false;for(const q of x.G.v.L){const v=x.but[q.n],l=x.la[q.n];if(!v||!l)continue;let ch=false;l[5]=v[5];for(let i=0;i<5;i++){const e=v[i]-l[i];if(Math.abs(e)>.002){l[i]+=e*.35;ch=true}else l[i]=v[i]}if(ch||!q.dlvu){q.dlvu=1;bouger(x.G.v,q,l);b=true}}if(b)x.G.dirty()},33);
  }
- direct.vu=Date.now();for(const n of m.v)direct.but[n]=o[n]||[0,0,0];
+ direct.vu=Date.now();for(const n of m.v)direct.but[n]=plein(o[n]||[]);
 }
 
 /* ---------- déplacer les objets avec le doigt ---------- */
@@ -47,16 +111,23 @@ let ouvert=null;
 const fermer=()=>ouvert&&ouvert();
 function placer(k,p){
  fermer();document.getElementById('dlZoom')?.remove();
- const V=dl3D.T,o=Object.assign({},lire(p.cle[0],p.cle[1])||{}),d=document.createElement('div');d.id='dlPlacer';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
- d.innerHTML=`<header><button type="button" data-f aria-label="Fermer">✕</button><strong>Place tes objets</strong><button type="button" data-dessus aria-pressed="false">Vue de dessus</button></header><div class="dl3-host"></div><p class="aide"><span>Touche un objet et fais-le glisser. Glisse à côté pour tourner la vue.</span></p><div class="objs"></div><div class="outils"><button type="button" data-t="-1" aria-label="Tourner à gauche">↺</button><button type="button" data-t="1" aria-label="Tourner à droite">↻</button><button type="button" data-o>Remettre</button><button type="button" class="ok" data-f>Terminé</button></div><button type="button" class="tour" data-f hidden>👉 <span>À toi de jouer</span></button>`;
+ const V=dl3D.T,o=rangee(k,p.names,lire(p.cle[0],p.cle[1])),d=document.createElement('div');d.id='dlPlacer';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ d.innerHTML=`<header><button type="button" data-f aria-label="Fermer">✕</button><strong>Place tes objets</strong><button type="button" data-dessus aria-pressed="false">Vue de dessus</button></header><div class="dl3-host"></div><p class="aide"><span>Touche un objet et fais-le glisser. Glisse à côté pour tourner la vue.</span></p><div class="objs"></div><button type="button" class="ranger" data-r>🧹 <span>Ranger</span></button><div class="outils"><button type="button" data-t="-1" aria-label="Tourner à gauche">↺</button><button type="button" data-t="1" aria-label="Tourner à droite">↻</button><button type="button" data-o>Remettre</button><button type="button" class="ok" data-f>Terminé</button></div><button type="button" class="tour" data-f hidden>👉 <span>À toi de jouer</span></button>`;
  document.body.append(d);document.documentElement.classList.add('dl-placer');
- const host=d.querySelector('.dl3-host'),G=dl3D.view(host,k,dlBuild.mis(k,{names:p.names,pos:Object.fromEntries(p.names.map(n=>[n,o[n]||[0,0,0]]))}),{});
+ const host=d.querySelector('.dl3-host'),G=dl3D.view(host,k,dlBuild.mis(k,{names:p.names,pos:Object.fromEntries(p.names.map(n=>[n,plein(o[n]||[])]))}),{});
  if(!G){d.remove();document.documentElement.classList.remove('dl-placer');return}
- G.turn(0);const v=G.v,box=v.C.box;let choix=null,drag=null,change=false,dit='';
+ G.turn(0);const v=G.v,box=v.C.box;for(const n of p.names)o[n]=plein(o[n]||[]);let choix=null,drag=null,change=false,dit='',anim=0;
  const montrer=()=>{if(p.cle[0]!==salon||!salon)return;const t=JSON.stringify(o);if(t===dit&&Date.now()-montrer.t<2000)return;dit=t;montrer.t=Date.now();envoyer({v:p.names,k,j:mienne(),nom:p.name,o})},diffuse=setInterval(montrer,130);
  const an=new V.Mesh(new V.RingGeometry(.93,1.06,56),new V.MeshBasicMaterial({color:'#ffe14d',transparent:true,opacity:.95,depthTest:false,side:V.DoubleSide}));an.renderOrder=20;an.visible=false;v.spin.add(an);
- const L=v.L.filter(x=>p.names.includes(x.n)),pos=n=>o[n]||(o[n]=[0,0,0]);
- const poser=x=>{const c=dl3D.move(x.g,o[x.n]||[0,0,0]),z=o[x.n]||[0,0,0];if(choix===x){an.position.set(c[0]+z[0],c[1]+z[1],.06);an.scale.setScalar(Math.max(.28,Math.hypot(c[2],c[3])/2*1.05))}G.dirty()};
+ const L=v.L.filter(x=>p.names.includes(x.n)),pos=n=>o[n]||(o[n]=plein([]));
+ const poser=x=>{const z=pos(x.n),c=bouger(v,x,z);if(choix===x){an.position.set(c[0]+z[0],c[1]+z[1],.06+z[3]);an.scale.setScalar(Math.max(.2,Math.hypot(c[2],c[3])/2*1.05*z[4]))}G.dirty()};
+ /* un petit objet se pose tout seul sur le meuble qui est dessous ; un meuble emporte ce qui est posé dessus */
+ const dans=(m,x,y)=>{const b=BX[k]&&BX[k][m];if(!b)return false;const z=pos(m),c=mil(b),i=x-c[0]-z[0],j=y-c[1]-z[1],q=Math.cos(z[2]),w=Math.sin(z[2]);return Math.abs(i*q+j*w)<=(b[2]-b[0])/2&&Math.abs(j*q-i*w)<=(b[3]-b[1])/2};
+ const centre=n=>{const c=L.find(x=>x.n===n).g.userData.c0||mil(BX[k][n]),z=pos(n);return [c[0]+z[0],c[1]+z[1]]};
+ const poseSur=x=>{if(k!=='bedroom'||!PETITS.includes(x.n))return;const z=pos(x.n),c=centre(x.n),m=Object.keys(DESSUS).find(m=>p.names.includes(m)&&dans(m,c[0],c[1]));z[3]=m?DESSUS[m]:0;z[5]=0;if(m&&z[4]>.62)z[4]=.5};
+ const charge=x=>DESSUS[x.n]&&k==='bedroom'?L.filter(q=>q!==x&&PETITS.includes(q.n)&&pos(q.n)[3]>0&&!pos(q.n)[5]&&dans(x.n,...centre(q.n))):[];
+ const glisse=but=>{cancelAnimationFrame(anim);const de={},t0=performance.now();for(const n in but)de[n]=pos(n).slice();const pas=t=>{const u=Math.max(0,Math.min(1,(t-t0)/650)),e=1-(1-u)**3;for(const n in but){const a=de[n],b=but[n];let r=b[2]-a[2];r-=Math.round(r/6.2832)*6.2832;o[n]=u===1?b.slice():[a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e,a[2]+r*e,a[3]+(b[3]-a[3])*e+Math.sin(Math.PI*u)*(Math.hypot(b[0]-a[0],b[1]-a[1])>.05?.35:0),a[4]+(b[4]-a[4])*e,b[5]]}for(const x of L)if(but[x.n])poser(x);if(u<1)anim=requestAnimationFrame(pas);else{anim=0;sauver()}};anim=requestAnimationFrame(pas)};
+ const ideal=()=>{const r=rangee(k,p.names,null);return Object.fromEntries(p.names.map(n=>[n,plein(r[n]||[])]))};
  const borner=x=>{const c=x.g.userData.c0,z=pos(x.n);z[0]=Math.max(-box[0]-c[0],Math.min(box[0]-c[0],z[0]));z[1]=Math.max(-box[1]-c[1],Math.min(box[1]-c[1],z[1]))};
  const liste=d.querySelector('.objs');L.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;b.textContent=dire(x.n);liste.append(b)});
  const choisir=x=>{choix=x;an.visible=!!x;if(x)poser(x);liste.querySelectorAll('button').forEach((b,i)=>{const on=L[i]===x;b.setAttribute('aria-pressed',on);if(on)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});d.querySelectorAll('.outils [data-t],.outils [data-o]').forEach(b=>b.disabled=!x);G.dirty()};
@@ -65,26 +136,27 @@ function placer(k,p){
   for(const q of ray.intersectObjects(L.map(q=>q.g),true)){let u=q.object;while(u&&!L.some(z=>z.g===u))u=u.parent;if(u){h=q.point;x=L.find(z=>z.g===u);break}}
   /* petit objet : on prend le plus proche du doigt */
   if(!x){let m=38;for(const q of L){const c=new V.Box3().setFromObject(q.g).getCenter(new V.Vector3()),s=c.clone().project(v.camera),D=Math.hypot((s.x*.5+.5)*r.width+r.left-e.clientX,(.5-s.y*.5)*r.height+r.top-e.clientY);if(D<m){m=D;x=q;h=c}}}
-  if(!x)return;e.stopPropagation();e.preventDefault();host.classList.add('used');choisir(x);if(!x.g.userData.c0)poser(x);
-  const pl=new V.Plane().setFromNormalAndCoplanarPoint(new V.Vector3(0,1,0),h);drag={id:e.pointerId,x,pl,a:v.spin.worldToLocal(h.clone()),z:pos(x.n).slice()};try{host.setPointerCapture(e.pointerId)}catch(_){}};
- const va=e=>{if(!drag||e.pointerId!==drag.id)return;e.stopPropagation();rayon(e);const h=ray.ray.intersectPlane(drag.pl,new V.Vector3());if(!h)return;v.spin.worldToLocal(h);const z=pos(drag.x.n);z[0]=drag.z[0]+h.x-drag.a.x;z[1]=drag.z[1]+h.y-drag.a.y;borner(drag.x);change=true;poser(drag.x)};
+  if(!x||anim)return;e.stopPropagation();e.preventDefault();host.classList.add('used');choisir(x);if(!x.g.userData.c0)poser(x);
+  const pl=new V.Plane().setFromNormalAndCoplanarPoint(new V.Vector3(0,1,0),h);drag={id:e.pointerId,x,pl,a:v.spin.worldToLocal(h.clone()),z:pos(x.n).slice(),avec:charge(x).map(q=>[q,pos(q.n).slice()])};try{host.setPointerCapture(e.pointerId)}catch(_){}};
+ const va=e=>{if(!drag||e.pointerId!==drag.id)return;e.stopPropagation();rayon(e);const h=ray.ray.intersectPlane(drag.pl,new V.Vector3());if(!h)return;v.spin.worldToLocal(h);const z=pos(drag.x.n);z[0]=drag.z[0]+h.x-drag.a.x;z[1]=drag.z[1]+h.y-drag.a.y;borner(drag.x);poseSur(drag.x);for(const [q,a] of drag.avec){const w=pos(q.n);w[0]=a[0]+z[0]-drag.z[0];w[1]=a[1]+z[1]-drag.z[1];poser(q)}change=true;poser(drag.x)};
  const haut=e=>{if(drag&&e.pointerId===drag.id){e.stopPropagation();drag=null;sauver()}};
  host.addEventListener('pointerdown',bas,true);host.addEventListener('pointermove',va,true);host.addEventListener('pointerup',haut,true);host.addEventListener('pointercancel',haut,true);
- const sauver=()=>{for(const n in o)if(!o[n].some(Boolean))delete o[n];ecrire(p.cle[0],p.cle[1],o);if(p.cle[0]===salon)publier()};
+ const sauver=()=>{if(anim)return;ecrire(p.cle[0],p.cle[1],o);if(p.cle[0]===salon)publier()};
  const veille=setInterval(()=>{let t=false;try{t=p.cle[0]===salon&&salon&&onlineRoom.myTurn}catch(e){}d.querySelector('.tour').hidden=!t},400);
  const esc=e=>{if(e.key==='Escape')fermer()};addEventListener('keydown',esc);
- ouvert=()=>{ouvert=null;clearInterval(veille);clearInterval(diffuse);if(p.cle[0]===salon&&salon)envoyer({v:1,f:1,j:mienne()});removeEventListener('keydown',esc);if(change)sauver();G.close();d.remove();document.documentElement.classList.remove('dl-placer')};
+ ouvert=()=>{ouvert=null;clearInterval(veille);clearInterval(diffuse);if(p.cle[0]===salon&&salon)envoyer({v:1,f:1,j:mienne()});removeEventListener('keydown',esc);if(anim){cancelAnimationFrame(anim);anim=0;Object.assign(o,ideal())}if(change)sauver();G.close();d.remove();document.documentElement.classList.remove('dl-placer')};
  d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if('f' in b.dataset)return fermer();
   if('dessus' in b.dataset){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);v.el=on?84:v.lk.el;if(on)v.az=0;G.dirty();return}
   if(b.dataset.i)return choisir(L[+b.dataset.i]);
-  if(!choix)return;
-  if(b.dataset.t){const z=pos(choix.n);z[2]=(z[2]-(+b.dataset.t)*Math.PI/4)%(Math.PI*2);change=true;poser(choix);sauver()}
-  if('o' in b.dataset){o[choix.n]=[0,0,0];change=true;poser(choix);sauver()}});
+  if('r' in b.dataset){choisir(null);change=true;return glisse(ideal())}
+  if(!choix||anim)return;
+  if(b.dataset.t){const z=pos(choix.n),A=-(+b.dataset.t)*Math.PI/4,c=centre(choix.n);for(const q of charge(choix)){const w=pos(q.n),i=centre(q.n),x=i[0]-c[0],y=i[1]-c[1],C=Math.cos(A),S=Math.sin(A);w[0]+=x*C-y*S-x;w[1]+=x*S+y*C-y;w[2]+=A;poser(q)}z[2]=(z[2]+A)%(Math.PI*2);change=true;poser(choix);sauver()}
+  if('o' in b.dataset){change=true;const I=ideal();glisse(Object.fromEntries([choix,...charge(choix)].map(q=>[q.n,I[q.n]])))}});
  choisir(null);
 }
 const bouton=(k,p,nom)=>{const b=document.createElement('button');b.type='button';b.className='dl-placeb';b.innerHTML='🛋️ <span>Déplacer mes objets</span>'+(nom?' · <b translate="no"></b>':'');if(nom)b.querySelector('b').textContent=p.name;b.addEventListener('click',e=>{e.stopPropagation();setTimeout(()=>placer(k,p),0)});return b};
-window.dlPlace={lire,ecrire,vider,placer,bouton,fermer,sait:k=>SORTES.includes(k)&&!!(window.dl3D&&dl3D.T&&dl3D.has(k)&&dl3D.ready(k))};
+window.dlPlace={tout:rangee,lire,ecrire,vider,placer,bouton,fermer,sait:k=>SORTES.includes(k)&&!!(window.dl3D&&dl3D.T&&dl3D.has(k)&&dl3D.ready(k))};
 
 /* ---------- copier sa création pour une intelligence artificielle ---------- */
 const QUOI={

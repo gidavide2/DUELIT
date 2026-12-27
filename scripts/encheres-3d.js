@@ -2174,7 +2174,7 @@ function strip(screen,before,k,players,turn){
  [...bar.children].forEach((b,i)=>{b.classList.toggle('turn',i===turn);const t=players[i].name+' · '+players[i].money+' €',s=b.querySelector('span');if(s.textContent!==t)s.textContent=t});
 }
 /* le verdict : le jury note, et les joueurs peuvent choisir autrement d'un toucher */
-const mis=(k,p)=>p.pos&&window.dlPlace&&dlPlace.sait(k)?p.names.map(n=>p.pos[n]?n+'§'+p.pos[n].join():n):p.names;
+const mis=(k,p)=>{if(!window.dlPlace||!dlPlace.sait(k))return p.names;const o=dlPlace.tout(k,p.names,p.pos);return p.names.map(n=>o[n]?n+'§'+o[n].join():n)};
 function verdict(host,k,players,solo,onPick){
  let box=host.querySelector('.dl-jury');
  const sig=JSON.stringify([k,players.map(p=>[p.name,p.names,p.pos]),(window.dlPhoto&&dlPhoto.on(k)&&dlPhoto.stamp),window.dlLay&&dlLay.stamp,window.dl3D&&dl3D.stamp]);
