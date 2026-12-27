@@ -31,8 +31,8 @@ const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){re
 let W=Object.assign({u:'',volts:0,items:[],today:0},lire('duelit-volts',{}));
 const moi=async()=>{try{if(!duelSupabase)return null;return (await duelSupabase.auth.getSession()).data.session?.user||null}catch(e){return null}};
 const connecte=()=>{try{return !!duelProfileAuthenticated}catch(e){return false}};
-const a=item=>PRIX(item)===0||connecte()&&W.items.includes(item);
-function poser(d,u){if(!d||typeof d.volts!=='number')return;W={u:u||W.u,volts:d.volts,items:d.items||W.items,today:d.today??W.today};ecrire('duelit-volts',W);afficher()}
+const a=item=>PRIX(item)===0||connecte()&&(!!W.test||W.items.includes(item));
+function poser(d,u){if(!d||typeof d.volts!=='number')return;W={u:u||W.u,volts:d.volts,items:d.items||W.items,today:d.today??W.today,test:d.test??(!!W.test&&W.u===(u||W.u))};ecrire('duelit-volts',W);afficher()}
 let pret=false;
 async function charger(){
  const u=await moi();if(!u){W={u:'',volts:0,items:[],today:0};pret=false;ecrire('duelit-volts',W);return afficher()}
@@ -57,6 +57,7 @@ async function fin(match,gagne){
   else if(data.why==='max')toast('⚡',T('Tu as gagné le maximum de Volts pour aujourd’hui.'));
   else if(data.why==='pair')toast('⚡',T('Tu as déjà gagné des Volts 5 fois aujourd’hui avec ce joueur. Joue avec quelqu’un d’autre !'));
   else if(data.why==='short')toast('⚡',T('Partie trop courte pour gagner des Volts.'));
+  else if(data.why==='test')toast('🧪',T('Partie avec un compte de test : pas de Volts.'));
   else if(data.why==='alone')toast('⚡',T('Pas de Volts : ton adversaire n’est pas connecté à un compte.'));
  }catch(e){console.warn('DUELIT Volts:',e)}
 }
@@ -178,8 +179,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dlShop')&&!$('.dlAchat')
 
 /* ---------- l'entrée du profil ---------- */
 function afficher(){
- document.querySelectorAll('.dl-solde').forEach(b=>{if(b.closest('.nav-shop')){b.hidden=!(connecte()&&pret);b.textContent=W.volts}else b.textContent='⚡ '+(connecte()?W.volts:0)});cadrer();habiller();dessiner();
+ document.querySelectorAll('.dl-solde').forEach(b=>{if(b.closest('.nav-shop')){b.hidden=!(connecte()&&pret);b.textContent=W.volts}else b.textContent='⚡ '+(connecte()?W.volts:0)});cadrer();habiller();essai();dessiner();
 }
+/* le compte de test (décidé par Supabase) : tout est ouvert, rien ne compte */
+function essai(){const p=$('#profile .pf-at');if(!p)return;let e=$('#profile .pf-test');if(!(connecte()&&W.test)){e&&e.remove();return}if(!e){e=document.createElement('p');e.className='pf-test';e.style.cssText='display:inline-block;margin:6px 0 0;padding:4px 12px;border-radius:14px;background:#ffd21e;color:#221100;-webkit-text-fill-color:#221100;font-weight:900;font-size:14px';e.innerHTML='🧪 <span>Compte de test : tout est débloqué</span>';p.after(e)}}
 const pm=$('#profile .pf-moi');
 if(pm){const c=document.createElement('button');c.type='button';c.innerHTML='🌄 <span>Changer de fond</span>';c.onclick=()=>ouvrir('fonds');pm.append(c);const b=document.createElement('button');b.type='button';b.className='dl-shopb';b.innerHTML='🛍️ <span>Boutique</span> <b class="dl-solde" translate="no">⚡ 0</b>';b.onclick=()=>ouvrir();pm.append(b)}
 const auth0=window.onlineRefreshAuth;let dernier=null;
@@ -187,6 +190,6 @@ if(auth0)window.onlineRefreshAuth=function(){const p=auth0.apply(this,arguments)
  if(u&&u.user_metadata&&typeof u.user_metadata.cadre==='string')ecrire('duelit-cadre',u.user_metadata.cadre);if(u&&u.user_metadata&&typeof u.user_metadata.fond==='string')ecrire('duelit-fond',u.user_metadata.fond);if(u&&u.user_metadata&&u.user_metadata.equipe&&typeof u.user_metadata.equipe==='object')ecrire('duelit-equipe',u.user_metadata.equipe);
  /* le niveau est gardé avec le compte */
  if(u){const g=+(u.user_metadata&&u.user_metadata.niv)||0;window.dlNiveauGarde=g;const l=window.dlNiveau||0;if(l>g)duelSupabase.auth.updateUser({data:{niv:l}}).catch(()=>{})}if(id!==dernier||!pret){dernier=id;charger()}else afficher()},()=>{});return p};
-window.dlVolts={a,vuePays,enVente,requis,equipe,niveau,vue,prix:PRIX,acheter,debut,fin,ouvrir,charger,get solde(){return connecte()?W.volts:0}};
+window.dlVolts={get test(){return connecte()&&!!W.test},a,vuePays,enVente,requis,equipe,niveau,vue,prix:PRIX,acheter,debut,fin,ouvrir,charger,get solde(){return connecte()?W.volts:0}};
 afficher();if(connecte())charger();
 })();

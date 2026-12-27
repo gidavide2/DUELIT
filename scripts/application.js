@@ -1819,7 +1819,7 @@ async function onlineOAuth(provider){
   try{
     onlineMessage('onlineAuthMessage','');await initializeDuelSupabase();
     const native=window.DuelitNative;
-    const {data,error}=await duelSupabase.auth.signInWithOAuth({provider,options:{redirectTo:authRedirectUrl(),skipBrowserRedirect:!!native}});if(error)throw error;
+    const {data,error}=await duelSupabase.auth.signInWithOAuth({provider,options:{...(provider==='google'?{queryParams:{prompt:'select_account'}}:{}),redirectTo:authRedirectUrl(),skipBrowserRedirect:!!native}});if(error)throw error;
     if(native){const code=await native.openLogin(data.url);if(!code)return;const {error:e2}=await duelSupabase.auth.exchangeCodeForSession(code);if(e2)throw e2;await onlineRefreshAuth();}
   }catch(e){onlineMessage('onlineAuthMessage',onlineError(e));}
 }

@@ -2,7 +2,10 @@
 const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='duelit-ranking';
 const load=()=>{try{const a=JSON.parse(localStorage.getItem(KEY));return Array.isArray(a)?a:[]}catch(e){return []}};
+const essai=n=>/^@?jeuxtest$/i.test(n);
 window.dlRank=(g,p,w)=>{p=(p||[]).map(x=>String(x).trim()).filter(Boolean);if(!p.length)return;
+ /* le compte de test ne compte pas */
+ if(window.dlVolts&&dlVolts.test||p.some(essai))return;
  const a=load(),last=a[a.length-1],r={g,p,w:(w||[]).filter(x=>p.includes(x)),d:!(w||[]).length,t:Date.now()};
  if(last&&last.g===g&&r.t-last.t<4000&&String(last.p)===String(r.p))return;
  a.push(r);try{localStorage.setItem(KEY,JSON.stringify(a.slice(-600)))}catch(e){}};
@@ -13,7 +16,7 @@ const hue=n=>[...n].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
 const face=n=>`<i class="rk-face" style="--h:${hue(n)}" translate="no">${esc([...n][0]||'?').toUpperCase()}</i>`;
 function table(list){
  const m={};
- for(const r of list)for(const n of r.p){const x=m[n]||(m[n]={n,pts:0,win:0,draw:0,play:0});x.play++;if(r.w.includes(n)){x.win++;x.pts+=3}else if(r.d){x.draw++;x.pts++}}
+ for(const r of list)if(!r.p.some(essai))for(const n of r.p){const x=m[n]||(m[n]={n,pts:0,win:0,draw:0,play:0});x.play++;if(r.w.includes(n)){x.win++;x.pts+=3}else if(r.d){x.draw++;x.pts++}}
  return Object.values(m).sort((a,b)=>b.pts-a.pts||b.win-a.win||a.play-b.play);
 }
 let filter='';

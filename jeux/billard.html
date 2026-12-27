@@ -558,7 +558,7 @@ return {
 (()=>{
 'use strict';
 /* ---------- billard : physique et règles du 8 (table 2000 × 1000) ---------- */
-const TW=2000,TH=1000,BR=28,SPEED=7600;
+const TW=2000,TH=1000,BR=28,SPEED=7600,COURTE=420;
 /* la force : tout en douceur au début de la barre, très fort au bout */
 const force=p=>SPEED*(.055+.945*Math.pow(p,1.5));
 /* une boule met un instant à tomber : trop rapide, elle tape le fond du trou et peut ressortir */
@@ -860,11 +860,16 @@ function Table(canvas){
   const a=view.aim;
   if(a){
    const q=s.balls[0],dx=Math.cos(a.ang),dy=Math.sin(a.ang);
-   if(a.guide){const r=cast(s,q.x,q.y,dx,dy),len=a.guide===1?Math.min(r.t,260):r.t,gx=q.x+dx*len,gy=q.y+dy*len;
-    line(q.x+dx*BR,q.y+dy*BR,gx,gy,5,'#ffffff',.85);
-    if(a.guide===2){draw(ring,5,a.ok===false?'#ff4438':'#ffffff',W3(gx,gy,3),[BR/1.1,8,BR/1.1],null,.9);
-     if(r.ball&&a.ok!==false){const ex=r.ball.x-gx,ey=r.ball.y-gy,l=Math.hypot(ex,ey),ux=ex/l,uy=ey/l,cut=dx*ux+dy*uy,m=60+190*cut;line(r.ball.x,r.ball.y,r.ball.x+ux*m,r.ball.y+uy*m,5,'#fff6c0',.85);
-      let tx=dx-ux*cut,ty=dy-uy*cut;const t=Math.hypot(tx,ty);if(t>.05)line(gx,gy,gx+tx*110,gy+ty*110,4,'#ffffff',.5)}}}
+   /* visée courte : elle va moins loin, mais une boule à portée montre tout, comme la longue */
+   if(a.guide){const r=cast(s,q.x,q.y,dx,dy),court=a.guide===1,vu=!court||r.t<=COURTE,len=vu?r.t:COURTE,gx=q.x+dx*len,gy=q.y+dy*len,non=vu&&r.ball&&a.ok===false,col=non?'#ff4438':'#ffffff';
+    if(len>BR)line(q.x+dx*BR,q.y+dy*BR,gx,gy,5,col,.85);
+    if(vu)draw(ring,5,col,W3(gx,gy,3),[BR/1.1,8,BR/1.1],null,.9);
+    if(vu&&r.ball){const b=r.ball,ex=b.x-gx,ey=b.y-gy,l=Math.hypot(ex,ey)||1,ux=ex/l,uy=ey/l,cut=dx*ux+dy*uy;
+     /* le trait touche vraiment la boule, et un rond dit si c'est la bonne : vert oui, rouge non */
+     line(gx,gy,gx+ux*BR,gy+uy*BR,5,col,.85);draw(ring,5,non?'#ff4438':'#7dff5a',W3(b.x,b.y,4),[BR*1.28,8,BR*1.28],null,.95);
+     if(non){const c=BR*.62;line(gx-c,gy-c,gx+c,gy+c,7,'#ff4438',.95);line(gx-c,gy+c,gx+c,gy-c,7,'#ff4438',.95)}
+     else{const m=(court?70+60*cut:90+190*cut)*(view.mode==='in'?1.7:1);line(b.x+ux*BR*1.3,b.y+uy*BR*1.3,b.x+ux*(BR*1.3+m),b.y+uy*(BR*1.3+m),6,'#fff6c0',.9);
+      const tx=dx-ux*cut,ty=dy-uy*cut,t=Math.hypot(tx,ty),k=court?70:110;if(t>.05)line(gx,gy,gx+tx*k,gy+ty*k,4,'#ffffff',.5)}}}
   }
   if(view.hand){const q=s.balls[0];draw(ring,5,'#ffd36b',W3(q.x,q.y,4),[BR*1.45,8,BR*1.45],null,.95)}
   gl.depthMask(true);gl.disable(gl.BLEND);

@@ -100,7 +100,7 @@ async function changerNom(){
  if(!compte())return;
  await dernier();
  const libre=quand+DELAI;
- if(quand&&Date.now()<libre)return void fenetre(`<div class="top"><h3>Changer de nom</h3><button type="button" class="x" data-x aria-label="Fermer">✕</button></div><p>Tu peux changer de nom toutes les 2 semaines.</p><p class="gros"><span>Prochain changement :</span> <b translate="no">${esc(jourDe(libre))}</b></p><button type="button" class="ok" data-x>OK</button>`);
+ if(quand&&Date.now()<libre&&!(window.dlVolts&&dlVolts.test))return void fenetre(`<div class="top"><h3>Changer de nom</h3><button type="button" class="x" data-x aria-label="Fermer">✕</button></div><p>Tu peux changer de nom toutes les 2 semaines.</p><p class="gros"><span>Prochain changement :</span> <b translate="no">${esc(jourDe(libre))}</b></p><button type="button" class="ok" data-x>OK</button>`);
  const d=fenetre(`<div class="top"><h3>Changer de nom</h3><button type="button" class="x" data-x aria-label="Fermer">✕</button></div><p>Ce nom sera visible dans tous les jeux.</p><input maxlength="${MAX}" autocomplete="off" aria-label="Ton nom" value="${esc(nom())}"><p>Après, tu ne pourras plus le changer pendant 2 semaines.</p><p class="err" role="alert"></p><button type="button" class="ok" data-ok>Enregistrer</button>`);
  const i=d.querySelector('input'),err=d.querySelector('.err'),ok=d.querySelector('[data-ok]');i.focus();
  const go=async()=>{
