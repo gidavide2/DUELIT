@@ -23,6 +23,8 @@ const GAMES=[
  ['kart','Duel Kart','Fonce, dérape et finis premier !',()=>openKart()],
  ['moto','Duel Moto','Double les voitures de tout près et roule le plus vite possible !',()=>openMoto()],
  ['quiz','Duel Quiz','Réponds juste et vite : le plus rapide marque le plus de points.',()=>openQuiz()],
+ ['intrus','Duel Intrus','Des 6 partout et un seul 9 : trouve l’intrus avant les autres !',()=>openIntrus()],
+ ['logo','Duel Logo','Observe bien le logo, puis retrouve le bon parmi les faux !',()=>openLogo()],
  ['dunk','Duel Dunk','Fais voler le ballon et passe dans tous les anneaux.',()=>openDunk()],
  ['shoot','Duel Shoot','Vise, lance et marque le plus de paniers en 45 secondes.',()=>openShoot()],
  ['foot','Mini Foot','Tire tes palets et marque plus de buts que l’adversaire.',()=>openFoot()],
@@ -41,7 +43,7 @@ const GAMES=[
  ['duno','DUNO','Joue tes cartes et débarrasse-toi de ta main.',()=>openUnoSetup()],
 ];
 /* la couleur de chaque bandeau reprend celle de son image (valeurs fixes : sur iPhone, une image pas encore décodée se lisait comme du noir) */
-const TINT={"qui": "rgb(110,20,190)", "pref": "rgb(120,22,120)", "mag": "rgb(24,96,190)", "bowl": "rgb(92,20,160)", "foot": "rgb(33,146,24)", "kart": "rgb(196,32,84)", "moto": "rgb(18,92,190)", "quiz": "rgb(120,40,210)", "dunk": "rgb(31,80,210)", "shoot": "rgb(206,66,24)", "head": "rgb(181,15,87)", "soli": "rgb(0,137,76)", "who": "rgb(0,103,218)", "sea": "rgb(0,93,160)", "pool": "rgb(5,125,85)", "go": "rgb(134,62,48)", "auction": "rgb(112,48,155)", "connect": "rgb(0,79,151)", "ludo": "rgb(69,66,135)", "moulin": "rgb(62,105,133)", "ttt": "rgb(144,78,39)", "chess": "rgb(94,51,145)", "checkers": "rgb(45,113,99)", "dots": "rgb(44,114,121)", "werewolf": "rgb(0,53,126)", "impostor": "rgb(134,0,70)", "undercover": "rgb(15,104,146)", "skip": "rgb(170,98,12)", "duno": "rgb(111,7,142)"};
+const TINT={"qui": "rgb(110,20,190)", "pref": "rgb(120,22,120)", "mag": "rgb(24,96,190)", "bowl": "rgb(92,20,160)", "foot": "rgb(33,146,24)", "kart": "rgb(196,32,84)", "moto": "rgb(18,92,190)", "quiz": "rgb(120,40,210)", "intrus": "rgb(12,110,130)", "logo": "rgb(170,36,130)", "dunk": "rgb(31,80,210)", "shoot": "rgb(206,66,24)", "head": "rgb(181,15,87)", "soli": "rgb(0,137,76)", "who": "rgb(0,103,218)", "sea": "rgb(0,93,160)", "pool": "rgb(5,125,85)", "go": "rgb(134,62,48)", "auction": "rgb(112,48,155)", "connect": "rgb(0,79,151)", "ludo": "rgb(69,66,135)", "moulin": "rgb(62,105,133)", "ttt": "rgb(144,78,39)", "chess": "rgb(94,51,145)", "checkers": "rgb(45,113,99)", "dots": "rgb(44,114,121)", "werewolf": "rgb(0,53,126)", "impostor": "rgb(134,0,70)", "undercover": "rgb(15,104,146)", "skip": "rgb(170,98,12)", "duno": "rgb(111,7,142)"};
 
 /* ---------- bandeau : des objets de chaque jeu qui bougent dans la partie libre ---------- */
 const svg=b=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+b+'<\/svg>');
@@ -221,6 +223,8 @@ const G=[
  ['kart','mind','Duel Kart',()=>openKart(),'duel kart course voiture karting race racing auto rennen carrera coche circuit bolide sport'],
  ['moto','mind','Duel Moto',()=>openMoto(),'duel moto course motard route trafic voiture vitesse motorbike motorcycle traffic rider road motorrad verkehr moto carretera trafico motorrad strooss sport'],
  ['quiz','friends','Duel Quiz',()=>openQuiz(),'duel quiz questions culture generale drapeaux capitales pays histoire science trivia flags capitals countries allgemeinwissen fahnen hauptstadte preguntas banderas capitales froen fändelen heeptstied'],
+ ['intrus','mind','Duel Intrus',()=>openIntrus(),'duel intrus trouve cherche le 9 parmi les 6 chiffres lettres difference observation find the odd one out hidden number suche finde zahl fehler busca encuentra intruso sich fann'],
+ ['logo','friends','Duel Logo',()=>openLogo(),'duel logo logos marque image memoire observation trouver le bon logo faux vrai guess the logo brand memory quiz finde das richtige logo marke adivina el logo marca memoria'],
  ['dunk','mind','Duel Dunk',()=>openDunk(),'duel dunk basket basketball ballon anneau panier voler flappy fly hoop korb canasta kuerf sport'],
  ['shoot','mind','Duel Shoot',()=>openShoot(),'duel shoot basket basketball panier tir viser lancer korb canasta kuerf sport'],
  ['foot','mind','Mini Foot',()=>openFoot(),'mini foot football soccer fussball futbol palets ballon but sport'],

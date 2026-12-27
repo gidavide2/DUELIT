@@ -70,6 +70,10 @@ const SONGS={
   m:['0 . 4 . 7 - 4 .|5 . 7 . 5 - . .|3 . 5 . 7 - 5 .|4 - - - . . . .','7 . 5 . 4 - 7 .|3 . 5 . 6 - . .|4 . 2 . 1 . 2 .|0 - - - . . . .']},
  quiz:{i:['uke','marimba'],root:62,sc:[0,2,4,5,7,9,11],bpm:108,style:'strum',c:[0,5,3,4,0,3,4,0],
   m:['0 . 4 . 7 - 4 .|5 . 7 . 5 - . .|3 . 5 . 7 - 5 .|4 - - - . . . .','7 . 5 . 4 - 7 .|3 . 5 . 6 - . .|4 . 2 . 1 . 2 .|0 - - - . . . .']},
+ intrus:{i:['uke','marimba'],root:64,sc:[0,2,4,5,7,9,11],bpm:120,style:'strum',c:[0,5,3,4,0,3,4,0],
+  m:['0 . 4 . 7 - 4 .|5 . 7 . 5 - . .|3 . 5 . 7 - 5 .|4 - - - . . . .','7 . 5 . 4 - 7 .|3 . 5 . 6 - . .|4 . 2 . 1 . 2 .|0 - - - . . . .']},
+ logo:{i:['uke','marimba'],root:60,sc:[0,2,4,5,7,9,11],bpm:104,style:'strum',c:[0,5,3,4,0,3,4,0],
+  m:['0 . 4 . 7 - 4 .|5 . 7 . 5 - . .|3 . 5 . 7 - 5 .|4 - - - . . . .','7 . 5 . 4 - 7 .|3 . 5 . 6 - . .|4 . 2 . 1 . 2 .|0 - - - . . . .']},
  dunk:{i:['uke','marimba'],root:65,sc:[0,2,4,5,7,9,11],bpm:118,style:'strum',c:[0,5,3,4,0,3,4,0],
   m:['0 . 4 . 7 - 4 .|5 . 7 . 5 - . .|3 . 5 . 7 - 5 .|4 - - - . . . .','7 . 5 . 4 - 7 .|3 . 5 . 6 - . .|4 . 2 . 1 . 2 .|0 - - - . . . .']},
  shoot:{i:['uke','marimba'],root:60,sc:[0,2,4,5,7,9,11],bpm:108,style:'strum',c:[0,5,3,4,0,3,4,0],
@@ -175,7 +179,7 @@ function startMusic(k){
 }
 /* la musique ne joue que pendant une partie */
 const vis=e=>!!e&&e.getClientRects().length>0;
-const FRAMES=['quiFrame','prefFrame','magFrame','bowlFrame','footFrame','kartFrame','motoFrame','quizFrame','dunkFrame','shootFrame','headFrame','soliFrame','whoFrame','seaFrame','poolFrame','goFrame','ludoFrame','moulinFrame','dunoFrame','skipolitFrame','imposteurFrame','undercoverFrame','loupFrame'];
+const FRAMES=['quiFrame','prefFrame','magFrame','bowlFrame','footFrame','kartFrame','motoFrame','quizFrame','intrusFrame','logoFrame','dunkFrame','shootFrame','headFrame','soliFrame','whoFrame','seaFrame','poolFrame','goFrame','ludoFrame','moulinFrame','dunoFrame','skipolitFrame','imposteurFrame','undercoverFrame','loupFrame'];
 function inGame(){
  for(const id of FRAMES){const f=document.getElementById(id);if(vis(f)&&f.hasAttribute('srcdoc'))return id}
  for(const id of ['dbPlay','ticTacToeGame','connectFourGame','game','onlineGame','results']){if(vis(document.getElementById(id)))return id}
@@ -186,7 +190,7 @@ function songKey(){
  const g=inGame();
  /* dès les réglages, la mélodie du jeu */
  if(!g){const k=document.body.dataset.gk||(vis(document.querySelector('#setup.active'))?'pizza':'');return k?({connect:'c4',bed:'bedroom'}[k]||k):''}
- const fixed={quiFrame:'qui',prefFrame:'pref',magFrame:'mag',bowlFrame:'bowl',footFrame:'foot',kartFrame:'kart',motoFrame:'moto',quizFrame:'quiz',dunkFrame:'dunk',shootFrame:'shoot',headFrame:'head',soliFrame:'soli',whoFrame:'who',seaFrame:'sea',poolFrame:'pool',goFrame:'go',ludoFrame:'ludo',moulinFrame:'moulin',dunoFrame:'duno',skipolitFrame:'skipolit',imposteurFrame:'imposteur',undercoverFrame:'undercover',loupFrame:'loup',ticTacToeGame:'ttt',connectFourGame:'c4'}[g];
+ const fixed={quiFrame:'qui',prefFrame:'pref',magFrame:'mag',bowlFrame:'bowl',footFrame:'foot',kartFrame:'kart',motoFrame:'moto',quizFrame:'quiz',intrusFrame:'intrus',logoFrame:'logo',dunkFrame:'dunk',shootFrame:'shoot',headFrame:'head',soliFrame:'soli',whoFrame:'who',seaFrame:'sea',poolFrame:'pool',goFrame:'go',ludoFrame:'ludo',moulinFrame:'moulin',dunoFrame:'duno',skipolitFrame:'skipolit',imposteurFrame:'imposteur',undercoverFrame:'undercover',loupFrame:'loup',ticTacToeGame:'ttt',connectFourGame:'c4'}[g];
  if(fixed)return fixed;
  if(g==='dbPlay')return window.dlKindNow?.()||'chess';
  try{return window.dlBuild.kind(selectedTheme)||'pizza'}catch(e){return 'pizza'}
@@ -242,7 +246,7 @@ window.DAudio={get music(){return A.music},get sfx(){return A.sfx},songs:SONGS,s
 /* bouton ⚙ des jeux qui n'ont pas le leur */
 const gear=document.createElement('button');gear.id='dlGear';gear.type='button';gear.textContent='⚙️';gear.setAttribute('aria-label','Paramètres du jeu');gear.hidden=true;document.body.append(gear);
 gear.onclick=()=>panel();
-const POS={get poolFrame(){return innerHeight>innerWidth*1.02?'left:6px;bottom:6px':'right:6px;bottom:4px'},seaFrame:'right:10px;bottom:8px',bowlFrame:'right:10px;bottom:12px',get prefFrame(){return innerWidth<700?'right:8px;top:calc(max(7px,env(safe-area-inset-top)) + 60px)':'right:12px;top:calc(max(7px,env(safe-area-inset-top)) + 12px)'},get quiFrame(){return innerWidth<700?'right:8px;top:calc(max(7px,env(safe-area-inset-top)) + 60px)':'right:12px;top:calc(max(7px,env(safe-area-inset-top)) + 12px)'},get magFrame(){return innerWidth<700?'right:8px;top:calc(max(7px,env(safe-area-inset-top)) + 56px)':'right:12px;top:calc(max(7px,env(safe-area-inset-top)) + 72px)'},whoFrame:'right:10px;bottom:8px',soliFrame:'right:10px;bottom:8px',headFrame:'right:10px;bottom:8px',footFrame:'right:10px;bottom:8px',kartFrame:'right:62px;top:calc(max(10px,env(safe-area-inset-top)) + 108px)',motoFrame:'right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 250px)',quizFrame:'right:10px;bottom:8px',dunkFrame:'right:10px;bottom:8px',shootFrame:'right:10px;bottom:8px',goFrame:'right:12px;top:12px',ticTacToeGame:'right:12px;bottom:14px',connectFourGame:'right:12px;bottom:14px',game:'right:12px;top:12px',onlineGame:'right:12px;top:12px',results:'right:12px;top:12px',dbPlay:'right:12px;bottom:14px',imposteurFrame:'left:12px;top:12px',undercoverFrame:'left:12px;top:12px',loupFrame:'right:64px;top:12px',moulinFrame:'right:12px;top:12px',ludoFrame:'right:12px;top:10px'};
+const POS={get poolFrame(){return innerHeight>innerWidth*1.02?'left:6px;bottom:6px':'right:6px;bottom:4px'},seaFrame:'right:10px;bottom:8px',bowlFrame:'right:10px;bottom:12px',get prefFrame(){return innerWidth<700?'right:8px;top:calc(max(7px,env(safe-area-inset-top)) + 60px)':'right:12px;top:calc(max(7px,env(safe-area-inset-top)) + 12px)'},get quiFrame(){return innerWidth<700?'right:8px;top:calc(max(7px,env(safe-area-inset-top)) + 60px)':'right:12px;top:calc(max(7px,env(safe-area-inset-top)) + 12px)'},get magFrame(){return innerWidth<700?'right:8px;top:calc(max(7px,env(safe-area-inset-top)) + 56px)':'right:12px;top:calc(max(7px,env(safe-area-inset-top)) + 72px)'},whoFrame:'right:10px;bottom:8px',soliFrame:'right:10px;bottom:8px',headFrame:'right:10px;bottom:8px',footFrame:'right:10px;bottom:8px',kartFrame:'right:62px;top:calc(max(10px,env(safe-area-inset-top)) + 108px)',motoFrame:'right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 250px)',quizFrame:'right:10px;bottom:8px',intrusFrame:'right:10px;bottom:8px',logoFrame:'right:10px;bottom:8px',dunkFrame:'right:10px;bottom:8px',shootFrame:'right:10px;bottom:8px',goFrame:'right:12px;top:12px',ticTacToeGame:'right:12px;bottom:14px',connectFourGame:'right:12px;bottom:14px',game:'right:12px;top:12px',onlineGame:'right:12px;top:12px',results:'right:12px;top:12px',dbPlay:'right:12px;bottom:14px',imposteurFrame:'left:12px;top:12px',undercoverFrame:'left:12px;top:12px',loupFrame:'right:64px;top:12px',moulinFrame:'right:12px;top:12px',ludoFrame:'right:12px;top:10px'};
 function tick(){
  let g=inGame();
  /* sur les écrans de réglages, le bouton gênerait */
@@ -258,7 +262,7 @@ function tick(){
  if(g==='soliFrame'){const d=document.getElementById(g).contentDocument;if(!d?.querySelector('.hud')||[...d.querySelectorAll('.dnet,.veil,.pass')].some(x=>x.getClientRects().length))g=''}
  if(g==='headFrame'){const d=document.getElementById(g).contentDocument;if(!d?.querySelector('.hud')||[...d.querySelectorAll('.dnet,.veil,.pass')].some(x=>x.getClientRects().length))g=''}
  if(g==='kartFrame'){const d=document.getElementById(g).contentDocument;if(!d?.querySelector('.mini')||[...d.querySelectorAll('.dnet,.veil')].some(x=>x.getClientRects().length))g=''}
- if(g==='motoFrame'||g==='quizFrame'||g==='dunkFrame'||g==='shootFrame'){const d=document.getElementById(g).contentDocument;if(!d?.querySelector('.sc')||[...d.querySelectorAll('.dnet,.veil')].some(x=>x.getClientRects().length))g=''}
+ if(g==='motoFrame'||g==='quizFrame'||g==='intrusFrame'||g==='logoFrame'||g==='dunkFrame'||g==='shootFrame'){const d=document.getElementById(g).contentDocument;if(!d?.querySelector('.sc')||[...d.querySelectorAll('.dnet,.veil')].some(x=>x.getClientRects().length))g=''}
  if(g==='footFrame'){const d=document.getElementById(g).contentDocument;if(!d?.querySelector('.hud')||[...d.querySelectorAll('.dnet,.veil,.pass')].some(x=>x.getClientRects().length))g=''}
  if(g==='goFrame'){const d=document.getElementById(g).contentDocument;if(!d?.querySelector('.board')||[...d.querySelectorAll('.dnet,.veil')].some(x=>x.getClientRects().length))g=''}
  if(g==='ludoFrame'){const d=document.getElementById(g).contentDocument;if(!d?.querySelector('.board')||[...d.querySelectorAll('.dnet,.veil')].some(x=>x.getClientRects().length))g=''}
