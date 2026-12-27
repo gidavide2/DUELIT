@@ -192,12 +192,14 @@ async function host(me){
    let name=String(m.name||'Invité').slice(0,16),n=2;const base=name;while(R.players.some(x=>x.name===name))name=base+' '+n++;
    R.players.push({id:m.id,name,av:m.av|0,on:true,seen:Date.now()});changed();
   }else if(!p){return}
+  else if(m.k==='vue'){p.seen=Date.now();if(watch[p.id])watch[p.id].t=Date.now();cfg.onVue&&cfg.onVue(m.v,p.id)}
   else if(m.k==='ping'){p.seen=Date.now();if(!p.on){p.on=true;changed();R.started&&cfg.onRejoin&&cfg.onRejoin(p.id)}}
   else if(m.k==='act'){p.seen=Date.now();if(m.a&&m.a.t!=='react')miss[p.id]=0;cfg.onAct&&cfg.onAct(p.id,m.a)}
   else if(m.k==='back'){p.seen=Date.now();takeover(p.id,false)}
   else if(m.k==='bye'){if(R.started){p.on=false;p.seen=0}else R.players.splice(R.players.indexOf(p),1);changed()}
  });
  R.seq=Date.now();R.views=fn=>{const v={};let any=false;for(const p of R.players.slice(1)){const x=fn(p.id);if(x){v[p.id]=x;any=true}}if(any)R.link.send({k:'views',v,n:++R.seq})};
+ R.vue=v=>{if(watch[myId])watch[myId].t=Date.now();R.link.send({k:'vue',v})};
  R.list=list;
  R.timer=setInterval(()=>{
   const now=Date.now();let ch=false;
@@ -220,6 +222,7 @@ async function join(code,me){
  R.link=await open(code,m=>{
   if(!m)return;
   if(m.k==='lobby'){R.last=Date.now();banner(!!m.auto&&m.auto.includes(myId));R.players=m.players;R.team=!!m.team;const was=R.started;R.started=m.started;if(m.pt)R.pt=m.pt;if(!was&&m.started){R.vt=m.vt|0;debut(R)}if(was&&!m.started&&room===R){mode='wait';el().style.display='';cfg.onLobbyBack&&cfg.onLobbyBack()}if(m.players.some(p=>p.id===myId)){answer.ok();if(room===R){paint();cfg.onPlayers&&cfg.onPlayers(m.players)}}}
+  else if(m.k==='vue'&&!m.id&&room===R){R.last=Date.now();cfg.onVue&&cfg.onVue(m.v)}
   else if(m.k==='fin'&&room===R){R.vt=m.vt|0;fin(m.w||[])}
   else if(m.k==='no'&&m.to===myId)answer.no(new Error(m.why));
   else if(m.k==='views'&&m.v[myId]&&room===R){R.played=true;R.last=Date.now();if(m.n<=R.seq)return;R.seq=m.n;hide();cfg.onView&&cfg.onView(m.v[myId])}
@@ -230,7 +233,7 @@ async function join(code,me){
  room=R;hello();const again=setInterval(hello,1200);
  const t=setTimeout(()=>answer.no(new Error('Aucun salon avec ce code. Vérifie le code et que l’hôte est toujours là.')),9000);
  try{await first}catch(e){room=null;R.link.close();throw e}finally{clearInterval(again);clearTimeout(t)}
- R.act=a=>R.link.send({k:'act',id:myId,a});
+ R.act=a=>R.link.send({k:'act',id:myId,a});R.vue=v=>R.link.send({k:'vue',id:myId,v});
  R.timer=setInterval(()=>{R.link.send({k:'ping',id:myId});if(Date.now()-R.last>25000)lost('La connexion avec l’hôte est perdue.')},3000);
  return R;
 }
@@ -935,7 +938,7 @@ function viewNow(){
  if(showCue&&!c.in){
   const ang=anim&&anim.lead?anim.lead.ang:aim.ang;
   let ok=true;if(live){const r=cast(s,c.x,c.y,Math.cos(ang),Math.sin(ang));if(r.ball)ok=targets(s).includes(r.ball)}
-  v.aim={ang,pull:anim&&anim.lead?anim.lead.pull:aim.pull,guide:live&&mine()?Math.min(+P.guide,longue()?2:1):0,ok};
+  v.aim={ang,pull:anim&&anim.lead?anim.lead.pull:aim.pull,guide:live&&mine()?Math.min(+P.guide,longue()?2:1):live&&online?1:0,ok};
  }
  /* la vue « dans le jeu » : la caméra est derrière la queue */
  if(P.view==='in'){
@@ -943,6 +946,29 @@ function viewNow(){
   v.mode='in';v.fov=.90;v.eye=[x-dx*880,455,y-dy*880];v.at=[x+dx*300,-40,y+dy*300];
  }else v.mode='top';
  return v;
+}
+/* ---------- en ligne : on voit l'autre viser, armer son coup et placer la blanche ---------- */
+let loin=null,vuDit='',vuT=0,vuReq=0;
+setInterval(()=>{
+ const R=DNet.room;if(!online||!R||!R.vue||!G||anim||G.s.win!==null)return;
+ const s=G.s;if(s.turn!==me&&!(online==='host'&&isBot(s.turn)))return;
+ const c=s.balls[0],n=x=>Math.round(x*1e4)/1e4,v={n:s.seq,a:n(aim.ang),p:n(aim.pull),x:Math.round(c.x),y:Math.round(c.y)},t=JSON.stringify(v),now=Date.now();
+ if(t===vuDit&&now-vuT<2500)return;
+ vuDit=t;vuT=now;R.vue(v);
+},140);
+function suivre(){
+ vuReq=0;const v=loin;if(!v||!G||anim||mine()||G.s.seq!==v.n||G.s.win!==null){loin=null;return}
+ const c=G.s.balls[0],d=Math.atan2(Math.sin(v.a-aim.ang),Math.cos(v.a-aim.ang)),q=v.p-aim.pull,ex=v.x-c.x,ey=v.y-c.y;
+ aim.ang+=d*.2;aim.pull+=q*.25;showPull();
+ if(G.s.hand&&(ex||ey)){const reste=Math.hypot(ex,ey)>1,x=reste?c.x+ex*.25:v.x,y=reste?c.y+ey*.25:v.y;c.x=x;c.y=y}
+ draw();
+ if(Math.abs(d)>.0003||Math.abs(q)>.002||(G.s.hand&&Math.hypot(v.x-c.x,v.y-c.y)>.01))vuReq=requestAnimationFrame(suivre);
+}
+function voir(v){
+ if(!G||!v||anim||mine()||v.n!==G.s.seq||![v.a,v.p,v.x,v.y].every(Number.isFinite))return;
+ v.p=Math.max(0,Math.min(1,v.p));
+ if(G.s.hand&&!free(G.s,G.s.balls[0],v.x,v.y)){v.x=G.s.balls[0].x;v.y=G.s.balls[0].y}
+ loin=v;if(!vuReq)vuReq=requestAnimationFrame(suivre);
 }
 let camA=null,drawReq=0;
 function paintNow(){
@@ -1002,7 +1028,7 @@ function keep(){
  if(!G||online)return;
  try{if(G.s.win!==null)localStorage.removeItem(RK);else localStorage.setItem(RK,JSON.stringify({t:Date.now(),data:G}))}catch(e){}
 }
-function stop(){camA=null;run++;warn='';anim=null;queue=null;clearInterval(ticker);clearInterval(hold);cancelAnimationFrame(raf);$('.veil')?.remove();$('.spinbox')?.remove()}
+function stop(){camA=null;loin=null;vuDit='';run++;warn='';anim=null;queue=null;clearInterval(ticker);clearInterval(hold);cancelAnimationFrame(raf);$('.veil')?.remove();$('.spinbox')?.remove()}
 function start(){
  stop();
  let pl,mode=P.mode,bot_=-1;
@@ -1031,7 +1057,7 @@ function fire(shot){
  const s=G.s,c=s.balls[0],r=run,g=G;
  c.x=shot.x;c.y=shot.y;
  const legal=targets(s).map(b=>b.n);
- anim={ang:shot.ang,from:{x:shot.x,y:shot.y},lead:{ang:shot.ang,pull:shot.pull}};warn='';hud();
+ loin=null;aim.pull=0;showPull();anim={ang:shot.ang,from:{x:shot.x,y:shot.y},lead:{ang:shot.ang,pull:shot.pull}};warn='';hud();
  /* l'invité rejoue le même coup sur son écran */
  if(online==='host'){G.live={id:(G.live?.id||0)+1,shot};broadcast()}
  let t0=null,struck=false,last=0,acc=0;
@@ -1049,8 +1075,8 @@ function fire(shot){
    for(const b of s.balls)if(b.sink)b.sink=b.sink>=1?0:Math.min(1,b.sink+.07);
    if(!moving(s)&&!s.balls.some(b=>b.sink)){
     anim=null;judge(s,legal);
-    if(queue){const q=queue;queue=null;return apply(q)}
-    if(online==='guest'){draw();hud();return}
+    if(queue){const q=queue;queue=null;autoAim();return apply(q)}
+    if(online==='guest'){autoAim();showPull();draw();hud();return}
     return after();
    }
   }
@@ -1166,6 +1192,7 @@ window.dlSalon=()=>lobby();function lobby(){
    if(!G.s.hand||!free(G.s,c,q.x,q.y)){q.x=c.x;q.y=c.y}
    fire(q);
   },
+  onVue(v,pid){if(online==='host'&&(!G||G.pl[G.s.turn].pid!==pid))return;voir(v)},
   onRejoin(){broadcast()},
   playing:()=>!!(G&&G.s.win===null),
   afk:{

@@ -4,7 +4,7 @@
 'use strict';
 /* ---------- son ---------- */
 const AK='duelit-audio';
-const A={music:1,sfx:true};
+const A={music:1,sfx:true,vm:1,vs:1};
 try{Object.assign(A,JSON.parse(localStorage.getItem(AK))||{})}catch(e){}
 A.music=A.music?1:0;
 const keep=()=>{try{localStorage.setItem(AK,JSON.stringify(A))}catch(e){}};
@@ -161,10 +161,10 @@ function player(c,dest,key){
  return until=>{for(;;){const e=sc.ev[i],at=when(loop*sc.len+e[0]);if(at>until)return;tone(c,dest,e[1],e[2],Math.max(at,c.currentTime),e[3]*step,e[4]);if(++i===sc.ev.length){i=0;loop++}}};
 }
 /* un écho léger pour adoucir */
-function room(c){
+function room(c,sortie=c.destination){
  const bus=c.createGain(),lp=c.createBiquadFilter(),echo=c.createDelay(1),back=c.createGain(),wet=c.createGain();
  lp.type='lowpass';lp.frequency.value=3200;echo.delayTime.value=.27;back.gain.value=.25;wet.gain.value=.2;
- bus.connect(lp);lp.connect(c.destination);bus.connect(echo);echo.connect(back);back.connect(echo);echo.connect(wet);wet.connect(lp);
+ bus.connect(lp);lp.connect(sortie);bus.connect(echo);echo.connect(back);back.connect(echo);echo.connect(wet);wet.connect(lp);
  return bus;
 }
 let ac=null,bus=null,playing='',timers=[];
@@ -172,9 +172,33 @@ function unlock(){try{if(navigator.audioSession)navigator.audioSession.type='pla
 function stopMusic(){timers.forEach(clearInterval);timers=[];const old=bus;bus=null;playing='';if(!old)return;
  try{old.gain.cancelScheduledValues(ac.currentTime);old.gain.setTargetAtTime(0,ac.currentTime,.12)}catch(e){}
  setTimeout(()=>{try{old.disconnect()}catch(e){}},900)}
+/* le volume : une barre pour la musique, une barre pour les bruits (l'oreille entend mieux un réglage au carré) */
+const net=v=>Math.max(0,Math.min(1,Number.isFinite(+v)?+v:1)),force=v=>net(v)**2;
+let vmus=null;
+function volMus(){if(!vmus){vmus=ac.createGain();vmus.gain.value=force(A.vm);vmus.connect(ac.destination)}return vmus}
+function volume(k,v){
+ v=net(v);const on=k==='vm'?'music':'sfx',avant=!!A[on];
+ if(v>0){A[k]=v;A[on]=k==='vm'?1:true}else A[on]=k==='vm'?0:false;
+ keep();
+ if(k==='vm'){if(v>0&&vmus)vmus.gain.setTargetAtTime(force(v),ac.currentTime,.03);if(v>0)unlock();sync()}
+ else for(const id of FRAMES)try{const w=document.getElementById(id).contentWindow;w.dlVolume&&w.dlVolume(force(A.vs))}catch(e){}
+ return avant!==!!A[on];
+}
+/* un petit « toc » pour entendre le réglage */
+function toc(){
+ unlock();if(!ac||!A.sfx)return;
+ try{const t=ac.currentTime+.02,o=ac.createOscillator(),g=ac.createGain(),v=ac.createGain();v.gain.value=force(A.vs);o.type='triangle';o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(440,t+.16);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(g).connect(v).connect(ac.destination);o.start(t);o.stop(t+.22)}catch(e){}
+}
+const barre=(k,nom)=>{const on=k==='vm'?A.music:A.sfx,v=on?Math.max(1,Math.round(net(A[k])*100)):0;return `<div class="dl-vol" data-v="${k}" style="--v:${v}%"><span aria-hidden="true">${v?(k==='vm'?'🎵':'🔊'):'🔇'}<\/span><input type="range" min="0" max="100" step="1" value="${v}" aria-label="${nom}"><b translate="no">${v} %<\/b><\/div>`};
+/* branche les barres d'une fenêtre ; fait(clé) quand un son vient d'être coupé ou remis */
+function barres(ou,fait){
+ ou.addEventListener('input',e=>{const d=e.target.closest('.dl-vol');if(!d)return;const v=+e.target.value,k=d.dataset.v,ch=volume(k,v/100);
+  d.style.setProperty('--v',v+'%');d.lastChild.textContent=v+' %';d.firstChild.textContent=v?(k==='vm'?'🎵':'🔊'):'🔇';if(ch)fait&&fait(k)});
+ ou.addEventListener('change',e=>{const d=e.target.closest('.dl-vol');if(d&&d.dataset.v==='vs')toc()});
+}
 function startMusic(k){
  stopMusic();if(!ac||!SONGS[k])return;playing=k;
- bus=room(ac);const fill=player(ac,bus,k),run=()=>{if(ac.state==='running')fill(ac.currentTime+.4)};
+ bus=room(ac,volMus());const fill=player(ac,bus,k),run=()=>{if(ac.state==='running')fill(ac.currentTime+.4)};
  run();timers.push(setInterval(run,100));
 }
 /* la musique ne joue que pendant une partie */
@@ -211,6 +235,14 @@ const CSS=`.dl-ingame #duelitPartyFab{display:none!important}#dlGear{position:fi
 #dlSheet .tr{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 #dlSheet button{font:inherit;font-weight:850;font-size:15px;padding:13px 8px;border-radius:18px;border:2px solid #ffffff2e;background:#ffffff18;color:#fff;cursor:pointer}
 #dlSheet button[aria-pressed=true]{background:linear-gradient(180deg,#ffe27a,#ffab1f);color:#3a1200;border-color:#fff}
+#dlSheet .in{max-height:100%;overflow:auto;overscroll-behavior:contain}
+.dl-vol{display:flex;align-items:center;gap:10px;min-height:44px}.dl-vol span{flex:none;width:28px;font-size:21px;text-align:center}.dl-vol b{flex:none;width:52px;font-size:14px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.dl-vol input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;width:100%;height:44px;margin:0;padding:0;border:0;background:none;cursor:pointer;touch-action:pan-y;--plein:#fff;--vide:#ffffff3d}
+.dl-vol input::-webkit-slider-runnable-track{height:10px;border-radius:10px;background:linear-gradient(90deg,var(--plein) var(--v),var(--vide) var(--v))}
+.dl-vol input::-moz-range-track{height:10px;border-radius:10px;background:linear-gradient(90deg,var(--plein) var(--v),var(--vide) var(--v))}
+.dl-vol input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;border:3px solid #ffb000;background:#fff;box-shadow:0 2px 6px #0007}
+.dl-vol input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;border:3px solid #ffb000;background:#fff;box-shadow:0 2px 6px #0007}
+.dl-vol input:focus-visible{outline:3px solid #ffd36b;outline-offset:0;border-radius:14px}
 #dlSheet .ok{background:#fff;color:#25056d}
 .dl-random{display:block;width:100%;margin:0 0 14px;padding:16px;border:0;border-radius:22px;font:inherit;font-weight:900;font-size:17px;color:#fff;background:linear-gradient(180deg,#12f6a9,#00ae96);box-shadow:0 5px 0 #007668;cursor:pointer}
 .dl-random small{display:block;font-size:12px;font-weight:700;opacity:.9;margin-top:3px}
@@ -224,8 +256,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>${CSS}<\/style>`);
 let sheet=null,extra=null,closed=null;
 function paintPanel(){
  if(!sheet)return;
- sheet.innerHTML=`<div class="in" role="dialog" aria-label="Paramètres"><h3>⚙️ Paramètres<\/h3><p>Musique de ce jeu<\/p><button data-m aria-pressed="${!!A.music}">${A.music?'🎵 Activée':'🔇 Coupée'}${names(songKey())?`<small style="display:block;font-size:12px;opacity:.8">${names(songKey())}<\/small>`:''}<\/button>
- <p>Sons du jeu<\/p><button data-s aria-pressed="${A.sfx}">${A.sfx?'🔊 Activés':'🔈 Coupés'}<\/button>
+ sheet.innerHTML=`<div class="in" role="dialog" aria-label="Paramètres"><h3>⚙️ Paramètres<\/h3><p>Musique de ce jeu<\/p><button data-m aria-pressed="${!!A.music}">${A.music?'🎵 Activée':'🔇 Coupée'}${names(songKey())?`<small style="display:block;font-size:12px;opacity:.8">${names(songKey())}<\/small>`:''}<\/button>${barre('vm','Volume de la musique')}
+ <p>Sons du jeu<\/p><button data-s aria-pressed="${A.sfx}">${A.sfx?'🔊 Activés':'🔈 Coupés'}<\/button>${barre('vs','Volume des sons du jeu')}
  ${extra?extra.map(g=>`<p>${g.label}<\/p><div class="tr" style="grid-template-columns:repeat(${g.items.length},1fr)">${g.items.map(i=>`<button data-x="${i.id}" aria-pressed="${!!i.on}" style="font-size:13px">${i.text}<\/button>`).join('')}<\/div>`).join(''):''}
  <button class="ok" data-c>Continuer à jouer<\/button>${inGame()&&window.dlQuit?'<button data-q style="background:linear-gradient(180deg,#ff7a7a,#fd1327);border-color:#fff8">🚪 Quitter le jeu<\/button>':''}<\/div>`;
 }
@@ -233,6 +265,8 @@ function paintPanel(){
 function panel(more,pick,onClose){
  unlock();if(sheet)return;sheet=document.createElement('div');sheet.id='dlSheet';document.body.append(sheet);
  const draw=()=>{extra=more?more():null;paintPanel()};closed=onClose;draw();
+ const bouton=k=>{const m=k==='vm',b=sheet&&sheet.querySelector(m?'[data-m]':'[data-s]');if(!b)return;const on=!!(m?A.music:A.sfx);b.setAttribute('aria-pressed',on);b.firstChild.textContent=m?(on?'🎵 Activée':'🔇 Coupée'):(on?'🔊 Activés':'🔈 Coupés')};
+ barres(sheet,bouton);
  sheet.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===sheet)return close();if(!b)return;
   if(b.dataset.m!==undefined)return set('music',A.music?0:1);
   if(b.dataset.s!==undefined)return set('sfx',!A.sfx);
@@ -241,7 +275,7 @@ function panel(more,pick,onClose){
   close()});
 }
 function close(){if(!sheet)return;sheet.remove();sheet=null;extra=null;const f=closed;closed=null;f&&f()}
-window.DAudio={get music(){return A.music},get sfx(){return A.sfx},songs:SONGS,score,player,room,songKey,set,toggleMute,get muted(){return muted()},unlock,panel,close,get playing(){return playing},get open(){return !!sheet}};
+window.DAudio={get music(){return A.music},get sfx(){return A.sfx},songs:SONGS,score,player,room,songKey,set,volume,barre,barres,get fort(){return force(A.vs)},toggleMute,get muted(){return muted()},unlock,panel,close,get playing(){return playing},get open(){return !!sheet}};
 
 /* bouton ⚙ des jeux qui n'ont pas le leur */
 const gear=document.createElement('button');gear.id='dlGear';gear.type='button';gear.textContent='⚙️';gear.setAttribute('aria-label','Paramètres du jeu');gear.hidden=true;document.body.append(gear);
