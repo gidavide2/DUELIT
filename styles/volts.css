@@ -95,3 +95,6 @@ i.vf{background:radial-gradient(90% 90% at 50% 0,#7c3aff,#3c0cb5 60%,#1e0660)}
 @media(max-width:360px){#dlShop .niv{padding:7px 9px;font-size:12px}.sous button{font-size:9.8px!important}}
 
 .ob-pays img{width:62%!important;height:auto!important;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 3px #fff,0 8px 14px #0008}.dlAchat .ob-pays img{width:130px!important}
+
+/* boules de bowling payantes */
+.boule-saphir u{background:radial-gradient(circle at 34% 28%,#fff 0 5%,#fff0 24%),radial-gradient(circle at 60% 65%,#fff,#0000 46%),radial-gradient(circle at 40% 35%,#0b4fe0,#041a5c)}.boule-bonbon u{background:radial-gradient(circle at 34% 28%,#fff 0 5%,#fff0 24%),radial-gradient(circle at 60% 65%,#ffd23a,#0000 46%),radial-gradient(circle at 40% 35%,#ff2fa0,#6a0846)}.boule-onyx u{background:radial-gradient(circle at 34% 28%,#fff 0 5%,#fff0 24%),radial-gradient(circle at 60% 65%,#c9a24a,#0000 46%),radial-gradient(circle at 40% 35%,#17171f,#000)}

@@ -18,9 +18,29 @@ const publier=()=>{const j=mienne();if(j&&salon)envoyer({j,o:lire(salon,j)||{}})
 setInterval(()=>{try{
  const id=onlineRoom&&typeof onlinePlayed!=='undefined'&&onlinePlayed===onlineRoom.id?onlineRoom.id:'';
  if(id!==salon){if(canal)try{duelSupabase.removeChannel(canal)}catch(e){}canal=null;salon=id;
-  if(id){canal=duelSupabase.channel('duelit-places-'+id);canal.on('broadcast',{event:'place'},e=>{const m=e.payload||{};if(m.q)return publier();if(m.j&&String(m.j)!==String(mienne())&&String(m.j).length<60)ecrire(salon,String(m.j),m.o)});canal.subscribe(s=>{if(s==='SUBSCRIBED'){envoyer({q:1});publier()}})}}
+  if(id){canal=duelSupabase.channel('duelit-places-'+id);canal.on('broadcast',{event:'place'},e=>{const m=e.payload||{};if(m.q)return publier();if(m.v){if(String(m.j)!==String(mienne()))regarder(m);return}if(m.j&&String(m.j)!==String(mienne())&&String(m.j).length<60)ecrire(salon,String(m.j),m.o)});canal.subscribe(s=>{if(s==='SUBSCRIBED'){envoyer({q:1});publier()}})}}
  if(typeof gamePlayers!=='undefined'&&gamePlayers.length&&M.local&&gamePlayers.every(p=>!p.items.length))vider('local');
 }catch(e){}},700);
+
+/* ---------- en direct : une petite fenêtre montre l'autre qui déplace ses objets ---------- */
+let direct=null;
+const finDirect=()=>{if(!direct)return;const x=direct;direct=null;clearInterval(x.t);try{x.G.close()}catch(e){}x.d.remove()};
+function regarder(m){
+ if(m.f){if(direct&&direct.j===m.j)finDirect();return}
+ if(ouvert||!SORTES.includes(m.k)||!Array.isArray(m.v)||!m.v.length||m.v.length>60||m.v.some(n=>typeof n!=='string'||n.length>60||n.includes('§')))return;
+ if(!dlPlace.sait(m.k)||document.hidden||!document.querySelector('#onlineGame.active,#onlineResults.active'))return;
+ const o=net(m.o)||{},cle=m.j+m.k+m.v.join();
+ if(!direct||direct.cle!==cle){
+  finDirect();const d=document.createElement('div');d.id='dlDirect';d.setAttribute('role','status');
+  d.innerHTML='<p><b translate="no"></b> <span>déplace ses objets</span></p><div class="dl3-host"></div><button type="button" aria-label="Fermer">✕</button>';d.querySelector('b').textContent=String(m.nom||'').slice(0,20);document.body.append(d);
+  const G=dl3D.view(d.querySelector('.dl3-host'),m.k,dlBuild.mis(m.k,{names:m.v,pos:Object.fromEntries(m.v.map(n=>[n,o[n]||[0,0,0]]))}),{});if(!G){d.remove();return}
+  G.turn(0);d.querySelector('button').onclick=()=>{const c=direct;finDirect();if(c)regarder.non=Date.now()};
+  if(regarder.non&&Date.now()-regarder.non<8000){G.close();d.remove();return}
+  const x=direct={j:m.j,cle,d,G,but:{},la:{},t:0};for(const n of m.v)x.la[n]=(o[n]||[0,0,0]).slice();
+  x.t=setInterval(()=>{if(Date.now()-x.vu>5000||ouvert)return finDirect();let b=false;for(const q of x.G.v.L){const v=x.but[q.n],l=x.la[q.n];if(!v||!l)continue;let ch=false;for(let i=0;i<3;i++){const e=v[i]-l[i];if(Math.abs(e)>.002){l[i]+=e*.35;ch=true}else l[i]=v[i]}if(ch||!q.dlvu){q.dlvu=1;dl3D.move(q.g,l);b=true}}if(b)x.G.dirty()},33);
+ }
+ direct.vu=Date.now();for(const n of m.v)direct.but[n]=o[n]||[0,0,0];
+}
 
 /* ---------- déplacer les objets avec le doigt ---------- */
 let ouvert=null;
@@ -32,7 +52,8 @@ function placer(k,p){
  document.body.append(d);document.documentElement.classList.add('dl-placer');
  const host=d.querySelector('.dl3-host'),G=dl3D.view(host,k,dlBuild.mis(k,{names:p.names,pos:Object.fromEntries(p.names.map(n=>[n,o[n]||[0,0,0]]))}),{});
  if(!G){d.remove();document.documentElement.classList.remove('dl-placer');return}
- G.turn(0);const v=G.v,box=v.C.box;let choix=null,drag=null,change=false;
+ G.turn(0);const v=G.v,box=v.C.box;let choix=null,drag=null,change=false,dit='';
+ const montrer=()=>{if(p.cle[0]!==salon||!salon)return;const t=JSON.stringify(o);if(t===dit&&Date.now()-montrer.t<2000)return;dit=t;montrer.t=Date.now();envoyer({v:p.names,k,j:mienne(),nom:p.name,o})},diffuse=setInterval(montrer,130);
  const an=new V.Mesh(new V.RingGeometry(.93,1.06,56),new V.MeshBasicMaterial({color:'#ffe14d',transparent:true,opacity:.95,depthTest:false,side:V.DoubleSide}));an.renderOrder=20;an.visible=false;v.spin.add(an);
  const L=v.L.filter(x=>p.names.includes(x.n)),pos=n=>o[n]||(o[n]=[0,0,0]);
  const poser=x=>{const c=dl3D.move(x.g,o[x.n]||[0,0,0]),z=o[x.n]||[0,0,0];if(choix===x){an.position.set(c[0]+z[0],c[1]+z[1],.06);an.scale.setScalar(Math.max(.28,Math.hypot(c[2],c[3])/2*1.05))}G.dirty()};
@@ -52,7 +73,7 @@ function placer(k,p){
  const sauver=()=>{for(const n in o)if(!o[n].some(Boolean))delete o[n];ecrire(p.cle[0],p.cle[1],o);if(p.cle[0]===salon)publier()};
  const veille=setInterval(()=>{let t=false;try{t=p.cle[0]===salon&&salon&&onlineRoom.myTurn}catch(e){}d.querySelector('.tour').hidden=!t},400);
  const esc=e=>{if(e.key==='Escape')fermer()};addEventListener('keydown',esc);
- ouvert=()=>{ouvert=null;clearInterval(veille);removeEventListener('keydown',esc);if(change)sauver();G.close();d.remove();document.documentElement.classList.remove('dl-placer')};
+ ouvert=()=>{ouvert=null;clearInterval(veille);clearInterval(diffuse);if(p.cle[0]===salon&&salon)envoyer({v:1,f:1,j:mienne()});removeEventListener('keydown',esc);if(change)sauver();G.close();d.remove();document.documentElement.classList.remove('dl-placer')};
  d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if('f' in b.dataset)return fermer();
   if('dessus' in b.dataset){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);v.el=on?84:v.lk.el;if(on)v.az=0;G.dirty();return}

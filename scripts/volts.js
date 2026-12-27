@@ -4,7 +4,7 @@
 'use strict';
 const $=s=>document.querySelector(s),T=s=>{try{return window.dlI18n?dlI18n.t(s):s}catch(e){return s}};
 const GRATUITS=17,MAXJOUR=300;
-const PRIX=item=>{const m=/^av:(\d+)$/.exec(item);if(m){const n=+m[1];return n<GRATUITS?0:n<24?300:100}return ({'pool:longue':400,'cadre:bois':150,'cadre:glace':250,'cadre:feu':250,'cadre:neon':400,'cadre:or':600,'cadre:volt':1000,'fond:neige':100,'fond:foret':150,'fond:basket':150,'fond:neon':200,'fond:espace':250,'fond:lave':300,'fond:or':600,'fond:volt':1000,'kart:moteur1':150,'kart:moteur2':300,'kart:moteur3':500,'kart:turbo1':100,'kart:turbo2':200,'kart:turbo3':400,'kart:volant1':100,'kart:volant2':200,'kart:volant3':400,'kart:flamme':200,'kart:glace':200,'kart:neon':300,'kart:or':600,'ballon:bleu':100,'ballon:rose':100,'ballon:or':400,'tapis:violet':100,'tapis:nuit':100,'queue:feu':150,'queue:glace':150,'queue:or':400,'boule:lave':150,'boule:galaxie':150,'boule:or':400,'dos:feu':100,'dos:glace':100,'dos:or':400,'fond:coucher':1500,'moto:rouge':200,'moto:verte':200,'moto:noire':300,'moto:feu':400,'moto:or':800,'moto:moteur1':150,'moto:moteur2':300,'moto:moteur3':500,'moto:freins1':100,'moto:freins2':200,'moto:freins3':400,'moto:guidon1':100,'moto:guidon2':200,'moto:guidon3':400,'pays:br':300,'pays:ar':300,'pays:es':250,'pays:eng':250,'pays:it':200,'pays:nl':200,'pays:ma':150,'pays:hr':150,'pays:sn':150,'pays:dk':100})[item]||0};
+const PRIX=item=>{const m=/^av:(\d+)$/.exec(item);if(m){const n=+m[1];return n<GRATUITS?0:n<24?300:100}return ({'pool:longue':400,'cadre:bois':150,'cadre:glace':250,'cadre:feu':250,'cadre:neon':400,'cadre:or':600,'cadre:volt':1000,'fond:neige':100,'fond:foret':150,'fond:basket':150,'fond:neon':200,'fond:espace':250,'fond:lave':300,'fond:or':600,'fond:volt':1000,'kart:moteur1':150,'kart:moteur2':300,'kart:moteur3':500,'kart:turbo1':100,'kart:turbo2':200,'kart:turbo3':400,'kart:volant1':100,'kart:volant2':200,'kart:volant3':400,'kart:flamme':200,'kart:glace':200,'kart:neon':300,'kart:or':600,'ballon:bleu':100,'ballon:rose':100,'ballon:or':400,'tapis:violet':100,'tapis:nuit':100,'queue:feu':150,'queue:glace':150,'queue:or':400,'boule:saphir':100,'boule:bonbon':100,'boule:onyx':100,'bowl:longue':400,'boule:lave':150,'boule:galaxie':150,'boule:or':400,'dos:feu':100,'dos:glace':100,'dos:or':400,'fond:coucher':1500,'moto:rouge':200,'moto:verte':200,'moto:noire':300,'moto:feu':400,'moto:or':800,'moto:moteur1':150,'moto:moteur2':300,'moto:moteur3':500,'moto:freins1':100,'moto:freins2':200,'moto:freins3':400,'moto:guidon1':100,'moto:guidon2':200,'moto:guidon3':400,'pays:br':300,'pays:ar':300,'pays:es':250,'pays:eng':250,'pays:it':200,'pays:nl':200,'pays:ma':150,'pays:hr':150,'pays:sn':150,'pays:dk':100})[item]||0};
 const CADRES=[['bois','Bois'],['glace','Givre'],['feu','Feu'],['neon','Néon'],['or','Or'],['volt','Éclair']];
 const FONDS=[['violet','Violet'],['ocean','Océan'],['ile','Île au soleil'],['coucher','Coucher de soleil'],['neige','Vallée de neige'],['foret','Forêt magique'],['basket','Salle de basket'],['neon','Ville néon'],['espace','Espace'],['lave','Volcans'],['or','Trésor'],['volt','Orage']];
 /* le rayon des jeux : améliorations par niveau, et apparences (une seule portée par famille) */
@@ -17,7 +17,7 @@ const RAYONS=[
   looks:[['moto','Ta moto',[['','Classique'],['rouge','Rouge'],['verte','Verte'],['noire','Noire'],['feu','Feu'],['or','Or']]]]},
  {k:'basket',n:'Duel Dunk et Duel Shoot',v:'duel-dunk',looks:[['ballon','Ton ballon',[['','Classique'],['bleu','Bleu'],['rose','Rose'],['or','Or']]]]},
  {k:'pool',n:'Duel Pool',v:'billard',objets:1,looks:[['queue','Ta queue de billard',[['','Classique'],['feu','Feu'],['glace','Givre'],['or','Or']]]],aussi:[['tapis','Couleurs du tapis',[['violet','Violet'],['nuit','Nuit']]]]},
- {k:'bowl',n:'Bowling',v:'bowling',aussi:[['boule','Boules spéciales',[['lave','Lave'],['galaxie','Galaxie'],['or','Or']]]]},
+ {k:'bowl',n:'Bowling',v:'bowling',aussi:[['boule','Boules spéciales',[['saphir','Saphir'],['bonbon','Bonbon'],['onyx','Onyx'],['lave','Lave'],['galaxie','Galaxie'],['or','Or']]]]},
  {k:'cartes',n:'DUNO et SkiPolit',v:'duno',looks:[['dos','Le dos de tes cartes',[['','Classique'],['feu','Feu'],['glace','Givre'],['or','Or']]]]}];
 const niveau=(q,j)=>{j=j||'kart';let n=0;while(n<3&&a(j+':'+q+(n+1))&&PRIX(j+':'+q+(n+1)))n++;return n};
 /* les équipes payantes de Mini Foot */
@@ -66,8 +66,8 @@ function toast(gros,txt){$('#dlGain')?.remove();const d=document.createElement('
 let suivi=null;
 setInterval(()=>{
  let g=null;
- try{if(tttOnlineRoom){const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];g={k:'ttt',c:tttOnlineRoom.code,over:tttOver,joue:tttBoard.some(Boolean),w:L.some(l=>l.every(i=>tttBoard[i]===tttOnlineSymbol))}}}catch(e){}
- try{if(!g&&c4OnlineRoom&&!c4OnlineWaiting)g={k:'connect',c:c4OnlineRoom.code,over:c4Done,joue:c4Grid.some(r=>r.some(Boolean)),w:!!(c4Done&&(c4FindWinningCells(c4OnlineSymbol)||[]).length)}}catch(e){}
+ try{if(tttOnlineRoom&&!tttOnlineRoom.dn){const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];g={k:'ttt',c:tttOnlineRoom.code,over:tttOver,joue:tttBoard.some(Boolean),w:L.some(l=>l.every(i=>tttBoard[i]===tttOnlineSymbol))}}}catch(e){}
+ try{if(!g&&c4OnlineRoom&&!c4OnlineRoom.dn&&!c4OnlineWaiting)g={k:'connect',c:c4OnlineRoom.code,over:c4Done,joue:c4Grid.some(r=>r.some(Boolean)),w:!!(c4Done&&(c4FindWinningCells(c4OnlineSymbol)||[]).length)}}catch(e){}
  try{const b=window.dlBoard,c=b&&b.online();if(!g&&c)g={k:'board',c,over:b.over(),joue:true,w:b.gagnant&&b.gagnant()===b.side()}}catch(e){}
  try{if(!g&&onlineRoom&&onlinePlayer&&onlineRoom.status!=='lobby')g={k:'auction',c:onlineRoom.code,over:onlineRoom.status==='finished',joue:onlineRoom.status==='playing'||onlineRoom.status==='finished',w:!!onlineRoom.gagne}}catch(e){}
  if(!g){suivi=null;return}
@@ -81,14 +81,14 @@ setInterval(()=>{
 const moiNiv=()=>Math.max(1,window.dlNiveau||0,window.dlNiveauGarde||0);
 const suite=(s,n)=>{let h=2166136261;for(const c of s+n)h=Math.imul(h^c.charCodeAt(0),16777619);return(h^h>>>13)>>>0};
 /* niveau demandé pour acheter : plus c'est cher, plus il faut avoir joué */
-const requis=item=>{const p=PRIX(item);if(!p)return 1;const m=/^(?:kart|moto):(moteur|turbo|volant|freins|guidon)(\d)$/.exec(item);if(m)return[0,1,5,10][+m[2]];if(item==='pool:longue')return 4;
+const requis=item=>{const p=PRIX(item);if(!p)return 1;const m=/^(?:kart|moto):(moteur|turbo|volant|freins|guidon)(\d)$/.exec(item);if(m)return[0,1,5,10][+m[2]];if(item==='pool:longue'||item==='bowl:longue')return 4;if(/^boule:(saphir|bonbon|onyx)$/.test(item))return 1;
  return p>=1000?20:p>=600?14:p>=400?9:p>=300?7:p>=250?6:p>=200?5:p>=150?3:1+suite('niv',item)%5};
 const RAR=p=>p>=600?['leg','Légendaire']:p>=300?['epi','Épique']:p>=150?['rar','Rare']:['com','Commun'];
 const jour=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const TIRAGE=[['av',Array.from({length:127},(_,i)=>'av:'+(i+17)),6],['cadre',CADRES.map(x=>'cadre:'+x[0]),2],['fond',FONDS.slice(3).map(x=>'fond:'+x[0]),2],['pays',PAYS.map(x=>'pays:'+x[0]),3],['objet',['moto:rouge','moto:verte','moto:noire','moto:feu','moto:or','kart:flamme','kart:glace','kart:neon','kart:or','ballon:bleu','ballon:rose','ballon:or','tapis:violet','tapis:nuit','queue:feu','queue:glace','queue:or','boule:lave','boule:galaxie','boule:or','dos:feu','dos:glace','dos:or'],4]];
 /* la même sélection pour tout le monde, différente chaque jour */
 const duJour=()=>{const j=jour(),o={};for(const [k,l,n] of TIRAGE)o[k]=l.map(x=>[suite(j+k,x),x]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]);return o};
-const toujours=i=>/^(kart|moto):(moteur|turbo|volant|freins|guidon)/.test(i)||/^pays:/.test(i)||i==='pool:longue';
+const toujours=i=>/^(kart|moto):(moteur|turbo|volant|freins|guidon)/.test(i)||/^pays:/.test(i)||/^boule:(saphir|bonbon|onyx)$/.test(i)||/^(pool|bowl):longue$/.test(i);
 const enVente=i=>toujours(i)||Object.values(duJour()).some(l=>l.includes(i));
 const NOMS={kart:'Kart',moto:'Moto',ballon:'Ballon',tapis:'Tapis de billard',queue:'Queue de billard',boule:'Boule de bowling',dos:'Dos de cartes'};
 const nomDe=(f,k)=>{for(const r of RAYONS)for(const [q,,l] of (r.looks||[]).concat(r.aussi||[]))if(q===f)for(const [a,b] of l)if(a===k)return b;return ''};
@@ -137,7 +137,8 @@ if(barre)barre.addEventListener('click',e=>{const b=e.target.closest('button');i
 let retour=null;
 function ouvrir(p,rayon,fin){if(p==='fonds'||p==='cadres'||p==='persos'){page='miens';coll=p}else if(p==='jeux'){if(rayon==='kart'||rayon==='moto')engin=rayon;page=rayon==='kart'||rayon==='moto'?'garage':'jour'}else if(p)page=p;retour=fin||null;if(!$('#dlShop')){const d=document.createElement('div');d.id='dlShop';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.addEventListener('click',clic);document.body.append(d);document.documentElement.classList.add('dl-shop');if(onglet){avant=barre.querySelector('.active');avant&&avant.classList.remove('active');onglet.classList.add('active')}let hier=jour();clearInterval(minut);minut=setInterval(()=>{const u=$('#dlShop .chrono u');if(u)u.textContent=reste();if(jour()!==hier){hier=jour();dessiner()}},15000)}dessiner();charger();}
 const reste=()=>{const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n;return Math.floor(m/36e5)+' h '+String(Math.floor(m/6e4)%60).padStart(2,'0')};
-const longue=()=>`<button type="button" class="ligne" data-item="pool:longue"><i>🎯</i><span><strong>Longue visée</strong><small>La ligne va jusqu’à la boule et montre où elle part.</small></span>${prixH('pool:longue')}</button>`;
+const longue=()=>`<button type="button" class="ligne" data-item="pool:longue"><i>🎯</i><span><strong>Longue visée</strong><small>La ligne va jusqu’à la boule et montre où elle part.</small></span>${prixH('pool:longue')}</button><button type="button" class="ligne" data-item="bowl:longue"><i>🎳</i><span><strong>Longue visée au Bowling</strong><small>La ligne montre toute la trajectoire de ta boule.</small></span>${prixH('bowl:longue')}</button>${tete3()}`;
+const tete3=()=>`<div class="sg ob3">${[['saphir','Saphir'],['bonbon','Bonbon'],['onyx','Onyx']].map(([k,t])=>`<button type="button" data-f="boule" data-k="${k}">${vue('boule',k)}<strong>${t}</strong>${prixH('boule:'+k)}</button>`).join('')}</div>`;
 const prixH=item=>a(item)?'<em class="eu">✓</em>':connecte()&&moiNiv()<requis(item)?`<em class="nv">🔒 <span>Niv.</span> <span translate="no">${requis(item)}</span></em>`:`<em translate="no">⚡ ${PRIX(item)}</em>`;
 function dessiner(){
  const d=$('#dlShop');if(!d)return;const y=d.querySelector('.corps')?.scrollTop||0,av=window.dlMoi?dlMoi.av:0;
@@ -171,7 +172,7 @@ async function clic(e){
  if(s.fond){const k=s.fond;if(await acheter('fond:'+k,vueFond(k),'Débloquer ce fond'))mettreFond(k);return}
  if(s.plus){const n=niveau(s.plus,engin);if(n>=3)return toast('✓',T('Tu as le niveau maximum.'));const p=RAYONS.find(x=>x.k===engin).plus.find(x=>x[0]===s.plus);if(await acheter(engin+':'+s.plus+(n+1),`<i class="gros">${p[1]}</i>`,p[2],'C’est amélioré !'))dessiner();return}
  if(s.f){const it=s.f+':'+s.k;if(s.k&&!await acheter(it,vue(s.f,s.k),'Débloquer cet objet'))return;if(s.f==='tapis'||s.f==='boule'){dessiner();return toast('✓',T('Choisis-le dans les réglages du jeu.'))}porter(s.f,s.k);return}
- if(s.item){if(a(s.item))return toast('✓',T('Tu l’as déjà.'));if(await acheter(s.item,'<i class="gros">🎯</i>','Longue visée'))dessiner()}
+ if(s.item){if(a(s.item))return toast('✓',T('Tu l’as déjà.'));if(await acheter(s.item,'<i class="gros">🎯</i>',s.item==='bowl:longue'?'Longue visée au Bowling':'Longue visée'))dessiner()}
 }
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dlShop')&&!$('.dlAchat'))fermer()});
 

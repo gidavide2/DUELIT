@@ -225,8 +225,8 @@ if(ecran0)window.showScreen=function(){const r=ecran0.apply(this,arguments);case
 
 /* ---------- morpion, Duel 4 et plateaux en ligne : le vrai nom de l'adversaire ---------- */
 function salon(){
- try{if(tttOnlineRoom)return{k:'ttt',code:tttOnlineRoom.code,s:tttOnlineSymbol==='O'?1:2}}catch(e){}
- try{if(c4OnlineRoom)return{k:'c4',code:c4OnlineRoom.code,s:+c4OnlineSymbol}}catch(e){}
+ try{if(tttOnlineRoom&&!tttOnlineRoom.dn)return{k:'ttt',code:tttOnlineRoom.code,s:tttOnlineSymbol==='O'?1:2}}catch(e){}
+ try{if(c4OnlineRoom&&!c4OnlineRoom.dn)return{k:'c4',code:c4OnlineRoom.code,s:+c4OnlineSymbol}}catch(e){}
  try{const c=window.dlBoard&&dlBoard.online();if(c)return{k:'board',code:c,s:dlBoard.side()}}catch(e){}
  return null;
 }
@@ -255,13 +255,14 @@ window.dlTrouverSalon=async code=>{
  const sb=await initializeDuelSupabase()||duelSupabase;let ch,rep,fin;
  const attente=new Promise(ok=>{fin=ok});
  ch=sb.channel('duelit-salon:'+code,{config:{broadcast:{self:false}}});
- ch.on('broadcast',{event:'m'},e=>{const p=e.payload;if(p&&p.k==='ici'&&OUVRE[p.game])fin(p.game)});
+ ch.on('broadcast',{event:'m'},e=>{const p=e.payload;if(p&&p.k==='ici'&&(OUVRE[p.game]||window.dlSalonJeux&&dlSalonJeux[p.game]))fin(p.game)});
  const crier=()=>{try{ch.send({type:'broadcast',event:'m',payload:{k:'ou'}})}catch(e){}};
  ch.subscribe(s=>{if(s==='SUBSCRIBED'&&!rep){crier();rep=setInterval(crier,800)}});
  const t=setTimeout(()=>fin(''),6500);
  try{return await attente}finally{clearTimeout(t);clearInterval(rep);try{sb.removeChannel(ch)}catch(e){}}
 };
 window.dlEntrerSalon=async(jeu,code)=>{
+ if(!OUVRE[jeu]){closeDuelitParty();return dlSalonOuvrir(jeu,code)}
  const [ouvrir,id]=OUVRE[jeu];closeDuelitParty();window.dlCode=code;window[ouvrir]();
  const f=document.getElementById(id),fin=Date.now()+60000;
  while(Date.now()<fin){

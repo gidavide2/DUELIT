@@ -11,7 +11,7 @@ function status(t){$('dbStatus').textContent=t}function score(t){$('dbScore').te
 window.startDuelitBoardGame=()=>{mode=$('dbMode').value;if(mode==='online'){return;}turn=1;selected=null;checkerMustContinue=false;over=false;if(clock)clearInterval(clock);$('dbSetup').hidden=true;$('dbPlay').hidden=false;if(kind==='chess'){chessFrom=null;initChess();}if(kind==='checkers'){selected=null;initCheckers();}if(kind==='dots')initDots();};
 
 const dbWatch={
- online:()=>mode==='online'&&dbOnlineRoom&&!$('dbPlay').hidden?dbOnlineRoom.code:null,
+ online:()=>mode==='online'&&dbOnlineRoom&&!dbOnlineRoom.dn&&!$('dbPlay').hidden?dbOnlineRoom.code:null,
  over:()=>over,mine:()=>turn===dbOnlinePlayer,side:()=>dbOnlinePlayer,gagnant:()=>dbGagnant,sig:()=>JSON.stringify(dbOnlineState()),
  leave:()=>dbLeaveOnlineRoom(),
  play(){
@@ -19,7 +19,7 @@ const dbWatch={
    const best=ms.map(m=>{chess.move({from:m.from,to:m.to,promotion:'q'});const v=chessSearch(chess,1,-Infinity,Infinity,chess.turn()==='w')*(white?1:-1)+Math.random()*8;chess.undo();return{m,v}}).sort((a,b)=>b.v-a.v)[0].m;
    chess.move({from:best.from,to:best.to,promotion:'q'});chessFrom=null;turn=chess.turn()==='w'?1:2;renderChess();dbPublishOnlineState()}
   else if(kind==='checkers'){const ms=turnMoves();if(!ms.length)return;const m=ms[Math.random()*ms.length|0];selected=m.from;moveChecker(m.from,m)}
-  else{const e=[...document.querySelectorAll('#dbBoard .edge:not(.done)')];if(e.length)e[Math.random()*e.length|0].parentNode.click()}
+  else{const e=[...document.querySelectorAll('#dbBoard .edge:not(.done)')];if(e.length){const p=dbOnlinePlayer;if(dbOnlineRoom&&dbOnlineRoom.dn)dbOnlinePlayer=turn;e[Math.random()*e.length|0].parentNode.click();if(dbOnlineRoom&&dbOnlineRoom.dn)dbOnlinePlayer=p}}
  }};
 // DUELIT ONLINE — salons privés pour les jeux de plateau (2 joueurs).
 let dbOnlineRoom=null,dbOnlinePlayer=0,dbOnlineChannel=null,dbOnlinePoll=null,dbApplyingRemote=false,dbOnlineHost=false;
@@ -34,8 +34,19 @@ async function dbOnlineEnterLobby(){ $('dbOnlineLobby').style.display='block';if
 async function dbOnlineRefreshRoom(){if(!dbOnlineRoom)return;try{const {data,error}=await duelSupabase.from('duelit_board_rooms').select('*').eq('id',dbOnlineRoom.id).single();if(error)throw error;if(data.status==='playing'||data.status==='finished'){if(dbOnlinePoll){clearInterval(dbOnlinePoll);dbOnlinePoll=null;}$('dbOnlineLobby').style.display='none';$('dbSetup').hidden=true;$('dbPlay').hidden=false;mode='online';const authResult=await duelSupabase.auth.getUser();if(authResult.error)throw authResult.error;dbOnlinePlayer=data.host_user_id===authResult.data.user.id?1:2;dbOnlineHost=dbOnlinePlayer===1;dbStartBoardFromRoom(data);if(data.game_state&&Object.keys(data.game_state).length)dbApplyOnlineState(data.game_state,data.current_turn);if(data.status==='finished'){over=true;status(data.winner===1?'La partie est terminée. Joueur 1 gagne.':data.winner===2?'La partie est terminée. Joueur 2 gagne.':'La partie est terminée.');}return;}const guestJoined=!!data.guest_user_id;dbOnlineNotice(guestJoined?'Ton ami a rejoint le salon. Tu peux lancer la partie.':'En attente du deuxième joueur…');$('dbOnlineStart').style.display=dbOnlineHost&&guestJoined?'block':'none';if(data.expires_at&&new Date(data.expires_at)<new Date())dbOnlineNotice('Ce salon a expiré. Crée un nouveau salon.');}catch(e){dbOnlineNotice(onlineError(e));}}
 async function dbStartOnlineRoom(){try{if(!dbOnlineHost)throw new Error('Seul le créateur du salon peut lancer la partie.');const {error}=await duelSupabase.rpc('duelit_board_start_room',{p_room_id:dbOnlineRoom.id});if(error)throw error;await dbOnlineRefreshRoom();}catch(e){dbOnlineNotice(onlineError(e));}}
 function dbStartBoardFromRoom(room){const settings=room.settings||{};dbRemember();$('dbVariant').value=settings.variant||'standard';$('dbSize').value=String(settings.size||5);$('dbMandatoryCapture').checked=settings.mandatory_captures!==false;turn=Number(room.current_turn)||1;selected=null;over=false;if(clock)clearInterval(clock);if(kind==='chess'){chessFrom=null;initChess();}else if(kind==='checkers')initCheckers();else initDots();}
-async function dbPublishOnlineState(){if(mode!=='online'||!dbOnlineRoom||dbApplyingRemote||!dbOnlinePlayer)return;try{const state=dbOnlineState();const ended=over;const {error}=await duelSupabase.rpc('duelit_board_publish_state',{p_room_id:dbOnlineRoom.id,p_game_state:state,p_current_turn:turn,p_status:ended?'finished':'playing',p_winner:null});if(error)throw error;}catch(e){console.error('DUELIT board publish state',e);status(onlineError(e));}}
-async function dbLeaveOnlineRoom(){if(dbOnlinePoll)clearInterval(dbOnlinePoll);dbOnlinePoll=null;if(dbOnlineChannel&&duelSupabase)await duelSupabase.removeChannel(dbOnlineChannel);dbOnlineChannel=null;dbOnlineRoom=null;dbOnlinePlayer=0;dbOnlineHost=false;$('dbOnlineLobby').style.display='none';$('dbSetup').hidden=false;$('dbPlay').hidden=true;dbRestoreMine();}
+/* même salon que les autres jeux (salon-jeux.js) */
+let dbImage=null;const dbCases=()=>kind==='chess'?(chess?chess.board().flat().map(p=>p?p.color+p.type:''):[]):kind==='checkers'?game.flat().map(p=>p||''):(()=>{const n=game.n,o=[];for(let r=0;r<2*n+1;r++)for(let c=0;c<2*n+1;c++)o.push(r%2===0&&c%2?String(game.h[r/2][(c-1)/2]||''):r%2&&c%2===0?String(game.v[(r-1)/2][c/2]||''):'');return o})();
+const dbSalon={
+ reglages:()=>({variant:$('dbVariant').value,size:Number($('dbSize').value),mandatory_captures:$('dbMandatoryCapture').checked}),
+ demarrer(code,joueur,settings,noms){dbOnlineRoom={dn:1,code};dbOnlinePlayer=joueur;dbOnlineHost=joueur===1;mode='online';dbGagnant=0;if(!dbSalon.moi)dbSalon.moi=[$('dbP1').value,$('dbP2').value];dbSalon.noms(noms);$('dbSetup').hidden=true;$('dbPlay').hidden=false;dbStartBoardFromRoom({settings,current_turn:1});dbImage=null},
+ noms(n){$('dbP1').value=n[0];$('dbP2').value=n[1]},
+ pret:()=>kind!=='chess'||!!chess,
+ appliquer(st,t){over=false;dbApplyOnlineState(st,t);dbImage=dbCases()},
+ sel:()=>kind==='chess'?(chessFrom?(8-chessFrom[1])*8+'abcdefgh'.indexOf(chessFrom[0]):-1):kind==='checkers'&&selected?selected[0]*8+selected[1]:-1,
+ quitter(){over=true;if(clock)clearInterval(clock);dbOnlineRoom=null;dbOnlinePlayer=0;dbOnlineHost=false;if(dbSalon.moi){[$('dbP1').value,$('dbP2').value]=dbSalon.moi;dbSalon.moi=null}$('dbSetup').hidden=false;$('dbPlay').hidden=true;dbRestoreMine()}};
+function dbDepart(){return kind==='chess'?new window.Chess().board().flat().map(p=>p?p.color+p.type:''):kind==='checkers'?Array.from({length:64},(_,i)=>{const r=i>>3,c=i&7;return (r+c)%2&&r<3?'b':(r+c)%2&&r>4?'w':''}):dbCases().map(()=>'')}
+async function dbPublishOnlineState(){if(dbOnlineRoom&&dbOnlineRoom.dn){if(mode!=='online'||dbApplyingRemote)return;const a=dbImage||dbDepart(),b=dbCases(),l=b.map((x,i)=>x!==a[i]?i:-1).filter(i=>i>=0);dbImage=b;window.dlPlateauJoue&&dlPlateauJoue(JSON.parse(JSON.stringify(dbOnlineState())),turn,over,dbGagnant-1,l);return}if(mode!=='online'||!dbOnlineRoom||dbApplyingRemote||!dbOnlinePlayer)return;try{const state=dbOnlineState();const ended=over;const {error}=await duelSupabase.rpc('duelit_board_publish_state',{p_room_id:dbOnlineRoom.id,p_game_state:state,p_current_turn:turn,p_status:ended?'finished':'playing',p_winner:null});if(error)throw error;}catch(e){console.error('DUELIT board publish state',e);status(onlineError(e));}}
+async function dbLeaveOnlineRoom(){if(dbOnlineRoom&&dbOnlineRoom.dn)return window.dlSalonQuitter&&dlSalonQuitter();if(dbOnlinePoll)clearInterval(dbOnlinePoll);dbOnlinePoll=null;if(dbOnlineChannel&&duelSupabase)await duelSupabase.removeChannel(dbOnlineChannel);dbOnlineChannel=null;dbOnlineRoom=null;dbOnlinePlayer=0;dbOnlineHost=false;$('dbOnlineLobby').style.display='none';$('dbSetup').hidden=false;$('dbPlay').hidden=true;dbRestoreMine();}
 window.dlKindNow=()=>kind;window.dlBoard={
  snap(){
   if(!$('duelitBoardModal').classList.contains('open')||$('dbPlay').hidden||mode==='online'||!kind)return null;
@@ -51,7 +62,7 @@ window.dlKindNow=()=>kind;window.dlBoard={
   else{game=d.game;selected=d.selected;checkerMustContinue=d.more;k==='checkers'?renderCheckers():renderDots();
    if(k==='checkers'&&botTurn())setTimeout(checkBot,400)}
  },
- ...dbWatch,
+ ...dbWatch,salon:dbSalon,
  leave(){const playing=mode==='online'&&dbOnlineRoom&&!$('dbPlay').hidden;over=true;if(clock)clearInterval(clock);if(playing)return dbLeaveOnlineRoom();if(!dbOnlineRoom){$('dbSetup').hidden=false;$('dbPlay').hidden=true}},
  get kind(){return kind}
 };

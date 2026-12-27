@@ -120,6 +120,8 @@ if(board){
  board.before(chip);board.after(slot);board.parentElement.style.position='relative';
  let col=3,hideUntil=0;
  const place=()=>{
+  /* en ligne : le nom de celui qui joue est écrit au-dessus de son jeton */
+  const dn=typeof c4OnlineRoom!=='undefined'&&c4OnlineRoom&&c4OnlineRoom.dn,moi=dn&&c4OnlineSymbol===c4Turn,nm=dn?(moi?(window.dlI18n?dlI18n.t('À toi'):'À toi'):c4Names[c4Turn]):'';if(chip.dataset.nom!==nm)chip.dataset.nom=nm;chip.classList.toggle('autre',!!dn&&!moi);
   const cells=board.querySelectorAll('.c4-cell'),cell=cells[col]||cells[0];
   const off=!cell||!shown(board)||c4Done||Date.now()<hideUntil;
   chip.style.visibility=slot.style.visibility=off?'hidden':'visible';
@@ -132,7 +134,8 @@ if(board){
  const render0=window.renderConnectFour;
  window.renderConnectFour=function(last){const out=render0.apply(this,arguments);if(last){col=last.c;hideUntil=Date.now()+520;setTimeout(place,540)}else col=Math.floor(c4Cols/2);place();return out};
  const prev0=window.c4ShowPreview;
- window.c4ShowPreview=function(c){const out=prev0.apply(this,arguments);if(Number.isInteger(c)&&c>=0&&c<c4Cols){col=c;place()}return out};
+ window.c4ShowPreview=function(c){const out=prev0.apply(this,arguments);if(Number.isInteger(c)&&c>=0&&c<c4Cols&&(typeof c4CanPreview!=='function'||c4CanPreview())){col=c;place()}return out};
+ window.dlJeton=c=>{if(c===undefined)return col;if(c>=0&&c<c4Cols&&c!==col){col=c;place()}};
  addEventListener('resize',place);setInterval(place,300);
 }
 })();

@@ -414,7 +414,7 @@ function random(kind){
 window.dlRandom=random;
 const btn=(kind,who)=>`<button type="button" class="dl-random" data-random="${kind}">🌍 En ligne : ${who}<small>${/board|auction/.test(kind)?'Règles classiques, les mêmes pour tout le monde.':'Un joueur au hasard, trouvé automatiquement'}<\/small><\/button><div class="dl-or">ou avec un ami, par code<\/div>`;
 function addButtons(){
- for(const [sel,kind] of [['#tttOnlinePanel','ttt'],['#c4OnlinePanel','c4'],['#dbOnlinePanel','board'],['#onlineRoomActions','auction']]){
+ for(const [sel,kind] of [['#onlineRoomActions','auction']]){
   const host=document.querySelector(sel);if(!host||host.querySelector('.dl-random'))continue;
   host.insertAdjacentHTML('afterbegin',btn(kind,'jouer maintenant'));
  }
