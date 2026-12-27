@@ -102,7 +102,7 @@ if(old){
 const PLACE=[[3,9,58,0],[84,6,44,1],[89,30,62,2],[-3,38,48,1],[2,68,66,2],[86,63,46,0],[10,88,42,0],[78,85,70,1],[46,93,36,2]];
 const make=k=>{const d=document.createElement('div');d.className='dl-amb';d.dataset.g=k;d.setAttribute('aria-hidden','true');
  d.innerHTML=(k==='connect'?'<u><\/u><s><\/s>':'')+PLACE.map(([x,y,w,j],i)=>`<img alt="" src="${F.bit[k][j]}" style="left:${x}%;top:${y}%;width:${w}px;animation-duration:${6+(i*7)%5}s;animation-delay:-${i*1.3}s">`).join('');return d};
-const SCREENS={connectFour:'connect',connectFourGame:'connect',ticTacToe:'ttt',ticTacToeGame:'ttt',game:'auction',onlineGame:'auction',results:'auction'};
+const SCREENS={connectFour:'connect',connectFourGame:'connect',ticTacToe:'ttt',ticTacToeGame:'ttt',game:'auction',onlineGame:'auction',onlineResults:'auction',results:'auction'};
 const db=()=>{const t=(document.querySelector('#duelitBoardPanel')?.dataset.kind||window.dbKind||'');return t};
 let kind='chess';
 const open0=window.openDuelitBoardGame;

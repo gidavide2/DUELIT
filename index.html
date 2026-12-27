@@ -660,6 +660,13 @@ html.dl-loading #dlFest.playing .gar{display:block}
     </div>
   </section>
 
+  <section id="onlineResults" class="screen">
+    <div class="fin"><i aria-hidden="true">🏆</i><h2 id="onlineWinner"></h2></div>
+    <div id="onlineBilan"></div>
+    <button class="cta" type="button" onclick="onlineFinish(true)">NOUVELLE PARTIE</button>
+    <button class="secondary full-width" type="button" onclick="onlineFinish(false)">RETOUR AU MENU</button>
+  </section>
+
   <section id="onlineGame" class="screen">
     <button class="back" onclick="onlineLeaveGame()">← Quitter la partie</button>
     <div class="auction-header"><div><div class="eyebrow">✦ DUELIT ONLINE</div><h2 id="onlineGameTitle">Enchères en ligne</h2></div><div class="timer-box"><small>ÉCHÉANCE DU TOUR</small><strong id="onlineTurnTimer">—</strong></div></div>
@@ -1003,6 +1010,7 @@ html body .dl-resume-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #00
 <script id="dl-lay" src="scripts/creations-photo.js"></script>
 <script id="dl-bid" src="scripts/encheres.js"></script>
 <style>#game .players-box,#onlineGame .players-box{display:none!important}</style><script id="dl-turn" src="scripts/encheres-tour.js"></script>
+<link rel="stylesheet" href="styles/placer-objets.css"><script src="scripts/placer-objets.js"></script>
 <link rel="stylesheet" id="dl-fx-css" href="styles/animations.css">
 <script id="dl-fx" src="scripts/animations.js"></script>
 <link rel="stylesheet" id="fxcfg-css" href="styles/animations-configurations.css">

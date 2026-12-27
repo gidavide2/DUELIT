@@ -11,7 +11,7 @@ function find(){
  const id=document.querySelector('.screen.active')?.id;
  if(id==='connectFourGame')return ['connect',null];
  if(id==='ticTacToeGame')return ['ttt',null];
- if(id==='game'||id==='onlineGame'||id==='results'){let t;try{t=selectedTheme}catch(e){}return [TH[t]||'pizza',null]}
+ if(id==='game'||id==='onlineGame'||id==='results'||id==='onlineResults'){let t;try{t=selectedTheme}catch(e){}return [TH[t]||'pizza',null]}
  if(id==='connectFour')return ['connect',document.querySelector('#connectFour .content-card')];
  if(id==='ticTacToe')return ['ttt',document.querySelector('#ticTacToe .content-card')];
  if(id==='setup'){let t;try{t=selectedTheme}catch(e){}return [TH[t]||null,document.querySelector('#setup .content-card')]}

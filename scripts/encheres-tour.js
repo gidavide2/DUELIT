@@ -6,20 +6,20 @@ const $=id=>document.getElementById(id);
 const L={fr:['À toi de jouer','joue…'],en:['Your turn','is playing…'],de:['Du bist dran','ist am Zug…'],es:['Te toca','juega…'],lb:['Du bass drun','spillt…']};
 let seen=null;
 /* le nom, à côté de l'image de l'objet : impossible de le rater */
-function card(artId,name,money,bot,done){
+function card(artId,name,money,bot,done,autre){
  const art=$(artId);if(!art)return;
  let stage=art.parentElement;
  if(!stage.classList.contains('dl-stage')){stage=document.createElement('div');stage.className='dl-stage';art.before(stage);const n=document.createElement('div');n.className='dl-now';n.setAttribute('aria-live','polite');stage.append(n,art)}
  const n=stage.firstChild,t=L[typeof currentLanguage!=='undefined'?currentLanguage:'fr']||L.fr;
- const sig=JSON.stringify([name,money,bot,done,t[0]]);if(n.dataset.sig===sig)return;n.dataset.sig=sig;
- n.hidden=done||!name;n.classList.toggle('bot',bot);
+ const sig=JSON.stringify([name,money,bot,done,autre,t[0]]);if(n.dataset.sig===sig)return;n.dataset.sig=sig;
+ n.hidden=done||!name;n.classList.toggle('bot',bot||!!autre);
  n.innerHTML='<small><\/small><strong><\/strong><span><\/span>';
- n.children[0].textContent=bot?'🤖 '+t[1]:'👉 '+t[0];n.children[1].textContent=name||'';n.children[2].textContent=money===undefined?'':'💰 '+money+' €';
+ n.children[0].textContent=bot?'🤖 '+t[1]:autre?'⏳ '+t[1]:'👉 '+t[0];n.children[1].textContent=name||'';n.children[2].textContent=money===undefined?'':'💰 '+money+' €';
 }
 const o0=window.onlineRenderGame;
 if(o0)window.onlineRenderGame=function(room,players){
  o0.apply(this,arguments);
- try{const p=players.find(x=>x.id===room.turn_player_id);card('onlineItemIcon',p&&p.nickname,p&&p.budget,false,room.status==='finished')}catch(e){console.error(e)}
+ try{const p=players.find(x=>x.id===room.turn_player_id);card('onlineItemIcon',p&&p.nickname,p&&p.budget,false,room.status==='finished',!(p&&onlinePlayer&&p.id===onlinePlayer.id))}catch(e){console.error(e)}
 };
 function sync(){
  const game=$('game');if(!game||!game.classList.contains('active')||typeof gamePlayers==='undefined'||!gamePlayers.length){seen=null;return}
