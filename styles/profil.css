@@ -24,3 +24,27 @@
 .dl-mail b{display:block;font-size:15px;font-weight:800;overflow-wrap:anywhere}
 .dl-mail small{display:block;margin-top:3px;font-size:12px;opacity:.8}
 #profile .dl-mail{display:inline-block;margin:10px auto;max-width:100%;padding:8px 14px}
+
+/* nouveau compte : nom, pseudo, personnage */
+#dlBienvenue{position:fixed;inset:0;z-index:2147483050;overflow:auto;overscroll-behavior:contain;display:grid;padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom));background:linear-gradient(165deg,#331288,#0c1257 60%,#014151);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#dlBienvenue .in{margin:auto;width:min(420px,100%);display:flex;flex-direction:column;gap:14px;text-align:center}
+#dlBienvenue .pas{display:flex;gap:8px;justify-content:center;margin-bottom:8px}
+#dlBienvenue .pas i{width:44px;height:6px;border-radius:6px;background:#ffffff2e}#dlBienvenue .pas .on{background:#ffd36b}
+#dlBienvenue h2{margin:0;font-size:28px;line-height:1.2;font-weight:900;color:#fff}
+#dlBienvenue label{font-size:17px;font-weight:700;line-height:1.4;color:#fff}
+#dlBienvenue p{margin:0;font-size:15px;line-height:1.45;color:#e4dcff}
+#dlBienvenue input{font:800 20px/1.2 system-ui,sans-serif;width:100%;box-sizing:border-box;padding:16px;border-radius:16px;border:2px solid #ffffff59;background:#0a032b;color:#fff;text-align:center;outline:0}
+#dlBienvenue input:focus{border-color:#ffd36b}#dlBienvenue input::placeholder{color:#ffffff80}
+#dlBienvenue .at{position:relative}#dlBienvenue .at b{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:20px;color:#ffd36b}#dlBienvenue .at input{padding-left:42px;text-align:left}
+#dlBienvenue .etat{min-height:1.45em}#dlBienvenue .oui{color:#7dffb0;font-weight:700}#dlBienvenue .non,#dlBienvenue .err{color:#ffb3bf;font-weight:700}#dlBienvenue .err:empty{display:none}
+#dlBienvenue button{font:inherit;color:#fff;cursor:pointer}
+#dlBienvenue button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#dlBienvenue .idees{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:44px}
+#dlBienvenue .idees button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #ffffff4d;background:#ffffff1f;font-weight:700;font-size:15px}
+#dlBienvenue .ok{padding:16px;border:0;border-radius:40px;font-weight:900;font-size:18px;color:#3a1200;background:linear-gradient(180deg,#ffe27a,#ffab1f);box-shadow:0 5px 0 #c26700}
+#dlBienvenue .ok:disabled{opacity:.45;cursor:default}
+#dlBienvenue .lien{align-self:center;min-height:44px;padding:0 16px;border:0;background:none;font-size:15px;text-decoration:underline;color:#e4dcff}
+#dlBienvenue .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:9px;max-height:46vh;overflow:auto;padding:4px}
+#dlBienvenue .grille button{padding:0;aspect-ratio:1;border-radius:18px;overflow:hidden;border:3px solid #ffffff2b;background:#ffffff14}
+#dlBienvenue .grille button[aria-pressed=true]{border-color:#ffd36b;box-shadow:0 0 0 3px #ffd36b66}
+#dlBienvenue .grille img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}

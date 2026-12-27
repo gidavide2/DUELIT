@@ -143,8 +143,83 @@ async function suivre(){
   if(Number.isInteger(av)&&av>=0&&av<TOUS.length){moi.av=av;garder();peindre()}
  }catch(e){}
 }
+/* ---------- nouveau compte : le nom, puis le pseudo, puis le personnage, avant de jouer ---------- */
+const slug=t=>String(t).normalize('NFD').replace(/[^\w ]/g,'').toLowerCase().replace(/[ _]+/g,'_').replace(/^_|_$/g,'').slice(0,20);
+let bienvenue=null;
+async function accueillir(){
+ let faut=false;try{faut=!!duelProfileAuthenticated&&!authRecovery&&!(onlineProfile&&onlineProfile.username)}catch(e){}
+ if(!faut){if(bienvenue&&!bienvenue.pret){bienvenue.d.remove();bienvenue=null}return}
+ if(bienvenue)return;
+ const b=bienvenue={pret:false};let u=null;
+ try{const {data:{session}}=await duelSupabase.auth.getSession();u=session&&session.user}catch(e){}
+ if(!u||bienvenue!==b||(onlineProfile&&onlineProfile.username)){if(bienvenue===b)bienvenue=null;return}
+ const m=u.user_metadata||{};
+ let etape=0,name=String((onlineProfile&&onlineProfile.display_name)||m.display_name||m.given_name||String(m.full_name||m.name||'').split(' ')[0]||moi.name||'').trim().slice(0,MAX),user='',av=moi.av,essai=0,minuteur;
+ $('#dlFen')?.remove();
+ const d=b.d=document.createElement('div');d.id='dlBienvenue';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');document.body.append(d);
+ const pris=async v=>{const {data,error}=await duelSupabase.rpc('duelit_check_username',{p_username:v});if(error)throw error;return !data};
+ const dessine=(err='')=>{
+  clearTimeout(minuteur);essai++;
+  const tete=`<div class="pas" aria-hidden="true">${[0,1,2].map(i=>`<i${i<=etape?' class="on"':''}></i>`).join('')}</div>`,
+   pied=(t,off)=>`<p class="err" role="alert"></p><button class="ok"${off?' disabled':''}>${t}</button>${etape?'<button type="button" class="lien" data-r>Retour</button>':'<button type="button" class="lien" data-q>Se déconnecter</button>'}`;
+  d.innerHTML='<form class="in" novalidate>'+tete+[
+   ()=>`<h2>Bienvenue sur DUELIT !</h2><label for="bvNom">Comment tu t’appelles ?</label><input id="bvNom" maxlength="${MAX}" autocomplete="nickname" enterkeyhint="next" placeholder="Ton nom"><p>Ce nom sera visible dans tous les jeux.</p>${pied('Suivant')}`,
+   ()=>`<h2>Choisis ton pseudo</h2><label for="bvPseudo">Il est unique : tes amis te retrouvent avec.</label><div class="at"><b translate="no">@</b><input id="bvPseudo" maxlength="20" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="next" placeholder="pseudo"></div><p class="etat" role="status">3 à 20 caractères : lettres, chiffres ou _</p><div class="idees" translate="no"></div>${pied('Suivant',true)}`,
+   ()=>`<h2>Choisis ton personnage</h2><p>Il sera le même dans tous les jeux.</p><div class="grille">${TOUS.map((x,i)=>libre(i)?`<button type="button" data-k="${i}" aria-label="Personnage ${i+1}" aria-pressed="${i===av}"><img src="${x}" alt="" decoding="async"></button>`:'').join('')}</div>${pied('C’est parti !')}`
+  ][etape]()+'</form>';
+  d.querySelector('.err').textContent=err;
+  const i=d.querySelector('input');
+  if(etape===0){i.value=name;i.oninput=()=>{name=i.value;d.querySelector('.err').textContent=''}}
+  if(etape===1){i.value=user;i.oninput=()=>{const v=i.value.toLowerCase().replace(/^@/,'').replace(/\s/g,'_');if(v!==i.value)i.value=v;user=v;verifie()};verifie();idees()}
+  if(i)i.focus({preventScroll:true});
+ };
+ const verifie=()=>{
+  clearTimeout(minuteur);const n=++essai,e=d.querySelector('.etat'),ok=d.querySelector('.ok'),dire=(t,c='')=>{e.textContent=t;e.className='etat '+c};
+  ok.disabled=true;d.querySelector('.err').textContent='';
+  if(!/^[a-z0-9_]{3,20}$/.test(user))return dire('3 à 20 caractères : lettres, chiffres ou _');
+  dire('Vérification de la disponibilité…');
+  minuteur=setTimeout(async()=>{let p,rate;try{p=await pris(user)}catch(x){rate=true}
+   if(n!==essai||etape!==1)return;
+   if(rate){dire('Impossible de vérifier pour le moment. Réessaie.','non');minuteur=setTimeout(verifie,3000);return}
+   dire(p?'Ce pseudo est déjà utilisé.':'✓ Ce pseudo est disponible.',p?'non':'oui');ok.disabled=p},350);
+ };
+ const idees=async()=>{
+  const base=(slug(name).length>1?slug(name):'joueur').slice(0,15),h=()=>10+Math.floor(Math.random()*989),l=[...new Set([base,base+h(),base+'_'+h(),base+h()])].filter(x=>x.length>2);
+  const r=await Promise.all(l.map(x=>pris(x).then(p=>p?'':x,()=>'')));const z=d.querySelector('.idees');if(!z)return;
+  z.innerHTML=r.filter(Boolean).slice(0,3).map(x=>`<button type="button" data-p="${x}">@${x}</button>`).join('');
+ };
+ const finir=async()=>{
+  const ok=d.querySelector('.ok');ok.disabled=true;d.querySelector('.err').textContent='';
+  try{
+   const {data,error}=await duelSupabase.rpc('duelit_save_profile',{p_display_name:name,p_username:user,p_avatar_url:null});if(error)throw error;
+   b.pret=true;onlineProfile=data&&data.username?data:{display_name:name,username:user,avatar_url:null};
+   await choisir(av);try{await window.onlineRefreshAuth()}catch(e){}
+   d.remove();bienvenue=null;try{updateSettingsAccount();renderProfile()}catch(e){}suivre();info(T('Ton profil est prêt. Amuse-toi bien !'));
+  }catch(e){
+   console.warn('DUELIT bienvenue:',e);b.pret=false;
+   let p=false;try{p=await pris(user)}catch(x){}
+   if(p){etape=1;return dessine('Ce pseudo est déjà utilisé.')}
+   ok.disabled=false;d.querySelector('.err').textContent='Ton profil n’a pas pu être enregistré. Vérifie ta connexion internet et réessaie.';
+  }
+ };
+ d.addEventListener('submit',e=>{e.preventDefault();
+  if(d.querySelector('.ok').disabled)return;
+  if(etape===0){name=name.replace(/\s+/g,' ').trim();if(name.length<2){d.querySelector('.err').textContent='Ton nom doit contenir au moins 2 caractères.';d.querySelector('input').focus();return}etape=1;dessine()}
+  else if(etape===1){etape=2;dessine()}
+  else finir()});
+ d.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.p){user=t.dataset.p;d.querySelector('input').value=user;verifie()}
+  else if(t.dataset.k){av=+t.dataset.k;d.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===t))}
+  else if('r' in t.dataset){etape--;dessine()}
+  else if('q' in t.dataset){t.disabled=true;await onlineSignOut(true);if(bienvenue===b&&!duelProfileAuthenticated){d.remove();bienvenue=null}t.disabled=false}
+ });
+ d.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation();
+  if(e.key==='Tab'){const l=[...d.querySelectorAll('input,button:not(:disabled)')],a=document.activeElement;if(e.shiftKey&&a===l[0]){e.preventDefault();l[l.length-1].focus()}else if(!e.shiftKey&&a===l[l.length-1]){e.preventDefault();l[0].focus()}}});
+ dessine();
+}
 const auth0=window.onlineRefreshAuth;
-if(auth0)window.onlineRefreshAuth=function(){const p=auth0.apply(this,arguments);Promise.resolve(p).then(suivre,()=>{});return p};
+if(auth0)window.onlineRefreshAuth=function(){const p=auth0.apply(this,arguments);Promise.resolve(p).then(()=>{suivre();accueillir()},()=>{});return p};
 const ecran0=window.showScreen;
 if(ecran0)window.showScreen=function(){const r=ecran0.apply(this,arguments);cases();return r};
 
