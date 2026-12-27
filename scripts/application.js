@@ -445,7 +445,7 @@ function updateIconSettingsLanguage(){
   if(message) {
     message.textContent = selectedAppIcon === 'blue'
       ? words.selectedGradient
-      : words.selectedOriginal;
+      : selectedAppIcon === 'original' ? words.selectedOriginal : '';
   }
 }
 
@@ -1591,16 +1591,18 @@ function renderProfile(){
 }
 
 /* ICONE DE L’APPLICATION DANS DUELIT */
-let selectedAppIcon=storageGet("duelit-app-icon","original");
-if(!["original","blue"].includes(selectedAppIcon))selectedAppIcon="original";
+let selectedAppIcon=storageGet("duelit-app-icon","duelit");
+/* nouveau logo : il devient celui de tout le monde, une seule fois */
+if(!storageGet("duelit-logo-2","")){selectedAppIcon="duelit";storageSet("duelit-app-icon","duelit");storageSet("duelit-logo-2","1")}
+if(!["duelit","original","blue"].includes(selectedAppIcon))selectedAppIcon="duelit";
 function selectAppIcon(name){
   const message=document.getElementById("iconChoiceMessage");
   if(name==="pink"){if(message){const words=ICON_SETTINGS_I18N[currentLanguage]||ICON_SETTINGS_I18N.fr;message.textContent=words.soon;}return;}
-  if(!["original","blue"].includes(name))return;
+  if(!["duelit","original","blue"].includes(name))return;
   selectedAppIcon=name;storageSet("duelit-app-icon",name);renderAppIconChoice();
 }
 function renderAppIconChoice(){
-  ["original","blue","pink"].forEach(name=>{const el=document.getElementById("iconChoice"+name[0].toUpperCase()+name.slice(1));if(el)el.classList.toggle("selected",name===selectedAppIcon);});
+  ["duelit","original","blue","pink"].forEach(name=>{const el=document.getElementById("iconChoice"+name[0].toUpperCase()+name.slice(1));if(el)el.classList.toggle("selected",name===selectedAppIcon);});
   updateIconSettingsLanguage();
 }
 

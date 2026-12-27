@@ -27,3 +27,4 @@ html.dl-noel #dlFest .gar{top:calc(env(safe-area-inset-top,0px) - 8px)}
 .app{border-top:env(safe-area-inset-top,0px) solid transparent;background-clip:padding-box}
 html body .screen.active:has(>iframe){box-sizing:border-box!important;padding-top:env(safe-area-inset-top,0px)!important}
 #duelitBoardModal{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)!important}
+html.dl-fest,html.dl-fest[data-duelit-theme]{background:var(--ciel,#1a0d55)!important}

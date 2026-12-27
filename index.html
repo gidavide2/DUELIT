@@ -19,14 +19,14 @@
   if(meta)meta.setAttribute("content",dark?"#100e1a":(theme==="yellow"?"#fff7d6":"#f9f6ff"));
 })();
 </script><script src="scripts/qualite.js"></script><script src="scripts/chargeur.js"></script>
-<link rel="apple-touch-icon" href="./Éclair%20jaune%20sur%20dégradé%20vibrant.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DUELIT">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>DUELIT — Build it. Win it.</title>
 <link rel="stylesheet" href="styles/base.css">
-<style id="ic-css">.splash-logo,.logo{color:transparent!important;background:url(images/application/icone-originale.png) center/114% !important;overflow:hidden}html[data-ic="blue"] :is(.splash-logo,.logo){background-image:url(images/application/icone-bleue.webp)!important}.logo{border-radius:28%!important}
+<style id="ic-css">.splash-logo,.logo{color:transparent!important;background:url(images/application/icone-duelit.webp) center/cover !important;overflow:hidden}html[data-ic="original"] :is(.splash-logo,.logo){background:url(images/application/icone-originale.png) center/114% !important}html:not([data-ic="original"]):not([data-ic="blue"]) .splash-logo{width:176px!important;height:176px!important;border-radius:40px!important}html:not([data-ic="original"]):not([data-ic="blue"]) .splash-brand{display:none}html:not([data-ic="original"]):not([data-ic="blue"]) .splash-subtitle{margin-top:22px}html[data-ic="blue"] :is(.splash-logo,.logo){background-image:url(images/application/icone-bleue.webp)!important}.logo{border-radius:28%!important}
 .splash-screen{z-index:2147483640}html.dl-loading #dlFest{z-index:2147483641}.splash-screen.again{transition:opacity .22s ease,visibility .22s ease}.splash-screen.again .splash-content{animation:none}
 .splash-screen.hide .splash-logo{animation-play-state:paused}
 .splash-note{position:absolute;left:24px;right:24px;top:calc(50% + 122px);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;font-size:16px;font-weight:800;color:#6d6688;opacity:0;transition:opacity .4s}.splash-note.on{opacity:1}
@@ -414,6 +414,7 @@ html.dl-loading #dlFest.playing .gar{display:block}
         <h3 data-i18n="appIconTitle">Icône de DUELIT</h3>
         <p class="section-sub" data-i18n="appIconHint">Choisis l’icône qui apparaît dans l’application. Ton choix sera mémorisé sur cet appareil.</p>
         <div class="icon-choice-grid">
+          <button type="button" class="icon-choice" id="iconChoiceDuelit" onclick="selectAppIcon('duelit')"><img src="images/application/icone-duelit.webp" alt="Logo DUELIT"><strong translate="no">DUELIT</strong><small data-i18n="iconFree">Gratuit</small></button>
           <button type="button" class="icon-choice" id="iconChoiceOriginal" onclick="selectAppIcon('original')"><img src="images/application/icone-originale.png" alt="Icône originale DUELIT"><strong data-i18n="iconOriginal">Original</strong><small data-i18n="iconFree">Gratuit</small></button>
           <button type="button" class="icon-choice" id="iconChoiceBlue" onclick="selectAppIcon('blue')"><img src="images/application/icone-bleue.webp" alt="Icône dégradée DUELIT"><strong data-i18n="iconGradient">Dégradé</strong><small data-i18n="iconFree">Gratuit</small></button>
           <button type="button" class="icon-choice locked" id="iconChoicePink" onclick="selectAppIcon('pink')"><span class="lock-mark">🔒</span><img src="images/application/icone-rose.webp" alt="Icône rose DUELIT"><strong data-i18n="iconPink">Rose</strong><small>👑 <span data-i18n="iconComingSoon">Bientôt disponible</span></small></button>
@@ -997,7 +998,7 @@ window.dlPiece=(t,c)=>'<img class="dl3" alt="" draggable="false" src="'+I[c+t]+'
 <link rel="stylesheet" href="styles/volts.css">
 <script src="scripts/volts.js"></script>
 <link rel="stylesheet" id="dl-set-css" href="styles/parametres.css">
-<script id="dl-set" src="scripts/parametres.js"></script>
+<script src="scripts/vertical.js"></script><script id="dl-set" src="scripts/parametres.js"></script>
 <link rel="stylesheet" id="sk-port-css" href="styles/skipolit-vertical.css">
 <script id="sk-portrait" src="scripts/skipolit-vertical.js"></script>
 <script id="dl-tabs" src="scripts/onglets.js"></script><script id="dl-i18n" src="scripts/traductions.js"></script><style id="dl-vivid">

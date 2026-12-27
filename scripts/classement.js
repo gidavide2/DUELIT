@@ -90,7 +90,7 @@ function head(){
  window.dlMoi&&dlMoi.peindre();
  const at=$('#profile .pf-at');if(at)at.textContent=onlineProfile?.username?'@'+onlineProfile.username:'';
  set('#profileGames',played);set('#profileWins',won);
- const lv=1+Math.floor((played+won)/5);set('#pfLevel',lv);
+ const lv=Math.max(1+Math.floor((played+won)/5),window.dlNiveauGarde||0);window.dlNiveau=lv;set('#pfLevel',lv);
  const bar=$('#pfBar');if(bar)bar.style.width=((played+won)%5)*20+'%';
 }
 if(member){

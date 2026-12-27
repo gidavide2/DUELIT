@@ -28,8 +28,8 @@ function badges(){
 }
 setInterval(()=>{if(document.querySelector('#settings.active'))badges()},300);
 /* l'icône choisie s'affiche à l'accueil et au démarrage */
-const sync=()=>{let v='original';try{v=localStorage.getItem('duelit-app-icon')==='blue'?'blue':'original'}catch(e){}document.documentElement.dataset.ic=v;
- const src=document.querySelector(v==='blue'?'#iconChoiceBlue img':'#iconChoiceOriginal img')?.src;
+const sync=()=>{let v='duelit';try{const g=localStorage.getItem('duelit-app-icon');v=['blue','original'].includes(g)?g:'duelit'}catch(e){}document.documentElement.dataset.ic=v;
+ const src=v==='duelit'?new URL('apple-touch-icon.png',document.baseURI).href:document.querySelector(v==='blue'?'#iconChoiceBlue img':'#iconChoiceOriginal img')?.src;
  if(src)for(const l of document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]'))l.href=src};
 const pick=window.selectAppIcon;window.selectAppIcon=n=>{pick(n);sync()};sync();
 })();

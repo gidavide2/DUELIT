@@ -71,21 +71,38 @@ setInterval(()=>{
  else if(!suivi.fini){suivi.fini=true;suivi.n++;fin(m,g.w)}
 },1000);
 
+/* ---------- niveaux et boutique du jour ---------- */
+const moiNiv=()=>Math.max(1,window.dlNiveau||0,window.dlNiveauGarde||0);
+const suite=(s,n)=>{let h=2166136261;for(const c of s+n)h=Math.imul(h^c.charCodeAt(0),16777619);return(h^h>>>13)>>>0};
+/* niveau demandé pour acheter : plus c'est cher, plus il faut avoir joué */
+const requis=item=>{const p=PRIX(item);if(!p)return 1;const m=/^kart:(moteur|turbo|volant)(\d)$/.exec(item);if(m)return[0,1,5,10][+m[2]];if(item==='pool:longue')return 4;
+ return p>=1000?20:p>=600?14:p>=400?9:p>=300?7:p>=250?6:p>=200?5:p>=150?3:1+suite('niv',item)%5};
+const RAR=p=>p>=600?['leg','Légendaire']:p>=300?['epi','Épique']:p>=150?['rar','Rare']:['com','Commun'];
+const jour=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const TIRAGE=[['av',Array.from({length:127},(_,i)=>'av:'+(i+17)),6],['cadre',CADRES.map(x=>'cadre:'+x[0]),2],['fond',FONDS.slice(3).map(x=>'fond:'+x[0]),2],['objet',['kart:flamme','kart:glace','kart:neon','kart:or','ballon:bleu','ballon:rose','ballon:or','tapis:violet','tapis:nuit','queue:feu','queue:glace','queue:or','boule:lave','boule:galaxie','boule:or','dos:feu','dos:glace','dos:or'],4]];
+/* la même sélection pour tout le monde, différente chaque jour */
+const duJour=()=>{const j=jour(),o={};for(const [k,l,n] of TIRAGE)o[k]=l.map(x=>[suite(j+k,x),x]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]);return o};
+const toujours=i=>/^kart:(moteur|turbo|volant)/.test(i)||i==='pool:longue';
+const enVente=i=>toujours(i)||Object.values(duJour()).some(l=>l.includes(i));
+const NOMS={kart:'Kart',ballon:'Ballon',tapis:'Tapis de billard',queue:'Queue de billard',boule:'Boule de bowling',dos:'Dos de cartes'};
+const nomDe=(f,k)=>{for(const r of RAYONS)for(const [q,,l] of (r.looks||[]).concat(r.aussi||[]))if(q===f)for(const [a,b] of l)if(a===k)return b;return ''};
+
 /* ---------- acheter ---------- */
 function acheter(item,image,nom,bravo){
  return new Promise(ok=>{
   if(a(item))return ok(true);
   const p=PRIX(item),d=document.createElement('div');d.className='dlAchat';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
   const fini=v=>{d.remove();ok(v)};
-  const manque=p-W.volts;
-  d.innerHTML=`<div>${image||''}<h3></h3><p class="px"><b translate="no">⚡ ${p}</b></p>${!connecte()?'<p>Connecte-toi pour acheter avec tes Volts.</p>':manque>0?`<p><span>Il te manque</span> <b translate="no">⚡ ${manque}</b></p><p>Gagne des Volts en jouant en ligne.</p>`:`<p><span>Tu as</span> <b translate="no">⚡ ${W.volts}</b></p>`}<p class="err" role="alert"></p><button type="button" class="ok">${!connecte()?'Se connecter':manque>0?'D’accord':'Acheter'}</button><button type="button" class="non">Annuler</button></div>`;
+  const manque=p-W.volts,nv=requis(item),bas=connecte()&&moiNiv()<nv,absent=!enVente(item);
+  d.innerHTML=`<div>${image||''}<h3></h3><p class="px"><b translate="no">⚡ ${p}</b></p>${absent?'<p>Il n’est pas dans la boutique aujourd’hui. Reviens un autre jour !</p>':!connecte()?'<p>Connecte-toi pour acheter avec tes Volts.</p>':bas?`<p><span>Il faut être au niveau</span> <b translate="no">${nv}</b></p><p><span>Tu es au niveau</span> <b translate="no">${moiNiv()}</b></p><p>Joue à des jeux pour monter de niveau.</p>`:manque>0?`<p><span>Il te manque</span> <b translate="no">⚡ ${manque}</b></p><p>Gagne des Volts en jouant en ligne.</p>`:`<p><span>Tu as</span> <b translate="no">⚡ ${W.volts}</b></p>`}<p class="err" role="alert"></p><button type="button" class="ok">${absent?'D’accord':!connecte()?'Se connecter':bas||manque>0?'D’accord':'Acheter'}</button><button type="button" class="non">Annuler</button></div>`;
   d.querySelector('h3').textContent=T(nom||'Débloquer');
-  if(connecte()&&manque>0)d.querySelector('.non').remove();
+  if(absent||connecte()&&(bas||manque>0))d.querySelector('.non').remove();
   d.addEventListener('click',async e=>{
    if(e.target===d||e.target.closest('.non'))return fini(false);
    const b=e.target.closest('.ok');if(!b)return;
+   if(absent)return fini(false);
    if(!connecte()){fini(false);$('#dlFen')?.remove();fermer();if(document.querySelector('iframe[srcdoc]')&&!$('#home.active,#profile.active,#discover.active'))return toast('⚡',T('Quitte la partie, puis connecte-toi dans ton profil.'));return navigateTo('profile')}
-   if(manque>0)return fini(false);
+   if(bas||manque>0)return fini(false);
    b.disabled=true;
    try{const {data,error}=await duelSupabase.rpc('duelit_buy',{p_item:item});if(error)throw error;poser(data);fini(true);toast('✓',T(bravo||'C’est débloqué !'))}
    catch(x){b.disabled=false;d.querySelector('.err').textContent=/NOT_ENOUGH/.test(x.message||'')?'Tu n’as pas assez de Volts.':'L’achat n’a pas marché. Vérifie internet et réessaie.';charger()}
@@ -106,31 +123,40 @@ async function mettreFond(k){ecrire('duelit-fond',k);habiller();dessiner();try{i
 const vueFond=k=>k==='violet'?'<i class="vf"></i>':`<img class="vf" src="images/fonds/${k}.webp" alt="" loading="lazy" decoding="async">`;
 
 /* ---------- la boutique ---------- */
-let page='persos';
+let page='jour',coll='persos',minut=0;
 /* la boutique est un onglet de la barre du bas : la barre reste visible, l'onglet quitté est retrouvé en fermant */
 const barre=$('#bottomNav'),onglet=barre&&barre.querySelector('.nav-shop');let avant=null;
-const fermer=()=>{if(!$('#dlShop'))return;$('#dlShop').remove();document.documentElement.classList.remove('dl-shop');if(onglet){onglet.classList.remove('active');avant&&avant.classList.add('active');avant=null}const r=retour;retour=null;try{r&&r()}catch(e){}};
+const fermer=()=>{if(!$('#dlShop'))return;$('#dlShop').remove();clearInterval(minut);document.documentElement.classList.remove('dl-shop');if(onglet){onglet.classList.remove('active');avant&&avant.classList.add('active');avant=null}const r=retour;retour=null;try{r&&r()}catch(e){}};
 if(barre)barre.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b===onglet)return $('#dlShop')?0:ouvrir();fermer()},true);
 let retour=null;
-function ouvrir(p,rayon,fin){if(p)page=p;retour=fin||null;if(!$('#dlShop')){const d=document.createElement('div');d.id='dlShop';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.addEventListener('click',clic);document.body.append(d);document.documentElement.classList.add('dl-shop');if(onglet){avant=barre.querySelector('.active');avant&&avant.classList.remove('active');onglet.classList.add('active')}}dessiner();charger();if(rayon)$('#ray-'+rayon)?.scrollIntoView()}
+function ouvrir(p,rayon,fin){if(p==='fonds'||p==='cadres'||p==='persos'){page='miens';coll=p}else if(p==='jeux')page=rayon==='kart'?'garage':'jour';else if(p)page=p;retour=fin||null;if(!$('#dlShop')){const d=document.createElement('div');d.id='dlShop';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.addEventListener('click',clic);document.body.append(d);document.documentElement.classList.add('dl-shop');if(onglet){avant=barre.querySelector('.active');avant&&avant.classList.remove('active');onglet.classList.add('active')}let hier=jour();clearInterval(minut);minut=setInterval(()=>{const u=$('#dlShop .chrono u');if(u)u.textContent=reste();if(jour()!==hier){hier=jour();dessiner()}},15000)}dessiner();charger();}
+const reste=()=>{const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n;return Math.floor(m/36e5)+' h '+String(Math.floor(m/6e4)%60).padStart(2,'0')};
 const longue=()=>`<button type="button" class="ligne" data-item="pool:longue"><i>🎯</i><span><strong>Longue visée</strong><small>La ligne va jusqu’à la boule et montre où elle part.</small></span>${prixH('pool:longue')}</button>`;
-const prixH=item=>a(item)?'<em class="eu">✓</em>':`<em translate="no">⚡ ${PRIX(item)}</em>`;
+const prixH=item=>a(item)?'<em class="eu">✓</em>':connecte()&&moiNiv()<requis(item)?`<em class="nv">🔒 <span>Niv.</span> <span translate="no">${requis(item)}</span></em>`:`<em translate="no">⚡ ${PRIX(item)}</em>`;
 function dessiner(){
  const d=$('#dlShop');if(!d)return;const y=d.querySelector('.corps')?.scrollTop||0,av=window.dlMoi?dlMoi.av:0;
+ const J=duJour(),tete=(t,p)=>`<h4 class="tt"><span>${t}</span>${p||''}</h4>`;
+ const carte=(item,img,nom,att,cls)=>{const p=PRIX(item),[r,rn]=RAR(p),nv=requis(item),bas=connecte()&&!a(item)&&moiNiv()<nv;return `<button type="button" class="ca ${r} ${cls||''} ${bas?'bas':''}" ${att}><span class="im">${img}</span><small>${rn}</small>${nom?`<strong>${nom}</strong>`:''}${a(item)?'<em class="eu">✓ <span>À toi</span></em>':`<em translate="no">⚡ ${p}</em>`}${bas?`<b class="nv">🔒 <span>Niveau</span> <span translate="no">${nv}</span></b>`:''}</button>`};
+ const aMoi=l=>l.filter(x=>!x[0]||a(x[1]));
  const corps={
-  persos:()=>`<p>17 personnages sont gratuits. Débloque les autres : tu les gardes pour toujours, dans tous les jeux.</p><div class="sg">${dlMoi.tous.map((u,i)=>`<button type="button" data-av="${i}" class="${a('av:'+i)?'':'ferme'}" aria-pressed="${i===av}"><img src="${u}" alt="" loading="lazy" decoding="async">${i<GRATUITS?'':prixH('av:'+i)}</button>`).join('')}</div>`,
-  cadres:()=>`<p>Un cadre autour de ton personnage, dans ton profil.</p><div class="sg gr">${`<button type="button" data-cadre="" aria-pressed="${!cadre()}"><i class="apercu"><img src="${dlMoi.tous[av]}" alt=""></i><strong>Aucun</strong></button>`+CADRES.map(([k,n])=>`<button type="button" data-cadre="${k}" aria-pressed="${cadre()===k}"><i class="apercu cadre-${k}"><img src="${dlMoi.tous[av]}" alt=""></i><strong>${n}</strong>${prixH('cadre:'+k)}</button>`).join('')}</div>`,
-  fonds:()=>`<p>Le décor derrière ton personnage, dans ton profil. 3 sont gratuits.</p><div class="sg fo">${FONDS.map(([k,n])=>`<button type="button" data-fond="${k}" aria-pressed="${fond()===k}">${vueFond(k)}<strong>${n}</strong>${PRIX('fond:'+k)?prixH('fond:'+k):''}</button>`).join('')}</div>`,
-  jeux:()=>`${RAYONS.map(r=>`<section class="ray" id="ray-${r.k}"><h3><img src="images/vignettes/${r.v}.webp" alt=""><span>${r.n}</span></h3>${(r.plus||[]).map(([q,i,n,t])=>{const v=niveau(q);return `<button type="button" class="ligne am" data-plus="${q}"><i>${i}</i><span><strong>${n}</strong><small>${t}</small><u class="cr" aria-label="${v}/3">${[1,2,3].map(x=>`<s class="${x<=v?'on':''}"></s>`).join('')}</u></span>${v<3?`<em translate="no">⚡ ${PRIX('kart:'+q+(v+1))}</em>`:'<em class="eu" translate="no">MAX</em>'}</button>`}).join('')}${r.objets?longue():''}${(r.looks||[]).concat(r.aussi||[]).map(([f,n,l],i)=>`<h4>${n}</h4><div class="sg ob3">${l.map(([k,m])=>{const it=f+':'+k,mis=i<(r.looks||[]).length&&equipe(f)===k;return `<button type="button" data-f="${f}" data-k="${k}" aria-pressed="${mis}">${vue(f,k)}<strong>${m}</strong>${k?prixH(it):''}</button>`}).join('')}</div>`).join('')}${r.note?`<p class="nt">${r.note}</p>`:''}</section>`).join('')}`,
+  jour:()=>`<div class="chrono"><span><b>La boutique du jour</b><small>Tout change à minuit.</small></span><i>⏳ <u translate="no">${reste()}</u></i></div>${tete('Personnages du jour')}<div class="cas p3">${J.av.map(x=>{const n=+x.slice(3);return carte(x,`<img src="${dlMoi.tous[n]}" alt="" loading="lazy" decoding="async">`,'',`data-av="${n}"`)}).join('')}</div>${tete('Pour tes jeux')}<div class="cas p2">${J.objet.map(x=>{const [f,k]=x.split(':');return carte(x,vue(f,k),`<span>${NOMS[f]}</span> <span>${nomDe(f,k)}</span>`,`data-f="${f}" data-k="${k}"`)}).join('')}</div>${tete('Pour ton profil')}<div class="cas p2">${J.fond.map(x=>{const k=x.slice(5);return carte(x,vueFond(k),FONDS.find(q=>q[0]===k)[1],`data-fond="${k}"`)}).join('')}${J.cadre.map(x=>{const k=x.slice(6);return carte(x,`<i class="apercu cadre-${k}"><img src="${dlMoi.tous[av]}" alt=""></i>`,`<span>Cadre</span> <span>${CADRES.find(q=>q[0]===k)[1]}</span>`,`data-cadre="${k}"`,'cd')}).join('')}</div>${tete('Toujours en vente')}${longue()}<button type="button" class="ligne" data-p="garage"><i>🔧</i><span><strong>Le garage de Duel Kart</strong><small>Améliore ton moteur, ton turbo et ton volant.</small></span><em>›</em></button>`,
+  garage:()=>{const r=RAYONS[0],k=equipe('kart');return `<div class="gar1"><img src="images/karts/${k||'classique'}.webp" alt=""><b>${k?nomDe('kart',k):'Classique'}</b></div>${r.plus.map(([q,i,n,t])=>{const v=niveau(q),it='kart:'+q+(v+1);return `<button type="button" class="ligne am" data-plus="${q}"><i>${i}</i><span><strong>${n}</strong><small>${t}</small><u class="cr" aria-label="${v}/3">${[1,2,3].map(x=>`<s class="${x<=v?'on':''}"></s>`).join('')}</u></span>${v<3?prixH(it):'<em class="eu" translate="no">MAX</em>'}</button>`}).join('')}${tete('Tes karts')}<div class="sg ob3">${aMoi(r.looks[0][2].map(([k,m])=>[k,'kart:'+k,m])).map(([k,,m])=>`<button type="button" data-f="kart" data-k="${k}" aria-pressed="${equipe('kart')===k}">${vue('kart',k)}<strong>${m}</strong></button>`).join('')}</div><p class="nt">${r.note}</p>`},
+  miens:()=>`<div class="sous">${[['persos','🙂','Personnages'],['cadres','🖼️','Cadres'],['fonds','🌄','Fonds'],['objets','🎱','Objets']].map(([k,i,n])=>`<button type="button" data-coll="${k}" aria-pressed="${coll===k}">${i} <span>${n}</span></button>`).join('')}</div>`+{
+   persos:()=>`<div class="sg">${dlMoi.tous.map((u,i)=>a('av:'+i)||i===av?`<button type="button" data-av="${i}" aria-pressed="${i===av}"><img src="${u}" alt="" loading="lazy" decoding="async"></button>`:'').join('')}</div>`,
+   cadres:()=>`<div class="sg gr"><button type="button" data-cadre="" aria-pressed="${!cadre()}"><i class="apercu"><img src="${dlMoi.tous[av]}" alt=""></i><strong>Aucun</strong></button>${CADRES.filter(x=>a('cadre:'+x[0])).map(([k,n])=>`<button type="button" data-cadre="${k}" aria-pressed="${cadre()===k}"><i class="apercu cadre-${k}"><img src="${dlMoi.tous[av]}" alt=""></i><strong>${n}</strong></button>`).join('')}</div>`,
+   fonds:()=>`<div class="sg fo">${FONDS.filter(x=>a('fond:'+x[0])).map(([k,n])=>`<button type="button" data-fond="${k}" aria-pressed="${fond()===k}">${vueFond(k)}<strong>${n}</strong></button>`).join('')}</div>`,
+   objets:()=>RAYONS.map(r=>(r.looks||[]).concat(r.aussi||[]).map(([f,n,l],i)=>{const port=i<(r.looks||[]).length,m=l.filter(([k])=>!k||a(f+':'+k));return m.length?`${tete(n)}<div class="sg ob3">${m.map(([k,t])=>`<button type="button" data-f="${f}" data-k="${k}" aria-pressed="${port&&equipe(f)===k}">${vue(f,k)}<strong>${t}</strong></button>`).join('')}</div>`:''}).join('')).join('')
+  }[coll]()+'<p class="nt">Tu trouves d’autres choses chaque jour dans la boutique.</p>',
   gagner:()=>`<div class="regles"><p><b translate="no">⚡ 10</b><span>pour chaque partie en ligne terminée</span></p><p><b translate="no">⚡ +20</b><span>si tu gagnes</span></p><p><b translate="no">⚡ +50</b><span>pour ta première partie de la journée</span></p></div><p>Il faut un vrai adversaire connecté à son compte, au hasard ou avec un ami. Les parties contre les robots ne rapportent rien.</p><p>Maximum 300 Volts par jour, et 5 parties par jour avec la même personne.</p>${connecte()?`<div class="jauge"><i style="width:${Math.min(100,W.today/MAXJOUR*100)}%"></i><span translate="no">${W.today} / ${MAXJOUR}</span></div>`:''}`
  };
- d.innerHTML=`<header><button type="button" class="x" data-x aria-label="Fermer">✕</button><h2>Boutique</h2><b class="solde" translate="no">⚡ ${connecte()?W.volts:0}</b></header><nav>${[['persos','🙂','Personnages'],['cadres','🖼️','Cadres'],['fonds','🌄','Fonds'],['jeux','🎱','Jeux'],['gagner','⚡','Gagner']].map(([k,i,n])=>`<button type="button" data-p="${k}" aria-pressed="${page===k}"><i>${i}</i><span>${n}</span></button>`).join('')}</nav><div class="corps">${connecte()?(pret?'':'<p class="info">Les Volts arrivent bientôt.</p>'):'<button type="button" class="co" data-co>Connecte-toi : 200 Volts offerts</button>'}${corps[page]()}</div>`;
+ d.innerHTML=`<header><button type="button" class="x" data-x aria-label="Fermer">✕</button><h2>Boutique</h2><b class="niv"><span>Niv.</span> <span translate="no">${moiNiv()}</span></b><b class="solde" translate="no">⚡ ${connecte()?W.volts:0}</b></header><nav>${[['jour','🛍️','Aujourd’hui'],['garage','🔧','Garage'],['miens','🎒','À moi'],['gagner','⚡','Gagner']].map(([k,i,n])=>`<button type="button" data-p="${k}" aria-pressed="${page===k}"><i>${i}</i><span>${n}</span></button>`).join('')}</nav><div class="corps">${connecte()?(pret?'':'<p class="info">Les Volts arrivent bientôt.</p>'):'<button type="button" class="co" data-co>Connecte-toi : 200 Volts offerts</button>'}${corps[page]()}</div>`;
  d.querySelector('.corps').scrollTop=y;
 }
 async function clic(e){
  const b=e.target.closest('button');if(!b)return;const s=b.dataset;
  if('x' in s)return fermer();
  if('co' in s){fermer();return navigateTo('profile')}
+ if(s.coll){coll=s.coll;dessiner();$('#dlShop .corps').scrollTop=0;return}
  if(s.p){page=s.p;dessiner();$('#dlShop .corps').scrollTop=0;return}
  if(s.av!==undefined){const i=+s.av;if(await acheter('av:'+i,`<img src="${dlMoi.tous[i]}" alt="">`,'Débloquer ce personnage')){dlMoi.choisir(i);dessiner()}return}
  if(s.cadre!==undefined){const k=s.cadre;if(!k||await acheter('cadre:'+k,`<i class="apercu cadre-${k}"><img src="${dlMoi.tous[dlMoi.av]}" alt=""></i>`,'Débloquer ce cadre'))mettreCadre(k);return}
@@ -149,7 +175,9 @@ const pm=$('#profile .pf-moi');
 if(pm){const c=document.createElement('button');c.type='button';c.innerHTML='🌄 <span>Changer de fond</span>';c.onclick=()=>ouvrir('fonds');pm.append(c);const b=document.createElement('button');b.type='button';b.className='dl-shopb';b.innerHTML='🛍️ <span>Boutique</span> <b class="dl-solde" translate="no">⚡ 0</b>';b.onclick=()=>ouvrir();pm.append(b)}
 const auth0=window.onlineRefreshAuth;let dernier=null;
 if(auth0)window.onlineRefreshAuth=function(){const p=auth0.apply(this,arguments);Promise.resolve(p).then(async()=>{const u=await moi(),id=u?u.id:'';
- if(u&&u.user_metadata&&typeof u.user_metadata.cadre==='string')ecrire('duelit-cadre',u.user_metadata.cadre);if(u&&u.user_metadata&&typeof u.user_metadata.fond==='string')ecrire('duelit-fond',u.user_metadata.fond);if(u&&u.user_metadata&&u.user_metadata.equipe&&typeof u.user_metadata.equipe==='object')ecrire('duelit-equipe',u.user_metadata.equipe);if(id!==dernier||!pret){dernier=id;charger()}else afficher()},()=>{});return p};
-window.dlVolts={a,equipe,niveau,vue,prix:PRIX,acheter,debut,fin,ouvrir,charger,get solde(){return connecte()?W.volts:0}};
+ if(u&&u.user_metadata&&typeof u.user_metadata.cadre==='string')ecrire('duelit-cadre',u.user_metadata.cadre);if(u&&u.user_metadata&&typeof u.user_metadata.fond==='string')ecrire('duelit-fond',u.user_metadata.fond);if(u&&u.user_metadata&&u.user_metadata.equipe&&typeof u.user_metadata.equipe==='object')ecrire('duelit-equipe',u.user_metadata.equipe);
+ /* le niveau est gardé avec le compte */
+ if(u){const g=+(u.user_metadata&&u.user_metadata.niv)||0;window.dlNiveauGarde=g;const l=window.dlNiveau||0;if(l>g)duelSupabase.auth.updateUser({data:{niv:l}}).catch(()=>{})}if(id!==dernier||!pret){dernier=id;charger()}else afficher()},()=>{});return p};
+window.dlVolts={a,enVente,requis,equipe,niveau,vue,prix:PRIX,acheter,debut,fin,ouvrir,charger,get solde(){return connecte()?W.volts:0}};
 afficher();if(connecte())charger();
 })();

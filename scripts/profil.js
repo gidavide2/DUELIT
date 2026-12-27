@@ -71,7 +71,8 @@ function fenetre(html,cls){
 const libre=k=>!window.dlVolts||dlVolts.a('av:'+k)||k===moi.av;
 /* le choix du personnage ; à moi = 0 : il est gardé pour tous les jeux */
 window.dlChoix=(actuel,fait,qui)=>{
- const d=fenetre(`<div class="top"><h3>Choisis ton personnage</h3><button type="button" class="x" data-x aria-label="Fermer">✕</button></div>${qui?'':'<p>Il sera le même dans tous les jeux.</p>'}<div class="grille">${TOUS.map((u,i)=>`<button type="button" data-k="${i}" aria-label="Personnage ${i+1}" class="${libre(i)?'':'ferme'}" aria-pressed="${i===actuel}"><img src="${u}" alt="" loading="lazy" decoding="async">${libre(i)?'':`<em translate="no">⚡ ${dlVolts.prix('av:'+i)}</em>`}</button>`).join('')}</div>`,'choix');
+ const d=fenetre(`<div class="top"><h3>Choisis ton personnage</h3><button type="button" class="x" data-x aria-label="Fermer">✕</button></div>${qui?'':'<p>Il sera le même dans tous les jeux.</p>'}<div class="grille">${TOUS.map((u,i)=>libre(i)||i===actuel?`<button type="button" data-k="${i}" aria-label="Personnage ${i+1}" aria-pressed="${i===actuel}"><img src="${u}" alt="" loading="lazy" decoding="async"></button>`:'').join('')}</div>${window.dlVolts?'<button type="button" class="ok" data-bout>🛍️ <span>Voir les personnages du jour</span></button>':''}`,'choix');
+ d.querySelector('[data-bout]')?.addEventListener('click',()=>{d.remove();dlVolts.ouvrir('jour')});
  if(qui)d.querySelector('h3').textContent='Choisis un personnage';
  d.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'center'});
  d.addEventListener('click',async e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=+b.dataset.k;

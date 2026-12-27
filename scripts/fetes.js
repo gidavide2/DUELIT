@@ -140,6 +140,8 @@ function hi(id){
  if(home){const c=document.createElement('div');c.id='dlFestHi';c.innerHTML=`<span>${F.ic}</span><strong>${F.hi}</strong><span>${F.ic}</span>`;
   const at=home.querySelector('#homeSlideTitle')?.closest('#home>*')||home.firstElementChild;at?at.before(c):home.prepend(c)}
 }
+/* l'iPhone colore la zone de l'heure avec la couleur de la page : on lui donne celle du haut du décor */
+function ciel(){if(!shownId)return;const nuit=mode()==='dark',c=shownId==='noel'?(nuit?'#020726':'#b3d3fb'):nuit?(/#[0-9a-f]{3,6}/i.exec(FEST[shownId].bg)||['#1a0d55'])[0]:'#fff6fb';document.documentElement.style.setProperty('--ciel',c);const m=document.getElementById('duelitThemeColor');if(m)m.setAttribute('content',c)}
 function deco(){
  const id=on()?cur.id:'';
  const r=document.documentElement;
@@ -150,6 +152,7 @@ function deco(){
  if(!id)return;
  const F=FEST[id];
  r.style.setProperty('--fest-bg',F.bg);
+ ciel();
  back=document.createElement('div');back.id='dlFestBg';back.setAttribute('aria-hidden','true');document.body.prepend(back);
  layer=document.createElement('div');layer.id='dlFest';layer.setAttribute('aria-hidden','true');
  let h='<div class="gar">';if(id!=='noel')for(let i=0;i<16;i++)h+=`<i style="--c:${F.c[i%F.c.length]};--d:${(i%4)*.35}s;left:${2+i*6.3}%;top:${[2,9,12,9][i%4]}px"></i>`;h+='</div>';
@@ -159,7 +162,7 @@ function deco(){
  paint();if(id==='noel')stop=window.dlScene.snow(layer.querySelector('canvas'),mode()==='dark');
  hi(id)
 }
-function refresh(){if(shownId==='noel'){shownId=null}deco();try{updateEffectiveTheme()}catch(e){}}
+function refresh(){if(shownId){shownId=null}deco();try{updateEffectiveTheme()}catch(e){}ciel()}
 window.dlFest={early(){if(!layer)deco()},on,mode,toggle,now:()=>cur?{...FEST[cur.id],id:cur.id}:null,off(){if(cur){put(cur.tag);deco()}},choose(){put(null);refresh()}};
 document.documentElement.classList.toggle('dl-fest',on());
 /* mode nuit de la fête posé avant la première image : pas d'éclair blanc */

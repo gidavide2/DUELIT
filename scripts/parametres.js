@@ -3,7 +3,6 @@ const $=s=>document.querySelector(s),root=document.documentElement;
 /* ---------- téléphone couché ---------- */
 const mq=matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 600px)');
 const FRAMES=['quiFrame','prefFrame','magFrame','bowlFrame','dunoFrame','footFrame','kartFrame','dunkFrame','shootFrame','goFrame','headFrame','imposteurFrame','loupFrame','ludoFrame','moulinFrame','poolFrame','seaFrame','skipolitFrame','soliFrame','undercoverFrame','whoFrame'];
-const veil=document.createElement('div');veil.id='dlUp';veil.hidden=true;veil.innerHTML='<div class="ph"><i></i></div><b>Tiens ton téléphone à la verticale</b>';document.body.append(veil);
 let turned=null,last='';
 /* dans l'application Android ou iPhone, l'écran est bloqué à la verticale : jamais de message ni de rotation ici */
 const appli=()=>{try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(e){return false}};
@@ -15,9 +14,11 @@ function turn(){
  if(mq.matches&&!appli()){f=FRAMES.map(id=>document.getElementById(id)).find(shown)||null;
   if(!f)up=true;else if(f.id==='skipolitFrame'||f.id==='headFrame'||wide(f))f=null}
  const a=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(window.orientation||0),deg=(a===270||a===-90)?90:-90;
- const sig=(f?f.id+deg+innerWidth+'x'+innerHeight:'')+up;
+ /* l'accueil et les pages restent dessinés à la verticale, sans message */
+ if(window.dlVertical)dlVertical(up,deg);
+ if(up)f=null;
+ const sig=f?f.id+deg+innerWidth+'x'+innerHeight:'';
  if(sig===last)return;last=sig;
- veil.hidden=!up;
  if(turned){turned.classList.remove('dl-turned');document.querySelectorAll('[data-dlflat]').forEach(e=>e.removeAttribute('data-dlflat'))}
  turned=f;root.classList.toggle('dl-rot',!!f);root.classList.toggle('dl-p90',!!f&&deg===90);root.classList.toggle('dl-m90',!!f&&deg===-90);
  if(f){f.classList.add('dl-turned');for(let p=f.parentElement;p&&p!==document.body;p=p.parentElement)p.setAttribute('data-dlflat','');
