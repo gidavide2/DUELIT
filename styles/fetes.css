@@ -21,3 +21,9 @@ html.dl-noel #dlFestHi::before{content:'';position:absolute;left:-6px;right:-6px
 /* la guirlande a sa place : les pages descendent un peu */
 html.dl-fest :is(#home,#discover,#ranking,#profile,#settings,#ideas)::before{content:'';display:block;height:28px}
 html.dl-noel #dlFest .gar{top:calc(env(safe-area-inset-top,0px) - 8px)}
+
+/* haut de l'iPhone (heure, batterie) : le décor passe derrière, les pages et les jeux commencent juste en dessous */
+#dlHaut{position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);z-index:2147479000;pointer-events:none;background:linear-gradient(180deg,#120840e6,#1a0d5599)}
+.app{border-top:env(safe-area-inset-top,0px) solid transparent;background-clip:padding-box}
+html body .screen.active:has(>iframe){box-sizing:border-box!important;padding-top:env(safe-area-inset-top,0px)!important}
+#duelitBoardModal{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)!important}

@@ -20,6 +20,10 @@
 })();
 </script><script src="scripts/qualite.js"></script><script src="scripts/chargeur.js"></script>
 <link rel="apple-touch-icon" href="./Éclair%20jaune%20sur%20dégradé%20vibrant.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DUELIT">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>DUELIT — Build it. Win it.</title>
 <link rel="stylesheet" href="styles/base.css">
 <style id="ic-css">.splash-logo,.logo{color:transparent!important;background:url(images/application/icone-originale.png) center/114% !important;overflow:hidden}html[data-ic="blue"] :is(.splash-logo,.logo){background-image:url(images/application/icone-bleue.webp)!important}.logo{border-radius:28%!important}
@@ -31,6 +35,7 @@ html.dl-loading #dlFest.playing .gar{display:block}
 </style><script>try{document.documentElement.dataset.ic=localStorage.getItem("duelit-app-icon")==="blue"?"blue":"original"}catch(e){}</script>
 <link rel="stylesheet" id="dl-fest-css" href="styles/fetes.css"><script id="dl-fest" src="scripts/fetes.js"></script></head>
 <body>
+<div id="dlHaut" aria-hidden="true"></div>
 
 <div id="splashScreen" class="splash-screen">
   <div class="splash-content">

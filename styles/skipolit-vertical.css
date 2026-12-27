@@ -1,5 +1,5 @@
 
-html.sk-rot #skipolitFrame,html.sk-rot-h #headFrame{position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;margin:0!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;border:0!important;border-radius:0!important;z-index:9000!important;width:var(--skw)!important;height:var(--skh)!important;transform:translate(-50%,-50%) rotate(var(--ska))!important;background:#1a0f3e}
+html.sk-rot #skipolitFrame,html.sk-rot-h #headFrame{position:fixed!important;left:50%!important;top:calc(50% + env(safe-area-inset-top,0px) / 2)!important;right:auto!important;bottom:auto!important;margin:0!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;border:0!important;border-radius:0!important;z-index:9000!important;width:calc(var(--skw) - env(safe-area-inset-top,0px))!important;height:var(--skh)!important;transform:translate(-50%,-50%) rotate(var(--ska))!important;background:#1a0f3e}
 html.sk-rot-h #headFrame{transform:translate(-50%,-50%) rotate(var(--hda))!important}
 html.hd-p90 #dlGear,html.hd-m90 #dlGear{display:grid!important;z-index:9100!important}
 html.hd-p90 #dlGear{left:8px!important;bottom:8px!important;right:auto!important;top:auto!important;transform:rotate(90deg)!important}

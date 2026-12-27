@@ -3,7 +3,7 @@
 #dlUp .ph{width:66px;height:112px;border-radius:16px;border:6px solid #fff;box-shadow:0 12px 26px #0008;animation:dlup 2.2s ease-in-out infinite;display:grid;place-items:end center;padding-bottom:6px}
 #dlUp .ph i{width:22px;height:5px;border-radius:4px;background:#fff}
 @keyframes dlup{0%,20%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
-html.dl-rot iframe.dl-turned{position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;margin:0!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;border:0!important;border-radius:0!important;z-index:9000!important;width:var(--dlw)!important;height:var(--dlh)!important;transform:translate(-50%,-50%) rotate(var(--dla))!important}
+html.dl-rot iframe.dl-turned{position:fixed!important;left:50%!important;top:calc(50% + env(safe-area-inset-top,0px) / 2)!important;right:auto!important;bottom:auto!important;margin:0!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;border:0!important;border-radius:0!important;z-index:9000!important;width:calc(var(--dlw) - env(safe-area-inset-top,0px))!important;height:var(--dlh)!important;transform:translate(-50%,-50%) rotate(var(--dla))!important}
 html.dl-rot,html.dl-rot body{overflow:hidden!important}
 html.dl-rot [data-dlflat]{transform:none!important;animation:none!important;filter:none!important;perspective:none!important;contain:none!important;will-change:auto!important}
 html.dl-rot nav,html.dl-rot .bottom-nav{display:none!important}

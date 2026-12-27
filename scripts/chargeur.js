@@ -48,7 +48,8 @@ const MSG={fr:'Le jeu n’a pas pu être chargé. Vérifie ta connexion internet
 window.dlJeu=(cadre,nom)=>{
  const f=document.getElementById(cadre),ecran=f.closest('.screen'),n=f.dlDemande=(f.dlDemande||0)+1,cle='jeu:'+cadre;
  try{window.dlMoi&&dlMoi.preparer(nom,f)}catch(e){console.warn('DUELIT profil',e)}
- const page=t=>window.dlQ?t.replace('<head>',()=>'<head>'+dlQ.entete()):t;
+ /* le cadre du jeu commence déjà sous l'heure de l'iPhone : le jeu ne doit pas laisser cette place une deuxième fois */
+ const page=t=>{t=t.replace(/env\(safe-area-inset-top(?:\s*,[^()]*)?\)/g,'0px');return window.dlQ?t.replace('<head>',()=>'<head>'+dlQ.entete()):t};
  if(pret.has(nom)){f.srcdoc=page(pret.get(nom));return}
  const encore=()=>f.dlDemande===n&&ecran.classList.contains('active');
  /* logo et barre seulement si le jeu met du temps à arriver */

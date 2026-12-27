@@ -22,7 +22,7 @@
 @media (prefers-reduced-motion:no-preference){.dl-amb img{animation:fxFloat 8s ease-in-out infinite}}
 @keyframes fxFloat{0%,100%{transform:translate(0,0) rotate(-9deg)}33%{transform:translate(7px,-20px) rotate(8deg)}66%{transform:translate(-8px,-6px) rotate(-3deg)}}
 .dl-has-amb{isolation:isolate}
-html body #connectFourGame#connectFourGame{background:transparent!important;min-height:100dvh}
+html body #connectFourGame#connectFourGame{background:transparent!important;min-height:calc(100dvh - env(safe-area-inset-top,0px))}
 html body:has(#connectFourGame.active){background:linear-gradient(180deg,#22077f 0%,#5614be 38%,#c933ab 68%,#ff8a6b 100%) fixed #22077f!important}
 html body:has(#connectFourGame.active) #dl-bg{display:none!important}
 .dl-amb[data-g=connect] u{position:absolute;left:50%;top:34%;width:220vmax;height:220vmax;margin:-110vmax;background:repeating-conic-gradient(#ffffff14 0 9deg,#0000 9deg 22deg);border-radius:50%;-webkit-mask:radial-gradient(#000 8%,#0000 62%);mask:radial-gradient(#000 8%,#0000 62%)}
@@ -77,7 +77,7 @@ html body:has(#connectFourGame.active) #dl-bg{display:none!important}
 }
 /* enchères sur téléphone : l'objet et les boutons tiennent sur le même écran */
 @media (max-width:699px) and (orientation:portrait){
-html body #game.screen.active{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-content:start;column-gap:8px;row-gap:6px;padding-top:6px!important;--art:clamp(92px,calc((100dvh - 450px)*.56),170px);--bh:clamp(62px,calc((100dvh - 450px)*.42),132px)}
+html body #game.screen.active{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-content:start;column-gap:8px;row-gap:6px;padding-top:6px!important;--art:clamp(92px,calc(((100dvh - env(safe-area-inset-top,0px)) - 450px)*.56),170px);--bh:clamp(62px,calc(((100dvh - env(safe-area-inset-top,0px)) - 450px)*.42),132px)}
 html body #game>*{grid-column:1/-1;margin:0!important;min-width:0}
 html body #game>.back{grid-column:1;grid-row:1;align-self:center;padding:7px 11px!important;min-height:0!important;height:36px;font-size:13px!important}
 html body #game>.auction-header{grid-column:2;grid-row:1;display:flex;justify-content:flex-end;align-items:center;padding:0 46px 0 0!important;min-height:36px}
@@ -120,7 +120,7 @@ html body #game .skip-button{height:34px!important;min-height:0!important;paddin
 html body #game .auction-message:empty{display:none}
 html body #game .auction-message{font-size:12px!important;line-height:1.2}
 
-html body #onlineGame.screen.active{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-content:start;column-gap:8px;row-gap:6px;padding-top:6px!important;--art:clamp(92px,calc((100dvh - 450px)*.56),170px);--bh:clamp(62px,calc((100dvh - 450px)*.42),132px)}
+html body #onlineGame.screen.active{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-content:start;column-gap:8px;row-gap:6px;padding-top:6px!important;--art:clamp(92px,calc(((100dvh - env(safe-area-inset-top,0px)) - 450px)*.56),170px);--bh:clamp(62px,calc(((100dvh - env(safe-area-inset-top,0px)) - 450px)*.42),132px)}
 html body #onlineGame>*{grid-column:1/-1;margin:0!important;min-width:0}
 html body #onlineGame>.back{grid-column:1;grid-row:1;align-self:center;padding:7px 11px!important;min-height:0!important;height:36px;font-size:13px!important}
 html body #onlineGame>.auction-header{grid-column:2;grid-row:1;display:flex;justify-content:flex-end;align-items:center;padding:0 46px 0 0!important;min-height:36px}
