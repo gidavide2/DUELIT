@@ -82,6 +82,7 @@ body.play{background:#0d3609;overflow:hidden}
 .flags button{border:2px solid transparent;border-radius:16px;background:#ffffff12;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;cursor:pointer;min-width:0}
 .flags img{width:54px;height:54px;flex:none;border-radius:50%;box-shadow:0 0 0 2px #fff,0 5px 9px #0009}
 .flags small{font-size:11px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flags .paye img{filter:brightness(.62)}.flags button{position:relative}.flags b{position:absolute;top:26px;left:50%;transform:translateX(-50%);padding:3px 8px;border-radius:12px;background:#140536;color:#ffe14d;font-size:13px;font-weight:900;white-space:nowrap;box-shadow:0 0 0 1px #ffe14d88}
 .flags button[aria-pressed=true]{border-color:#ffd23a;background:#ffd23a2b}
 .forms{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.forms button{border:3px solid transparent;border-radius:16px;background:#ffffff14;padding:6px;color:#fff;font-weight:900;cursor:pointer}.forms svg{width:100%;height:auto;display:block;border-radius:10px;margin-bottom:4px}
 .forms button[aria-pressed=true]{border-color:#ffd23a;box-shadow:0 0 14px #ffd23a99}
@@ -705,6 +706,8 @@ const AV=["images/personnages/petit-01.webp", "images/personnages/petit-02.webp"
 const GAME='foot',RK='duelit-resume-foot';
 const app=$('#app');
 const P=Object.assign({mode:'bot',level:1,time:15,goals:3,stade:0,names:['Moi','Joueur 2'],avs:[0,3],teams:['fr','be'],atk:['132','132'],def:['132','132'],pass:true,max:3},(()=>{try{return JSON.parse(localStorage.getItem('duelit-foot'))}catch(e){return null}})()||{});
+/* certaines équipes s'achètent dans la boutique */
+const bou=()=>{try{return parent.dlVolts}catch(e){return null}},aEq=id=>{const V=bou();return !V||V.a('pays:'+id)};P.teams=P.teams.map((t,i)=>aEq(t)?t:['fr','be'][i]);
 const savePrefs=()=>{try{localStorage.setItem('duelit-foot',JSON.stringify(P))}catch(e){}};
 const exit=()=>parent.postMessage(GAME+':exit','*');
 const RIMS=[['#4aa0ff','#003b9e'],['#ff6a5a','#9e0800']];
@@ -725,7 +728,7 @@ const teamRows=(i,title)=>`<h2>${title}</h2>`
 function sheet(kind,i){
  $('.sheet')?.remove();const v=document.createElement('div');v.className='sheet';
  let body='',title='';
- if(kind==='team'){title='Choisis ton équipe';body=`<div class="flags">${TEAMS.map(([id,n])=>`<button data-act="team" data-i="${i}" data-v="${id}" aria-pressed="${P.teams[i]===id}"><img src="${flagURL(id)}" alt=""><small>${n}</small></button>`).join('')}</div>`}
+ if(kind==='team'){title='Choisis ton équipe';body=`<div class="flags">${TEAMS.map(([id,n])=>`<button data-act="team" data-i="${i}" data-v="${id}" class="${aEq(id)?'':'paye'}" aria-pressed="${P.teams[i]===id}"><img src="${flagURL(id)}" alt=""><small>${n}</small>${aEq(id)?'':`<b translate="no">⚡ ${bou().prix('pays:'+id)}</b>`}</button>`).join('')}</div>`}
  else if(kind==='help'){title='Comment on gagne ?';body=`<div class="rules"><p>Touche un de tes palets, tire en arrière puis lâche : il part dans l’autre sens.</p><p>Chacun joue un coup à son tour.</p><p>Avec les passes : si ton tir envoie le ballon sur un autre de tes palets, tu rejoues avec ce palet.</p><p>Après un but, on se replace et l’équipe qui a encaissé engage.</p></div>`}
  else{const set=kind==='atk'?ATK:DEF;title=kind==='atk'?'Formation d’attaque':'Formation de défense';body=`<div class="forms">${['132','123','141','1212'].map(f=>`<button data-act="${kind}" data-i="${i}" data-v="${f}" aria-pressed="${P[kind][i]===f}">${mini(f,set)}<span>${f.split('').join('-')}</span></button>`).join('')}</div>`}
  v.innerHTML=`<div role="dialog"><header><b>${title}</b><button data-act="closesheet" aria-label="Fermer">✕</button></header>${body}</div>`;
@@ -1032,7 +1035,7 @@ document.addEventListener('click',e=>{
   case'time':P.time=+v;redo();break;
   case'goals':P.goals=+v;redo();break;
   case'stade':P.stade=+v;redo();break;
-  case'team':P.teams[i]=v;redo();break;
+  case'team':if(aEq(v)){P.teams[i]=v;redo()}else bou().acheter('pays:'+v,`<img src="${flagURL(v)}" alt="" style="width:120px;height:120px;border-radius:50%">`,tname(v)).then(ok=>{if(ok&&$('.sheet')){P.teams[i]=v;redo()}});break;
   case'atk':P.atk[i]=v;redo();break;
   case'def':P.def[i]=v;redo();break;
   case'av':parent.dlChoix(P.avs[i],k=>{P.avs[i]=k;redo()},i);break;

@@ -22,10 +22,24 @@ const appliquer=()=>{
  window.dlOmbres=n!=='basse';
  try{Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:()=>Math.min(PLAF[n],vrai())})}catch(e){}
 };
+/* la croix en haut à gauche répond toujours : si le téléphone n'envoie pas le « clic », on le fait nous-mêmes ;
+   et toucher juste à côté du bouton suffit */
+const coin=()=>{
+ let b=null,x=0,y=0,vise=false,t=0;const Q='[data-act=quit],[data-act=exit],[data-act=pause],[data-n=close],[data-n=quit],button.back,.rb,.round,.bk';
+ const vu=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.left<70&&r.top<110&&r.width<220?r:null};
+ const chercher=e=>{const d=e.target.closest&&e.target.closest('button,a,input,select,[role=button]');if(d)return vu(d)&&d.matches(Q)?d:null;
+  for(const q of document.querySelectorAll(Q)){const r=vu(q);if(r&&e.clientX<r.right+16&&e.clientY<r.bottom+14&&e.clientX>r.left-30&&e.clientY>r.top-30){const h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(h&&(q===h||q.contains(h)))return q}}return null};
+ addEventListener('pointerdown',e=>{b=chercher(e);x=e.clientX;y=e.clientY;vise=!!b&&b.contains(e.target)},true);
+ const lever=(X,Y)=>{if(!b||Math.hypot(X-x,Y-y)>24){b=null;return}const q=b;b=null;clearTimeout(t);t=setTimeout(()=>{t=0;if(q.isConnected&&vu(q))q.click()},vise?320:20)};
+ addEventListener('pointerup',e=>lever(e.clientX,e.clientY),true);
+ addEventListener('touchend',e=>{const c=e.changedTouches[0];if(c)lever(c.clientX,c.clientY)},true);
+ addEventListener('click',e=>{if(t&&vise){clearTimeout(t);t=0}},true);
+};
+coin();
 const Q=window.dlQ={niveau:'haute',choix,appli,
  mettre(v){if(v==='auto'){ecrire('duelit-qualite','');ecrire('duelit-qualite-auto','')}else ecrire('duelit-qualite',v);appliquer();if(v==='auto')mesurer()},
  /* ajouté au début de chaque jeu */
- entete:()=>`<script>(()=>{const n='${Q.niveau}',m=${PLAF[Q.niveau]},r=window.devicePixelRatio||1;document.documentElement.classList.add('q-'+n);window.dlOmbres=${Q.niveau!=='basse'};if(m<r)try{Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:()=>m})}catch(e){}})()<\/script><style>html.q-basse *,html.q-basse *::before,html.q-basse *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.q-basse .dl-amb,html.q-basse #bg b{display:none!important}</style>`
+ entete:()=>`<script>(()=>{const n='${Q.niveau}',m=${PLAF[Q.niveau]},r=window.devicePixelRatio||1;document.documentElement.classList.add('q-'+n);window.dlOmbres=${Q.niveau!=='basse'};(${coin})();if(m<r)try{Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:()=>m})}catch(e){}})()<\/script><style>html.q-basse *,html.q-basse *::before,html.q-basse *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.q-basse .dl-amb,html.q-basse #bg b{display:none!important}</style>`
 };
 appliquer();
 /* l'accueil est-il fluide ? sinon un niveau de moins, retenu pour la prochaine fois */

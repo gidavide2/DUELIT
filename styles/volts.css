@@ -93,3 +93,5 @@ i.vf{background:radial-gradient(90% 90% at 50% 0,#7c3aff,#3c0cb5 60%,#1e0660)}
 #dlShop header>*{white-space:nowrap}#dlShop header{gap:8px!important}#dlShop header h2{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .sous{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}.sous button{padding:9px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12.5px!important;min-width:0}
 @media(max-width:360px){#dlShop .niv{padding:7px 9px;font-size:12px}.sous button{font-size:9.8px!important}}
+
+.ob-pays img{width:62%!important;height:auto!important;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 3px #fff,0 8px 14px #0008}.dlAchat .ob-pays img{width:130px!important}

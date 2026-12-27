@@ -51,7 +51,7 @@ begin
     when 'pool:longue' then 400
     when 'cadre:bois' then 150 when 'cadre:glace' then 250 when 'cadre:feu' then 250
     when 'cadre:neon' then 400 when 'cadre:or' then 600 when 'cadre:volt' then 1000
-    when 'fond:ile' then 100 when 'fond:neige' then 100 when 'fond:foret' then 150 when 'fond:basket' then 150
+    when 'fond:neige' then 100 when 'fond:foret' then 150 when 'fond:basket' then 150
     when 'fond:neon' then 200 when 'fond:espace' then 250 when 'fond:lave' then 300 when 'fond:or' then 600 when 'fond:volt' then 1000
     when 'kart:moteur1' then 150 when 'kart:moteur2' then 300 when 'kart:moteur3' then 500 when 'kart:turbo1' then 100 when 'kart:turbo2' then 200
     when 'kart:turbo3' then 400 when 'kart:volant1' then 100 when 'kart:volant2' then 200 when 'kart:volant3' then 400 when 'kart:flamme' then 200
@@ -59,6 +59,11 @@ begin
     when 'ballon:or' then 400 when 'tapis:violet' then 100 when 'tapis:nuit' then 100 when 'queue:feu' then 150 when 'queue:glace' then 150
     when 'queue:or' then 400 when 'boule:lave' then 150 when 'boule:galaxie' then 150 when 'boule:or' then 400 when 'dos:feu' then 100
     when 'dos:glace' then 100 when 'dos:or' then 400
+    when 'fond:coucher' then 1500 when 'moto:rouge' then 200 when 'moto:verte' then 200 when 'moto:noire' then 300 when 'moto:feu' then 400
+    when 'moto:or' then 800 when 'moto:moteur1' then 150 when 'moto:moteur2' then 300 when 'moto:moteur3' then 500 when 'moto:freins1' then 100
+    when 'moto:freins2' then 200 when 'moto:freins3' then 400 when 'moto:guidon1' then 100 when 'moto:guidon2' then 200 when 'moto:guidon3' then 400
+    when 'pays:br' then 300 when 'pays:ar' then 300 when 'pays:es' then 250 when 'pays:eng' then 250 when 'pays:it' then 200
+    when 'pays:nl' then 200 when 'pays:ma' then 150 when 'pays:hr' then 150 when 'pays:sn' then 150 when 'pays:dk' then 100
     else 0 end;
 end $$;
 

@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="fr">
-<head>
+<head><script>/* quitter un jeu : la croix ramène toujours à l'accueil */
+addEventListener('message',function(e){if(typeof e.data!=='string'||!/^[a-z]+:exit$/.test(e.data))return;e.stopImmediatePropagation();
+ document.querySelectorAll('iframe[srcdoc]').forEach(function(f){if(f.contentWindow===e.source||f.getClientRects().length)f.removeAttribute('srcdoc')});window.navigateTo('home')},true);</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" id="duelitThemeColor" content="#f9f6ff"
@@ -26,7 +28,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>DUELIT — Build it. Win it.</title>
 <link rel="stylesheet" href="styles/base.css">
-<style id="ic-css">.splash-logo,.logo{color:transparent!important;background:url(images/application/icone-duelit.webp) center/cover !important;overflow:hidden}html[data-ic="original"] :is(.splash-logo,.logo){background:url(images/application/icone-originale.png) center/114% !important}html:not([data-ic="original"]):not([data-ic="blue"]) .splash-logo{width:176px!important;height:176px!important;border-radius:40px!important}html:not([data-ic="original"]):not([data-ic="blue"]) .splash-brand{display:none}html:not([data-ic="original"]):not([data-ic="blue"]) .splash-subtitle{margin-top:22px}html[data-ic="blue"] :is(.splash-logo,.logo){background-image:url(images/application/icone-bleue.webp)!important}.logo{border-radius:28%!important}
+<style id="ic-css">.splash-logo,.logo{color:transparent!important;background:url(images/application/icone-bleue.webp) center/cover !important;overflow:hidden}html[data-ic="original"] :is(.splash-logo,.logo){background:url(images/application/icone-originale.png) center/114% !important}html:not([data-ic="original"]):not([data-ic="blue"]) .splash-logo{width:176px!important;height:176px!important;border-radius:40px!important}html:not([data-ic="original"]):not([data-ic="blue"]) .splash-subtitle{margin-top:22px}html[data-ic="blue"] :is(.splash-logo,.logo){background-image:url(images/application/icone-bleue.webp)!important}.logo{border-radius:28%!important}
 .splash-screen{z-index:2147483640}html.dl-loading #dlFest{z-index:2147483641}.splash-screen.again{transition:opacity .22s ease,visibility .22s ease}.splash-screen.again .splash-content{animation:none}
 .splash-screen.hide .splash-logo{animation-play-state:paused}
 .splash-note{position:absolute;left:24px;right:24px;top:calc(50% + 122px);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;font-size:16px;font-weight:800;color:#6d6688;opacity:0;transition:opacity .4s}.splash-note.on{opacity:1}
@@ -112,6 +114,8 @@ html.dl-loading #dlFest.playing .gar{display:block}
         <button class="tile dl-tile game-qui" type="button" onclick="openQui()" data-search="qui entre nous de nous vote soiree amis question which of us wer von uns quien de nosotros wien vun eis"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/qui-entre-nous.webp"></span><span class="dl-copy"><small>JEU ENTRE AMIS</small><strong>Qui entre nous ?</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-mag" type="button" onclick="openMag()" data-search="magnat ile argent acheter quartiers loyer des plateau immobilier island money rent insel geld miete isla dinero alquiler insel geld loyer"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/magnat.webp"></span><span class="dl-copy"><small>STRATÉGIE</small><strong>Magnat</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-bowl" type="button" onclick="openBowl()" data-search="bowling quilles boule kegeln bolos bowlen keelen strike spare"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/bowling.webp"></span><span class="dl-copy"><small>ADRESSE</small><strong>Bowling</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
+        <button class="tile dl-tile game-moto" type="button" onclick="openMoto()" data-search="duel moto course motard route trafic voiture vitesse motorbike motorcycle traffic rider road motorrad verkehr moto carretera trafico motorrad strooss sport"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/duel-moto.webp"></span><span class="dl-copy"><small>SPORT</small><strong translate="no">Duel Moto</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
+        <button class="tile dl-tile game-quiz" type="button" onclick="openQuiz()" data-search="duel quiz questions culture generale drapeaux capitales pays histoire science trivia flags capitals countries allgemeinwissen fahnen hauptstadte preguntas banderas capitales froen fändelen heeptstied"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/duel-quiz.webp"></span><span class="dl-copy"><small>SOIRÉE</small><strong translate="no">Duel Quiz</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-dunk" type="button" onclick="openDunk()" data-search="duel dunk basket basketball ballon anneau panier voler flappy fly hoop korb canasta kuerf sport"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/duel-dunk.webp"></span><span class="dl-copy"><small>SPORT</small><strong translate="no">Duel Dunk</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-shoot" type="button" onclick="openShoot()" data-search="duel shoot basket basketball panier tir viser lancer korb canasta kuerf sport"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/duel-shoot.webp"></span><span class="dl-copy"><small>SPORT</small><strong translate="no">Duel Shoot</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-kart" type="button" onclick="openKart()" data-search="duel kart course voiture karting race racing auto rennen carrera coche circuit bolide sport"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/duel-kart.webp"></span><span class="dl-copy"><small>SPORT</small><strong translate="no">Duel Kart</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
@@ -329,6 +333,8 @@ html.dl-loading #dlFest.playing .gar{display:block}
   <section id="whoScreen" class="screen"><iframe id="whoFrame" title="Qui est-ce ?" allow="autoplay"></iframe></section>
   <section id="soliScreen" class="screen"><iframe id="soliFrame" title="Solitaire" allow="autoplay"></iframe></section>
   <section id="headScreen" class="screen"><iframe id="headFrame" title="Qui suis-je ?" allow="autoplay; accelerometer; gyroscope"></iframe></section>
+  <section id="motoScreen" class="screen"><iframe id="motoFrame" title="Duel Moto" allow="autoplay; gyroscope; accelerometer"></iframe></section>
+  <section id="quizScreen" class="screen"><iframe id="quizFrame" title="Duel Quiz" allow="autoplay; gyroscope; accelerometer"></iframe></section>
   <section id="dunkScreen" class="screen"><iframe id="dunkFrame" title="Duel Dunk" allow="autoplay"></iframe></section>
   <section id="shootScreen" class="screen"><iframe id="shootFrame" title="Duel Shoot" allow="autoplay"></iframe></section>
   <section id="kartScreen" class="screen"><iframe id="kartFrame" title="Duel Kart" allow="autoplay"></iframe></section>
@@ -414,9 +420,9 @@ html.dl-loading #dlFest.playing .gar{display:block}
         <h3 data-i18n="appIconTitle">Icône de DUELIT</h3>
         <p class="section-sub" data-i18n="appIconHint">Choisis l’icône qui apparaît dans l’application. Ton choix sera mémorisé sur cet appareil.</p>
         <div class="icon-choice-grid">
-          <button type="button" class="icon-choice" id="iconChoiceDuelit" onclick="selectAppIcon('duelit')"><img src="images/application/icone-duelit.webp" alt="Logo DUELIT"><strong translate="no">DUELIT</strong><small data-i18n="iconFree">Gratuit</small></button>
+          <button type="button" class="icon-choice" id="iconChoiceDuelit" onclick="selectAppIcon('duelit')"><img src="images/application/icone-bleue.webp" alt="Logo DUELIT"><strong translate="no">DUELIT</strong><small data-i18n="iconFree">Gratuit</small></button>
           <button type="button" class="icon-choice" id="iconChoiceOriginal" onclick="selectAppIcon('original')"><img src="images/application/icone-originale.png" alt="Icône originale DUELIT"><strong data-i18n="iconOriginal">Original</strong><small data-i18n="iconFree">Gratuit</small></button>
-          <button type="button" class="icon-choice" id="iconChoiceBlue" onclick="selectAppIcon('blue')"><img src="images/application/icone-bleue.webp" alt="Icône dégradée DUELIT"><strong data-i18n="iconGradient">Dégradé</strong><small data-i18n="iconFree">Gratuit</small></button>
+          <button type="button" class="icon-choice" id="iconChoiceBlue" hidden style="display:none" onclick="selectAppIcon('blue')"><img src="images/application/icone-bleue.webp" alt="Icône dégradée DUELIT"><strong data-i18n="iconGradient">Dégradé</strong><small data-i18n="iconFree">Gratuit</small></button>
           <button type="button" class="icon-choice locked" id="iconChoicePink" onclick="selectAppIcon('pink')"><span class="lock-mark">🔒</span><img src="images/application/icone-rose.webp" alt="Icône rose DUELIT"><strong data-i18n="iconPink">Rose</strong><small>👑 <span data-i18n="iconComingSoon">Bientôt disponible</span></small></button>
         </div>
         <p class="icon-note" id="iconChoiceMessage" data-i18n="iconOriginalSelected" aria-live="polite">L’icône originale est sélectionnée.</p>
@@ -910,6 +916,24 @@ addEventListener("message",e=>{const f=document.getElementById("kartFrame");if(e
 #kartFrame{width:100%;height:100%;border:0;display:block}
 body:has(#kartScreen.active) #duelitPartyFab,body:has(#kartScreen.active) .bottom-nav{display:none!important}
 </style>
+<script id="moto-host">
+window.openMoto=function(){showScreen("motoScreen");dlJeu("motoFrame","duel-moto")};
+addEventListener("message",e=>{const f=document.getElementById("motoFrame");if(e.data==="moto:exit"&&e.source===f.contentWindow){f.removeAttribute("srcdoc");navigateTo("discover")}});
+</script>
+<style id="moto-host-css">
+#motoScreen.screen.active{position:fixed;inset:0;z-index:5000;display:block;margin:0;padding:0;max-width:none!important;animation:none;background:#170b3f}
+#motoFrame{width:100%;height:100%;border:0;display:block}
+body:has(#motoScreen.active) #duelitPartyFab,body:has(#motoScreen.active) .bottom-nav{display:none!important}
+</style>
+<script id="quiz-host">
+window.openQuiz=function(){showScreen("quizScreen");dlJeu("quizFrame","duel-quiz")};
+addEventListener("message",e=>{const f=document.getElementById("quizFrame");if(e.data==="quiz:exit"&&e.source===f.contentWindow){f.removeAttribute("srcdoc");navigateTo("discover")}});
+</script>
+<style id="quiz-host-css">
+#quizScreen.screen.active{position:fixed;inset:0;z-index:5000;display:block;margin:0;padding:0;max-width:none!important;animation:none;background:#170b3f}
+#quizFrame{width:100%;height:100%;border:0;display:block}
+body:has(#quizScreen.active) #duelitPartyFab,body:has(#quizScreen.active) .bottom-nav{display:none!important}
+</style>
 <script id="dunk-host">
 window.openDunk=function(){showScreen("dunkScreen");dlJeu("dunkFrame","duel-dunk")};
 addEventListener("message",e=>{const f=document.getElementById("dunkFrame");if(e.data==="dunk:exit"&&e.source===f.contentWindow){f.removeAttribute("srcdoc");navigateTo("discover")}});
@@ -935,7 +959,7 @@ body:has(#shootScreen.active) #duelitPartyFab,body:has(#shootScreen.active) .bot
 html body .dl-resume-btn{display:block;width:100%;min-height:58px;margin:4px 0 18px;border:0;border-radius:40px;font-size:17px;font-weight:900;color:#00341a!important;background:linear-gradient(180deg,#8dffc0,#06e46e)!important;box-shadow:0 6px 0 #00873f,0 14px 22px -6px #0007,inset 0 2px 0 #fff9;cursor:pointer}
 html body .dl-resume-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #00873f}
 </style>
-<script>window.DL_ART5={"apps": "images/vignettes/theme-applications.webp", "cake": "images/vignettes/theme-gateau.webp", "mcdo": "images/vignettes/theme-fast-food.webp", "kebab": "images/vignettes/theme-kebab.webp", "island": "images/vignettes/theme-ile.webp", "pizza": "images/vignettes/theme-pizza.webp", "burger": "images/vignettes/theme-burger.webp", "crepe": "images/vignettes/theme-crepe.webp", "house": "images/vignettes/theme-maison.webp", "bed": "images/vignettes/theme-chambre.webp", "garden": "images/vignettes/theme-jardin.webp"}</script>
+<script>window.DL_ART5={"apps": "images/vignettes/theme-applications.webp", "cake": "images/vignettes/theme-gateau.webp", "mcdo": "images/vignettes/theme-fast-food.webp", "kebab": "images/vignettes/theme-kebab.webp", "island": "images/vignettes/theme-ile.webp", "outfit": "images/vignettes/theme-tenue.webp", "pizza": "images/vignettes/theme-pizza.webp", "burger": "images/vignettes/theme-burger.webp", "crepe": "images/vignettes/theme-crepe.webp", "house": "images/vignettes/theme-maison.webp", "bed": "images/vignettes/theme-chambre.webp", "garden": "images/vignettes/theme-jardin.webp"}</script>
 <script id="dl-home" src="scripts/accueil.js"></script>
 <link rel="stylesheet" id="dl-home-css" href="styles/accueil.css">
 <script src="scripts/encheres-3d.js"></script>
@@ -952,6 +976,7 @@ html body .dl-resume-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #00
 <script type="application/json" id="dl3-bedroom" data-src="modeles-3d/chambre.json"></script>
 <script type="application/json" id="dl3-garden" data-src="modeles-3d/jardin.json"></script>
 <script type="application/json" id="dl3-island" data-src="modeles-3d/ile.json"></script>
+<script type="application/json" id="dl3-outfit" data-src="modeles-3d/tenue.json"></script>
 <script id="dl-3d" src="scripts/moteur-3d.js"></script>
 <script id="dl-lay" src="scripts/creations-photo.js"></script>
 <script id="dl-bid" src="scripts/encheres.js"></script>

@@ -14,6 +14,7 @@ body[data-gk="cake"]{--gk:#ffc0d8;--gkd:#d34781;--gkt:#540027;--gkbg:radial-grad
 body[data-gk="mcdo"]{--gk:#ffd23c;--gkd:#b58a00;--gkt:#3a2400;--gkbg:repeating-linear-gradient(90deg,#ffffff0f 0 18px,#0000 18px 46px),linear-gradient(165deg,#b20c00,#3b0005)}
 body[data-gk="kebab"]{--gk:#ffb45a;--gkd:#c96601;--gkt:#321600;--gkbg:repeating-linear-gradient(135deg,#ffffff0d 0 16px,#0000 16px 34px),linear-gradient(165deg,#8a3700,#2a0f00)}
 body[data-gk="island"]{--gk:#ffe28a;--gkd:#d09f12;--gkt:#2e2000;--gkbg:radial-gradient(ellipse 26px 7px at 50% 50%,#ffffff22 98%,#0000) 0 0/78px 46px,linear-gradient(165deg,#008ac2,#003b61)}
+body[data-gk="outfit"]{--gk:#ff9ad0;--gkd:#c43c8c;--gkt:#3a0524;--gkbg:radial-gradient(circle 3px,#ffffff2b 98%,#0000) 0 0/34px 34px,linear-gradient(165deg,#a2328e,#3b1173)}
 body[data-gk="garden"]{--gk:#a9ff4f;--gkd:#5aaf0b;--gkt:#123000;--gkbg:radial-gradient(ellipse 18px 9px at 50% 50%,#b6ff9a26 98%,#0000) 0 0/74px 58px,radial-gradient(ellipse 9px 18px at 50% 50%,#7cf89722 98%,#0000) 37px 29px/74px 58px,linear-gradient(165deg,#01804d,#002f1d)}
 
 body[data-gk],body[data-gk] #dl-bg{background:var(--gkbg)!important}
@@ -39,3 +40,5 @@ html body[data-gk] :is(.duelit-mode-card,.db-mode-card,.mode-card).active .db-mo
 html body[data-gk] :is(#ticTacToe,#connectFour,#setup,#duelitBoardModal) :is(.cta,.primary-button,.db-start){color:var(--gkt)!important;background:var(--gk)!important;box-shadow:0 6px 0 var(--gkd),0 14px 22px -6px #0008,inset 0 2px 0 #fff8!important}
 html body[data-gk] :is(#ticTacToe,#connectFour,#setup,#duelitBoardModal) :is(.content-card,#dbSetup){border:2px solid var(--gk)!important;border-radius:28px!important;box-shadow:0 16px 30px -12px #000b!important}
 @media (prefers-reduced-motion:reduce){#gk-fx{display:none}.gk-hero,.gk-hero img{animation:none}}
+
+body[data-gk="outfit"] .gk-hero{--hy:10%!important}

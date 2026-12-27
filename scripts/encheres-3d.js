@@ -66,6 +66,10 @@ const SONGS={
   m:['0 . 4 . 2 . 5 .|4 - 2 - 0 - . .|3 . 5 . 4 . 2 .|1 - - - . . . .','7 . 4 . 5 . 2 .|3 - 4 - 6 - . .|5 . 4 . 2 . 1 .|0 - - - . . . .']},
  kart:{i:['marimba','flute'],root:64,sc:[0,2,4,5,7,9,11],bpm:138,style:'strum',c:[0,3,4,0,5,3,4,0],
   m:['4 . 4 5 7 . 5 4|5 . 5 7 9 . 7 .|7 5 4 . 5 . 2 .|4 - . 2 4 . . .','7 . 9 7 5 . 4 .|3 . 5 3 2 . 4 .|5 . 7 5 4 . 2 .|0 - . 2 0 . . .']},
+ moto:{i:['uke','marimba'],root:57,sc:[0,2,4,5,7,9,11],bpm:132,style:'strum',c:[0,5,3,4,0,3,4,0],
+  m:['0 . 4 . 7 - 4 .|5 . 7 . 5 - . .|3 . 5 . 7 - 5 .|4 - - - . . . .','7 . 5 . 4 - 7 .|3 . 5 . 6 - . .|4 . 2 . 1 . 2 .|0 - - - . . . .']},
+ quiz:{i:['uke','marimba'],root:62,sc:[0,2,4,5,7,9,11],bpm:108,style:'strum',c:[0,5,3,4,0,3,4,0],
+  m:['0 . 4 . 7 - 4 .|5 . 7 . 5 - . .|3 . 5 . 7 - 5 .|4 - - - . . . .','7 . 5 . 4 - 7 .|3 . 5 . 6 - . .|4 . 2 . 1 . 2 .|0 - - - . . . .']},
  dunk:{i:['uke','marimba'],root:65,sc:[0,2,4,5,7,9,11],bpm:118,style:'strum',c:[0,5,3,4,0,3,4,0],
   m:['0 . 4 . 7 - 4 .|5 . 7 . 5 - . .|3 . 5 . 7 - 5 .|4 - - - . . . .','7 . 5 . 4 - 7 .|3 . 5 . 6 - . .|4 . 2 . 1 . 2 .|0 - - - . . . .']},
  shoot:{i:['uke','marimba'],root:60,sc:[0,2,4,5,7,9,11],bpm:108,style:'strum',c:[0,5,3,4,0,3,4,0],
@@ -104,6 +108,8 @@ const SONGS={
   m:['0 - 2 3 4 - 3 2|3 - 5 - 4 - . .|4 - 6 7 6 - 4 3|4 - - - . . . .','7 - 6 4 5 - 4 2|3 - 2 - 3 - . .|1 - 3 2 1 - 0 -|0 - - - . . . .']},
  island:{i:['uke','vibes'],root:70,sc:MAJ,bpm:84,style:'strum',swing:.6,c:[0,3,4,0,5,3,4,0],
   m:['2 - 4 . 7 - 4 .|5 - - . 3 - . .|4 - 6 . 8 - 6 .|7 - - - 4 - . .','9 - 7 . 4 - 7 .|8 - 7 . 5 - . .|6 - 4 . 1 - 4 .|2 - - - 0 - . .']},
+ outfit:{i:['vibes','uke'],root:67,sc:MAJ,bpm:112,style:'bounce',c:[0,5,3,4,0,5,3,4],
+  m:['4 . 4 2 . 4 7 .|5 . 5 4 . 2 . .|3 . 3 5 . 7 5 .|4 - . 2 4 . . .','7 . 7 9 . 7 5 .|4 . 4 5 . 4 2 .|3 . 5 7 . 5 3 .|4 - 2 . 0 - . .']},
  apps:{i:['vibes','marimba'],root:64,sc:MAJ,bpm:100,style:'arp',c:[0,4,5,3,0,4,3,0],
   m:['0 . 4 . 2 . 7 .|6 . 4 . 1 - . .|2 . 5 . 7 . 9 .|8 - 7 . 5 - . .','4 . 7 . 9 . 7 .|6 - 4 . 1 . 4 .|5 . 3 . 7 . 5 .|4 - - - . . . .']}
 };
@@ -169,7 +175,7 @@ function startMusic(k){
 }
 /* la musique ne joue que pendant une partie */
 const vis=e=>!!e&&e.getClientRects().length>0;
-const FRAMES=['quiFrame','prefFrame','magFrame','bowlFrame','footFrame','kartFrame','dunkFrame','shootFrame','headFrame','soliFrame','whoFrame','seaFrame','poolFrame','goFrame','ludoFrame','moulinFrame','dunoFrame','skipolitFrame','imposteurFrame','undercoverFrame','loupFrame'];
+const FRAMES=['quiFrame','prefFrame','magFrame','bowlFrame','footFrame','kartFrame','motoFrame','quizFrame','dunkFrame','shootFrame','headFrame','soliFrame','whoFrame','seaFrame','poolFrame','goFrame','ludoFrame','moulinFrame','dunoFrame','skipolitFrame','imposteurFrame','undercoverFrame','loupFrame'];
 function inGame(){
  for(const id of FRAMES){const f=document.getElementById(id);if(vis(f)&&f.hasAttribute('srcdoc'))return id}
  for(const id of ['dbPlay','ticTacToeGame','connectFourGame','game','onlineGame','results']){if(vis(document.getElementById(id)))return id}
@@ -180,7 +186,7 @@ function songKey(){
  const g=inGame();
  /* dès les réglages, la mélodie du jeu */
  if(!g){const k=document.body.dataset.gk||(vis(document.querySelector('#setup.active'))?'pizza':'');return k?({connect:'c4',bed:'bedroom'}[k]||k):''}
- const fixed={quiFrame:'qui',prefFrame:'pref',magFrame:'mag',bowlFrame:'bowl',footFrame:'foot',kartFrame:'kart',dunkFrame:'dunk',shootFrame:'shoot',headFrame:'head',soliFrame:'soli',whoFrame:'who',seaFrame:'sea',poolFrame:'pool',goFrame:'go',ludoFrame:'ludo',moulinFrame:'moulin',dunoFrame:'duno',skipolitFrame:'skipolit',imposteurFrame:'imposteur',undercoverFrame:'undercover',loupFrame:'loup',ticTacToeGame:'ttt',connectFourGame:'c4'}[g];
+ const fixed={quiFrame:'qui',prefFrame:'pref',magFrame:'mag',bowlFrame:'bowl',footFrame:'foot',kartFrame:'kart',motoFrame:'moto',quizFrame:'quiz',dunkFrame:'dunk',shootFrame:'shoot',headFrame:'head',soliFrame:'soli',whoFrame:'who',seaFrame:'sea',poolFrame:'pool',goFrame:'go',ludoFrame:'ludo',moulinFrame:'moulin',dunoFrame:'duno',skipolitFrame:'skipolit',imposteurFrame:'imposteur',undercoverFrame:'undercover',loupFrame:'loup',ticTacToeGame:'ttt',connectFourGame:'c4'}[g];
  if(fixed)return fixed;
  if(g==='dbPlay')return window.dlKindNow?.()||'chess';
  try{return window.dlBuild.kind(selectedTheme)||'pizza'}catch(e){return 'pizza'}
@@ -236,7 +242,7 @@ window.DAudio={get music(){return A.music},get sfx(){return A.sfx},songs:SONGS,s
 /* bouton ⚙ des jeux qui n'ont pas le leur */
 const gear=document.createElement('button');gear.id='dlGear';gear.type='button';gear.textContent='⚙️';gear.setAttribute('aria-label','Paramètres du jeu');gear.hidden=true;document.body.append(gear);
 gear.onclick=()=>panel();
-const POS={get poolFrame(){return innerHeight>innerWidth*1.02?'left:6px;bottom:6px':'right:6px;bottom:4px'},seaFrame:'right:10px;bottom:8px',bowlFrame:'right:10px;bottom:12px',get prefFrame(){return innerWidth<700?'right:8px;top:calc(max(7px,env(safe-area-inset-top)) + 60px)':'right:12px;top:calc(max(7px,env(safe-area-inset-top)) + 12px)'},get quiFrame(){return innerWidth<700?'right:8px;top:calc(max(7px,env(safe-area-inset-top)) + 60px)':'right:12px;top:calc(max(7px,env(safe-area-inset-top)) + 12px)'},get magFrame(){return innerWidth<700?'right:8px;top:calc(max(7px,env(safe-area-inset-top)) + 56px)':'right:12px;top:calc(max(7px,env(safe-area-inset-top)) + 72px)'},whoFrame:'right:10px;bottom:8px',soliFrame:'right:10px;bottom:8px',headFrame:'right:10px;bottom:8px',footFrame:'right:10px;bottom:8px',kartFrame:'right:62px;top:calc(max(10px,env(safe-area-inset-top)) + 108px)',dunkFrame:'right:10px;bottom:8px',shootFrame:'right:10px;bottom:8px',goFrame:'right:12px;top:12px',ticTacToeGame:'right:12px;bottom:14px',connectFourGame:'right:12px;bottom:14px',game:'right:12px;top:12px',onlineGame:'right:12px;top:12px',results:'right:12px;top:12px',dbPlay:'right:12px;bottom:14px',imposteurFrame:'left:12px;top:12px',undercoverFrame:'left:12px;top:12px',loupFrame:'right:64px;top:12px',moulinFrame:'right:12px;top:12px',ludoFrame:'right:12px;top:10px'};
+const POS={get poolFrame(){return innerHeight>innerWidth*1.02?'left:6px;bottom:6px':'right:6px;bottom:4px'},seaFrame:'right:10px;bottom:8px',bowlFrame:'right:10px;bottom:12px',get prefFrame(){return innerWidth<700?'right:8px;top:calc(max(7px,env(safe-area-inset-top)) + 60px)':'right:12px;top:calc(max(7px,env(safe-area-inset-top)) + 12px)'},get quiFrame(){return innerWidth<700?'right:8px;top:calc(max(7px,env(safe-area-inset-top)) + 60px)':'right:12px;top:calc(max(7px,env(safe-area-inset-top)) + 12px)'},get magFrame(){return innerWidth<700?'right:8px;top:calc(max(7px,env(safe-area-inset-top)) + 56px)':'right:12px;top:calc(max(7px,env(safe-area-inset-top)) + 72px)'},whoFrame:'right:10px;bottom:8px',soliFrame:'right:10px;bottom:8px',headFrame:'right:10px;bottom:8px',footFrame:'right:10px;bottom:8px',kartFrame:'right:62px;top:calc(max(10px,env(safe-area-inset-top)) + 108px)',motoFrame:'right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 250px)',quizFrame:'right:10px;bottom:8px',dunkFrame:'right:10px;bottom:8px',shootFrame:'right:10px;bottom:8px',goFrame:'right:12px;top:12px',ticTacToeGame:'right:12px;bottom:14px',connectFourGame:'right:12px;bottom:14px',game:'right:12px;top:12px',onlineGame:'right:12px;top:12px',results:'right:12px;top:12px',dbPlay:'right:12px;bottom:14px',imposteurFrame:'left:12px;top:12px',undercoverFrame:'left:12px;top:12px',loupFrame:'right:64px;top:12px',moulinFrame:'right:12px;top:12px',ludoFrame:'right:12px;top:10px'};
 function tick(){
  let g=inGame();
  /* sur les écrans de réglages, le bouton gênerait */
@@ -252,7 +258,7 @@ function tick(){
  if(g==='soliFrame'){const d=document.getElementById(g).contentDocument;if(!d?.querySelector('.hud')||[...d.querySelectorAll('.dnet,.veil,.pass')].some(x=>x.getClientRects().length))g=''}
  if(g==='headFrame'){const d=document.getElementById(g).contentDocument;if(!d?.querySelector('.hud')||[...d.querySelectorAll('.dnet,.veil,.pass')].some(x=>x.getClientRects().length))g=''}
  if(g==='kartFrame'){const d=document.getElementById(g).contentDocument;if(!d?.querySelector('.mini')||[...d.querySelectorAll('.dnet,.veil')].some(x=>x.getClientRects().length))g=''}
- if(g==='dunkFrame'||g==='shootFrame'){const d=document.getElementById(g).contentDocument;if(!d?.querySelector('.sc')||[...d.querySelectorAll('.dnet,.veil')].some(x=>x.getClientRects().length))g=''}
+ if(g==='motoFrame'||g==='quizFrame'||g==='dunkFrame'||g==='shootFrame'){const d=document.getElementById(g).contentDocument;if(!d?.querySelector('.sc')||[...d.querySelectorAll('.dnet,.veil')].some(x=>x.getClientRects().length))g=''}
  if(g==='footFrame'){const d=document.getElementById(g).contentDocument;if(!d?.querySelector('.hud')||[...d.querySelectorAll('.dnet,.veil,.pass')].some(x=>x.getClientRects().length))g=''}
  if(g==='goFrame'){const d=document.getElementById(g).contentDocument;if(!d?.querySelector('.board')||[...d.querySelectorAll('.dnet,.veil')].some(x=>x.getClientRects().length))g=''}
  if(g==='ludoFrame'){const d=document.getElementById(g).contentDocument;if(!d?.querySelector('.board')||[...d.querySelectorAll('.dnet,.veil')].some(x=>x.getClientRects().length))g=''}
@@ -515,7 +521,43 @@ island:['Île de rêve','🏝️','Qui a la plus belle île ?',['Dream Island','
 🚁|Héliport|Helipad|2|4
 🐢|Tortues|Sea turtle|1|4
 🐬|Dauphins|Dolphin|2|4
-🪢|Hamac|Hammock|1|4`]
+🪢|Hamac|Hammock|1|4`],
+outfit:['Tenue parfaite','👗','Qui a la plus belle tenue ?',['Perfect Outfit','Perfektes Outfit','Conjunto perfecto','Perfekten Outfit'],['une veste ou un manteau','un haut ou une robe','des chaussures','un bas','un accessoire'],`
+🧥|Blouson en cuir|Leather jacket|2|0
+🧥|Long manteau|Overcoat|2|0
+🤵|Veste de costume|Suit|2|0
+🧥|Doudoune verte|Down jacket|1|0
+🧥|Veste en jean|Jean jacket|1|0
+👕|T-shirt blanc|T-shirt|1|1
+👕|Marinière|Breton shirt|1|1
+👔|Chemise bleue|Dress shirt|2|1
+🧶|Pull en laine|Sweater|1|1
+👕|Sweat à capuche|Hoodie|1|1
+🎽|Maillot de sport|Sports jersey|0|1
+🎽|Débardeur noir|Sleeveless shirt|0|1
+👗|Robe rouge|Dress|2|1
+👗|Robe de soirée dorée|Evening gown|2|1
+👟|Baskets blanches|Sneakers|1|2
+👞|Chaussures en cuir|Dress shoe|2|2
+🥾|Bottes noires|Boot|1|2
+👠|Talons rouges|High-heeled shoe|2|2
+👡|Sandales en cuir|Sandal|0|2
+👖|Jean bleu|Jeans|1|3
+👖|Pantalon noir|Trousers|2|3
+🩳|Short beige|Shorts|0|3
+👖|Jogging gris|Sweatpants|0|3
+🩷|Jupe plissée|Skirt|1|3
+🧢|Casquette bleue|Baseball cap|1|4
+🎩|Chapeau élégant|Fedora|2|4
+🧶|Bonnet à pompon|Knit cap|0|4
+🕶️|Lunettes de soleil|Sunglasses|2|4
+🧣|Écharpe rouge|Scarf|1|4
+👜|Sac à main|Handbag|2|4
+🎒|Sac à dos|Backpack|0|4
+⌚|Montre en or|Watch|2|4
+📿|Collier de perles|Necklace|2|4
+👔|Cravate|Necktie|1|4
+🟤|Ceinture en cuir|Belt (clothing)|1|4`]
 };
 const more={},byName={};
 for(const [k,[theme,icon,question,tr,cats,list]] of Object.entries(D)){
@@ -1617,12 +1659,13 @@ scenes.island=function(names){
  names.forEach(n=>{const p=PLACE[n];if(p)p[2](kit(add,p[0],0,p[1],1))});
  return {objs,at:[0,.2,.15],dist:11.2,fov:.47,pitch:.62,yaw:0,shadow:3.6,bg:['#a8e4ff','#047fd2'],light:[-.55,.8,.45],ao:.06};
 };
+scenes.outfit=()=>({objs:[],at:[0,0,0],dist:5,fov:.4,pitch:.5,shadow:2,bg:['#ffc9e6','#b06bea'],light:[-.5,.8,.5]});
 scenes.apps=()=>({objs:[],at:[0,0,0],dist:5,fov:.4,pitch:.5,shadow:2,bg:['#222','#111'],light:[-.5,.8,.5]});
 })();
 /* ===== DUELIT : l'aperçu de chaque création se construit à chaque achat ===== */
 (()=>{
 'use strict';
-const kind=t=>({'Pizza':'pizza','Crêpe':'crepe','Burger':'burger','Maison':'house','Chambre':'bedroom','Jardin':'garden','Téléphone':'apps','Gâteau':'cake','Menu':'mcdo','Kebab':'kebab','Île':'island'})[String(t||'').split(' ')[0]]||'';
+const kind=t=>({'Pizza':'pizza','Crêpe':'crepe','Burger':'burger','Maison':'house','Chambre':'bedroom','Jardin':'garden','Téléphone':'apps','Gâteau':'cake','Menu':'mcdo','Kebab':'kebab','Île':'island','Tenue':'outfit'})[String(t||'').split(' ')[0]]||'';
 const has=(n,...w)=>w.some(x=>n.includes(x));
 /* hasard stable : la même garniture reste à la même place */
 const rnd=seed=>{let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507)+0x6d2b79f5|0;return((h>>>0)%10000)/10000}};
