@@ -532,6 +532,7 @@ function initializeLanguage(){
 
 /* APPARENCE CLAIRE / SOMBRE / TELEPHONE */
 function getEffectiveTheme(mode){
+  if(window.dlApp&&window.dlApp.on())return window.dlApp.base();
   if(window.dlFest&&window.dlFest.on())return window.dlFest.mode();
   if(mode==="system")return systemThemeQuery&&systemThemeQuery.matches?"dark":"light";
   if(mode==="yellow")return "yellow";
@@ -564,7 +565,7 @@ function updateEffectiveTheme(){
 }
 
 function applyTheme(mode){
-  window.dlFest&&window.dlFest.off();
+  window.dlApp&&window.dlApp.off();window.dlFest&&window.dlFest.off();
   if(!["light","dark","yellow","system"].includes(mode))mode="system";
   appearanceMode=mode;
   storageSet("duelit-appearance",mode);
@@ -573,7 +574,7 @@ function applyTheme(mode){
 }
 
 function toggleTheme(){
-  if(window.dlFest&&window.dlFest.on())return window.dlFest.toggle();
+  if(!(window.dlApp&&window.dlApp.on())&&window.dlFest&&window.dlFest.on())return window.dlFest.toggle();
   const current=getEffectiveTheme(appearanceMode);
   applyTheme(current==="dark"?"light":"dark");
 }

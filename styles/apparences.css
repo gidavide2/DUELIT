@@ -1,0 +1,49 @@
+/* le jeton des Volts */
+.vj{width:1.25em!important;height:1.25em!important;object-fit:contain!important;display:inline-block!important;vertical-align:-.26em;margin:0!important;border-radius:0!important;filter:drop-shadow(0 1px 1px #0006)!important;aspect-ratio:auto!important}
+#dlShop nav i .vj{width:25px!important;height:25px!important;vertical-align:0}
+#dlShop nav{grid-template-columns:repeat(5,1fr)!important}
+#dlGain b .vj{width:1.15em!important;height:1.15em!important}
+/* le rayon Style */
+.sty .im{position:relative;display:block;height:150px;overflow:hidden;border-radius:14px}
+.sty .im .ap{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:14px!important;display:block}
+.q4{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:100%;height:100%;font-style:normal;border-radius:12px;overflow:hidden}
+.q4 img{width:100%!important;height:100%!important;min-height:0;object-fit:cover!important;display:block;border-radius:0!important;filter:none!important}
+.sty .mis{position:absolute;left:6px;top:6px;padding:4px 9px;border-radius:14px;background:#12a563;color:#fff;font-size:12px;font-weight:900}
+.dlAchat .ap{width:150px;height:190px;object-fit:cover;border-radius:18px;border:3px solid #ffffff55}.dlAchat .q4{width:200px;height:200px;margin:0 auto 6px}
+#dlShop .sty .ca.bas .im,#dlShop .sty .ca.bas .im *,#dlShop .sty .ca.acquis .im,#dlShop .sty .ca.acquis .im *{filter:none!important;opacity:1!important}#dlShop .sty .ca.acquis .im::after,#dlShop .sty .ca.acquis::after{display:none!important}
+#dlShop .sous:has([data-style]){grid-template-columns:1fr 1fr!important}
+/* dans les réglages */
+.pv-ap{background-size:cover!important;background-position:center!important}.pv-plus{display:grid!important;place-items:center;background:linear-gradient(160deg,#ffe27a,#ff8a3d)!important;font-size:19px;padding:0!important}
+.st-themes .ti{grid-column:1/-1;margin:12px 2px 0;font-weight:900;font-size:14px}
+.st-themes .q4{width:56px;height:62px;border:3px solid #fff;box-shadow:0 6px 9px -3px #0008;box-sizing:border-box}
+
+/* ---------- les apparences ---------- */
+#dlAppBg{position:fixed;inset:0;z-index:-1;background:center/cover no-repeat;pointer-events:none}
+html.dl-app body[class],html.dl-app body{background:transparent!important}
+html.dl-app,html.dl-app[data-duelit-theme]{background:var(--app-haut,#1a0d55)!important}
+html.dl-app #dl-bg,html.dl-app #cfgBg,html.dl-app .app:before,html.dl-app .app:after{display:none!important}
+html[data-app=rose] body[class],html[data-app=rose] body{--c1:#ff3d95;--c2:#fff;--bo:#fff;--ra:26px;--surface-card:#fff5fa;--surface-soft:#ffe3f0;--surface:#fff5faed;--text-main:#8a0f52;--text-muted:#a84d7c;--border:#ffb3d6;--ink:#8a0f52;color:#8a0f52}
+html[data-app=neon] body[class]{--c1:#ff2fd0;--c2:#fff;--bo:#19e3ff;--ra:16px;--surface-card:#150739;--surface-soft:#24105a;--surface:#150739ed;--text-main:#fff;--text-muted:#c0b0ee;--border:#19e3ff77;--ink:#fff}
+html[data-app=lave] body[class]{--c1:#ff5a12;--c2:#fff;--bo:#ff8a1f;--ra:16px;--surface-card:#2a0a06;--surface-soft:#47140a;--surface:#2a0a06ed;--text-main:#fff2d8;--text-muted:#e8b48e;--border:#ff8a1f66;--ink:#fff2d8}
+html[data-app=galaxie] body[class]{--c1:#8a4bff;--c2:#fff;--bo:#9d7bff;--ra:28px;--surface-card:#1b0d4d;--surface-soft:#2c1670;--surface:#1b0d4ded;--text-main:#fff;--text-muted:#c4b2f2;--border:#9d7bff66;--ink:#fff}
+html[data-app=or] body[class]{--c1:#d9a83c;--c2:#1a1203;--bo:#e0b04a;--ra:14px;--surface-card:#14100a;--surface-soft:#2a2110;--surface:#14100aed;--text-main:#ffe7ab;--text-muted:#c8ae74;--border:#e0b04a66;--ink:#ffe7ab}
+html[data-app=pixel] body[class],html[data-app=pixel] body{--c1:#ff4d3a;--c2:#fff;--bo:#132b4a;--ra:0px;--surface-card:#fffbe8;--surface-soft:#fff0c2;--surface:#fffbe8ed;--text-main:#132b4a;--text-muted:#3c5676;--border:#132b4a;--ink:#132b4a;color:#132b4a}
+html.dl-app .dl-card .pic{border:3px solid var(--bo)!important;border-radius:var(--ra)!important}
+html.dl-app .hero.hero{border:3px solid var(--bo)!important;border-radius:var(--ra)!important}
+html.dl-app :is(#home,#discover) .tile.dl-tile{border:3px solid var(--bo)!important;border-radius:var(--ra)!important}
+html.dl-app .theme-toggle,html.dl-app .top button{background:var(--surface-card)!important;border-color:var(--bo)!important;border-radius:min(var(--ra),16px)!important}
+html.dl-app :is(.dl-row h3,.page-title,.dl-row header,.discover-category-heading h3,.brand,.sub){color:var(--text-main)!important;-webkit-text-fill-color:var(--text-main)!important;background:none!important}
+html.dl-app .brand *{color:var(--text-main)!important;-webkit-text-fill-color:var(--text-main)!important}
+html.dl-app body .bottom-nav:not(#_):not(#_){background:var(--surface-card)!important;border-top:3px solid var(--bo)!important;border-radius:min(var(--ra),26px) min(var(--ra),26px) 0 0!important}
+html.dl-app .nav-button.active{color:var(--c1)!important;-webkit-text-fill-color:var(--c1)!important}
+html.dl-app :is(.setting-row,.content-card,.setup-card){border-color:var(--bo)!important;border-radius:min(var(--ra),26px)!important}
+html[data-app=neon] :is(.dl-card .pic,.hero.hero,.tile.dl-tile){box-shadow:0 0 14px #19e3ff99!important}
+html[data-app=lave] :is(.dl-card .pic,.hero.hero,.tile.dl-tile){box-shadow:0 5px 16px #ff3a0a88!important}
+html[data-app=galaxie] :is(.dl-card .pic,.hero.hero,.tile.dl-tile){box-shadow:0 0 18px #7a35e8aa!important}
+html[data-app=or] :is(.dl-card .pic,.hero.hero,.tile.dl-tile){box-shadow:0 6px 16px #000!important}
+html[data-app=pixel] :is(.dl-card .pic,.hero.hero,.tile.dl-tile){box-shadow:5px 5px 0 #132b4a66!important}
+html[data-app=rose] :is(.dl-row h3,.brand,.sub){text-shadow:0 0 8px #fff,0 0 8px #fff}
+html[data-app=pixel] :is(.dl-row h3,.brand,.page-title,.dl-card strong){font-family:ui-monospace,Menlo,Consolas,monospace!important}
+/* la barre de l'heure de l'iPhone */
+html.dl-app #dlHaut{background:var(--app-haut)!important}
+html.dl-app .nav-shop .dl-solde{color:#2a0d00!important;-webkit-text-fill-color:#2a0d00!important}

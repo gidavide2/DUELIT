@@ -61,11 +61,11 @@ lang.after(langs);lang.classList.add('st-hidden');
 langs.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;lang.value=b.dataset.v;applyLanguage(b.dataset.v);paint()};
 /* thème : un petit aperçu de chaque */
 const themes=document.createElement('div');themes.className='st-themes';theme.after(themes);theme.classList.add('st-hidden');
-themes.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='fest'){dlFest.choose();return paint()}theme.value=b.dataset.v;applyTheme(b.dataset.v);paint()};
+themes.onclick=e=>{const q=e.target.closest('[data-app],[data-img],[data-style]');if(q)return window.dlApp&&dlApp.clicReglage(q.dataset,paint);const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='fest'){window.dlApp&&dlApp.off();dlFest.choose();return paint()}theme.value=b.dataset.v;applyTheme(b.dataset.v);paint()};
 function paint(){
  langs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===lang.value));
- const F=window.dlFest?.now(),fon=!!F&&dlFest.on();
- const html=(F?`<button type="button" data-v="fest" aria-pressed="${fon}"><span class="pv pv-fest">${F.ic}</span><em>${F.name}</em></button>`:'')+[...theme.options].map(o=>`<button type="button" data-v="${o.value}" aria-pressed="${!fon&&theme.value===o.value}"><span class="pv pv-${o.value}"><i></i><u></u><u></u></span><em>${o.textContent}</em></button>`).join('');
+ const F=window.dlFest?.now(),aon=!!(window.dlApp&&dlApp.on()),fon=!!F&&!aon&&dlFest.on();
+ const html=(F?`<button type="button" data-v="fest" aria-pressed="${fon}"><span class="pv pv-fest">${F.ic}</span><em>${F.name}</em></button>`:'')+[...theme.options].map(o=>`<button type="button" data-v="${o.value}" aria-pressed="${!fon&&!aon&&theme.value===o.value}"><span class="pv pv-${o.value}"><i></i><u></u><u></u></span><em>${o.textContent}</em></button>`).join('')+(window.dlApp?dlApp.reglage():'');
  if(themes.dataset.h!==html){themes.dataset.h=html;themes.innerHTML=html}
 }
 const hero=document.createElement('div');hero.className='st-hero';
