@@ -16,7 +16,8 @@ const choix=()=>{const c=lire('duelit-qualite');return NIV.includes(c)?c:'auto'}
 const niveau=()=>choix()==='auto'?devine():choix();
 const reel=window.devicePixelRatio||1,desc=Object.getOwnPropertyDescriptor(window,'devicePixelRatio');
 const vrai=()=>desc&&desc.get?desc.get.call(window):reel;
-const PLAF={basse:1.2,moyenne:1.5,haute:9};
+/* basse : l'image reste nette ; ce sont les effets (ombres, reflets, décors qui bougent) qui partent */
+const PLAF={basse:2,moyenne:2,haute:9};
 const appliquer=()=>{
  const n=Q.niveau=niveau();NIV.forEach(k=>root.classList.toggle('q-'+k,k===n));
  window.dlOmbres=n!=='basse';
@@ -39,7 +40,7 @@ coin();
 const Q=window.dlQ={niveau:'haute',choix,appli,
  mettre(v){if(v==='auto'){ecrire('duelit-qualite','');ecrire('duelit-qualite-auto','')}else ecrire('duelit-qualite',v);appliquer();if(v==='auto')mesurer()},
  /* ajouté au début de chaque jeu */
- entete:()=>`<script>(()=>{const n='${Q.niveau}',m=${PLAF[Q.niveau]},r=window.devicePixelRatio||1;document.documentElement.classList.add('q-'+n);window.dlOmbres=${Q.niveau!=='basse'};(${coin})();if(m<r)try{Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:()=>m})}catch(e){}})()<\/script><style>html.q-basse *,html.q-basse *::before,html.q-basse *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.q-basse .dl-amb,html.q-basse #bg b{display:none!important}</style>`
+ entete:()=>`<script>(()=>{const n='${Q.niveau}',m=${PLAF[Q.niveau]},r=window.devicePixelRatio||1;document.documentElement.classList.add('q-'+n);window.dlOmbres=${Q.niveau!=='basse'};(${coin})();if(m<r)try{Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:()=>m})}catch(e){}})()<\/script><style>html.q-basse *,html.q-basse *::before,html.q-basse *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.q-basse #kitbg i,html.q-basse #kitbg b,html.q-basse .dl-amb,html.q-basse #bg b,html.q-basse #bg i{display:none!important}html.q-basse .khero,html.q-basse .khero *,html.q-basse .halo,html.q-basse .obj,html.q-basse .obj2{animation:none!important}</style>`
 };
 appliquer();
 /* l'accueil est-il fluide ? sinon un niveau de moins, retenu pour la prochaine fois */
@@ -69,7 +70,7 @@ function dessiner(){if(boite)boite.querySelectorAll('button').forEach(b=>b.setAt
 function reglage(){
  const th=document.getElementById('themeSelect'),r=th&&th.closest('.setting-row');if(!r||boite)return;
  const d=document.createElement('div');d.className='setting-row st-qualite';
- d.innerHTML='<div><strong>Qualité</strong><small>Si le jeu est lent, choisis une qualité plus basse.</small></div><div class="st-themes st-q">'+Object.entries(NOMS).map(([k,[i,n]])=>`<button type="button" data-q="${k}"><span class="qi" aria-hidden="true">${i}</span><em>${n}</em></button>`).join('')+'</div>';
+ d.innerHTML='<div><strong>Qualité</strong><small>Basse : l’image reste nette, sans ombres, reflets ni décors qui bougent.</small></div><div class="st-themes st-q">'+Object.entries(NOMS).map(([k,[i,n]])=>`<button type="button" data-q="${k}"><span class="qi" aria-hidden="true">${i}</span><em>${n}</em></button>`).join('')+'</div>';
  r.after(d);boite=d;
  d.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;Q.mettre(b.dataset.q);dessiner()});dessiner();
 }

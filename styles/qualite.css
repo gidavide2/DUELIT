@@ -11,3 +11,6 @@ html.q-basse :is(.dl-art,.game-tile,.tile,.khero) img{filter:none!important}
 .st-q .qi{font-size:30px;line-height:46px}
 html.q-basse body nav:not(#_):not(#_){background:#fff!important}
 html.q-basse[data-duelit-theme=dark] body nav:not(#_):not(#_){background:#1b0f4a!important}
+
+/* basse : rien ne flotte ni ne tourne en arrière-plan */
+html.q-basse #gk-fx,html.q-basse .dl-fx,html.q-basse .gk-fx{display:none!important}html.q-basse *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.q-basse .rk-podium *,html.q-basse #dlInvit .halo{animation:none!important}

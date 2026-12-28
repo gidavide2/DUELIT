@@ -2036,12 +2036,12 @@ const CAT={
  burger:{'un meilleur pain':['Pain br','Pain cl','Pain aux','Pain comp','Pain de'],'une viande ou un steak':['Steak','Poulet','Poisson','Saumon','Crevettes'],'un fromage':['Cheddar','Emmental','Gouda','Mozzarella','Fromage'],'un légume':['Salade','Roquette','Tomate','Oignon','oignon','Cornichons','Jalapeños','Avocat','Champignons'],'une sauce':['Sauce','Mayonnaise','Ketchup','Moutarde']},
  pizza:{'une meilleure pâte':['Pâte'],'une base':['Sauce tomate','Crème'],'un fromage':['Mozzarella','Emmental','Parmesan','Chèvre','Gorgonzola'],'une garniture':['Jambon','Pepperoni','Chorizo','Lardons','Poulet','Viande','Thon','Champignons','Œuf'],'des légumes ou des herbes':['Olives','Oignons','Poivrons','cerises','Roquette','Basilic','Maïs','Ail']},
  crepe:{'une meilleure crêpe':['Crêpe au'],'quelque chose de fondant':['chocolat','Caramel','Miel','Sirop','Confiture','marrons','cacahuète','Beurre','Lait','Marmelade','Yaourt'],'des fruits':['Fraises','banane','Myrtilles','Framboises','Pommes','citron'],'du croquant':['Noisettes','Amandes','coco','biscuits','Vermicelles','Sucre','Cannelle'],'une touche crémeuse':['Chantilly','glace','Guimauves']},
- bedroom:{'un lit':['Lit '],'des rangements':['commode','armoire','linge','Bibliothèque','Portant'],'de la lumière':['Lampe','lumineux','néon','Boule disco'],'de la décoration':['Tableau','Rideaux','Plante','tapis','coussin','Peluche','Grand miroir','Coiffeuse','Palette','Parfum','Vernis','bijoux','Guirlande','Globe','Aquarium','Chevalet'],'un coin détente ou travail':['bureau','canapé','Télévision','Console','Fauteuil','Chaise','Pouf','Tipi','Tabouret','Guitare','Micro','Caméra','Tourne-disque','Skateboard','basket','pop-corn','chat']},
- house:{'un canapé ou un fauteuil':['canapé','Canapé','Fauteuil'],'un lit':['Lit '],'une salle de bain':['Baignoire','Douche'],'un coin repas':['table','Réfrigérateur'],'un plaisir en plus':['Cheminée','Piscine','Sauna','cinéma','Cave','Terrasse','Télévision','télévision','baie','Décoration','plante','Tableau']},
- garden:{'de quoi s’asseoir':['chaise','Chaise','Fauteuil','canapé','Canapé','Banc','transat'],'de la verdure':['plante','Arbre','Massif','Jardinière','Palmier','lavande','végétal'],'de l’eau':['Piscine','Fontaine','Bassin'],'de l’ambiance':['Guirlande','Brasero','Parasol','Rochers'],'de quoi se régaler':['table','Barbecue','pique-nique']}
+ bedroom:{'un lit':['Lit '],'des rangements':['commode','armoire','linge','Bibliothèque','Portant'],'de la lumière':['Lampe','lumineux','néon','Boule disco'],'de la décoration':['Tableau','Rideaux','Plante','tapis','coussin','Peluche','Grand miroir','Coiffeuse','Palette','Parfum','Vernis','bijoux','Guirlande','Globe','Aquarium','Chevalet','Sol ','Moquette','Parquet','oiffeuse'],'un coin détente ou travail':['bureau','canapé','Télévision','Console','Fauteuil','Chaise','Pouf','Tipi','Tabouret','Guitare','Micro','Caméra','Tourne-disque','Skateboard','basket','pop-corn','chat']},
+ house:{'un canapé ou un fauteuil':['canapé','Canapé','Fauteuil'],'un lit':['Lit '],'une salle de bain':['Baignoire','Douche'],'un coin repas':['table','Réfrigérateur'],'un plaisir en plus':['Cheminée','Piscine','Sauna','cinéma','Cave','Terrasse','Télévision','télévision','baie','Décoration','plante','Tableau','Sol ','Parquet']},
+ garden:{'de quoi s’asseoir':['chaise','Chaise','Fauteuil','canapé','Canapé','Banc','transat'],'de la verdure':['plante','Arbre','Massif','Jardinière','Palmier','lavande','végétal'],'de l’eau':['Piscine','Fontaine','Bassin'],'de l’ambiance':['Guirlande','Brasero','Parasol','Rochers','Terrasse','Dalles','Pelouse'],'de quoi se régaler':['table','Barbecue','pique-nique']}
 };
 /* ce qui ne va pas ensemble, ou seulement en un exemplaire */
-const ONE={burger:[['Pain br','Pain cl','Pain aux','Pain comp','Pain de']],pizza:[['Pâte'],['Sauce tomate','Crème']],crepe:[['Crêpe au'],['glace vanille']],bedroom:[['Lit '],['armoire'],['Télévision'],['bureau'],['tapis']],house:[['Lit '],['élévision'],['canapé','Canapé'],['Réfrigérateur'],['table']],garden:[['canapé','Canapé'],['Piscine','Bassin'],['table'],['Banc']]};
+const ONE={burger:[['Pain br','Pain cl','Pain aux','Pain comp','Pain de']],pizza:[['Pâte'],['Sauce tomate','Crème']],crepe:[['Crêpe au'],['glace vanille']],bedroom:[['Lit '],['armoire'],['Télévision'],['bureau'],['tapis'],['Sol ','Moquette','Parquet'],['oiffeuse']],house:[['Lit '],['élévision'],['canapé','Canapé'],['Réfrigérateur'],['table'],['Sol ','Parquet']],garden:[['canapé','Canapé'],['Piscine','Bassin'],['table'],['Banc'],['Terrasse','Dalles','Pelouse']]};
 const ODD={crepe:['Piment','Pincée de sel','Gingembre'],pizza:['Cornichons','Ananas'],burger:[],bedroom:[],house:[],garden:['Toboggan']};
 const FINE=['premium','luxe','king','fondu','caramélisés','smash','bufala','frais','fraîche','design','Grand','Grande','géante','brioché','beurre salé','chaud','lumineux','vitrée','Cheminée'];
 /* ce que vaut chaque choix, sur 10 ; tout le reste vaut 7 */
@@ -2174,7 +2174,7 @@ function strip(screen,before,k,players,turn){
  [...bar.children].forEach((b,i)=>{b.classList.toggle('turn',i===turn);const t=players[i].name+' · '+players[i].money+' €',s=b.querySelector('span');if(s.textContent!==t)s.textContent=t});
 }
 /* le verdict : le jury note, et les joueurs peuvent choisir autrement d'un toucher */
-const mis=(k,p)=>{if(!window.dlPlace||!dlPlace.sait(k))return p.names;const o=dlPlace.tout(k,p.names,p.pos);return p.names.map(n=>o[n]?n+'§'+o[n].join():n)};
+const mis=(k,q)=>{/* un seul sol à la fois : le dernier acheté */const so=window.dlSol?q.names.filter(dlSol):[],p=so.length>1?{...q,names:q.names.filter(n=>!dlSol(n)||n===so[so.length-1])}:q;if(!window.dlPlace||!dlPlace.sait(k))return p.names;const o=dlPlace.tout(k,p.names,p.pos);return p.names.map(n=>o[n]?n+'§'+o[n].join():n)};
 function verdict(host,k,players,solo,onPick){
  let box=host.querySelector('.dl-jury');
  const sig=JSON.stringify([k,players.map(p=>[p.name,p.names,p.pos]),(window.dlPhoto&&dlPhoto.on(k)&&dlPhoto.stamp),window.dlLay&&dlLay.stamp,window.dl3D&&dl3D.stamp]);
@@ -2214,7 +2214,7 @@ if(render0)window.onlineRenderGame=function(room,players,items){
   prev={index:room.status==='finished'&&prev?prev.index:room.current_item_index,items_won:Object.fromEntries(players.map(p=>[p.id,p.items_won]))};
   const k=kind(selectedTheme),screen=document.getElementById('onlineGame');if(!k)return;
   online={k,players:players.map(p=>({id:p.id,name:p.nickname,money:p.budget,names:Object.keys(won).sort((a,b)=>a-b).filter(i=>won[i].w===p.id).map(i=>won[i].n)}))};
-  strip(screen,document.getElementById('onlineItemIcon'),k,online.players,players.findIndex(p=>p.id===room.turn_player_id));
+  strip(screen,screen.querySelector('.auction-card')||document.getElementById('onlineItemIcon'),k,online.players,players.findIndex(p=>p.id===room.turn_player_id));
   online.players.forEach(p=>{p.pos=window.dlPlace?dlPlace.lire(room.id,p.id):null;p.cle=[room.id,p.id];p.moi=!!(onlinePlayer&&onlinePlayer.id===p.id)});
   if(room.status==='finished')bilan(room,k);
  }catch(e){console.error(e)}
@@ -2224,6 +2224,8 @@ function tick(){
   document.body.classList.toggle('dl-live',[...document.querySelectorAll('.dl-build')].some(vis));
   const k=kind(typeof selectedTheme!=='undefined'?selectedTheme:''),game=document.getElementById('game');
   if(vis(game)&&k&&gamePlayers.length)strip(game,document.getElementById('auctionPanel'),k,local(),currentTurnIndex);
+  /* fin d'une partie en ligne : la photo suit les objets qu'on déplace encore */
+  const fini=document.getElementById('onlineResults');if(vis(fini)&&online&&onlineRoom&&onlineRoom.live&&onlineRoom.live.status==='finished'){const v=JSON.stringify(online.players.map(p=>dlPlace.lire(onlineRoom.id,p.id)));if(bilan.pos!==v){bilan.pos=v;online.players.forEach(p=>{p.pos=dlPlace.lire(onlineRoom.id,p.id)});bilan(onlineRoom.live,online.k)}}
   const res=document.getElementById('results');
   if(vis(res)&&k&&gamePlayers.length&&gameFinished){
    const list=local();verdict(document.getElementById('resultsContent').parentNode,k,list,gameMode==='bot',record);

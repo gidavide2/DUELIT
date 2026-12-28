@@ -43,6 +43,16 @@ function banner(on){
  b.querySelector('button').onclick=()=>{auto=false;miss=0;since=Date.now();banner(false)};
  document.body.append(b);
 }
+/* on part : les autres le savent tout de suite */
+window.dlParti=r=>{if(link&&linkKey==='auction:'+r.code)tryRead(()=>link.ch.send({type:'broadcast',event:'a',payload:{id:link.id,bye:1,n:onlineNickname()}}))};
+let robotA=0;
+/* le tour d'une personne partie : un des téléphones présents demande au serveur de jouer pour elle */
+function robot(){
+ const r=onlineRoom&&onlineRoom.live;if(!r||r.status!=='playing'||!r.turn_player_id||onlineRoom.myTurn)return;
+ const parti=onlineRoom.partis&&onlineRoom.partis.has(String(r.turn_player_id)),muet=[...vus.values()].some(x=>x.parti);
+ if(!parti&&!muet||Date.now()<robotA)return;robotA=Date.now()+(parti?1700+Math.random()*1300:9000);
+ Promise.resolve(duelSupabase.rpc('duelit_online_robot',{p_room:String(r.id),p_index:r.current_item_index,p_price:r.current_price||0,p_bid:(r.current_price||0)<25&&Math.random()<.45})).then(()=>onlineLoadRoom()).catch(()=>{});
+}
 function reset(){auto=false;miss=0;sig='';banner(false)}
 /* un ami ferme l'application : tout le monde le sait */
 const vus=new Map();
@@ -52,7 +62,7 @@ function watch(key){
  if(linkKey===key)return;unlink();linkKey=key;
  try{if(!duelSupabase||!duelSupabase.channel)return;
   const id=Math.random().toString(36).slice(2),ch=duelSupabase.channel('duelit-alive:'+key,{config:{broadcast:{self:false}}});
-  ch.on('broadcast',{event:'a'},e=>{if(e.payload.id!==id){seen=Date.now();if(e.payload.n){const x=vus.get(e.payload.id);if(x&&x.parti)avis('✨ '+x.n+' est revenu !');vus.set(e.payload.id,{t:seen,n:String(e.payload.n).slice(0,20)})}}});ch.subscribe();link={ch,id};
+  ch.on('broadcast',{event:'a'},e=>{if(e.payload.id!==id){if(e.payload.bye){const x=vus.get(e.payload.id)||{n:String(e.payload.n||'').slice(0,20)};if(!x.parti){x.parti=1;x.t=0;vus.set(e.payload.id,x);if(window.dlQuickRooms.has(String(key.split(':')[1])))seen=1;else avis('👋 '+x.n+' a quitté. Un bot joue à sa place.')}if(typeof onlineRoom!=='undefined'&&onlineRoom)setTimeout(onlineLoadRoom,500);return}seen=Date.now();if(e.payload.n){const x=vus.get(e.payload.id);if(x&&x.parti)avis('✨ '+x.n+' est revenu !');vus.set(e.payload.id,{t:seen,n:String(e.payload.n).slice(0,20)})}}});ch.subscribe();link={ch,id};
  }catch(e){link=null}
 }
 function won(g){
@@ -67,7 +77,7 @@ function tick(){
  const key=kind+':'+g.code,now=Date.now(),quick=window.dlQuickRooms.has(String(g.code));
  if(key!==cur){cur=key;reset();since=now}
  if(g.over){reset();unlink();return}
- if(!quick&&kind==='auction'){watch(key);if(link)tryRead(()=>link.ch.send({type:'broadcast',event:'a',payload:{id:link.id,n:onlinePlayer.nickname||onlineNickname()}}));if(!document.hidden)for(const x of vus.values())if(!x.parti&&now-x.t>15000){x.parti=1;avis('👋 '+x.n+' a quitté la partie.')}}
+ if(!quick&&kind==='auction'){watch(key);if(link)tryRead(()=>link.ch.send({type:'broadcast',event:'a',payload:{id:link.id,n:onlinePlayer.nickname||onlineNickname()}}));if(!document.hidden)for(const x of vus.values())if(!x.parti&&now-x.t>15000){x.parti=1;avis('👋 '+x.n+' a quitté la partie.')}robot()}
  if(quick){watch(key);
   if(link){tryRead(()=>link.ch.send({type:'broadcast',event:'a',payload:{id:link.id}}));
    if(seen&&now-seen>(window.dlAliveLimit||18000)&&!document.hidden)return won(g)}

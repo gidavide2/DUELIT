@@ -305,6 +305,7 @@ const CSS=`.dnet{position:fixed;inset:0;z-index:200;overflow:auto;padding:max(14
 .dnet input.code{font-size:30px;letter-spacing:8px}
 .dnet button{font:inherit;cursor:pointer}
 .dnet .b{padding:15px;border:0;border-radius:40px;font-weight:900;font-size:17px;color:#3a1200;background:linear-gradient(180deg,#ffe27a,#ffab1f);box-shadow:0 5px 0 #c26700}
+.dnet .b.ami{color:#fff;background:linear-gradient(180deg,#19c98d,#078058);box-shadow:0 5px 0 #045039}
 .dnet .b.alt{color:#fff;background:#ffffff26;box-shadow:0 5px 0 #0005}
 .dnet .b:disabled{opacity:.45;cursor:default}
 .dnet .avs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -371,11 +372,13 @@ function paint(){
  }
  if(mode!=='wait'||!room)return;
  ui.innerHTML=`<div class="in"><button class="bk" data-n="quit" aria-label="Quitter le salon">‹</button><h2>Salon ${esc(cfg.title)}</h2>
-  <div class="box"><label>Code d’invitation</label><div class="dcode">${room.code}</div><div class="two"><button class="b alt" data-n="copy">Copier</button><button class="b alt" data-n="share">Envoyer</button></div></div>
+  <div class="box"><label>Code d’invitation</label><div class="dcode">${room.code}</div><div class="two"><button class="b alt" data-n="copy">Copier</button><button class="b alt" data-n="share">Envoyer</button></div>${amis()?'<button class="b ami" data-n="amis">＋ <span>Inviter un ami</span></button>':''}</div>
   <div class="box"><label>Joueurs ${n}/${n<cfg.min?cfg.min:cfg.max}</label>${rows()}${team&&room.isHost&&n>2?'<button class="b alt" data-n="swap">Changer les équipes</button>':''}</div>
   ${room.isHost?`<button class="b" data-n="start" ${n<cfg.min?'disabled':''}>${n<cfg.min?'En attente de joueurs ('+cfg.min+' minimum)':'Lancer la partie'}</button><p>Garde l’application ouverte : ton téléphone fait tourner la partie.</p>`:'<p>En attente que l’hôte lance la partie…</p>'}</div>`;
 }
 let working=false;
+/* les amis de DUELIT (page principale) */
+function amis(){try{return window.parent.dlAmis||null}catch(e){return null}}
 async function click(e){
  const b=e.target.closest('[data-n]');if(!b||b.disabled)return;const n=b.dataset.n;
  if(n==='av'){parent.dlChoix(prof.av,k=>{prof.av=k;keep();const q=b.querySelector('img');if(q)q.src=cfg.avatars[k%cfg.avatars.length]});return}
@@ -383,6 +386,7 @@ async function click(e){
  if(n==='close'){hide();cfg.onCancel&&cfg.onCancel();return}
  if(n==='quit'){stopFind();leave();working=false;return screen_('entry')}
  if(n==='copy'){const c=room.code;try{await navigator.clipboard.writeText(c)}catch(x){const t=document.createElement('textarea');t.value=c;ui.append(t);t.select();document.execCommand('copy');t.remove()}b.textContent='Copié ✓';return}
+ if(n==='amis'){const A=amis();if(A&&room)A.inviter(cfg.game,room.code,cfg.title);return}
  if(n==='share'){const text=`Rejoins ma partie ${cfg.title} sur DUELIT avec le code ${room.code}`;try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);b.textContent='Message copié ✓'}}catch(x){}return}
  if(n==='start'){if(room.players.length<cfg.min)return;stopFind();room.started=true;room.lobby();debut(room);hide();cfg.onStart(room.list());return}
  if(working)return;
