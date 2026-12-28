@@ -108,7 +108,7 @@ const TAPIS={
 };
 /* où va chaque tapis : [x, y, hauteur s'il y a déjà un grand dessous] */
 const POSE={bedroom:{'Tapis XXL tout doux':[0,-.25],'Tapis XXL gris perle':[0,-.25],'Grand tapis':[.15,-.35],'Tapis rond en fourrure':[1.9,-1.75],'Peau de mouton':[-1.75,.35],'Tapis berbère':[.1,-1.2],'Tapis rond en jute':[-1.4,-1.6]},
- house:{'Tapis XXL tout doux':[-2.05,-.22],'Tapis XXL gris perle':[-2.05,-.22],'Grand tapis':[-2.05,-.35],'Tapis rond en fourrure':[-2,1.95],'Peau de mouton':[-2.95,.35],'Tapis berbère':[1.75,-.45]},
+ house:{'Tapis XXL tout doux':[-2.05,-.22],'Tapis XXL gris perle':[-2.05,-.22],'Grand tapis':[-2.05,-.35],'Tapis rond en fourrure':[-2,2.55],'Peau de mouton':[-2.85,.35],'Tapis berbère':[1.75,-.45]},
  garden:{'Tapis tissé beige':[-1.35,-1.45],'Tapis rond en jute':[.35,-1.4]}};
 const XXL=/^Tapis XXL/,EST=/^(Grand tapis|Tapis |Peau de mouton)/;
 window.dlTapis={est:n=>EST.test(n),xxl:n=>XXL.test(n),ou:(k,n,noms)=>{const p=POSE[k]&&POSE[k][n];if(!p)return null;const x=noms.filter(q=>XXL.test(q)),i=x.indexOf(n);return [p[0],p[1],k==='garden'?.07:i>0?.075:i<0&&x.length?.07*x.length+(/^(Peau|Tapis rond)/.test(n)&&noms.includes('Grand tapis')?.075:0):0]}};
