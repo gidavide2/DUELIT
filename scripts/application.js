@@ -415,11 +415,11 @@ function tObject(name){return OBJECT_TRANSLATIONS[currentLanguage]?.[name]||name
 
 /* TRADUCTIONS FIABLES DE LA SECTION ICONE DES PARAMETRES */
 const ICON_SETTINGS_I18N = {
-  fr: {title:"Icône de DUELIT", hint:"Choisis l’icône qui apparaît dans l’application. Ton choix sera mémorisé sur cet appareil.", original:"Original", gradient:"Dégradé", pink:"Rose", free:"Gratuit", soon:"Bientôt disponible", selectedOriginal:"L’icône originale est sélectionnée.", selectedGradient:"L’icône dégradée est sélectionnée."},
-  en: {title:"DUELIT app icon", hint:"Choose the icon displayed in the app. Your choice will be saved on this device.", original:"Original", gradient:"Gradient", pink:"Pink", free:"Free", soon:"Coming soon", selectedOriginal:"The original icon is selected.", selectedGradient:"The gradient icon is selected."},
-  de: {title:"DUELIT-App-Symbol", hint:"Wähle das Symbol aus, das in der App angezeigt wird. Deine Auswahl wird auf diesem Gerät gespeichert.", original:"Original", gradient:"Farbverlauf", pink:"Rosa", free:"Kostenlos", soon:"Demnächst verfügbar", selectedOriginal:"Das Originalsymbol ist ausgewählt.", selectedGradient:"Das Farbverlaufsymbol ist ausgewählt."},
-  es: {title:"Icono de DUELIT", hint:"Elige el icono que aparece en la aplicación. Tu elección se guardará en este dispositivo.", original:"Original", gradient:"Degradado", pink:"Rosa", free:"Gratis", soon:"Próximamente", selectedOriginal:"El icono original está seleccionado.", selectedGradient:"El icono degradado está seleccionado."},
-  lb: {title:"Ikon vun DUELIT", hint:"Wielt d’Ikon, déi an der App ugewise gëtt. Är Wiel gëtt op dësem Apparat gespäichert.", original:"Original", gradient:"Faarfverlaf", pink:"Rosa", free:"Gratis", soon:"Geschwënn disponibel", selectedOriginal:"D’Originalikon ass ausgewielt.", selectedGradient:"D’Faarfverlaf-Ikon ass ausgewielt."}
+  fr: {title:"Icône dans le jeu", hint:"Elle s’affiche en haut à gauche et au démarrage du jeu.", original:"Original", gradient:"Dégradé", pink:"Rose", free:"Gratuit", soon:"Bientôt disponible", selectedOriginal:"L’icône originale est sélectionnée.", selectedGradient:"L’icône dégradée est sélectionnée."},
+  en: {title:"In-game icon", hint:"It appears at the top left and when the game starts.", original:"Original", gradient:"Gradient", pink:"Pink", free:"Free", soon:"Coming soon", selectedOriginal:"The original icon is selected.", selectedGradient:"The gradient icon is selected."},
+  de: {title:"Symbol im Spiel", hint:"Es erscheint oben links und beim Start des Spiels.", original:"Original", gradient:"Farbverlauf", pink:"Rosa", free:"Kostenlos", soon:"Demnächst verfügbar", selectedOriginal:"Das Originalsymbol ist ausgewählt.", selectedGradient:"Das Farbverlaufsymbol ist ausgewählt."},
+  es: {title:"Icono dentro del juego", hint:"Aparece arriba a la izquierda y al iniciar el juego.", original:"Original", gradient:"Degradado", pink:"Rosa", free:"Gratis", soon:"Próximamente", selectedOriginal:"El icono original está seleccionado.", selectedGradient:"El icono degradado está seleccionado."},
+  lb: {title:"Ikon am Spill", hint:"Si steet uewe lénks a beim Start vum Spill.", original:"Original", gradient:"Faarfverlaf", pink:"Rosa", free:"Gratis", soon:"Geschwënn disponibel", selectedOriginal:"D’Originalikon ass ausgewielt.", selectedGradient:"D’Faarfverlaf-Ikon ass ausgewielt."}
 };
 function updateIconSettingsLanguage(){
   const words = ICON_SETTINGS_I18N[currentLanguage] || ICON_SETTINGS_I18N.fr;
@@ -442,11 +442,6 @@ function updateIconSettingsLanguage(){
   if(pink) pink.textContent = words.pink;
   freeLabels.forEach(el => { el.textContent = words.free; });
   if(soon) soon.textContent = words.soon;
-  if(message) {
-    message.textContent = selectedAppIcon === 'blue'
-      ? words.selectedGradient
-      : selectedAppIcon === 'original' ? words.selectedOriginal : '';
-  }
 }
 
 /* LANGUE */
@@ -1598,15 +1593,15 @@ function renderProfile(){
 let selectedAppIcon=storageGet("duelit-app-icon","duelit");
 /* nouveau logo : il devient celui de tout le monde, une seule fois */
 if(!storageGet("duelit-logo-2","")){selectedAppIcon="duelit";storageSet("duelit-app-icon","duelit");storageSet("duelit-logo-2","1")}
-if(!["duelit","original","blue"].includes(selectedAppIcon))selectedAppIcon="duelit";
+if(!["duelit","original","texte"].includes(selectedAppIcon))selectedAppIcon="duelit";
 function selectAppIcon(name){
   const message=document.getElementById("iconChoiceMessage");
   if(name==="pink"){if(message){const words=ICON_SETTINGS_I18N[currentLanguage]||ICON_SETTINGS_I18N.fr;message.textContent=words.soon;}return;}
-  if(!["duelit","original","blue"].includes(name))return;
+  if(!["duelit","original","texte"].includes(name))return;
   selectedAppIcon=name;storageSet("duelit-app-icon",name);renderAppIconChoice();
 }
 function renderAppIconChoice(){
-  ["duelit","original","blue","pink"].forEach(name=>{const el=document.getElementById("iconChoice"+name[0].toUpperCase()+name.slice(1));if(el)el.classList.toggle("selected",name===selectedAppIcon);});
+  ["duelit","original","texte","pink"].forEach(name=>{const el=document.getElementById("iconChoice"+name[0].toUpperCase()+name.slice(1));if(el)el.classList.toggle("selected",name===selectedAppIcon);});
   updateIconSettingsLanguage();
 }
 

@@ -27,9 +27,18 @@ function badges(){
   if(!h.querySelector('.dl-ic'))h.insertAdjacentHTML('afterbegin',`<span class="dl-ic" aria-hidden="true">${icon?'⚡':'👤'}</span>`)});
 }
 setInterval(()=>{if(document.querySelector('#settings.active'))badges()},300);
-/* l'icône choisie s'affiche à l'accueil et au démarrage */
-const sync=()=>{let v='duelit';try{const g=localStorage.getItem('duelit-app-icon');v=['blue','original'].includes(g)?g:'duelit'}catch(e){}document.documentElement.dataset.ic=v;
- const src=v==='duelit'?new URL('apple-touch-icon.png',document.baseURI).href:document.querySelector(v==='blue'?'#iconChoiceBlue img':'#iconChoiceOriginal img')?.src;
- if(src)for(const l of document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]'))l.href=src};
+/* deux choix séparés : l'icône dans le jeu, et celle de l'écran d'accueil du téléphone */
+const lireI=(k,l,d)=>{try{const g=localStorage.getItem(k);return l.includes(g)?g:d}catch(e){return d}};
+const sync=()=>{document.documentElement.dataset.ic=lireI('duelit-app-icon',['original','texte'],'duelit')};
+const TEL={duelit:'apple-touch-icon.png',eclair:'images/application/telephone-eclair.png',original:'images/application/telephone-original.png'};
+const seul=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const tel=()=>{const v=lireI('duelit-tel-icon',Object.keys(TEL),'duelit'),u=new URL(TEL[v],document.baseURI).href;
+ let l=document.querySelector('link[rel="apple-touch-icon"]');if(!l||l.href!==u){const n=document.createElement('link');n.rel='apple-touch-icon';n.href=u;l?l.replaceWith(n):document.head.append(n)}
+ let i=document.querySelector('link[rel="icon"]');if(!i){i=document.createElement('link');i.rel='icon';document.head.append(i)}if(i.href!==u)i.href=u;
+ for(const [k,id] of [['duelit','iconTelDuelit'],['eclair','iconTelEclair'],['original','iconTelOriginal']])document.getElementById(id)?.classList.toggle('selected',k===v);
+ const m=document.getElementById('iconTelMessage');if(m)m.textContent=seul()?'Pour la changer : ouvre DUELIT dans Safari ou Chrome, choisis ici ton icône, puis ajoute de nouveau le jeu à l’écran d’accueil. Tu pourras supprimer l’ancienne.':'Choisis, puis ajoute DUELIT à l’écran d’accueil (menu « Partager » sur iPhone). S’il y est déjà, supprime l’ancienne icône et ajoute-le de nouveau.'};
+window.dlIconeTel=v=>{if(!TEL[v])return;try{localStorage.setItem('duelit-tel-icon',v)}catch(e){}tel()};tel();
+/* dans l'application installée depuis un magasin, l'icône vient du magasin */
+if(window.dlQ&&dlQ.appli())document.getElementById('iconesTelephone')?.remove();
 const pick=window.selectAppIcon;window.selectAppIcon=n=>{pick(n);sync()};sync();
 })();

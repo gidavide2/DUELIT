@@ -34,7 +34,8 @@ addEventListener('message',function(e){if(typeof e.data!=='string'||!/^[a-z]+:ex
 .splash-note{position:absolute;left:24px;right:24px;top:calc(50% + 122px);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;font-size:16px;font-weight:800;color:#6d6688;opacity:0;transition:opacity .4s}.splash-note.on{opacity:1}
 html[data-duelit-theme="dark"] .splash-note{color:#c9bfe8}.splash-note button{border:0;border-radius:18px;padding:14px 24px;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(135deg,#ff5fb0,#7a4bff);box-shadow:0 5px 0 #4a1fb8}.splash-note button[hidden]{display:none}
 html.dl-loading #dlFest.playing .gar{display:block}
-</style><script>try{document.documentElement.dataset.ic=localStorage.getItem("duelit-app-icon")==="blue"?"blue":"original"}catch(e){}</script>
+html[data-ic="texte"] :is(.splash-logo,.logo){background-image:url(images/application/icone-duelit.webp)!important}#settings .ic-tel{margin-top:22px}
+</style><script>try{var i=localStorage.getItem("duelit-app-icon");document.documentElement.dataset.ic=i==="original"||i==="texte"?i:"duelit"}catch(e){}</script>
 <link rel="stylesheet" id="dl-fest-css" href="styles/fetes.css"><script id="dl-fest" src="scripts/fetes.js"></script></head>
 <body>
 <div id="dlHaut" aria-hidden="true"></div>
@@ -421,15 +422,25 @@ html.dl-loading #dlFest.playing .gar{display:block}
         <button class="text-button" id="settingsDeleteButton" type="button" onclick="deleteDuelitAccount()" hidden style="margin-top:12px;color:#ff8f8f">Supprimer mon compte</button>
       </div>
       <div class="content-card" style="margin:14px 0;padding:16px">
-        <h3 data-i18n="appIconTitle">Icône de DUELIT</h3>
-        <p class="section-sub" data-i18n="appIconHint">Choisis l’icône qui apparaît dans l’application. Ton choix sera mémorisé sur cet appareil.</p>
+        <h3 data-i18n="appIconTitle">Icône dans le jeu</h3>
+        <p class="section-sub" data-i18n="appIconHint">Elle s’affiche en haut à gauche et au démarrage du jeu.</p>
         <div class="icon-choice-grid">
-          <button type="button" class="icon-choice" id="iconChoiceDuelit" onclick="selectAppIcon('duelit')"><img src="images/application/icone-bleue.webp" alt="Logo DUELIT"><strong translate="no">DUELIT</strong><small data-i18n="iconFree">Gratuit</small></button>
+          <button type="button" class="icon-choice" id="iconChoiceDuelit" onclick="selectAppIcon('duelit')"><img src="images/application/icone-bleue.webp" alt="Éclair"><strong>Éclair</strong><small data-i18n="iconFree">Gratuit</small></button>
           <button type="button" class="icon-choice" id="iconChoiceOriginal" onclick="selectAppIcon('original')"><img src="images/application/icone-originale.png" alt="Icône originale DUELIT"><strong data-i18n="iconOriginal">Original</strong><small data-i18n="iconFree">Gratuit</small></button>
-          <button type="button" class="icon-choice" id="iconChoiceBlue" hidden style="display:none" onclick="selectAppIcon('blue')"><img src="images/application/icone-bleue.webp" alt="Icône dégradée DUELIT"><strong data-i18n="iconGradient">Dégradé</strong><small data-i18n="iconFree">Gratuit</small></button>
+          <button type="button" class="icon-choice" id="iconChoiceTexte" onclick="selectAppIcon('texte')"><img src="images/application/icone-duelit.webp" alt="Logo DUELIT"><strong translate="no">DUELIT</strong><small data-i18n="iconFree">Gratuit</small></button>
           <button type="button" class="icon-choice locked" id="iconChoicePink" onclick="selectAppIcon('pink')"><span class="lock-mark">🔒</span><img src="images/application/icone-rose.webp" alt="Icône rose DUELIT"><strong data-i18n="iconPink">Rose</strong><small>👑 <span data-i18n="iconComingSoon">Bientôt disponible</span></small></button>
         </div>
-        <p class="icon-note" id="iconChoiceMessage" data-i18n="iconOriginalSelected" aria-live="polite">L’icône originale est sélectionnée.</p>
+        <p class="icon-note" id="iconChoiceMessage" aria-live="polite"></p>
+        <div id="iconesTelephone">
+        <h3 class="ic-tel">Icône sur l’écran d’accueil du téléphone</h3>
+        <p class="section-sub">C’est l’image sur laquelle tu appuies pour ouvrir DUELIT.</p>
+        <div class="icon-choice-grid">
+          <button type="button" class="icon-choice" id="iconTelDuelit" onclick="dlIconeTel('duelit')"><img src="images/application/icone-duelit.webp" alt="Logo DUELIT"><strong translate="no">DUELIT</strong><small data-i18n="iconFree">Gratuit</small></button>
+          <button type="button" class="icon-choice" id="iconTelEclair" onclick="dlIconeTel('eclair')"><img src="images/application/telephone-eclair.png" alt="Éclair"><strong>Éclair</strong><small data-i18n="iconFree">Gratuit</small></button>
+          <button type="button" class="icon-choice" id="iconTelOriginal" onclick="dlIconeTel('original')"><img src="images/application/telephone-original.png" alt="Icône originale DUELIT"><strong data-i18n="iconOriginal">Original</strong><small data-i18n="iconFree">Gratuit</small></button>
+        </div>
+        <p class="icon-note" id="iconTelMessage" aria-live="polite"></p>
+        </div>
       </div>
       <div class="setting-row">
         <div><strong data-i18n="history">Historique des parties</strong><small data-i18n="historyHint">Effacer les résultats enregistrés.</small></div>
