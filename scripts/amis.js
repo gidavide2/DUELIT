@@ -11,6 +11,11 @@ const visage=av=>{const l=(window.dlMoi&&dlMoi.tous)||[];return l[+av]||l[0]||''
 let D={moi:'',amis:[],invitations:[],reponses:[]},charge=false,panne=false,occupe=null,dernier=0;
 const vus=new Set(),refus=new Set(),reps=new Set();
 let avant=null;
+/* deux refus de suite pour le même ami : ses invitations ne s'affichent plus au milieu de l'écran,
+   elles attendent dans Profil > Amis ; dès qu'on en accepte une, tout redevient normal */
+const lireR=()=>{try{const o=JSON.parse(localStorage.getItem('duelit-invit-refus'));return o&&typeof o==='object'?o:{}}catch(e){return {}}};
+const compte=(id,n)=>{const o=lireR(),k=D.moi+':'+id;if(n===undefined)return o[k]||0;if(n)o[k]=n;else delete o[k];try{localStorage.setItem('duelit-invit-refus',JSON.stringify(o))}catch(e){}return n};
+const muet=id=>compte(id)>=2;
 
 /* ---------- parler au serveur ---------- */
 const rpc=async(n,a)=>{await initializeDuelSupabase();const {data,error}=await duelSupabase.rpc(n,a||{});if(error)throw error;return data};
@@ -33,7 +38,7 @@ function nouvelles(){
    if(a.etat==='ami'&&v==='envoye')bulle(a,'a accepté ta demande d’ami !',()=>ouvrir())}}
  else if(D.amis.some(a=>a.etat==='recu')){const a=D.amis.find(a=>a.etat==='recu');bulle(a,'veut devenir ton ami !',()=>ouvrir())}
  avant=etats;
- for(const i of D.invitations)if(!vus.has(i.id)){vus.add(i.id);invitation(i);break}
+ for(const i of D.invitations)if(!vus.has(i.id)&&!muet(i.de)){vus.add(i.id);invitation(i);break}
  for(const r of D.reponses)if(!reps.has(r.id)){reps.add(r.id);const a=trouve(r.vers);if(a&&r.etat==='non'&&invites.has(a.id)){bulle(a,'ne peut pas jouer maintenant.');invites.delete(a.id)}}
  /* l'ami a annulé ou c'est trop tard */
  const c=$('#dlInvit');if(c&&!D.invitations.some(i=>i.id===c.dataset.id))c.remove();
@@ -51,8 +56,8 @@ function invitation(i){
  const d=document.createElement('div');d.id='dlInvit';d.dataset.id=i.id;d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');const art=vignette(i.jeu),reste=Math.max(8,60-(i.age||0));
  d.innerHTML=`<div>${art?`<img class="fond" src="${esc(art)}" alt="">`:''}<i class="halo"></i><img class="av" src="${esc(visage(a.av))}" alt=""><h3 translate="no">${esc(a.nom||a.pseudo)}</h3><p><span>t’invite à jouer à</span> <b>${esc(i.nom||NOMS[i.jeu]||'DUELIT')}</b></p><u class="t"><s style="animation-duration:${reste}s"></s></u><div class="bt"><button type="button" class="non">Refuser</button><button type="button" class="oui">Accepter</button></div></div>`;
  document.body.append(d);try{window.DAudio&&DAudio.sfx&&DAudio.play&&DAudio.play('win')}catch(e){}try{navigator.vibrate&&navigator.vibrate([60,60,120])}catch(e){}
- const finir=oui=>{d.remove();rpc('duelit_invitation_repondre',{p_id:i.id,p_oui:oui}).then(()=>sonner(i.de)).catch(()=>{})};
- const t=setTimeout(()=>{if(d.isConnected)finir(false)},reste*1000);
+ const finir=(oui,absent)=>{d.remove();if(oui)compte(i.de,0);else if(!absent&&compte(i.de,compte(i.de)+1)===2)bulle(a,'t’invitera maintenant sans bruit : regarde dans Profil, puis Amis.',()=>ouvrir());rpc('duelit_invitation_repondre',{p_id:i.id,p_oui:oui}).then(()=>sonner(i.de)).catch(()=>{})};
+ const t=setTimeout(()=>{if(d.isConnected)finir(false,document.hidden)},reste*1000);
  d.querySelector('.non').onclick=()=>{clearTimeout(t);finir(false)};
  d.querySelector('.oui').onclick=()=>{clearTimeout(t);finir(true);rejoindre(i.jeu,i.code)};
 }
@@ -74,17 +79,20 @@ const ligne=a=>{
  const bt=a.etat==='recu'?`<button type="button" class="vert" data-oui="${a.id}">Accepter</button><button type="button" class="gris" data-non="${a.id}">Refuser</button>`
   :a.etat==='envoye'?`<small class="att">En attente…</small><button type="button" class="rond" data-non="${a.id}" aria-label="Annuler">✕</button>`
   :inv?(invites.has(a.id)?'<small class="att">✓ <span>Invité</span></small>':`<button type="button" class="vert" data-inv="${a.id}">＋ <span>Inviter</span></button>`)
-  :`<button type="button" class="rond" data-ret="${a.id}" aria-label="Retirer cet ami">🗑️</button>`;
+  :`${muet(a.id)?`<button type="button" class="rond" data-son="${a.id}" aria-label="Afficher de nouveau ses invitations">🔕</button>`:''}<button type="button" class="rond" data-ret="${a.id}" aria-label="Retirer cet ami">🗑️</button>`;
  return `<div class="am ${a.ligne?'la':''}"><span class="ph"><img src="${esc(visage(a.av))}" alt=""><i></i></span><span class="nm"><b translate="no">${esc(a.nom||a.pseudo)}</b><small>${a.etat==='ami'?(a.ligne?'<em>En ligne</em>':'<span>Hors ligne</span>'):`<span translate="no">@${esc(a.pseudo)}</span>`}</small></span>${bt}</div>`};
+/* une invitation qui attend dans la page des amis */
+const attente=i=>{const a=trouve(i.de);if(!a)return '';return `<div class="am la inv"><span class="ph"><img src="${esc(visage(a.av))}" alt=""><i></i></span><span class="nm"><b translate="no">${esc(a.nom||a.pseudo)}</b><small><em>🎮 ${esc(i.nom||NOMS[i.jeu]||'DUELIT')}</em></small></span><button type="button" class="vert" data-joue="${esc(i.id)}">Accepter</button><button type="button" class="rond" data-pas="${esc(i.id)}" aria-label="Refuser">✕</button></div>`};
 function peindre(){
- const n=D.amis.filter(a=>a.etat==='recu').length;document.querySelectorAll('.dl-amisn').forEach(b=>{b.hidden=!n;b.textContent=n});
+ const n=D.amis.filter(a=>a.etat==='recu').length+D.invitations.filter(i=>muet(i.de)&&trouve(i.de)).length;document.querySelectorAll('.dl-amisn').forEach(b=>{b.hidden=!n;b.textContent=n});
  const d=$('#dlAmis');if(!d)return;const c=d.querySelector('.liste');
  if(!connecte()){c.innerHTML='<div class="vide"><b>👥</b><p>Connecte-toi pour avoir des amis.</p><button type="button" class="vert" data-co>Se connecter</button></div>';d.querySelector('.aj').hidden=true;return}
  d.querySelector('.aj').hidden=false;
  if(!charge){c.innerHTML=panne?'<div class="vide"><p>Les amis ne marchent pas pour le moment. Réessaie plus tard.</p></div>':'<div class="vide"><p>Chargement…</p></div>';return}
  const L=e=>D.amis.filter(a=>a.etat===e),bloc=(t,l)=>l.length?`<h4><span>${t}</span> <i translate="no">${l.length}</i></h4>${l.map(ligne).join('')}`:'';
  const am=L('ami').sort((a,b)=>b.ligne-a.ligne);
- const h=(salon?'':bloc('Demandes reçues',L('recu')))+bloc('Mes amis',am)+(salon?'':bloc('Demandes envoyées',L('envoye')))||'<div class="vide"><b>👋</b><p>Tu n’as pas encore d’amis. Écris le pseudo de quelqu’un pour l’ajouter.</p></div>';
+ const iv=salon?[]:D.invitations.filter(i=>trouve(i.de));
+ const h=(iv.length?`<h4><span>Invitations à jouer</span> <i translate="no">${iv.length}</i></h4>${iv.map(attente).join('')}`:'')+(salon?'':bloc('Demandes reçues',L('recu')))+bloc('Mes amis',am)+(salon?'':bloc('Demandes envoyées',L('envoye')))||'<div class="vide"><b>👋</b><p>Tu n’as pas encore d’amis. Écris le pseudo de quelqu’un pour l’ajouter.</p></div>';
  if(c.innerHTML!==h)c.innerHTML=h;
 }
 const REP={introuvable:'Personne n’a ce pseudo. Vérifie comment il s’écrit.',toi:'C’est ton propre pseudo !',deja:'Vous êtes déjà amis.',attend:'Ta demande est déjà envoyée.',envoye:'✓ Demande envoyée !',amis:'✓ Vous êtes amis maintenant !',trop:'Tu as trop de demandes en attente.'};
@@ -96,6 +104,9 @@ function ouvrir(s){
  d.querySelector('form').onsubmit=async e=>{e.preventDefault();const i=d.querySelector('input'),b=d.querySelector('.aj .vert'),p=i.value.replace(/^[@\s]+|\s+$/g,'');if(!p)return et('Écris un pseudo.',1);b.disabled=true;et('');
   try{const r=await rpc('duelit_ami_ajouter',{p_pseudo:p});et(REP[r.r]||'',!['envoye','amis'].includes(r.r));if(r.id){i.value='';sonner(r.id)}await charger()}catch(x){console.warn(x);et('Ça n’a pas marché. Réessaie.',1)}b.disabled=false};
  d.addEventListener('click',async e=>{const b=e.target.closest('button');if(e.target===d||b&&'x' in b.dataset)return d.remove();if(!b)return;const s=b.dataset;
+  if(s.son){compte(s.son,0);return peindre()}
+  if(s.joue||s.pas){const i=D.invitations.find(i=>i.id===(s.joue||s.pas));if(!i)return charger();b.disabled=true;vus.add(i.id);if(s.joue)compte(i.de,0);D.invitations=D.invitations.filter(x=>x!==i);peindre();
+   rpc('duelit_invitation_repondre',{p_id:i.id,p_oui:!!s.joue}).then(()=>sonner(i.de)).catch(()=>{});if(s.joue)rejoindre(i.jeu,i.code);return}
   if('co' in s){d.remove();return navigateTo('profile')}
   if(s.ret&&!b.dataset.sur){b.dataset.sur=1;b.classList.add('sur');b.textContent=T('Retirer ?');setTimeout(()=>{if(b.isConnected){delete b.dataset.sur;b.classList.remove('sur');b.textContent='🗑️'}},3000);return}
   const id=s.oui||s.non||s.ret||s.inv;if(!id)return;b.disabled=true;
