@@ -121,7 +121,9 @@ if(typeof window.renderAuction==='function'){
   }catch(e){console.error(e)}
  };
 }
-let onlinePick=5;
+let onlinePick=1;
+/* après une enchère, la mise repart à +1 */
+window.dlMise1=()=>{onlinePick=1;const i=$('onlineCustomBid');if(i)i.value=1;setTimeout(online,0)};
 function online(){
  const scr=$('onlineGame');if(!vis(scr))return;
  const input=$('onlineCustomBid'),wrap=input&&input.closest('.custom-bid');if(!wrap)return;

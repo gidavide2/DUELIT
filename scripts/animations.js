@@ -142,6 +142,13 @@ if(board){
 /* ---------- glisser d'une page à l'autre : Accueil ↔ Découvrir ↔ Idées ↔ Profil ---------- */
 (()=>{
 const PAGES=['home','discover','ranking','profile'];
+/* iPhone : glisser depuis le bord lançait le retour de Safari, qui déplace tout l'écran avec la barre du bas. On garde seulement notre glissement. */
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1){
+ let bord=null;
+ addEventListener('touchstart',e=>{bord=null;const t=e.touches[0];if(e.touches.length!==1||!e.cancelable||t.clientX>22&&t.clientX<innerWidth-22)return;e.preventDefault();bord={x:t.clientX,y:t.clientY,el:e.target}},{capture:true,passive:false});
+ /* un simple appui au bord marche toujours */
+ addEventListener('touchend',e=>{const b=bord,t=e.changedTouches[0];bord=null;if(!b||Math.hypot(t.clientX-b.x,t.clientY-b.y)>10)return;const a=b.el.closest&&b.el.closest('button,a,input,select,textarea,label,[onclick],[role=button]');if(a){if(/^(INPUT|TEXTAREA|SELECT)$/.test(a.nodeName))a.focus();a.click()}},{capture:true,passive:true});
+}
 let g=null,busy=false,eaten=0;
 const scroller=el=>{for(;el&&el!==document.body;el=el.parentElement){if(el.scrollWidth>el.clientWidth+4&&/auto|scroll/.test(getComputedStyle(el).overflowX))return el}return null};
 /* la page voisine est préparée puis suit le doigt : jamais d'écran vide */
@@ -164,7 +171,7 @@ addEventListener('touchstart',e=>{
  g=null;if(busy||e.touches.length!==1||document.querySelector('.dl-ask'))return;
  const s=document.querySelector('.screen.active');if(!s||!PAGES.includes(s.id))return;
  if(e.target.closest('#dlHero,input,textarea,select,[contenteditable="true"],.modal,.dialog,[role="dialog"],.bottom-nav,.news-expanded'))return;
- const t=e.touches[0];g={x:t.clientX,y:t.clientY,dx:0,at:Date.now(),el:s,i:PAGES.indexOf(s.id),rail:scroller(e.target),on:false,side:0,peek:null};
+ const t=e.touches[0];g={x:t.clientX,y:t.clientY,dx:0,at:Date.now(),el:s,i:PAGES.indexOf(s.id),rail:t.clientX<26||t.clientX>innerWidth-26?null:scroller(e.target),on:false,side:0,peek:null};
  /* si l'élément touché est redessiné pendant le geste, la fin du geste arrive quand même */
  const el=e.target,mine=g,end=ev=>{el.removeEventListener('touchend',end);el.removeEventListener('touchcancel',end);if(!el.isConnected&&g===mine)finish(ev.type==='touchcancel')};
  el.addEventListener('touchend',end,{passive:true});el.addEventListener('touchcancel',end,{passive:true});

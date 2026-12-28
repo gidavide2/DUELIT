@@ -1246,7 +1246,10 @@ function adjustBidIncrement(change){
 }
 
 function submitSelectedBid(){
-  placeBid(selectedBidIncrement);
+  const n=selectedBidIncrement;
+  /* +5, +10 ou +25 ne servent qu’une fois : la mise suivante repart à +1 */
+  selectedBidIncrement=1;
+  placeBid(n);
 }
 
 function skipTurn(){
@@ -1819,7 +1822,9 @@ async function onlineOAuth(provider){
   try{
     onlineMessage('onlineAuthMessage','');await initializeDuelSupabase();
     const native=window.DuelitNative;
-    const {data,error}=await duelSupabase.auth.signInWithOAuth({provider,options:{...(provider==='google'?{queryParams:{prompt:'select_account'}}:{}),redirectTo:authRedirectUrl(),skipBrowserRedirect:!!native}});if(error)throw error;
+    const {data,error}=await duelSupabase.auth.signInWithOAuth({provider,options:{...(provider==='google'?{queryParams:{prompt:'select_account'}}:{}),redirectTo:authRedirectUrl(),skipBrowserRedirect:true}});if(error)throw error;
+    /* on remplace la page : revenir en arrière ne montre plus l’ancienne */
+    if(!native){window.location.replace(data.url);return}
     if(native){const code=await native.openLogin(data.url);if(!code)return;const {error:e2}=await duelSupabase.auth.exchangeCodeForSession(code);if(e2)throw e2;await onlineRefreshAuth();}
   }catch(e){onlineMessage('onlineAuthMessage',onlineError(e));}
 }
@@ -2042,7 +2047,7 @@ function onlineRenderGame(room,players,items){
 }
 async function onlineRefreshGame(){if(!onlineRoom)return;try{const [{data:room,error},{data:players},{data:items}]=await Promise.all([duelSupabase.from("duelit_online_rooms").select("*").eq("id",onlineRoom.id).single(),duelSupabase.from("duelit_online_players").select("*").eq("room_id",onlineRoom.id).order("turn_order"),duelSupabase.from("duelit_online_items").select("*").eq("room_id",onlineRoom.id).order("item_index")]);if(error)throw error;onlineRenderGame(room,players,items)}catch(e){onlineMessage("onlineGameMessage",onlineError(e))}}
 async function onlineBid(increment){try{const {error}=await duelSupabase.rpc("duelit_online_bid",{p_room_id:onlineRoom.id,p_increment:Math.max(1,Math.floor(Number(increment)))});if(error)throw error;onlineBidAt=Date.now();onlineMessage("onlineGameMessage","Enchère envoyée.");await onlineRefreshGame()}catch(e){onlineMessage("onlineGameMessage",onlineError(e))}}
-function onlineBidFromInput(){const n=Number(document.getElementById("onlineCustomBid").value);if(!Number.isInteger(n)||n<1){onlineMessage("onlineGameMessage","Entre une augmentation entière d’au moins 1 €.");return}onlineBid(n)}
+function onlineBidFromInput(){const n=Number(document.getElementById("onlineCustomBid").value);if(!Number.isInteger(n)||n<1){onlineMessage("onlineGameMessage","Entre une augmentation entière d’au moins 1 €.");return}window.dlMise1&&dlMise1();onlineBid(n)}
 /* le temps qui reste pour jouer, et un filet de sécurité si le téléphone rate une nouvelle du serveur */
 let onlineBidAt=0,onlineAutoKey='',onlineSyncAt=0;
 function onlineTick(){

@@ -809,7 +809,7 @@ const GAME='foot',RK='duelit-resume-foot';
 const app=$('#app');
 const P=Object.assign({mode:'bot',level:1,time:15,goals:3,stade:0,names:['Moi','Joueur 2'],avs:[0,3],teams:['fr','be'],atk:['132','132'],def:['132','132'],pass:true,max:3},(()=>{try{return JSON.parse(localStorage.getItem('duelit-foot'))}catch(e){return null}})()||{});
 /* certaines équipes s'achètent dans la boutique */
-const bou=()=>{try{return parent.dlVolts}catch(e){return null}},aEq=id=>{const V=bou();return !V||V.a('pays:'+id)};P.teams=P.teams.map((t,i)=>aEq(t)?t:['fr','be'][i]);
+addEventListener('dl-volts',()=>{document.querySelectorAll('.flags .paye').forEach(b=>{if(aEq(b.dataset.v)){b.classList.remove('paye');b.querySelector('b')?.remove()}})});const bou=()=>{try{return parent.dlVolts}catch(e){return null}},aEq=id=>{const V=bou();return !V||V.a('pays:'+id)};P.teams=P.teams.map((t,i)=>aEq(t)?t:['fr','be'][i]);
 const savePrefs=()=>{try{localStorage.setItem('duelit-foot',JSON.stringify(P))}catch(e){}};
 const exit=()=>parent.postMessage(GAME+':exit','*');
 const RIMS=[['#4aa0ff','#003b9e'],['#ff6a5a','#9e0800']];

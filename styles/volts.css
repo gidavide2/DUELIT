@@ -98,3 +98,8 @@ i.vf{background:radial-gradient(90% 90% at 50% 0,#7c3aff,#3c0cb5 60%,#1e0660)}
 
 /* boules de bowling payantes */
 .boule-saphir u{background:radial-gradient(circle at 34% 28%,#fff 0 5%,#fff0 24%),radial-gradient(circle at 60% 65%,#fff,#0000 46%),radial-gradient(circle at 40% 35%,#0b4fe0,#041a5c)}.boule-bonbon u{background:radial-gradient(circle at 34% 28%,#fff 0 5%,#fff0 24%),radial-gradient(circle at 60% 65%,#ffd23a,#0000 46%),radial-gradient(circle at 40% 35%,#ff2fa0,#6a0846)}.boule-onyx u{background:radial-gradient(circle at 34% 28%,#fff 0 5%,#fff0 24%),radial-gradient(circle at 60% 65%,#c9a24a,#0000 46%),radial-gradient(circle at 40% 35%,#17171f,#000)}
+
+/* déjà acheté : plus sombre, avec « Acheté » bien visible */
+.ca.acquis{filter:saturate(.75)}.ca.acquis .im>*{filter:brightness(.5)}.ca.acquis .im::before{content:"✓";position:absolute;z-index:2;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#12a563;color:#fff;font-size:26px;font-weight:900;filter:none;box-shadow:0 4px 12px #0009}
+.ligne .cr{gap:3px}.ligne .nvx{font-size:13px;font-weight:900;color:#ffe14d;white-space:nowrap}
+.ligne.neuf{animation:dlneuf 1.3s ease}@keyframes dlneuf{0%,60%{box-shadow:0 0 0 3px #ffe14d,0 0 30px #ffe14daa}100%{box-shadow:none}}

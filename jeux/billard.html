@@ -925,6 +925,7 @@ function kitify(tile,name,theme,emojis){
  sc.querySelector('[data-act=mode]')?.closest('.box')?.classList.add('kmode');
 }
 
+addEventListener('dl-volts',()=>{if(!G&&!online&&document.querySelector('.scroll'))setup()});
 function setup(){
  stop();G=null;online=null;me=0;document.body.classList.remove('play');
  const y=$('.scroll')?.scrollTop||0;

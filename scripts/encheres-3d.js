@@ -2036,7 +2036,7 @@ const CAT={
  burger:{'un meilleur pain':['Pain br','Pain cl','Pain aux','Pain comp','Pain de'],'une viande ou un steak':['Steak','Poulet','Poisson','Saumon','Crevettes'],'un fromage':['Cheddar','Emmental','Gouda','Mozzarella','Fromage'],'un légume':['Salade','Roquette','Tomate','Oignon','oignon','Cornichons','Jalapeños','Avocat','Champignons'],'une sauce':['Sauce','Mayonnaise','Ketchup','Moutarde']},
  pizza:{'une meilleure pâte':['Pâte'],'une base':['Sauce tomate','Crème'],'un fromage':['Mozzarella','Emmental','Parmesan','Chèvre','Gorgonzola'],'une garniture':['Jambon','Pepperoni','Chorizo','Lardons','Poulet','Viande','Thon','Champignons','Œuf'],'des légumes ou des herbes':['Olives','Oignons','Poivrons','cerises','Roquette','Basilic','Maïs','Ail']},
  crepe:{'une meilleure crêpe':['Crêpe au'],'quelque chose de fondant':['chocolat','Caramel','Miel','Sirop','Confiture','marrons','cacahuète','Beurre','Lait','Marmelade','Yaourt'],'des fruits':['Fraises','banane','Myrtilles','Framboises','Pommes','citron'],'du croquant':['Noisettes','Amandes','coco','biscuits','Vermicelles','Sucre','Cannelle'],'une touche crémeuse':['Chantilly','glace','Guimauves']},
- bedroom:{'un lit':['Lit '],'des rangements':['commode','armoire','linge'],'de la lumière':['Lampe','lumineux'],'de la décoration':['Tableau','Rideaux','Plante','tapis','coussin','Peluche','Grand miroir'],'un coin détente ou travail':['bureau','canapé','Télévision','Console','Fauteuil','Chaise']},
+ bedroom:{'un lit':['Lit '],'des rangements':['commode','armoire','linge','Bibliothèque','Portant'],'de la lumière':['Lampe','lumineux','néon','Boule disco'],'de la décoration':['Tableau','Rideaux','Plante','tapis','coussin','Peluche','Grand miroir','Coiffeuse','Palette','Parfum','Vernis','bijoux','Guirlande','Globe','Aquarium','Chevalet'],'un coin détente ou travail':['bureau','canapé','Télévision','Console','Fauteuil','Chaise','Pouf','Tipi','Tabouret','Guitare','Micro','Caméra','Tourne-disque','Skateboard','basket','pop-corn','chat']},
  house:{'un canapé ou un fauteuil':['canapé','Canapé','Fauteuil'],'un lit':['Lit '],'une salle de bain':['Baignoire','Douche'],'un coin repas':['table','Réfrigérateur'],'un plaisir en plus':['Cheminée','Piscine','Sauna','cinéma','Cave','Terrasse','Télévision','télévision','baie','Décoration','plante','Tableau']},
  garden:{'de quoi s’asseoir':['chaise','Chaise','Fauteuil','canapé','Canapé','Banc','transat'],'de la verdure':['plante','Arbre','Massif','Jardinière','Palmier','lavande','végétal'],'de l’eau':['Piscine','Fontaine','Bassin'],'de l’ambiance':['Guirlande','Brasero','Parasol','Rochers'],'de quoi se régaler':['table','Barbecue','pique-nique']}
 };
@@ -2237,7 +2237,9 @@ window.dlDraw=(theme,catalog,count,players=2)=>{
  const k=kind(theme);if(!k)return shuffleArray(catalog).slice(0,count);
  const cats=Object.values(CAT[k]),group=it=>{const i=cats.findIndex(w=>has(it[1],...w));return i<0?cats.length:i};
  const single=i=>(ONE[k]||[]).some(w=>w.some(x=>cats[i]&&cats[i].includes(x)));
- const pool=shuffleArray(catalog),want=Math.min(count,pool.length),picked=[],n={};
+ /* les objets vus dans les dernières parties passent après les autres : on découvre plus de choses */
+ const CV='duelit-vus';let vus={};try{vus=JSON.parse(localStorage.getItem(CV))||{}}catch(e){}
+ const rec=(vus[k]||[]).slice(0,Math.floor(catalog.length*.55)),pool=shuffleArray(catalog).map(x=>[rec.includes(x[1])?1:0,x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),want=Math.min(count,pool.length),picked=[],n={};
  const take=it=>{picked.push(it);pool.splice(pool.indexOf(it),1);n[group(it)]=(n[group(it)]||0)+1};
  /* d'abord l'essentiel : pâte, sauce, fromage… un de chaque par joueur si possible */
  for(let round=0;round<players;round++)for(let i=0;i<3&&picked.length<want;i++){const it=pool.find(x=>group(x)===i);if(it)take(it)}
@@ -2245,8 +2247,9 @@ window.dlDraw=(theme,catalog,count,players=2)=>{
  while(picked.length<want){
   const open=pool.filter(x=>(n[group(x)]||0)<cap(group(x)));const from=open.length?open:pool;
   const low=Math.min(...from.map(x=>n[group(x)]||0));const best=from.filter(x=>(n[group(x)]||0)<=low+1);
-  take(best[Math.floor(Math.random()*best.length)]);
+  const neufs=best.filter(x=>!rec.includes(x[1])),l=neufs.length?neufs:best;take(l[Math.floor(Math.random()*l.length)]);
  }
+ vus[k]=[...picked.map(x=>x[1]),...(vus[k]||[]).filter(n=>!picked.some(x=>x[1]===n))].slice(0,60);try{localStorage.setItem(CV,JSON.stringify(vus))}catch(e){}
  let out=picked,bad=1e9;
  for(let t=0;t<400&&bad;t++){const s=shuffleArray(picked);const b=s.filter((x,i)=>i&&group(x)===group(s[i-1])).length;if(b<bad){bad=b;out=s}}
  return out;
