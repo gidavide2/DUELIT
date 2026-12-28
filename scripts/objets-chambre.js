@@ -11,6 +11,7 @@ const kit=K=>{const {T,B,L,M}=K,mesh=(ge,m)=>{const o=new T.Mesh(ge,m);o.castSha
  t:(g,R,r,x,y,z,m,rx=0,ry=0,arc=Math.PI*2)=>at(g,mesh(new T.TorusGeometry(R,r,14,56,arc),m),x,y,z,rx,ry),
  u:(g,pts,r,m,n=40,ferme=false)=>{const o=mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)),ferme),n,r,10,ferme),m);g.add(o);return o},
  e:(g,pts,h,x,y,z,m,rx=0,ry=0,rz=0)=>{const f=new T.Shape(pts.map(p=>new T.Vector2(...p)));return at(g,mesh(new T.ExtrudeGeometry(f,{depth:h,bevelEnabled:false}),m),x,y,z,rx,ry,rz)}}};
+window.dlKit=kit;
 const OR={c:'#e9b44a',r:.22,m:.9,k:.4},NOIR={c:'#1b1c22',r:.45,k:.3},BLANC={c:'#fbf7f3',r:.35,k:.4},ROSE={c:'#f7a8c4',r:.5,k:.2},BOIS={c:'#c98a4b',r:.5,k:.2,w:['#8a5426',1.4]},GLACE={c:'#cfe4ee',r:.06,m:.85,k:1},LUM=(c='#fff3cf')=>({c,ec:c,r:.4,e:2.4});
 const O={
  'Coiffeuse de maquillage':K=>{const g=new K.T.Group(),m=K.M(BLANC),o=K.M(OR);K.b(g,1.25,.5,.07,0,0,.7,m,.05);for(const x of [-1,1])for(const y of [-1,1])K.c(g,.022,.7,x*.55,y*.19,0,o);K.b(g,1.14,.44,.15,0,0,.55,m,.03);for(const x of [-.29,.29]){K.b(g,.52,.02,.11,x,-.225,.57,K.M(ROSE),.01);K.s(g,.024,x,-.25,.625,o)}

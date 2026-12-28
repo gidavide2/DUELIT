@@ -185,6 +185,7 @@ function tout(k,noms,fixe,num){
  if(PIECE[k])for(const n of noms){if(!BX[k][n])continue;const v=r[n]||plein([]);if(v[3]>.3&&!(fixe&&fixe[n]))continue;const a=v.slice();solide(k,n,v);if(a.some((x,i)=>Math.abs(x-v[i])>.001)||r[n])r[n]=v.map(x=>Math.round(x*1000)/1000);if(!(fixe&&fixe[n])&&rien(plein(r[n]||[])))delete r[n]}
  return r}
 function tout0(k,noms,fixe,num){
+ if(k==='island')return window.dlIle?dlIle.ranger(noms,fixe,num):{};
  const B=BX[k],r={};fixe=fixe||{};num=num||0;
  for(const n of noms)if(fixe[n])r[n]=plein(fixe[n]);
  if(!B)return r;
@@ -273,7 +274,7 @@ function placer(k,p){
  const montrer=()=>{if(p.cle[0]!==salon||!salon)return;const t=JSON.stringify(o);if(t===dit&&Date.now()-montrer.t<2000)return;dit=t;montrer.t=Date.now();envoyer({v:p.names,k,j:mienne(),nom:p.name,o})},diffuse=setInterval(montrer,130);
  const an=new V.Mesh(new V.RingGeometry(.93,1.06,56),new V.MeshBasicMaterial({color:'#ffe14d',transparent:true,opacity:.95,depthTest:false,side:V.DoubleSide}));an.renderOrder=20;an.visible=false;v.spin.add(an);
  const L=v.L.filter(x=>p.names.includes(x.n)&&!(window.dlSol&&dlSol(x.n))),pos=n=>o[n]||(o[n]=plein([]));
- const poser=x=>{const z=pos(x.n),c=bouger(v,x,z);if(choix===x){an.position.set(c[0]+z[0],c[1]+z[1],.06+z[3]);an.scale.setScalar(Math.max(.2,Math.hypot(c[2],c[3])/2*1.05*z[4]))}G.dirty()};
+ const poser=x=>{const z=pos(x.n),c=bouger(v,x,z);if(choix===x){an.position.set(c[0]+z[0],c[1]+z[1],.06+z[3]+(c[5]?dlIle.haut(c[5],c[0]+z[0],c[1]+z[1]):0));an.scale.setScalar(Math.max(.2,Math.hypot(c[2],c[3])/2*1.05*z[4]))}G.dirty()};
  /* un petit objet se pose tout seul sur le meuble qui est dessous ; un meuble emporte ce qui est posé dessus */
  const dans=(m,x,y)=>{const b=BX[k]&&BX[k][m];if(!b)return false;const z=pos(m),c=mil(b),i=x-c[0]-z[0],j=y-c[1]-z[1],q=Math.cos(z[2]),w=Math.sin(z[2]);return Math.abs(i*q+j*w)<=(b[2]-b[0])/2&&Math.abs(j*q-i*w)<=(b[3]-b[1])/2};
  const centre=n=>{const c=L.find(x=>x.n===n).g.userData.c0||mil(BX[k][n]),z=pos(n);return [c[0]+z[0],c[1]+z[1]]};
@@ -281,7 +282,9 @@ function placer(k,p){
  const charge=x=>DESSUS[x.n]&&k==='bedroom'?L.filter(q=>q!==x&&PETITS.includes(q.n)&&pos(q.n)[3]>0&&!pos(q.n)[5]&&dans(x.n,...centre(q.n))):[];
  const glisse=but=>{cancelAnimationFrame(anim);const de={},t0=performance.now();for(const n in but)de[n]=pos(n).slice();const pas=t=>{const u=Math.max(0,Math.min(1,(t-t0)/650)),e=1-(1-u)**3;for(const n in but){const a=de[n],b=but[n];let r=b[2]-a[2];r-=Math.round(r/6.2832)*6.2832;o[n]=u===1?b.slice():[a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e,a[2]+r*e,a[3]+(b[3]-a[3])*e+Math.sin(Math.PI*u)*(Math.hypot(b[0]-a[0],b[1]-a[1])>.05?.35:0),a[4]+(b[4]-a[4])*e,b[5]]}for(const x of L)if(but[x.n])poser(x);if(u<1)anim=requestAnimationFrame(pas);else{anim=0;sauver()}};anim=requestAnimationFrame(pas)};
  let tour=0;const ideal=()=>{const r=rangee(k,p.names,null,tour);return Object.fromEntries(p.names.map(n=>[n,plein(r[n]||[])]))};
- const borner=(x,av)=>{const c=x.g.userData.c0,z=pos(x.n);if(PIECE[k]&&BX[k][x.n]){solide(k,x.n,z,av);return}z[0]=Math.max(-box[0]-c[0],Math.min(box[0]-c[0],z[0]));z[1]=Math.max(-box[1]-c[1],Math.min(box[1]-c[1],z[1]))};
+ const borner=(x,av)=>{const c=x.g.userData.c0,z=pos(x.n);if(PIECE[k]&&BX[k][x.n]){solide(k,x.n,z,av);return}
+  /* sur l'île : les bateaux restent sur l'eau, le reste sur la terre */
+  if(k==='island'&&window.dlIle&&av){if(dlIle.permis(x.n,z)||!dlIle.permis(x.n,av))return;const X=z[0],Y=z[1];z[1]=av[1];if(dlIle.permis(x.n,z))return;z[0]=av[0];z[1]=Y;if(dlIle.permis(x.n,z))return;z[1]=av[1];return}z[0]=Math.max(-box[0]-c[0],Math.min(box[0]-c[0],z[0]));z[1]=Math.max(-box[1]-c[1],Math.min(box[1]-c[1],z[1]))};
  const liste=d.querySelector('.objs');L.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;b.textContent=dire(x.n);liste.append(b)});
  const choisir=x=>{choix=x;an.visible=!!x;if(x)poser(x);liste.querySelectorAll('button').forEach((b,i)=>{const on=L[i]===x;b.setAttribute('aria-pressed',on);if(on)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});d.querySelectorAll('.outils [data-t],.outils [data-o]').forEach(b=>b.disabled=!x);G.dirty()};
  const ray=new V.Raycaster(),rayon=e=>{const r=host.querySelector('canvas').getBoundingClientRect();ray.setFromCamera(new V.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),v.camera);return r};
@@ -305,7 +308,7 @@ function placer(k,p){
   if(b.dataset.i)return choisir(L[+b.dataset.i]);
   if('r' in b.dataset){if(anim)return;choisir(null);change=true;const av=JSON.stringify(ideal());/* à chaque fois une autre façon de ranger */for(let i=0;i<6;i++){tour=1+Math.floor(Math.random()*9999);if(JSON.stringify(ideal())!==av)break}return glisse(ideal())}
   if(!choix||anim)return;
-  if(b.dataset.t){if(PIECE[k]&&BX[k][choix.n]&&MURAUX.test(choix.n))return;const z=pos(choix.n),av=z.slice(),A=-(+b.dataset.t)*Math.PI/4,c=centre(choix.n);for(const q of charge(choix)){const w=pos(q.n),i=centre(q.n),x=i[0]-c[0],y=i[1]-c[1],C=Math.cos(A),S=Math.sin(A);w[0]+=x*C-y*S-x;w[1]+=x*S+y*C-y;w[2]+=A;poser(q)}z[2]=(z[2]+A)%(Math.PI*2);if(PIECE[k]){const x=z[0],y=z[1];solide(k,choix.n,z);for(const q of charge(choix)){const w=pos(q.n);w[0]+=z[0]-x;w[1]+=z[1]-y;poser(q)}}change=true;poser(choix);sauver()}
+  if(b.dataset.t){if(PIECE[k]&&BX[k][choix.n]&&MURAUX.test(choix.n))return;const z=pos(choix.n),av=z.slice(),A=-(+b.dataset.t)*Math.PI/4,c=centre(choix.n);for(const q of charge(choix)){const w=pos(q.n),i=centre(q.n),x=i[0]-c[0],y=i[1]-c[1],C=Math.cos(A),S=Math.sin(A);w[0]+=x*C-y*S-x;w[1]+=x*S+y*C-y;w[2]+=A;poser(q)}z[2]=(z[2]+A)%(Math.PI*2);if(PIECE[k]){const x=z[0],y=z[1];solide(k,choix.n,z);for(const q of charge(choix)){const w=pos(q.n);w[0]+=z[0]-x;w[1]+=z[1]-y;poser(q)}}if(k==='island'&&window.dlIle&&!dlIle.permis(choix.n,z)&&dlIle.permis(choix.n,av))z[2]=av[2];change=true;poser(choix);sauver()}
   if('o' in b.dataset){change=true;const I=ideal();glisse(Object.fromEntries([choix,...charge(choix)].map(q=>[q.n,I[q.n]])))}});
  choisir(null);
 }

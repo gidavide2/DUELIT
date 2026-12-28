@@ -559,7 +559,42 @@ island:['Île de rêve','🏝️','Qui a la plus belle île ?',['Dream Island','
 🚁|Héliport|Helipad|2|4
 🐢|Tortues|Sea turtle|1|4
 🐬|Dauphins|Dolphin|2|4
-🪢|Hamac|Hammock|1|4`],
+🪢|Hamac|Hammock|1|4
+🏰|Méga villa|Mega villa|2|0
+🕌|Palais blanc à coupoles|White domed palace|2|0
+🛖|Bungalow sur l’eau|Overwater bungalow|2|0
+🔮|Igloo de verre|Glass dome|1|0
+🚐|Caravane rétro|Retro caravan|1|0
+🏚️|Vieille cabane abîmée|Run-down old shack|0|0
+🌴|Allée de cocotiers|Row of coconut palms|2|1
+🍌|Bananiers|Banana trees|1|1
+🌳|Grand arbre tropical|Giant tropical tree|2|1
+🥕|Potager|Vegetable patch|0|1
+🛝|Méga piscine à toboggans|Mega pool with slides|2|2
+🦆|Piscine gonflable|Inflatable pool|0|2
+🤢|Petite piscine toute sale|Dirty little pool|0|2
+🛁|Jacuzzi|Hot tub|1|2
+🤿|Plongeoir sur rocher|Diving rock|1|2
+🦩|Bouée flamant rose|Flamingo float|1|2
+⛵|Catamaran|Catamaran|2|3
+🏴‍☠️|Bateau pirate|Pirate ship|2|3
+🚢|Petit sous-marin|Small submarine|2|3
+🦢|Pédalo cygne|Swan pedal boat|0|3
+🪵|Radeau bricolé|Home-made raft|0|3
+🛩️|Hydravion|Seaplane|2|3
+🏄|Planches de surf|Surfboards|1|3
+🎡|Grande roue|Ferris wheel|2|4
+🏐|Terrain de volley|Beach volleyball court|1|4
+🎤|Scène de concert|Concert stage|2|4
+💰|Coffre au trésor|Treasure chest|2|4
+🗿|Statues de pierre|Stone statues|1|4
+🎈|Montgolfière|Hot-air balloon|2|4
+🐋|Baleine|Whale|2|4
+🏖️|Château de sable|Sandcastle|0|4
+🪨|Arche rocheuse|Rock arch|1|4
+🦩|Flamants roses|Flamingos|1|4
+🛕|Temple ancien|Ancient temple|2|4
+🗑️|Tas de déchets|Pile of rubbish|0|4`],
 outfit:['Tenue parfaite','👗','Qui a la plus belle tenue ?',['Perfect Outfit','Perfektes Outfit','Conjunto perfecto','Perfekten Outfit'],['une veste ou un manteau','un haut ou une robe','des chaussures','un bas','un accessoire'],`
 🧥|Blouson en cuir|Leather jacket|2|0
 🧥|Long manteau|Overcoat|2|0
@@ -2214,8 +2249,9 @@ if(render0)window.onlineRenderGame=function(room,players,items){
   prev={index:room.status==='finished'&&prev?prev.index:room.current_item_index,items_won:Object.fromEntries(players.map(p=>[p.id,p.items_won]))};
   const k=kind(selectedTheme),screen=document.getElementById('onlineGame');if(!k)return;
   online={k,players:players.map(p=>({id:p.id,name:p.nickname,money:p.budget,names:Object.keys(won).sort((a,b)=>a-b).filter(i=>won[i].w===p.id).map(i=>won[i].n)}))};
-  strip(screen,screen.querySelector('.auction-card')||document.getElementById('onlineItemIcon'),k,online.players,players.findIndex(p=>p.id===room.turn_player_id));
+  /* les emplacements d'abord : l'image montre tout de suite les objets déplacés */
   online.players.forEach(p=>{p.pos=window.dlPlace?dlPlace.lire(room.id,p.id):null;p.cle=[room.id,p.id];p.moi=!!(onlinePlayer&&onlinePlayer.id===p.id)});
+  strip(screen,screen.querySelector('.auction-card')||document.getElementById('onlineItemIcon'),k,online.players,players.findIndex(p=>p.id===room.turn_player_id));
   if(room.status==='finished')bilan(room,k);
  }catch(e){console.error(e)}
 };
@@ -2224,6 +2260,8 @@ function tick(){
   document.body.classList.toggle('dl-live',[...document.querySelectorAll('.dl-build')].some(vis));
   const k=kind(typeof selectedTheme!=='undefined'?selectedTheme:''),game=document.getElementById('game');
   if(vis(game)&&k&&gamePlayers.length)strip(game,document.getElementById('auctionPanel'),k,local(),currentTurnIndex);
+  /* pendant une partie en ligne : dès qu'un joueur a confirmé, sa petite image change */
+  const eg=document.getElementById('onlineGame');if(vis(eg)&&online&&onlineRoom&&onlineRoom.live&&online.players.length&&online.players[0].cle&&online.players[0].cle[0]===onlineRoom.id&&!document.getElementById('dlPlacer')){online.players.forEach(p=>{p.pos=dlPlace.lire(onlineRoom.id,p.id)});strip(eg,eg.querySelector('.auction-card')||document.getElementById('onlineItemIcon'),online.k,online.players,online.players.findIndex(p=>p.id===onlineRoom.live.turn_player_id))}
   /* fin d'une partie en ligne : la photo suit les objets qu'on déplace encore */
   const fini=document.getElementById('onlineResults');if(vis(fini)&&online&&onlineRoom&&onlineRoom.live&&onlineRoom.live.status==='finished'){const v=JSON.stringify(online.players.map(p=>dlPlace.lire(onlineRoom.id,p.id)));if(bilan.pos!==v){bilan.pos=v;online.players.forEach(p=>{p.pos=dlPlace.lire(onlineRoom.id,p.id)});bilan(onlineRoom.live,online.k)}}
   const res=document.getElementById('results');
