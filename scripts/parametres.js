@@ -8,12 +8,16 @@ let turned=null,last='';
 const appli=()=>{try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(e){return false}};
 const shown=f=>{if(!f||!f.getClientRects().length)return false;for(let p=f;p&&p!==document.body;p=p.parentElement){const c=getComputedStyle(p);if(c.display==='none'||c.visibility==='hidden'||(p.classList.contains('screen')&&!p.classList.contains('active')))return false}return true};
 /* seuls ces jeux se jouent couchés */
-const wide=f=>{try{const d=f.contentDocument;if(f.id==='dunoFrame')return !!d.querySelector('#game.on');if(f.id==='poolFrame')return d.body.classList.contains('play')||d.documentElement.classList.contains('play')}catch(e){}return false};
+const wide=f=>{try{const d=f.contentDocument;if(f.id==='dunoFrame')return !!d.querySelector('#game.on');if(f.id==='poolFrame')return d.body.classList.contains('play')||d.documentElement.classList.contains('play');if(f.id==='motoFrame')return d.body.classList.contains('play')}catch(e){}return false};
+/* Duel Moto se joue toujours couché : téléphone debout, l'image est tournée d'un quart de tour */
+const debout=matchMedia('(orientation: portrait) and (pointer: coarse) and (max-width: 640px)');
+const couche=()=>{if(!debout.matches)return null;const f=document.getElementById('motoFrame');return shown(f)&&wide(f)?f:null};
 function turn(){
  let f=null,up=false;
  if(mq.matches&&!appli()){f=FRAMES.map(id=>document.getElementById(id)).find(shown)||null;
   if(!f)up=true;else if(f.id==='skipolitFrame'||f.id==='headFrame'||wide(f))f=null}
- const a=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(window.orientation||0),deg=(a===270||a===-90)?90:-90;
+ const moto=couche();if(moto)f=moto;window.dlCouche=!!moto;root.classList.toggle('dl-moto',!!moto);
+ const a=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(window.orientation||0),deg=moto||a===270||a===-90?90:-90;
  /* l'accueil et les pages restent dessinés à la verticale, sans message */
  if(window.dlVertical)dlVertical(up,deg);
  if(up)f=null;

@@ -48,7 +48,7 @@ html[data-ic="texte"] :is(.splash-logo,.logo){background-image:url(images/applic
   </div>
   <div class="splash-note" role="status"><span></span><button type="button" hidden></button></div>
 </div>
-<script id="dl-load" data-total="55" src="scripts/chargement.js"></script>
+<script id="dl-load" data-total="56" src="scripts/chargement.js"></script>
 
 <main class="app">
   <section id="home" class="screen active">
@@ -646,29 +646,25 @@ html[data-ic="texte"] :is(.splash-logo,.logo){background-image:url(images/applic
       <button class="cta full-width" type="button" onclick="onlineSaveProfile()">TERMINER MON PROFIL</button>
       <p class="hint" id="onlineProfileMessage"></p>
     </div>
-    <div class="content-card" id="onlineRoomActions" style="display:none">
-      <h3>Ton salon</h3>
-      <p class="hint" id="onlineSignedAs"></p>
-      <label class="field-label" for="onlineTurnLimit">Temps pour jouer à chaque tour</label>
-      <select id="onlineTurnLimit" class="money-input"><option value="">Sans minuteur par tour</option><option value="15">15 secondes</option><option value="30" selected>30 secondes</option><option value="45">45 secondes</option><option value="60">1 minute</option><option value="90">1 min 30</option><option value="120">2 minutes</option><option value="300">5 minutes</option></select>
-      <p class="hint">Si un joueur ne joue pas à temps, son tour est automatiquement passé.</p>
-      <p class="hint" id="onlineRoomMessage" role="status" aria-live="polite" style="min-height:1.2em;color:var(--danger,#f13d37)"></p>
-      <button class="cta" type="button" onclick="onlineCreateRoom()">CRÉER UN SALON</button>
-      <label class="field-label" for="onlineRoomCode">Code d'invitation</label>
-      <input id="onlineRoomCode" class="money-input" maxlength="8" autocapitalize="characters" placeholder="Ex. A1B2C3D4">
-      <button class="secondary full-width" onclick="onlineJoinRoom()">REJOINDRE UN SALON</button>
-      <button class="text-button" onclick="onlineSignOut()">Se déconnecter</button>
-    </div>
-    <div class="content-card" id="onlineLobby" style="display:none">
-      <h3>Salon <strong id="onlineLobbyCode" style="letter-spacing:3px"></strong></h3>
-      <p class="hint">Envoie ce code à tes amis. Il est généré automatiquement et expire après 15 minutes. Maximum 20 joueurs, hôte compris.</p>
-      <p class="hint" id="onlineRoomExpiry">Code valable 15 minutes après la création.</p>
-      <button class="secondary full-width" onclick="onlineCopyCode()">COPIER LE CODE</button>
-      <div id="onlineLobbyPlayers" class="players-preview"></div>
-      <p class="hint" id="onlineLobbyStatus">En attente des joueurs…</p>
-      <button class="cta" id="onlineStartButton" onclick="onlineStartGame()" style="display:none">LANCER LA PARTIE</button>
-      <button class="text-button" onclick="onlineLeaveLobby()">Quitter le salon</button>
-    </div>
+    <div class="dl-salon" id="onlineRoomActions" style="display:none"><div class="in">
+      <button class="bk" type="button" aria-label="Retour" onclick="navigateTo('setup')">‹</button>
+      <h2>Enchères en ligne</h2>
+      <p>Chacun joue sur son téléphone.</p>
+      <div data-hasard></div>
+      <p class="err" id="onlineRoomMessage" role="status" aria-live="polite"></p>
+      <button class="b" type="button" data-cree onclick="onlineCreateRoom()">Créer un salon</button>
+      <div class="box"><label for="onlineRoomCode">Ou rejoindre avec un code</label><input id="onlineRoomCode" class="code" maxlength="8" autocapitalize="characters" autocomplete="off" placeholder="A1B2C3D4"><button class="b alt" type="button" data-rejoint onclick="onlineJoinRoom()">Rejoindre</button></div>
+      <p class="petit" id="onlineSignedAs"></p>
+      <button class="lien" type="button" onclick="onlineSignOut()">Se déconnecter</button>
+    </div></div>
+    <div class="dl-salon" id="onlineLobby" style="display:none"><div class="in">
+      <button class="bk" type="button" aria-label="Quitter le salon" onclick="onlineLeaveLobby()">‹</button>
+      <h2>Salon Enchères</h2>
+      <div class="box"><label>Code d’invitation</label><div class="dcode" id="onlineLobbyCode" translate="no"></div><div class="two"><button class="b alt" type="button" data-copie onclick="onlineCopyCode(this)">Copier</button><button class="b alt" type="button" data-envoie onclick="onlineShareCode(this)">Envoyer</button></div><p class="petit" id="onlineRoomExpiry"></p></div>
+      <div class="box"><label id="onlineLobbyCount">Joueurs</label><div id="onlineLobbyPlayers" class="rangs"></div></div>
+      <button class="b" type="button" id="onlineStartButton" onclick="onlineStartGame()" style="display:none">Lancer la partie</button>
+      <p id="onlineLobbyStatus" role="status" aria-live="polite"></p>
+    </div></div>
   </section>
 
   <section id="onlineResults" class="screen">
@@ -1067,7 +1063,7 @@ window.dlPiece=(t,c)=>'<img class="dl3" alt="" draggable="false" src="'+I[c+t]+'
 <script src="scripts/salon-jeux.js"></script>
 <script src="scripts/amis.js"></script>
 <link rel="stylesheet" id="dl-set-css" href="styles/parametres.css">
-<script src="scripts/vertical.js"></script><script id="dl-set" src="scripts/parametres.js"></script>
+<script src="scripts/vertical.js"></script><script id="dl-set" src="scripts/parametres.js"></script><script src="scripts/tutoriel.js"></script>
 <link rel="stylesheet" id="sk-port-css" href="styles/skipolit-vertical.css">
 <script id="sk-portrait" src="scripts/skipolit-vertical.js"></script>
 <script id="dl-tabs" src="scripts/onglets.js"></script><script id="dl-i18n" src="scripts/traductions.js"></script><style id="dl-vivid">

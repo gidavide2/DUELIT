@@ -74,7 +74,7 @@ setInterval(()=>{
  try{if(tttOnlineRoom&&!tttOnlineRoom.dn){const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];g={k:'ttt',c:tttOnlineRoom.code,over:tttOver,joue:tttBoard.some(Boolean),w:L.some(l=>l.every(i=>tttBoard[i]===tttOnlineSymbol))}}}catch(e){}
  try{if(!g&&c4OnlineRoom&&!c4OnlineRoom.dn&&!c4OnlineWaiting)g={k:'connect',c:c4OnlineRoom.code,over:c4Done,joue:c4Grid.some(r=>r.some(Boolean)),w:!!(c4Done&&(c4FindWinningCells(c4OnlineSymbol)||[]).length)}}catch(e){}
  try{const b=window.dlBoard,c=b&&b.online();if(!g&&c)g={k:'board',c,over:b.over(),joue:true,w:b.gagnant&&b.gagnant()===b.side()}}catch(e){}
- try{if(!g&&onlineRoom&&onlinePlayer&&onlineRoom.status!=='lobby')g={k:'auction',c:onlineRoom.code,over:onlineRoom.status==='finished',joue:onlineRoom.status==='playing'||onlineRoom.status==='finished',w:!!onlineRoom.gagne}}catch(e){}
+ try{if(!g&&onlineRoom&&onlinePlayer&&onlineRoom.status!=='lobby')g={k:'auction',c:onlineRoom.code,over:onlineRoom.status==='finished'&&onlineRoom.note!==false,joue:onlineRoom.status==='playing'||onlineRoom.status==='finished',w:!!onlineRoom.gagne}}catch(e){}
  if(!g){suivi=null;return}
  const cle=g.k+'-'+g.c;if(!suivi||suivi.cle!==cle)suivi={cle,n:0,fini:g.over};
  const m='salon-'+cle+'-'+new Date().toISOString().slice(0,10)+'-'+suivi.n;

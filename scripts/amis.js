@@ -124,7 +124,7 @@ const act=$('#profile .pf-act [data-a=ranking]');
 if(act){act.removeAttribute('data-a');act.innerHTML='👥 <span>Amis</span> <b class="dl-amisn" translate="no" hidden></b>';act.addEventListener('click',e=>{e.stopPropagation();ouvrir()})}
 const fab=$('#duelitPartyFab');if(fab){const b=document.createElement('b');b.className='dl-amisn';b.setAttribute('translate','no');b.hidden=true;fab.append(b)}
 const mod=$('#duelitPartyModal');if(mod){const b=document.createElement('button');b.type='button';b.className='dl-amisb';b.innerHTML='👥 <span>Voir mes amis</span> <b class="dl-amisn" translate="no" hidden></b>';b.onclick=()=>{closeDuelitParty();ouvrir()};const t=mod.querySelector('h2,h3');t?t.after(b):mod.prepend(b)}
-const cop=$('#onlineLobby .secondary');if(cop){const b=document.createElement('button');b.type='button';b.className='dl-amisb';b.innerHTML='＋ <span>Inviter un ami</span>';b.onclick=()=>{if(onlineRoom)dlAmis.inviter('auction',onlineRoom.code,typeof tUniverse==='function'?tUniverse(selectedTheme):selectedTheme)};cop.after(b)}
+const cop=$('#onlineLobby .two');if(cop){const b=document.createElement('button');b.type='button';b.className='b ami';b.innerHTML='＋ <span>Inviter un ami</span>';b.onclick=()=>{if(onlineRoom)dlAmis.inviter('auction',onlineRoom.code,typeof tUniverse==='function'?tUniverse(selectedTheme):selectedTheme)};cop.after(b)}
 const auth0=window.onlineRefreshAuth;if(auth0)window.onlineRefreshAuth=function(){const p=auth0.apply(this,arguments);Promise.resolve(p).then(()=>{if(connecte()&&!charge)charger()},()=>{});return p};
 setTimeout(charger,2500);
 })();

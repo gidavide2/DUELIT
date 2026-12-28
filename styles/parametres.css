@@ -45,3 +45,5 @@ html.dl-rot #dlGear{display:none!important}
 /* son : les deux barres de volume */
 #settings .st-son{width:100%;margin-top:6px}#settings .st-son p{margin:8px 0 0;font-size:14px;font-weight:800}
 #settings .st-son .dl-vol input{--plein:#ff3d9a;--vide:color-mix(in srgb,currentColor 22%,transparent);color:inherit}
+html.dl-p90.dl-moto #dlGear{left:auto!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important}
+html.dl-p90.dl-moto #dlGear:not([hidden]){display:grid!important;place-items:center}

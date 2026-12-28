@@ -14,11 +14,14 @@ const vider=s=>{if(M[s]){delete M[s];garder()}};
 let canal=null,salon='';
 const mienne=()=>{try{return onlinePlayer&&onlinePlayer.id}catch(e){return null}};
 const envoyer=m=>{try{canal&&canal.send({type:'broadcast',event:'place',payload:m})}catch(e){}};
-const publier=()=>{const j=mienne();if(j&&salon)envoyer({j,o:lire(salon,j)||{}})};
+const publier=()=>{const j=mienne();if(j&&salon)envoyer({j,o:lire(salon,j)||{},c:pret(salon,j)?1:0})};
+/* « Confirmer » : ceux qui ont fini de ranger, avant que le jury note */
+const PRETS={};const pret=(s,j)=>!!(PRETS[s]&&PRETS[s].has(String(j)));
+function valider(s,j){(PRETS[s]=PRETS[s]||new Set()).add(String(j));if(s===salon&&String(j)===String(mienne()))publier()}
 setInterval(()=>{try{
  const id=onlineRoom&&typeof onlinePlayed!=='undefined'&&onlinePlayed===onlineRoom.id?onlineRoom.id:'';
  if(id!==salon){if(canal)try{duelSupabase.removeChannel(canal)}catch(e){}canal=null;salon=id;
-  if(id){canal=duelSupabase.channel('duelit-places-'+id);canal.on('broadcast',{event:'place'},e=>{const m=e.payload||{};if(m.q)return publier();if(m.v){if(String(m.j)!==String(mienne()))regarder(m);return}if(m.j&&String(m.j)!==String(mienne())&&String(m.j).length<60)ecrire(salon,String(m.j),m.o)});canal.subscribe(s=>{if(s==='SUBSCRIBED'){envoyer({q:1});publier()}})}}
+  if(id){canal=duelSupabase.channel('duelit-places-'+id);canal.on('broadcast',{event:'place'},e=>{const m=e.payload||{};if(m.q)return publier();if(m.v){if(String(m.j)!==String(mienne()))regarder(m);return}if(m.j&&String(m.j)!==String(mienne())&&String(m.j).length<60){if(m.c)valider(salon,String(m.j));ecrire(salon,String(m.j),m.o)}});canal.subscribe(s=>{if(s==='SUBSCRIBED'){envoyer({q:1});publier()}})}}
  if(typeof gamePlayers!=='undefined'&&gamePlayers.length&&M.local&&gamePlayers.every(p=>!p.items.length))vider('local');
 }catch(e){}},700);
 
@@ -236,13 +239,30 @@ function tout0(k,noms,fixe,num){
  const N=[...vieux.filter(n=>ANCRES.test(n)),...vieux.filter(n=>!ANCRES.test(n)&&!/chaise|Fauteuil/i.test(n)),...vieux.filter(n=>!ANCRES.test(n)&&/chaise|Fauteuil/i.test(n))];let a=essai([...N,...suite]);if(a[0]>.01){const c=essai([...N].sort((x,y)=>{const f=n=>(ANCRES.test(n)?99:0)+(B[n][2]-B[n][0])*(B[n][3]-B[n][1]);return f(y)-f(x)}).concat(suite));if(c[0]<a[0])a=c}
  for(const n in a[1])if(!rien(a[1][n]))r[n]=a[1][n].map(x=>Math.round(x*1000)/1000);
  return r}
+/* le jury regarde si tout est bien placé : 10 = parfait */
+const ENSEMBLE=/haise|Fauteuil gaming|Tabouret|Pouf|Table basse|oussin|Table de chevet|Lampadaire|Vase|Lampe|lante|Arbre/;
+function noter(k,noms,pos){
+ if(k==='island'&&window.dlIle&&noms.length){const f=rangee(k,noms,pos),l=noms.filter(n=>!dlIle.permis(n,plein(f[n]||[])));return{n:Math.max(0,10-l.length*2.5),avis:l.map(n=>['{0} n’est pas à sa place sur l’île.',n])}}
+ if(!BX[k]||!noms.length)return{n:10,avis:[]};
+ const r=rangee(k,noms,pos),L=[],avis=[];let mal=0;const dit=(p,...t)=>{mal+=p;avis.push([p,...t])};
+ const F=noms.filter(n=>BX[k][n]&&!(window.dlSol&&dlSol(n))&&!TAPIS(n));
+ for(const n of F){const v=plein(r[n]||[]);
+  if(!MURAUX.test(n)&&v[3]<.3&&traverse(k,n,v))dit(2,'{0} traverse un mur.',n);
+  if(k==='bedroom'&&PETITS.includes(n)&&v[3]<.2&&noms.some(m=>DESSUS[m]))dit(1.5,'{0} est par terre.',n);
+  if(LIBRES.test(n)||v[3]>.3||k==='bedroom'&&PETITS.includes(n)||n==='Gros coussin décoratif')continue;
+  const P=coins(k,n,v),b=[Math.min(...P.map(q=>q[0])),Math.min(...P.map(q=>q[1])),Math.max(...P.map(q=>q[0])),Math.max(...P.map(q=>q[1]))];
+  if(k==='house'){if(PORTES.some(q=>inter([b[0]+.06,b[1]+.06,b[2]-.06,b[3]-.06],q)>.06))dit(2.5,'{0} bloque une porte.',n);
+   if(REGLE[n]){const x=(b[0]+b[2])/2,y=(b[1]+b[3])/2,c=Object.keys(CH).find(q=>x>=CH[q][0]&&x<=CH[q][2]&&y>=CH[q][1]&&y<=CH[q][3]);if(c&&!REGLE[n][0].includes(c))dit(2,'{0} n’est pas dans la bonne pièce.',n)}}
+  for(const [m,q] of L){if(ENSEMBLE.test(n)||ENSEMBLE.test(m))continue;const i=inter(b,q),a=Math.min((b[2]-b[0])*(b[3]-b[1]),(q[2]-q[0])*(q[3]-q[1]));if(i>a*.22)dit(2,'{0} et {1} se rentrent dedans.',n,m)}
+  L.push([n,b])}
+ avis.sort((a,b)=>b[0]-a[0]);return{n:Math.max(0,Math.round((10-mal)*10)/10),avis:avis.map(q=>q.slice(1))}}
 /* le moteur retient la hauteur de départ de chaque objet : on la met à jour aussi */
 const bouger=(v,x,z)=>{const c=dl3D.move(x.g,z),i=v.L.indexOf(x);if(v.base&&v.base[i])v.base[i][0]=x.g.position.z;return c};
 const memo=new Map,rangee=(k,n,p,num)=>{const c=JSON.stringify([k,n,p||0,num||0]);let v=memo.get(c);if(!v){v=tout(k,n,p,num);if(memo.size>60)memo.clear();memo.set(c,v)}return JSON.parse(JSON.stringify(v))};
 
 /* ---------- en direct : une petite fenêtre montre l'autre qui déplace ses objets ---------- */
 let direct=null;
-const finDirect=()=>{if(!direct)return;const x=direct;direct=null;clearInterval(x.t);try{x.G.close()}catch(e){}x.d.remove()};
+const finDirect=()=>{if(!direct)return;const x=direct;direct=null;clearInterval(x.t);removeEventListener('resize',x.rs);try{x.G.close()}catch(e){}x.d.remove()};
 function regarder(m){
  if(m.f){if(direct&&direct.j===m.j)finDirect();return}
  if(ouvert||!SORTES.includes(m.k)||!Array.isArray(m.v)||!m.v.length||m.v.length>60||m.v.some(n=>typeof n!=='string'||n.length>60||n.includes('§')))return;
@@ -250,12 +270,17 @@ function regarder(m){
  const o=net(m.o)||{},cle=m.j+m.k+m.v.join();
  if(!direct||direct.cle!==cle){
   finDirect();const d=document.createElement('div');d.id='dlDirect';d.setAttribute('role','status');
-  d.innerHTML='<p><b translate="no"></b> <span>déplace ses objets</span></p><div class="dl3-host"></div><button type="button" aria-label="Fermer">✕</button>';d.querySelector('b').textContent=String(m.nom||'').slice(0,20);document.body.append(d);
-  const G=dl3D.view(d.querySelector('.dl3-host'),m.k,dlBuild.mis(m.k,{names:m.v,pos:Object.fromEntries(m.v.map(n=>[n,plein(o[n]||[])]))}),{});if(!G){d.remove();return}
-  G.turn(0);d.querySelector('button').onclick=()=>{const c=direct;finDirect();if(c)regarder.non=Date.now()};
+  d.innerHTML='<p><b translate="no"></b> <span>déplace ses objets</span></p><div class="dl3-host"></div><button type="button" class="g"></button><button type="button" class="x" aria-label="Fermer">✕</button>';d.querySelector('b').textContent=String(m.nom||'').slice(0,20);document.body.append(d);
+  const host=d.querySelector('.dl3-host'),G=dlEnDirect(host,m.k,dlBuild.mis(m.k,{names:m.v,pos:Object.fromEntries(m.v.map(n=>[n,plein(o[n]||[])]))}));if(!G){d.remove();return}
+  d.querySelector('.x').onclick=e=>{e.stopPropagation();finDirect();regarder.non=Date.now()};
   if(regarder.non&&Date.now()-regarder.non<8000){G.close();d.remove();return}
-  const x=direct={j:m.j,cle,d,G,but:{},la:{},t:0};for(const n of m.v)x.la[n]=plein(o[n]||[]);
-  x.t=setInterval(()=>{if(Date.now()-x.vu>5000||ouvert)return finDirect();let b=false;for(const q of x.G.v.L){const v=x.but[q.n],l=x.la[q.n];if(!v||!l)continue;let ch=false;l[5]=v[5];for(let i=0;i<5;i++){const e=v[i]-l[i];if(Math.abs(e)>.002){l[i]+=e*.35;ch=true}else l[i]=v[i]}if(ch||!q.dlvu){q.dlvu=1;bouger(x.G.v,q,l);b=true}}if(b)x.G.dirty()},33);
+  const x=direct={j:m.j,cle,d,G,but:{},la:{},t:0,sale:true};for(const n of m.v)x.la[n]=plein(o[n]||[]);
+  /* on touche la fenêtre : elle passe en grand, et le doigt fait tourner la vue */
+  const grand=on=>{d.classList.toggle('grand',on);d.querySelector('.g').textContent=on?'↙ ':'🔍 ';d.querySelector('.g').append(Object.assign(document.createElement('span'),{textContent:on?'Réduire':'Voir en grand'}));x.sale=true};grand(!!regarder.grand);
+  let pt=null;host.onpointerdown=e=>{pt=[e.clientX,e.clientY,0];try{host.setPointerCapture(e.pointerId)}catch(_){}};host.onpointermove=e=>{if(!pt)return;const X=e.clientX-pt[0],Y=e.clientY-pt[1];pt=[e.clientX,e.clientY,pt[2]+Math.abs(X)+Math.abs(Y)];if(!d.classList.contains('grand'))return;x.G.v.az+=X*.45;x.G.v.el=Math.max(8,Math.min(86,x.G.v.el+Y*.32));x.sale=true};
+  host.onpointerup=()=>{if(pt&&pt[2]<8&&!d.classList.contains('grand')){regarder.grand=true;grand(true)}pt=null};d.querySelector('.g').onclick=()=>{regarder.grand=!d.classList.contains('grand');grand(regarder.grand)};
+  addEventListener('resize',x.rs=()=>{x.sale=true});
+  x.t=setInterval(()=>{if(Date.now()-x.vu>5000||ouvert)return finDirect();for(const q of x.G.v.L){const v=x.but[q.n],l=x.la[q.n];if(!v||!l)continue;let ch=false;l[5]=v[5];for(let i=0;i<5;i++){const e=v[i]-l[i];if(Math.abs(e)>.002){l[i]+=e*.5;ch=true}else l[i]=v[i]}if(ch||!q.dlvu){q.dlvu=1;bouger(x.G.v,q,l);x.sale=true}}if(x.sale||Date.now()-(x.der||0)>1500){x.sale=!x.G.dirty();x.der=Date.now()}},60);
  }
  direct.vu=Date.now();for(const n of m.v)direct.but[n]=plein(o[n]||[]);
 }
@@ -263,10 +288,10 @@ function regarder(m){
 /* ---------- déplacer les objets avec le doigt ---------- */
 let ouvert=null;
 const fermer=()=>ouvert&&ouvert();
-function placer(k,p){
+function placer(k,p,confirme){
  fermer();document.getElementById('dlZoom')?.remove();
  const V=dl3D.T,o=rangee(k,p.names,lire(p.cle[0],p.cle[1])),d=document.createElement('div');d.id='dlPlacer';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
- d.innerHTML=`<header><button type="button" data-f aria-label="Fermer">✕</button><strong>Place tes objets</strong><button type="button" data-dessus aria-pressed="false">Vue de dessus</button></header><div class="dl3-host"></div><p class="aide"><span>Touche un objet et fais-le glisser. Glisse à côté pour tourner la vue.</span></p><div class="objs"></div><button type="button" class="ranger" data-r>🧹 <span>Ranger</span></button><div class="outils"><button type="button" data-t="-1" aria-label="Tourner à gauche">↺</button><button type="button" data-t="1" aria-label="Tourner à droite">↻</button><button type="button" data-o>Remettre</button><button type="button" class="ok" data-f>Terminé</button></div><button type="button" class="tour" data-f hidden>👉 <span>À toi de jouer</span></button>`;
+ d.innerHTML=`<header><button type="button" data-f aria-label="Fermer">✕</button><strong>Place tes objets</strong><button type="button" data-dessus aria-pressed="false">Vue de dessus</button></header><div class="dl3-host"></div><p class="aide"><span>Touche un objet et fais-le glisser. Glisse à côté pour tourner la vue.</span></p><div class="objs"></div><button type="button" class="ranger" data-r>🧹 <span>Ranger</span></button><div class="outils"><button type="button" data-t="-1" aria-label="Tourner à gauche">↺</button><button type="button" data-t="1" aria-label="Tourner à droite">↻</button><button type="button" data-o>Remettre</button><button type="button" class="ok" data-f>${confirme?'Confirmer':'Terminé'}</button></div><button type="button" class="tour" data-f hidden>👉 <span>À toi de jouer</span></button>`;
  document.body.append(d);document.documentElement.classList.add('dl-placer');
  const host=d.querySelector('.dl3-host'),G=dl3D.view(host,k,dlBuild.mis(k,{names:p.names,pos:Object.fromEntries(p.names.map(n=>[n,plein(o[n]||[])]))}),{});
  if(!G){d.remove();document.documentElement.classList.remove('dl-placer');return}
@@ -303,7 +328,7 @@ function placer(k,p){
  const esc=e=>{if(e.key==='Escape')fermer()};addEventListener('keydown',esc);
  ouvert=()=>{ouvert=null;clearInterval(veille);clearInterval(diffuse);if(p.cle[0]===salon&&salon)envoyer({v:1,f:1,j:mienne()});removeEventListener('keydown',esc);if(anim){cancelAnimationFrame(anim);anim=0;Object.assign(o,ideal())}if(change)sauver();G.close();d.remove();document.documentElement.classList.remove('dl-placer')};
  d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if('f' in b.dataset)return fermer();
+  if('f' in b.dataset){const fin=confirme&&b.classList.contains('ok');fermer();if(fin)confirme();return}
   if('dessus' in b.dataset){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);v.el=on?84:v.lk.el;if(on)v.az=0;G.dirty();return}
   if(b.dataset.i)return choisir(L[+b.dataset.i]);
   if('r' in b.dataset){if(anim)return;choisir(null);change=true;const av=JSON.stringify(ideal());/* à chaque fois une autre façon de ranger */for(let i=0;i<6;i++){tour=1+Math.floor(Math.random()*9999);if(JSON.stringify(ideal())!==av)break}return glisse(ideal())}
@@ -313,7 +338,7 @@ function placer(k,p){
  choisir(null);
 }
 const bouton=(k,p,nom)=>{const b=document.createElement('button');b.type='button';b.className='dl-placeb';b.innerHTML='🛋️ <span>Déplacer mes objets</span>'+(nom?' · <b translate="no"></b>':'');if(nom)b.querySelector('b').textContent=p.name;b.addEventListener('click',e=>{e.stopPropagation();setTimeout(()=>placer(k,p),0)});return b};
-window.dlPlace={traverse,portes:PORTES,coins,mal:()=>maison.mal,noms:k=>Object.keys(BX[k]),libre:n=>LIBRES.test(n),tout:rangee,lire,ecrire,vider,placer,bouton,fermer,sait:k=>SORTES.includes(k)&&!!(window.dl3D&&dl3D.T&&dl3D.has(k)&&dl3D.ready(k))};
+window.dlPlace={traverse,portes:PORTES,coins,mal:()=>maison.mal,noms:k=>Object.keys(BX[k]),libre:n=>LIBRES.test(n),tout:rangee,lire,ecrire,vider,placer,bouton,fermer,pret,valider,noter,sait:k=>SORTES.includes(k)&&!!(window.dl3D&&dl3D.T&&dl3D.has(k)&&dl3D.ready(k))};
 
 /* ---------- copier sa création pour une intelligence artificielle ---------- */
 const QUOI={
