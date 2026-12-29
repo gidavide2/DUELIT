@@ -4,10 +4,16 @@
 const $=s=>document.querySelector(s),T=s=>{try{return window.dlI18n?dlI18n.t(s):s}catch(e){return s}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const connecte=()=>{try{return !!(duelProfileAuthenticated&&onlineProfile&&onlineProfile.username)}catch(e){return false}};
-const NOMS={auction:'Enchères',c4:'Duel 4',ttt:'Morpion',chess:'Échecs',checkers:'Dames',dots:'Points et carrés',skipolit:'SkiPolit',duno:'DUNO',imposteur:'Imposteur',undercover:'Undercover',loup:'Loup-Garou',moulin:'Moulin',ludo:'Ludo',go:'Go',pool:'Duel Pool',sea:'Bataille navale',bowl:'Bowling',mag:'Magnat',qui:'Qui entre nous ?',pref:'Tu préfères ?',who:'Qui est-ce ?',foot:'Mini Foot',kart:'Duel Kart',moto:'Duel Moto',quiz:'Duel Quiz',intrus:'Duel Intrus',logo:'Duel Logo',dunk:'Duel Dunk',shoot:'Duel Shoot'};
+const NOMS={auction:'Enchères',c4:'Duel 4',ttt:'Morpion',chess:'Échecs',checkers:'Dames',dots:'Points et carrés',skipolit:'SkiPolit',duno:'DUNO',imposteur:'Imposteur',undercover:'Undercover',loup:'Loup-Garou',moulin:'Moulin',ludo:'Ludo',go:'Go',pool:'Duel Pool',sea:'Bataille navale',bowl:'Bowling',mag:'Magnat',qui:'Qui entre nous ?',pref:'Tu préfères ?',who:'Qui est-ce ?',foot:'Mini Foot',kart:'Turbo Kart',moto:'Moto Zigzag',quiz:'Quizoo',intrus:'Lynxo',logo:'Logo Flash',dunk:'Sky Dunk',shoot:'Swish'};
 const ART={c4:'connect',skipolit:'skip'};
 const vignette=k=>{const a=window.dlArt||{};return a[ART[k]||k]||(()=>{try{return homeFeaturedGames.find(g=>g.key===(ART[k]||k)).image}catch(e){return ''}})()};
 const visage=av=>{const l=(window.dlMoi&&dlMoi.tous)||[];return l[+av]||l[0]||''};
+/* des messages tout prêts seulement : rien de méchant ne peut être écrit. L'ordre ne doit jamais changer (c'est le numéro qui voyage). */
+const MOTS=[['👋','Salut !'],['🎮','On joue ?'],['⏳','J’arrive dans 5 minutes.'],['👍','D’accord !'],['🙏','Pas maintenant, plus tard.'],['🔥','Revanche !'],['🏆','Bien joué !'],['😂','Trop drôle !'],['❤️','Merci !'],['😴','Je vais dormir, à demain !'],['🎁','Regarde la boutique du jour !'],['🎉','Bravo !']];
+/* « il y a 5 min », dans la langue du jeu */
+const ILYA={fr:['Vu à l’instant','Vu il y a # min','Vu il y a # h','Vu hier','Vu il y a # jours','Vu il y a longtemps'],en:['Seen just now','Seen # min ago','Seen # h ago','Seen yesterday','Seen # days ago','Seen a long time ago'],de:['Gerade eben online','Vor # Min. online','Vor # Std. online','Gestern online','Vor # Tagen online','Vor langer Zeit online'],es:['Visto ahora mismo','Visto hace # min','Visto hace # h','Visto ayer','Visto hace # días','Visto hace mucho tiempo'],lb:['Elo grad online','Virun # Min. online','Virun # St. online','Gëschter online','Virun # Deeg online','Virun laanger Zäit online']};
+const vuIlYa=s=>{const L=ILYA[(window.dlI18n&&dlI18n.lang)||'fr']||ILYA.fr,m=Math.floor(s/60),h=Math.floor(m/60),j=Math.floor(h/24);return m<2?L[0]:m<60?L[1].replace('#',m):h<24?L[2].replace('#',h):j<2?L[3]:j<60?L[4].replace('#',j):L[5]};
+const duree=s=>{const m=Math.floor((s||0)/60),h=Math.floor(m/60);return h?h+' h '+String(m%60).padStart(2,'0'):m+' min'};
 let D={moi:'',amis:[],invitations:[],reponses:[]},charge=false,panne=false,occupe=null,dernier=0;
 const vus=new Set(),refus=new Set(),reps=new Set();
 let avant=null;
@@ -26,7 +32,7 @@ function ecouter(id){if(moiId===id)return;try{moiCh&&duelSupabase.removeChannel(
 async function charger(){
  if(!connecte()){if(charge){D={moi:'',amis:[],invitations:[],reponses:[]};charge=false;avant=null;ecouter('');peindre()}return}
  if(occupe)return occupe;
- occupe=(async()=>{try{const d=await rpc('duelit_mes_amis');dernier=Date.now();panne=false;if(!d)return;D=Object.assign({amis:[],invitations:[],reponses:[]},d);charge=true;ecouter(D.moi);nouvelles();peindre()}catch(e){panne=true;dernier=Date.now();console.warn('DUELIT amis:',e);peindre()}finally{occupe=null}})();
+ occupe=(async()=>{try{const d=await rpc('duelit_mes_amis');dernier=Date.now();panne=false;if(!d)return;D=Object.assign({amis:[],invitations:[],reponses:[],mots:null},d);charge=true;ecouter(D.moi);nouvelles();peindre()}catch(e){panne=true;dernier=Date.now();console.warn('DUELIT amis:',e);peindre()}finally{occupe=null}})();
  return occupe;
 }
 const trouve=id=>D.amis.find(a=>a.id===id);
@@ -40,11 +46,21 @@ function nouvelles(){
  avant=etats;
  for(const i of D.invitations)if(!vus.has(i.id)&&!muet(i.de)){vus.add(i.id);invitation(i);break}
  for(const r of D.reponses)if(!reps.has(r.id)){reps.add(r.id);const a=trouve(r.vers);if(a&&r.etat==='non'&&invites.has(a.id)){bulle(a,'ne peut pas jouer maintenant.');invites.delete(a.id)}}
+ mots();
  /* l'ami a annulé ou c'est trop tard */
  const c=$('#dlInvit');if(c&&!D.invitations.some(i=>i.id===c.dataset.id))c.remove();
 }
 setInterval(()=>{if(document.hidden||!connecte()){if(charge&&!connecte())charger();return}const vite=$('#dlAmis')||$('#dlInvit')||invites.size?6000:35000;if(Date.now()-dernier>vite)charger()},1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(charger,300)});
+
+/* les petits messages reçus : une bulle, puis ils sont marqués comme lus */
+const dits=new Set();
+function mots(){
+ const L=(D.mots||[]).filter(m=>!dits.has(m.id)&&MOTS[m.mot]);if(!L.length||$('#dlBulle'))return;const m=L[0];dits.add(m.id);
+ const a=trouve(m.de);if(a){a.dernier=m;recu.set(m.de,{mot:m.mot,t:Date.now()-m.age*1000});bulle(a,MOTS[m.mot][0]+' '+T(MOTS[m.mot][1]),()=>ouvrir());setTimeout(peindre,0)}
+ rpc('duelit_mots_lus',{p_max:m.id}).catch(()=>{});if(L.length>1)setTimeout(mots,6500);
+}
+const recu=new Map(),envoi=new Map();let parle='';
 
 /* ---------- messages à l'écran ---------- */
 function bulle(a,txt,clic){
@@ -80,7 +96,8 @@ const ligne=a=>{
   :a.etat==='envoye'?`<small class="att">En attente…</small><button type="button" class="rond" data-non="${a.id}" aria-label="Annuler">✕</button>`
   :inv?(invites.has(a.id)?'<small class="att">✓ <span>Invité</span></small>':`<button type="button" class="vert" data-inv="${a.id}">＋ <span>Inviter</span></button>`)
   :`${muet(a.id)?`<button type="button" class="rond" data-son="${a.id}" aria-label="Afficher de nouveau ses invitations">🔕</button>`:''}<button type="button" class="rond" data-ret="${a.id}" aria-label="Retirer cet ami">🗑️</button>`;
- return `<div class="am ${a.ligne?'la':''}"><span class="ph"><img src="${esc(visage(a.av))}" alt=""><i></i></span><span class="nm"><b translate="no">${esc(a.nom||a.pseudo)}</b><small>${a.etat==='ami'?(a.ligne?'<em>En ligne</em>':'<span>Hors ligne</span>'):`<span translate="no">@${esc(a.pseudo)}</span>`}</small></span>${bt}</div>`};
+ return `<div class="am ${a.ligne?'la':''}"><span class="ph"><img src="${esc(visage(a.av))}" alt=""><i></i></span><span class="nm"><b translate="no">${esc(a.nom||a.pseudo)}</b><small>${a.etat==='ami'?(a.ligne?'<em>En ligne</em>':a.vu>=0&&a.vu!==null&&a.vu!==undefined?`<span translate="no">${vuIlYa(a.vu)}</span>`:'<span>Hors ligne</span>'):`<span translate="no">@${esc(a.pseudo)}</span>`}</small></span>${a.etat==='ami'&&!salon&&D.mots?`<button type="button" class="rond ms" data-parle="${a.id}" aria-label="Envoyer un petit message" aria-expanded="${parle===a.id}">💬</button>`:''}${bt}</div>${parle===a.id&&!salon?choixMots(a):''}`};
+const choixMots=a=>{const r=recu.get(a.id),e=envoi.get(a.id);return `<div class="mots">${r?`<p class="rc"><b translate="no">${esc(a.nom||a.pseudo)}</b> ${MOTS[r.mot][0]} <span>${MOTS[r.mot][1]}</span></p>`:''}${e?`<p class="ev">✓ <span>Envoyé :</span> ${MOTS[e][0]} <span>${MOTS[e][1]}</span></p>`:''}<div>${MOTS.map(([i,t],k)=>`<button type="button" data-mot="${k}" data-a="${a.id}">${i} <span>${t}</span></button>`).join('')}</div></div>`};
 /* une invitation qui attend dans la page des amis */
 const attente=i=>{const a=trouve(i.de);if(!a)return '';return `<div class="am la inv"><span class="ph"><img src="${esc(visage(a.av))}" alt=""><i></i></span><span class="nm"><b translate="no">${esc(a.nom||a.pseudo)}</b><small><em>🎮 ${esc(i.nom||NOMS[i.jeu]||'DUELIT')}</em></small></span><button type="button" class="vert" data-joue="${esc(i.id)}">Accepter</button><button type="button" class="rond" data-pas="${esc(i.id)}" aria-label="Refuser">✕</button></div>`};
 function peindre(){
@@ -92,7 +109,7 @@ function peindre(){
  const L=e=>D.amis.filter(a=>a.etat===e),bloc=(t,l)=>l.length?`<h4><span>${t}</span> <i translate="no">${l.length}</i></h4>${l.map(ligne).join('')}`:'';
  const am=L('ami').sort((a,b)=>b.ligne-a.ligne);
  const iv=salon?[]:D.invitations.filter(i=>trouve(i.de));
- const h=(iv.length?`<h4><span>Invitations à jouer</span> <i translate="no">${iv.length}</i></h4>${iv.map(attente).join('')}`:'')+(salon?'':bloc('Demandes reçues',L('recu')))+bloc('Mes amis',am)+(salon?'':bloc('Demandes envoyées',L('envoye')))||'<div class="vide"><b>👋</b><p>Tu n’as pas encore d’amis. Écris le pseudo de quelqu’un pour l’ajouter.</p></div>';
+ const h=(iv.length?`<h4><span>Invitations à jouer</span> <i translate="no">${iv.length}</i></h4>${iv.map(attente).join('')}`:'')+(salon?'':bloc('Demandes reçues',L('recu')))+bloc('Mes amis',am)+(salon?'':bloc('Demandes envoyées',L('envoye'))+(D.mots?`<h4><span>Pour toi</span></h4><div class="am tps"><span class="ic">⏱️</span><span class="nm"><b>Ton temps en ligne</b><small>Toi seul peux le voir.</small></span><strong translate="no">${duree(D.temps)}</strong></div><button type="button" class="am tps" data-cache="${D.cache?0:1}" aria-pressed="${!!D.cache}"><span class="ic">${D.cache?'🙈':'👀'}</span><span class="nm"><b>Cacher quand je suis en ligne</b><small>${D.cache?'Tes amis ne voient pas si tu es là.':'Tes amis voient quand tu étais là.'}</small></span><i class="int"></i></button>`:''))||'<div class="vide"><b>👋</b><p>Tu n’as pas encore d’amis. Écris le pseudo de quelqu’un pour l’ajouter.</p></div>';
  if(c.innerHTML!==h)c.innerHTML=h;
 }
 const REP={introuvable:'Personne n’a ce pseudo. Vérifie comment il s’écrit.',toi:'C’est ton propre pseudo !',deja:'Vous êtes déjà amis.',attend:'Ta demande est déjà envoyée.',envoye:'✓ Demande envoyée !',amis:'✓ Vous êtes amis maintenant !',trop:'Tu as trop de demandes en attente.'};
@@ -107,6 +124,9 @@ function ouvrir(s){
   if(s.son){compte(s.son,0);return peindre()}
   if(s.joue||s.pas){const i=D.invitations.find(i=>i.id===(s.joue||s.pas));if(!i)return charger();b.disabled=true;vus.add(i.id);if(s.joue)compte(i.de,0);D.invitations=D.invitations.filter(x=>x!==i);peindre();
    rpc('duelit_invitation_repondre',{p_id:i.id,p_oui:!!s.joue}).then(()=>sonner(i.de)).catch(()=>{});if(s.joue)rejoindre(i.jeu,i.code);return}
+  if(s.parle){parle=parle===s.parle?'':s.parle;return peindre()}
+  if(s.mot!==undefined){b.disabled=true;try{const r=await rpc('duelit_ami_mot',{p_id:s.a,p_mot:+s.mot});if(r==='trop')et('Doucement ! Attends un peu avant d’en envoyer un autre.',1);else{et('');envoi.set(s.a,+s.mot);sonner(s.a)}}catch(x){console.warn(x);et('Ça n’a pas marché. Réessaie.',1)}return peindre()}
+  if(s.cache!==undefined){b.disabled=true;try{await rpc('duelit_cacher',{p_oui:s.cache==='1'});D.cache=s.cache==='1'}catch(x){console.warn(x);et('Ça n’a pas marché. Réessaie.',1)}return peindre()}
   if('co' in s){d.remove();return navigateTo('profile')}
   if(s.ret&&!b.dataset.sur){b.dataset.sur=1;b.classList.add('sur');b.textContent=T('Retirer ?');setTimeout(()=>{if(b.isConnected){delete b.dataset.sur;b.classList.remove('sur');b.textContent='🗑️'}},3000);return}
   const id=s.oui||s.non||s.ret||s.inv;if(!id)return;b.disabled=true;

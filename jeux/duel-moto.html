@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Duel Moto</title>
+<title>Moto Zigzag</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -601,7 +601,7 @@ const app=$('#app'),reduit=matchMedia('(prefers-reduced-motion:reduce)');
 const COUL=['#35a0ff','#ff5a4a','#22d07a','#ffb52e'];
 const des=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const vol=()=>{try{return parent.dlVolts||null}catch(e){return null}};
-const GAME='moto',CLE='duelit-moto',NAME='Duel Moto',FICHIER='duel-moto',CADRE='motoFrame',VIGNETTE='duel-moto',TUILE='game-moto',EMOJIS=['🏍️','⚡','🔥'],COUPE='🏍️',ACCROCHE='Double les voitures de tout près et roule le plus vite possible !',THEME=['#0f6fd6','#1b1f5e','#0b1433','#ffb52e','#a24a00'];
+const GAME='moto',CLE='duelit-moto',NAME='Moto Zigzag',FICHIER='duel-moto',CADRE='motoFrame',VIGNETTE='duel-moto',TUILE='game-moto',EMOJIS=['🏍️','⚡','🔥'],COUPE='🏍️',ACCROCHE='Double les voitures de tout près et roule le plus vite possible !',THEME=['#0f6fd6','#1b1f5e','#0b1433','#ffb52e','#a24a00'];
 const REGLES=['Penche ton téléphone à gauche ou à droite, ou touche l’écran. Sur ordinateur, utilise les flèches du clavier.','La moto accélère toute seule. Freine avant les virages : à pleine vitesse, la moto est poussée vers l’extérieur.','Ne touche jamais les barrières sur les côtés : c’est l’accident !','Frôler une voiture rapporte des points, et de plus en plus si tu en frôles plusieurs de suite.','Au-dessus de 100 km/h, tu gagnes des points en plus. À contresens, ils comptent double.','En Expert, toutes les voitures viennent vers toi, traversent toute la route et vont de plus en plus vite. Regarde leurs clignotants !','Contre quelqu’un, la partie dure 90 secondes. En mode Record, tu roules jusqu’à l’accident.'];
 const T=window.C3D;
 const Jeu=(()=>{

@@ -6,7 +6,7 @@ window.dlLoad=(()=>{
  const note=el.querySelector('.splash-note'),txt=note.querySelector('span'),btn=note.querySelector('button');
  /* barre : blanche en mode sombre, foncée en mode clair (elle suit la couleur du texte de l'écran) */
  const css=document.createElement('style');
- css.textContent='.splash-bar{position:absolute;left:50%;top:calc(50% + 122px);width:min(230px,62vw);height:6px;transform:translateX(-50%);border-radius:6px;overflow:hidden}.splash-bar::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.16}.splash-bar i{position:absolute;inset:0;border-radius:6px;background:currentColor;transform-origin:0 50%;transform:scaleX(0);transition:transform .25s ease-out}body.dark-mode .splash-bar,html[data-duelit-theme="dark"] .splash-bar{color:#fff}.splash-note{top:calc(50% + 150px)!important}';
+ css.textContent='.splash-bar{position:absolute;left:50%;top:calc(50% + 152px);width:min(230px,62vw);height:6px;transform:translateX(-50%);border-radius:6px;overflow:hidden}.splash-bar::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.16}.splash-bar i{position:absolute;inset:0;border-radius:6px;background:currentColor;transform-origin:0 50%;transform:scaleX(0);transition:transform .25s ease-out}body.dark-mode .splash-bar,html[data-duelit-theme="dark"] .splash-bar{color:#fff}.splash-note{top:calc(50% + 180px)!important}';
  document.head.append(css);
  const bar=document.createElement('div'),fill=document.createElement('i');bar.className='splash-bar';bar.setAttribute('role','progressbar');bar.setAttribute('aria-label',say(0));bar.append(fill);note.before(bar);
  const total=+(document.currentScript&&document.currentScript.dataset.total)||0;

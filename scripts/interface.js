@@ -45,7 +45,7 @@ window.dlQuit=g=>{
 };
 
 /* ---------- « continuer ou nouvelle partie ? » à l'entrée d'un jeu ---------- */
-const NAMES={connect:'Duel 4',ttt:'Morpion',chess:'Échecs',checkers:'Dames',dots:'Points et carrés',skip:'SkiPolit',duno:'DUNO',imposteur:'Imposteur',undercover:'Undercover',loup:'Loup-Garou',go:'Go',foot:'Mini Foot',kart:'Duel Kart',moto:'Duel Moto',quiz:'Duel Quiz',intrus:'Duel Intrus',logo:'Duel Logo',dunk:'Duel Dunk',shoot:'Duel Shoot',head:'Qui suis-je ?',soli:'Solitaire',who:'Qui est-ce ?',sea:'Bataille navale',bowl:'Bowling',mag:'Magnat',qui:'Qui entre nous ?',pref:'Tu préfères ?',pool:'Duel Pool',moulin:'Moulin',ludo:'Ludo'};
+const NAMES={connect:'Duel 4',ttt:'Morpion',chess:'Échecs',checkers:'Dames',dots:'Points et carrés',skip:'SkiPolit',duno:'DUNO',imposteur:'Imposteur',undercover:'Undercover',loup:'Loup-Garou',go:'Go',foot:'Mini Foot',kart:'Turbo Kart',moto:'Moto Zigzag',quiz:'Quizoo',intrus:'Lynxo',logo:'Logo Flash',dunk:'Sky Dunk',shoot:'Swish',head:'Qui suis-je ?',soli:'Solitaire',who:'Qui est-ce ?',sea:'Bataille navale',bowl:'Bowling',mag:'Magnat',qui:'Qui entre nous ?',pref:'Tu préfères ?',pool:'Duel Pool',moulin:'Moulin',ludo:'Ludo'};
 const KEY=g=>g==='skip'?'skipolit-v2':'duelit-resume-'+g;
 const has=g=>{try{return !!JSON.parse(localStorage.getItem(KEY(g)))}catch(e){return false}};
 let quiet=false;

@@ -9,7 +9,7 @@ const appli=()=>{try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Cap
 const shown=f=>{if(!f||!f.getClientRects().length)return false;for(let p=f;p&&p!==document.body;p=p.parentElement){const c=getComputedStyle(p);if(c.display==='none'||c.visibility==='hidden'||(p.classList.contains('screen')&&!p.classList.contains('active')))return false}return true};
 /* seuls ces jeux se jouent couchés */
 const wide=f=>{try{const d=f.contentDocument;if(f.id==='dunoFrame')return !!d.querySelector('#game.on');if(f.id==='poolFrame')return d.body.classList.contains('play')||d.documentElement.classList.contains('play');if(f.id==='motoFrame')return d.body.classList.contains('play')}catch(e){}return false};
-/* Duel Moto se joue toujours couché : téléphone debout, l'image est tournée d'un quart de tour */
+/* Moto Zigzag se joue toujours couché : téléphone debout, l'image est tournée d'un quart de tour */
 const debout=matchMedia('(orientation: portrait) and (pointer: coarse) and (max-width: 640px)');
 const couche=()=>{if(!debout.matches)return null;const f=document.getElementById('motoFrame');return shown(f)&&wide(f)?f:null};
 function turn(){
@@ -61,11 +61,11 @@ lang.after(langs);lang.classList.add('st-hidden');
 langs.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;lang.value=b.dataset.v;applyLanguage(b.dataset.v);paint()};
 /* thème : un petit aperçu de chaque */
 const themes=document.createElement('div');themes.className='st-themes';theme.after(themes);theme.classList.add('st-hidden');
-themes.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='fest'){dlFest.choose();return paint()}theme.value=b.dataset.v;applyTheme(b.dataset.v);paint()};
+themes.onclick=e=>{const q=e.target.closest('[data-app],[data-img],[data-style]');if(q)return window.dlApp&&dlApp.clicReglage(q.dataset,paint);const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='fest'){window.dlApp&&dlApp.off();dlFest.choose();return paint()}theme.value=b.dataset.v;applyTheme(b.dataset.v);paint()};
 function paint(){
  langs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===lang.value));
- const F=window.dlFest?.now(),fon=!!F&&dlFest.on();
- const html=(F?`<button type="button" data-v="fest" aria-pressed="${fon}"><span class="pv pv-fest">${F.ic}</span><em>${F.name}</em></button>`:'')+[...theme.options].map(o=>`<button type="button" data-v="${o.value}" aria-pressed="${!fon&&theme.value===o.value}"><span class="pv pv-${o.value}"><i></i><u></u><u></u></span><em>${o.textContent}</em></button>`).join('');
+ const F=window.dlFest?.now(),aon=!!(window.dlApp&&dlApp.on()),fon=!!F&&!aon&&dlFest.on();
+ const html=(F?`<button type="button" data-v="fest" aria-pressed="${fon}"><span class="pv pv-fest">${F.ic}</span><em>${F.name}</em></button>`:'')+[...theme.options].map(o=>`<button type="button" data-v="${o.value}" aria-pressed="${!fon&&!aon&&theme.value===o.value}"><span class="pv pv-${o.value}"><i></i><u></u><u></u></span><em>${o.textContent}</em></button>`).join('')+(window.dlApp?dlApp.reglage():'');
  if(themes.dataset.h!==html){themes.dataset.h=html;themes.innerHTML=html}
 }
 const hero=document.createElement('div');hero.className='st-hero';
@@ -86,8 +86,8 @@ function dress(){
  const acc=$('#settingsAccountCard');
  if(acc&&!acc.querySelector('.st-login')){const b=document.createElement('button');b.type='button';b.className='st-login';b.textContent='Se connecter';b.onclick=()=>openProfileLogin();acc.append(b)}
  const out=$('#settingsSignOutButton'),lg=acc?.querySelector('.st-login');if(lg)lg.hidden=!!out&&out.style.display!=='none';
- /* les idées avant la ligne « Application » */
- const idea=$('#settings .st-bulb'),app=$('#settings .st-info');if(idea&&app&&app.nextElementSibling===idea)app.before(idea);
+ /* la boîte à idées en haut (après la taille) ; le compte tout en bas, juste avant la ligne « Application » */
+ const idea=$('#settings .st-bulb'),app=$('#settings .st-info'),taille=$('#settings .st-size')||son;if(idea&&taille&&taille.nextElementSibling!==idea)taille.after(idea);if(acc&&app&&app.previousElementSibling!==acc)app.before(acc);
  if(title)[...title.childNodes].forEach(n=>{if(n.nodeType===3&&n.textContent.includes('⚙️'))n.textContent=n.textContent.replace('⚙️','').trim()});
  paint();
 }
