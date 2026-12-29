@@ -4501,7 +4501,7 @@ const DEF=[
  {id:'db',fixed:1,root:'#dbSetup',go:r=>r.querySelector('#dbLocalStart'),items:r=>all(':scope>:not(.db-controls):not(#dbLocalStart),.db-controls>*',r).concat(all(':scope>.gk-hero',r.parentElement)),boxes:'.db-controls',
   page:e=>e.matches('.db-mode-picker')?-1:has(e,'.db-mode-picker,#dbOnlinePanel,#dbDifficulty,#dbVariant,#dbSize')||e.matches('.gk-hero,.db-mode-picker,#dbOnlinePanel')?0:has(e,'#dbP1,#dbP2,input[type=text]')||e.matches('#dbP1Wrap,#dbP2Wrap')?1:2},
  {id:'bid',fixed:1,root:'#setup',go:r=>r.querySelector('.setup-actions .cta'),items:r=>all(':scope>:not(.back):not(h2):not(.setup-card),.setup-card>:not(.setup-actions),.setup-actions>:not(.cta)',r).concat(all(':scope>#unoFriendsNotice,:scope>#botDifficultyWrap',r)),boxes:'.setup-card:not(#unoFriendsNotice):not(#botDifficultyWrap)',
-  page:(e,r)=>{if(has(e,'#localModeCard'))return -1;if(e.parentElement===r)return 0;if(e.closest('.setup-actions'))return 2;const s=e.parentElement,k=[...s.children],i=k.indexOf(e),b=k.findIndex(x=>x.matches('#budget'));return e.closest('#botDifficultyWrap,#unoFriendsNotice')?0:b>0&&i<b-1?1:2}}
+  page:(e,r)=>{if(has(e,'#localModeCard'))return -1;if(e.parentElement===r)return 0;if(e.closest('.setup-actions'))return e.matches('.secondary')?-2:2;const s=e.parentElement,k=[...s.children],i=k.indexOf(e),b=k.findIndex(x=>x.matches('#budget'));return e.closest('#botDifficultyWrap,#unoFriendsNotice')?0:b>0&&i<b-1?1:2}}
 ];
 const tab={};
 const HOME='<button type="button" data-home aria-label="Accueil" title="Accueil">🏠</button>';
@@ -4525,21 +4525,26 @@ function bottom(r,items){
 }
 /* tout sur un écran si possible ; sinon on remplit chaque page avant d'en ouvrir une autre */
 function choose(d,r,go,items,pg){
- const free=items.map((e,i)=>pg[i]>=0?i:-1).filter(i=>i>=0);
- const show=set_=>{items.forEach((e,i)=>set(e,'data-dloff',pg[i]>=0&&!set_.has(i)));
+ const a=ranger(d,r,go,items,pg);if(a.pages.length<4||!pg.includes(-1))return a;
+ /* trop de pages : « Comment jouer ? » n'est montré que sur la première, les autres ont plus de place */
+ const b=ranger(d,r,go,items,pg.map(v=>v===-1?-.5:v));return b.pages.length<a.pages.length?b:ranger(d,r,go,items,pg);
+}
+function ranger(d,r,go,items,pg){
+ const free=items.map((e,i)=>pg[i]>-1?i:-1).filter(i=>i>=0);
+ const show=set_=>{items.forEach((e,i)=>set(e,'data-dloff',pg[i]===-2||pg[i]>-1&&!set_.has(i)));
   if(d.boxes)all(d.boxes,r).forEach(box=>set(box,'data-dlempty',![...box.children].some(c=>c!==go&&!c.classList.contains('dl-tabbar')&&!c.matches('.setup-actions')&&seen(c))));
   return bottom(r,items)<=innerHeight-BAR};
  set(go,'data-dlgo',true);
- for(const lv of [0,1,2]){r.setAttribute('data-dlfit',lv);if(show(new Set(free)))return {pages:[free],lv}}
+ for(const lv of [0,1,2]){r.setAttribute('data-dlfit',lv);if(show(new Set(free)))return {pages:[free],lv,pg}}
  r.setAttribute('data-dlfit',1);
  /* dans l'ordre jeu, joueurs, réglages ; un titre reste avec ce qu'il annonce */
  const units=[];let hold=[];
- for(const p of [0,1,2])for(const i of free)if(pg[i]===p){hold.push(i);if(!items[i].matches('.field-label')){units.push(hold);hold=[]}}
+ for(const p of [-.5,0,1,2])for(const i of free)if(pg[i]===p){hold.push(i);if(!items[i].matches('.field-label')){units.push(hold);hold=[]}}
  if(hold.length)units.push(hold);
  const pages=[[]];
  for(const u of units){const cur=pages[pages.length-1];
   if(cur.length&&!show(new Set(cur.concat(u)))&&u.some(i=>!items[i].hidden&&items[i].textContent.trim()))pages.push(u.slice());else cur.push(...u)}
- return {pages,lv:1};
+ return {pages,lv:1,pg};
 }
 function apply(){
  document.querySelectorAll('.foot>.tabs').forEach(tl=>{if(tl.querySelector('[data-home]'))return;tl.insertAdjacentHTML('afterbegin',HOME);tl.firstElementChild.addEventListener('click',ev=>{ev.stopPropagation();goHome('foot')})});
@@ -4564,7 +4569,7 @@ function apply(){
   const full=plan.pages.map((_,i)=>i);
   let t=tab[d.id]||0;if(t>=full.length)t=tab[d.id]=0;
   const on=new Set(plan.pages[t]);
-  items.forEach((e,i)=>set(e,'data-dloff',pg[i]>=0&&!on.has(i)));
+  items.forEach((e,i)=>set(e,'data-dloff',plan.pg[i]===-2||plan.pg[i]>-1&&!on.has(i)));
   if(d.boxes)all(d.boxes,r).forEach(box=>set(box,'data-dlempty',![...box.children].some(c=>c!==go&&!c.classList.contains('dl-tabbar')&&!c.matches('.setup-actions')&&seen(c))));
   set(go,'data-dlgo',true);
   if(!bar){bar=document.createElement('div');bar.className='dl-tabbar';
@@ -4576,14 +4581,14 @@ function apply(){
     else{const f=bar.__full,i=f.indexOf(tab[d.id]||0);if(i<f.length-1)tab[d.id]=f[i+1];else{bar.nextElementSibling.click();return}}
     apply();for(let p=bar.parentElement;p;p=p.parentElement)if(p.scrollTop)p.scrollTop=0;scrollTo(0,0)})}
   bar.__full=full;
-  const ico=[];plan.pages.forEach((p,i)=>{const n=p.length?pg[p[0]]:0;let c=['🎮','👥','⚙️'][n]||'🎮';if(ico.includes(c))c=['⚙️','👥','🎮','➕','🎨','🧩'].find(x=>!ico.includes(x))||String(i+1);ico.push(c)});
-  const sig='h'+ico.join('')+':'+t;const tl=bar.firstChild;
-  if(tl.dataset.sig!==sig){tl.dataset.sig=sig;tl.innerHTML=HOME+(full.length>1?full:[]).map(p=>`<button type="button" role="tab" data-t="${p}" aria-selected="${p===t}">${ico[p]}</button>`).join('')}
+  const ico=[];plan.pages.forEach((p,i)=>{const n=p.length?pg[p[p.length-1]]:0;let c=['🎮','👥','⚙️'][n]||'🎮';if(ico.includes(c))c=['⚙️','👥','🎮','➕','🎨','🧩'].find(x=>!ico.includes(x))||String(i+1);ico.push(c)});
+  const long=full.length>4,sig='h'+ico.join('')+':'+t;const tl=bar.firstChild;
+  if(tl.dataset.sig!==sig){tl.dataset.sig=sig;tl.classList.toggle('cpt',long);tl.innerHTML=long?HOME+`<button type="button" class="prec" data-t="${Math.max(0,t-1)}" aria-label="Page précédente"${t?'':' disabled'}>‹</button><b translate="no">${t+1} / ${full.length}</b>`:HOME+(full.length>1?full:[]).map(p=>`<button type="button" role="tab" data-t="${p}" aria-selected="${p===t}">${ico[p]}</button>`).join('')}
   const n=bar.lastChild,last=t===full[full.length-1],want=last?go.textContent.trim():'Suivant';
   /* le jeu a-t-il lui-même caché son bouton (salon en ligne) ? */
   set(go,'data-dlgo',false);const off=go.hidden||getComputedStyle(go).display==='none';set(go,'data-dlgo',true);
   const nd=last&&off?'none':'';if(n.style.display!==nd)n.style.display=nd;
-  if(n.dataset.want!==want){n.dataset.want=want;n.textContent=want}
+  if(n.dataset.want!==want){n.dataset.want=want;n.textContent=want;n.classList.toggle('longue',want.length>13)}
   if(n.disabled!==(last&&go.disabled))n.disabled=last&&go.disabled;
   live.add(bar);
  }
@@ -4622,7 +4627,11 @@ html body .scroll>.dl-tabbar{position:sticky;bottom:0;z-index:30;margin-top:auto
 .dl-tabbar .dl-tabs [data-home]{background:#ffffff14;margin-right:2px}
 .dl-tabbar .dl-tabs button{width:42px;height:46px;border:0;border-radius:18px;background:transparent;font-size:22px;line-height:1;cursor:pointer;padding:0;margin:0;min-height:0;box-shadow:none;color:#fff}
 .dl-tabbar .dl-tabs button[aria-selected=true]{background:#ffffff2e;box-shadow:inset 0 0 0 1px #ffffff40}
-html body .dl-tabbar .dl-next{flex:1;min-width:0;height:58px;margin:0;border:0;border-radius:24px;background:linear-gradient(#ffd85c,#ffb31f);color:#3a2000;font:900 18px/1.1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 5px 0 #0005,0 12px 20px -8px #0008,inset 0 2px 0 #fff7}
+html body .dl-tabbar .dl-tabs{flex:0 1 auto;min-width:0}html body .dl-tabbar .dl-tabs button{flex:0 1 42px;min-width:26px}.dl-tabs.cpt b{display:grid;place-items:center;min-width:50px;padding:0 6px;color:#fff;font:900 15px system-ui,sans-serif;white-space:nowrap}.dl-tabs.cpt .prec{font-size:30px!important;font-weight:900;padding-bottom:5px!important}.dl-tabs.cpt .prec:disabled{opacity:.3}
+html body .dl-tabbar .dl-next{flex:1 0 auto;min-width:112px;max-width:100%;padding:0 12px;white-space:nowrap;height:58px;margin:0;border:0;border-radius:24px;background:linear-gradient(#ffd85c,#ffb31f);color:#3a2000;font:900 18px/1.1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 5px 0 #0005,0 12px 20px -8px #0008,inset 0 2px 0 #fff7}
+html body .foot>.tabs{flex:0 1 auto;min-width:0}html body .foot>.tabs button{flex:0 1 48px;min-width:26px}html body .foot>.go{flex:1 0 auto;min-width:104px;padding-inline:10px;white-space:nowrap}
+@media(max-width:380px){html body .klogo>span{letter-spacing:-.5px;font-size:min(30px,8vw)}html body .top>.logo>span{font-size:7.4vw}}
+html body .dl-tabbar .dl-next.longue{font-size:15px;padding:0 8px}@media(max-width:400px){html body .dl-tabbar .dl-next.longue{flex-shrink:1;font-size:14px;white-space:normal}}
 .dl-tabbar .dl-next:active{transform:translateY(3px)}
 .dl-tabbar .dl-next:disabled{opacity:.55}`;
 const start=()=>{document.head.appendChild(css);let q=0;const run=()=>{q=0;try{apply()}catch(e){console.warn(e)}};

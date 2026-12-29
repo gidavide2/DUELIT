@@ -21,9 +21,21 @@ window.dlLoad=(()=>{
  const help=on=>{if(on===!btn.hidden)return;btn.hidden=!on;if(on){txt.textContent=say(1);btn.textContent=say(act.has('app')?2:3)}note.classList.toggle('on',on)};
  setInterval(()=>{if(!shown||shut||!act.size)return;set(where());const t=performance.now();help(act.has('app')?t-since>45000:t-moved>15000||t-since>60000)},100);
  const show=()=>{clearTimeout(shut);shut=0;if(shown)return;shown=true;since=moved=performance.now();pct=0;fill.style.transition='none';fill.style.transform='scaleX(0)';fill.offsetWidth;fill.style.transition='';help(false);root.classList.add('dl-loading');el.classList.add('again');el.classList.remove('hide')};
- const hide=()=>{shut=0;if(act.size||!shown)return;shown=false;help(false);el.classList.add('hide');root.classList.remove('dl-loading')};
+ const hide=()=>{shut=0;if(act.size||!shown)return;shown=false;help(false);el.classList.add('hide');root.classList.remove('dl-loading');if(mt&&voulu)mt.content=voulu};
  btn.onclick=()=>{if(act.has('app'))return location.reload();act.clear();clearTimeout(wait);wait=0;hide();document.querySelectorAll('iframe[srcdoc]').forEach(f=>f.removeAttribute('srcdoc'));try{navigateTo('home')}catch(e){}};
  root.classList.add('dl-loading');
+ /* pendant le chargement, le haut et le bas de l'écran ont la couleur du fond : aucune bande visible */
+ const mt=document.getElementById('duelitThemeColor'),fond=()=>getComputedStyle(el).backgroundColor;let voulu=mt&&mt.content;
+ const couleur=()=>{if(!mt||!root.classList.contains('dl-loading'))return;const c=fond();if(mt.content!==c){voulu=mt.content;mt.content=c}};
+ if(mt)new MutationObserver(couleur).observe(mt,{attributes:true,attributeFilter:['content']});couleur();
+ /* iPhone, jeu posé sur l'écran d'accueil : au lancement, l'écran est annoncé trop petit. On le fait remesurer UNE seule fois,
+    pendant que l'écran est encore uni ; le logo n'apparaît qu'après. Rien ne bouge plus ensuite. */
+ const mesure=navigator.standalone!==true?Promise.resolve():new Promise(fin=>{
+  const vp=document.querySelector('meta[name=viewport]'),bon=vp&&vp.content;root.classList.add('dl-mesure');let fait=false;
+  const montrer=()=>{if(fait)return;fait=true;if(vp)vp.content=bon;root.classList.remove('dl-mesure');since=performance.now()-300;fin()};
+  const go=()=>setTimeout(()=>{if(fait||!vp)return montrer();vp.content=bon.replace('viewport-fit=cover','viewport-fit=auto');
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{vp.content=bon;setTimeout(montrer,320)}))},Math.max(60,480-(performance.now()-since)));
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go,{once:true}):go();setTimeout(montrer,4000)});
  /* ouverture d'un jeu : son image, son nom et la barre blanche, tout de suite, jusqu'à ce qu'il soit prêt */
  const porte=(()=>{let quoi='',d=null,t0=0,suivi=0,bout=0;
   const css=document.createElement('style');css.textContent=`#dlPorte{position:fixed;inset:0;z-index:2147483200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow:hidden;color:#fff;background:#120840;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;opacity:1;transition:opacity .25s}#dlPorte.fin{opacity:0;pointer-events:none}#dlPorte .fd{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(26px) brightness(.5) saturate(1.2)}#dlPorte>*:not(.fd){position:relative}#dlPorte img{width:min(58vw,40vh,270px);aspect-ratio:1;object-fit:cover;border-radius:44px;border:4px solid #ffffffd9;box-shadow:0 18px 44px #000a}#dlPorte b{font-size:clamp(30px,8.5vw,44px);font-weight:900;font-style:italic;text-align:center;line-height:1.05;padding:0 18px;text-shadow:0 4px 0 #0007}#dlPorte u{display:block;width:min(260px,66vw);height:9px;border-radius:9px;background:#ffffff38;overflow:hidden;text-decoration:none}#dlPorte s{display:block;height:100%;border-radius:9px;background:#fff;transform-origin:0 50%;transform:scaleX(.04);transition:transform .35s ease-out}#dlPorte small{font-size:14px;min-height:44px;text-align:center;opacity:0;transition:opacity .3s}#dlPorte small.on{opacity:1}#dlPorte button{display:block;margin:8px auto 0;padding:9px 18px;border-radius:20px;border:0;background:#fff;color:#1a0b55;font:800 14px system-ui}`;document.head.append(css);
@@ -43,7 +55,7 @@ window.dlLoad=(()=>{
   /* démarrage : on attend l'accueil, ses images et ses lettres, jamais plus de 6 s une fois le fichier entièrement arrivé */
   boot(){const dom=document.readyState==='loading'?new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true})):Promise.resolve(),full=document.readyState==='complete'?Promise.resolve():new Promise(r=>addEventListener('load',r,{once:true}));
    const ready=full.then(()=>Promise.all([document.fonts&&document.fonts.ready,...[...document.querySelectorAll('#home img')].filter(i=>{const b=i.getBoundingClientRect();return b.width&&b.top<innerHeight&&b.left<innerWidth}).slice(0,10).map(i=>i.decode?i.decode().catch(()=>{}):0)]));
-   Promise.race([dom.then(()=>ready),dom.then(()=>new Promise(r=>setTimeout(r,6000)))]).catch(()=>{}).then(()=>requestAnimationFrame(()=>api.end('app')))}};
+   Promise.race([dom.then(()=>ready),dom.then(()=>new Promise(r=>setTimeout(r,6000)))]).catch(()=>{}).then(()=>mesure).then(()=>requestAnimationFrame(()=>api.end('app')))}};
  /* un jeu qui s'ouvre */
  new MutationObserver(l=>{for(const m of l){const f=m.target;if(f.tagName!=='IFRAME')continue;const k='jeu:'+f.id;if(!f.hasAttribute('srcdoc')){api.end(k);continue}api.start(k);f.addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>api.end(k))),{once:true})}}).observe(root,{subtree:true,attributes:true,attributeFilter:['srcdoc']});
  /* une enchère dont les objets 3D ne sont pas encore prêts */

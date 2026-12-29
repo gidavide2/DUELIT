@@ -298,13 +298,15 @@ const H=(n=2,r=10)=>`right:max(${r}px,env(safe-area-inset-right));top:calc(max(1
 const POS={get poolFrame(){return innerHeight>innerWidth*1.02?'right:6px;bottom:8px':H(-1)},get headFrame(){return innerHeight>innerWidth*1.02?'right:8px;bottom:8px':HAUT},get connectFourGame(){return mince()?H(26):HAUT},get dbPlay(){return mince()?H(14,12):HAUT},get kartFrame(){return HAUT},loupFrame:'right:64px;top:12px',goFrame:'right:12px;top:12px',ludoFrame:'right:12px;top:10px',moulinFrame:'right:12px;top:12px',game:'right:12px;top:12px',onlineGame:'right:12px;top:12px',results:'right:12px;top:12px'};
 for(const k of ['prefFrame','quiFrame','magFrame','whoFrame','seaFrame','soliFrame','footFrame','bowlFrame','motoFrame','quizFrame','intrusFrame','logoFrame','dunkFrame','shootFrame','gribouilleFrame','bombeFrame','bacFrame','golfFrame','hockeyFrame','flechettesFrame','memoFrame','imposteurFrame','undercoverFrame','ticTacToeGame'])POS[k]=HAUT;
 /* chaque jeu laisse la place du bouton dans son en-tête */
-const PLACE=(()=>{const o={},m=s=>`@media(max-width:760px){${s}}`,q='html.dl-roue ',t=m(q+'.tete{padding-right:58px!important}'+q+'.tete .sc{flex-wrap:nowrap!important;gap:4px!important;min-width:0}'+q+'.tete .j{min-width:0;padding-right:9px!important;gap:5px!important}'+q+'.tete .j span{min-width:0;overflow:hidden;text-overflow:ellipsis}'),h=m(q+'.hud{padding-right:56px!important}');
+const PLACE=(()=>{const o={},m=s=>`@media(max-width:760px){${s}}`,q='html.dl-roue ',t=m(q+'.tete{padding-right:58px!important}'+q+'.tete .sc{flex-wrap:nowrap!important;gap:4px!important;min-width:0}'+q+'.tete .j{min-width:0;padding-right:9px!important;gap:5px!important}'+q+'.tete .j span{min-width:0;overflow:hidden;text-overflow:ellipsis}'+'@media(max-width:400px){'+q+'.tete .j img{width:28px!important;height:28px!important}'+q+'.tete .j{gap:4px!important;padding-left:3px!important}}'),h=m(q+'.hud{padding-right:56px!important}');
  for(const k of ['quizFrame','intrusFrame','logoFrame','dunkFrame','shootFrame','gribouilleFrame','bombeFrame','bacFrame','golfFrame','hockeyFrame','flechettesFrame','memoFrame','motoFrame'])o[k]=t;
  for(const k of ['prefFrame','quiFrame','bowlFrame','footFrame'])o[k]=h;
  for(const k of ['whoFrame','seaFrame','soliFrame'])o[k]=m(q+'.hud{padding-right:44px!important}'+(k==='soliFrame'?'':q+'.hud .logo{display:none!important}'));
- o.footFrame+=m(q+'.hud{gap:5px!important}'+q+'.mid{padding:3px 5px 4px!important;min-width:0}'+q+'.mid small{font-size:9px!important}'+q+'.face,'+q+'.face>img:first-child{width:36px!important;height:36px!important}'+q+'.pp{gap:5px!important}');
+ o.footFrame+=m(q+'.hud{gap:5px!important}'+q+'.mid{padding:3px 5px 4px!important;min-width:0}'+q+'.mid small{font-size:9px!important;white-space:normal!important;max-width:72px;text-align:center;line-height:1.15}'+q+'.face,'+q+'.face>img:first-child{width:36px!important;height:36px!important}'+q+'.pp{gap:4px!important}'+q+'.pp b{font-size:11.5px!important}');
  o.motoFrame+=q+'.jauges{top:calc(max(10px,env(safe-area-inset-top)) + 58px)!important}';
- o.magFrame=q+'.hud{padding-right:58px!important}';
+ o.magFrame=q+'.hud{padding-right:58px!important}'+m(q+'.hud{gap:4px!important}'+q+'.pp{padding:3px 4px 3px 3px!important;gap:3px!important}'+q+'.pp img{width:24px!important;height:24px!important;border-radius:8px!important}'+q+'.pp em{font-size:12.5px!important;letter-spacing:-.5px!important}'+q+'.pp span b{font-size:10px!important}');
+ o.bowlFrame+=m(q+'.pp{padding:4px 8px 4px 4px!important;gap:5px!important}'+q+'.pp img{width:30px!important;height:30px!important}');
+ o.seaFrame+=m(q+'.pp img{width:28px!important;height:28px!important}'+q+'.pp{padding-inline:5px!important;gap:5px!important}'+q+'.pp span{letter-spacing:-1px}');
  o.poolFrame=q+'.hud{padding-right:48px!important}';
  o.kartFrame=q+'.mini{margin-right:52px!important}';
  o.imposteurFrame=o.undercoverFrame=q+'.top{flex-direction:row-reverse!important}';
@@ -353,7 +355,8 @@ function tick(){
  if(g==='loupFrame'){const d=document.getElementById(g).contentDocument;if(!d?.querySelector('.ring')||[...d.querySelectorAll('.dnet')].some(x=>x.getClientRects().length))g=''}
  const p=POS[g];
  gear.hidden=!p||!!sheet;
- for(const id in PLACE){const r=document.getElementById(id)?.contentDocument?.documentElement;if(!r)continue;const on=id===g;if(on&&!r.querySelector('#dlPlace')){const c=r.ownerDocument.createElement('style');c.id='dlPlace';c.textContent=PLACE[id];r.ownerDocument.head.append(c)}if(r.classList.contains('dl-roue')!==on){r.classList.toggle('dl-roue',on);try{r.ownerDocument.defaultView.dispatchEvent(new Event('resize'))}catch(e){}}}
+ const place=inGame();
+ for(const id in PLACE){const r=document.getElementById(id)?.contentDocument?.documentElement;if(!r)continue;/* la place est gardée dès l'ouverture : l'en-tête ne bouge plus pendant la partie */const on=id===g||id===place&&!/^(imposteur|undercover)/.test(id);if(on&&!r.querySelector('#dlPlace')){const c=r.ownerDocument.createElement('style');c.id='dlPlace';c.textContent=PLACE[id];r.ownerDocument.head.append(c)}if(r.classList.contains('dl-roue')!==on){r.classList.toggle('dl-roue',on);try{r.ownerDocument.defaultView.dispatchEvent(new Event('resize'))}catch(e){}}}
  document.body.classList.toggle('dl-ingame',!!inGame());
  if(p&&gear.dataset.at!==g+p){gear.dataset.at=g+p;gear.style.cssText=p.replace(/(top|bottom):(\d+)px/,(m,s,n)=>`${s}:calc(${n}px + env(safe-area-inset-${s}))`)}
  sync();
