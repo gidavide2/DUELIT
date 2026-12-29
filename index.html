@@ -33,7 +33,7 @@ addEventListener('message',function(e){if(typeof e.data!=='string'||!/^[a-z]+:ex
 .splash-screen.hide .splash-logo{animation-play-state:paused}
 /* iPhone : au tout début l'écran est annoncé trop petit ; le fond déborde et la barre du bas attend */
 .splash-screen::before{content:"";position:absolute;inset:-240px 0;background:inherit;z-index:-1}
-html.dl-loading :is(#bottomNav,#duelitPartyFab){visibility:hidden!important}html.dl-loading{background:#fff}html.dl-loading[data-duelit-theme="dark"]{background:#100e1a}html.dl-loading[data-duelit-theme="yellow"]{background:#fff7d6}
+html.dl-loading :is(#bottomNav,#duelitPartyFab){visibility:hidden!important}html.dl-loading body>:not(#splashScreen):not(#dlFest){opacity:0!important}html.dl-loading{min-height:calc(100% + env(safe-area-inset-top,0px))}html.dl-loading{background:#fff}html.dl-loading[data-duelit-theme="dark"]{background:#100e1a}html.dl-loading[data-duelit-theme="yellow"]{background:#fff7d6}
 .splash-note{position:absolute;left:24px;right:24px;top:calc(50% + 122px);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;font-size:16px;font-weight:800;color:#6d6688;opacity:0;transition:opacity .4s}.splash-note.on{opacity:1}
 html[data-duelit-theme="dark"] .splash-note{color:#c9bfe8}.splash-note button{border:0;border-radius:18px;padding:14px 24px;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(135deg,#ff5fb0,#7a4bff);box-shadow:0 5px 0 #4a1fb8}.splash-note button[hidden]{display:none}
 html.dl-loading #dlFest.playing .gar{display:block}

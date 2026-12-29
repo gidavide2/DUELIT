@@ -1,16 +1,16 @@
 #dlHero{position:relative;margin:4px 0 18px;border-radius:24px;overflow:hidden;box-shadow:0 22px 40px -18px #17045a99,0 0 0 1px #ffffff40}
-#dlHero .trk{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+#dlHero .trk{display:grid;overflow:hidden;touch-action:pan-y}
 #dlHero .trk::-webkit-scrollbar{display:none}
-#dlHero article{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:row-reverse;align-items:stretch;height:172px;background:var(--t)}
+#dlHero article{grid-area:1/1;min-width:0;visibility:hidden;display:flex;flex-direction:row-reverse;align-items:stretch;height:172px;background:var(--t)}
 #dlHero .pic{flex:0 0 46%;height:172px;overflow:hidden;cursor:pointer;-webkit-mask:linear-gradient(90deg,#0000,#000 20%);mask:linear-gradient(90deg,#0000,#000 20%)}
 #dlHero .pic img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
 #dlHero .txt{flex:1;min-width:0;padding:10px 0 22px 16px;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:7px}
 #dlHero h2{margin:0;max-width:100%;font-size:clamp(19px,5.4vw,27px);line-height:1.08;font-weight:900;letter-spacing:-.4px;color:#fff;text-shadow:0 2px 0 #0003;overflow-wrap:anywhere;hyphens:auto}
 #dlHero p{margin:0;font-size:12px;line-height:1.3;opacity:.95;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #dlHero .txt button{border:0;border-radius:999px;padding:9px 16px;font:900 12.5px system-ui,sans-serif;color:#3a0e68;background:linear-gradient(180deg,#fff,#ffe58a);box-shadow:0 4px 0 #0000003d;cursor:pointer}
-#dlHero .pts{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px}
-#dlHero .pts button{width:7px;height:7px;min-width:0;padding:0;border:0;border-radius:9px;background:#ffffff70;transition:width .25s}
-#dlHero .pts button.on{width:20px;background:#fff}
+#dlHero .pts{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:3px}
+#dlHero .pts button{width:5px;height:6px;flex:none;min-width:0;padding:0;border:0;border-radius:9px;background:#ffffff70;transition:width .25s}
+#dlHero .pts button.on{width:15px;background:#fff}
 @media (min-width:700px){#dlHero article{height:230px}#dlHero .pic{flex-basis:300px;height:230px}#dlHero .txt{padding-left:32px;gap:10px}#dlHero p{font-size:15px}}
 @media (prefers-reduced-motion:no-preference){#dlHero .pic img{animation:fxBreathe 6s ease-in-out infinite alternate}}
 @keyframes fxBreathe{to{transform:scale(1.06)}}
@@ -40,7 +40,7 @@ html body:has(#connectFourGame.active) #dl-bg{display:none!important}
 #connectFourGame .c4-board{margin-top:34px}
 #duelitBoardModal #dbTitle{color:#fff!important;text-shadow:0 2px 6px #0008}#duelitBoardModal .eyebrow{color:#ffe58a!important}
 
-#dlHero article{position:relative}
+#dlHero article{position:relative;overflow:hidden}#dlHero article.on:not([style*=visib]){visibility:visible}
 #dlHero .txt{position:relative;z-index:2;text-shadow:0 1px 6px #0006}
 #dlHero .pic{position:relative;z-index:1}
 #dlHero .fl{position:absolute;inset:0;pointer-events:none;overflow:hidden}

@@ -116,20 +116,27 @@ const floaters=k=>{const set=MORE[k]||F.bit[k];if(!set)return'';
 const old=$('homeGameCarousel');
 if(old){
  const h=document.createElement('section');h.id='dlHero';h.setAttribute('aria-label','Jeux DUELIT à découvrir');
- h.innerHTML='<div class="trk">'+GAMES.map(([k,t,d],i)=>`<article style="--t:${TINT[k]}">${floaters(k)}<div class="pic"><img alt="" draggable="false" src="${PIC(k)}"><\/div><div class="txt"><h2>${t}<\/h2><p>${d}<\/p><button type="button" data-i="${i}">JOUER →<\/button><\/div><\/article>`).join('')+
+ h.innerHTML='<div class="trk">'+GAMES.map(([k,t,d],i)=>`<article ${i?'':'class="on" '}style="--t:${TINT[k]}">${floaters(k)}<div class="pic"><img alt="" draggable="false" src="${PIC(k)}"><\/div><div class="txt"><h2>${t}<\/h2><p>${d}<\/p><button type="button" data-i="${i}">JOUER →<\/button><\/div><\/article>`).join('')+
   '<\/div><div class="pts">'+GAMES.map((g,i)=>`<button type="button" data-d="${i}" aria-label="${g[1]}"><\/button>`).join('')+'<\/div>';
  /* ordinateur : deux boutons toujours visibles, sous l'image à gauche */
  const fl=document.createElement('div');fl.id='dlFleches';fl.innerHTML='<button type="button" data-v="-1" aria-label="Jeu précédent">‹</button><button type="button" data-v="1" aria-label="Jeu suivant">›</button>';
  old.after(h);h.after(fl);old.style.setProperty('display','none','important');
  const trk=h.querySelector('.trk'),dots=[...h.querySelectorAll('.pts button')],n=GAMES.length;
- let at=0,timer=0,touching=false;
+ /* chaque image est posée sur la précédente et glisse en entier : elle ne peut plus rester bloquée entre deux */
+ let at=0,timer=0,touching=false,fin=0,avant=-1;
  const arts=[...trk.children],mark=()=>{dots.forEach((d,i)=>d.classList.toggle('on',i===at));arts.forEach((a,i)=>a.classList.toggle('on',i===at))};
- const go=(i,smooth=true)=>{at=(i+n)%n;trk.scrollTo({left:at*trk.clientWidth,behavior:smooth?'smooth':'auto'});mark()};
+ const poser=(a,x,ms)=>{a.style.transition=ms?`transform ${ms}ms cubic-bezier(.3,.75,.3,1)`:'none';a.style.transform=`translate3d(${x}%,0,0)`};
+ const ranger=()=>{clearTimeout(fin);fin=0;avant=-1;arts.forEach((a,i)=>{a.style.transition='none';a.style.transform='';a.style.visibility=i===at?'visible':'hidden'})};
+ const go=(i,smooth=true,dx=0,sens=0)=>{i=(i+n)%n;const de=at;if(i===de){if(dx){poser(arts[de],0,220);if(avant>=0)poser(arts[avant],dx<0?100:-100,220);clearTimeout(fin);fin=setTimeout(ranger,240)}return}
+  if(fin)ranger();const s=sens||(i>de&&!(de===0&&i===n-1)||de===n-1&&i===0?1:-1);if(avant>=0&&avant!==i)arts[avant].style.visibility='hidden';at=i;mark();if(!smooth||document.hidden)return ranger();
+  const A=arts[de],B=arts[i];A.style.visibility=B.style.visibility='visible';if(!dx){poser(A,0,0);poser(B,s*100,0);B.offsetWidth}poser(A,-s*100,dx?240:480);poser(B,0,dx?240:480);clearTimeout(fin);fin=setTimeout(ranger,dx?260:500)};
  const arm=()=>{clearInterval(timer);timer=setInterval(()=>{if(!touching&&document.visibilityState==='visible'&&shown(h)&&!document.querySelector('.dl-ask,.dl-dragging'))go(at+1)},3000)};
- let settle=0;
- trk.addEventListener('scroll',()=>{clearTimeout(settle);settle=setTimeout(()=>{if(trk.clientWidth){at=Math.round(trk.scrollLeft/trk.clientWidth);mark()}},90)},{passive:true});
- trk.addEventListener('touchstart',()=>{touching=true},{passive:true});
- const lift=()=>{touching=false;arm()};
+ /* au doigt : l'image suit, puis part ou revient */
+ let t0=null;
+ trk.addEventListener('touchstart',e=>{touching=true;if(e.touches.length!==1){t0=null;return}if(fin)ranger();const t=e.touches[0];t0={x:t.clientX,y:t.clientY,on:false,dx:0,t:Date.now()}},{passive:true});
+ trk.addEventListener('touchmove',e=>{if(!t0)return;const t=e.touches[0],dx=t.clientX-t0.x,dy=t.clientY-t0.y;if(!t0.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){t0=null;return}if(Math.abs(dx)<8)return;t0.on=true}
+  if(e.cancelable)e.preventDefault();const s=dx<0?1:-1,v=(at+s+n)%n,p=dx/trk.clientWidth*100;t0.dx=dx;if(avant!==v){if(avant>=0)arts[avant].style.visibility='hidden';avant=v;arts[v].style.visibility='visible'}poser(arts[at],p,0);poser(arts[v],p+s*100,0)},{passive:false});
+ const lift=()=>{touching=false;arm();const d=t0;t0=null;if(!d||!d.on)return;const s=d.dx<0?1:-1,oui=Math.abs(d.dx)>trk.clientWidth*.22||Math.abs(d.dx)>30&&Date.now()-d.t<280;go(oui?at+s:at,true,d.dx,s)};
  trk.addEventListener('touchend',lift,{passive:true});trk.addEventListener('touchcancel',lift,{passive:true});
  trk.addEventListener('pointerdown',arm,{passive:true});
  h.addEventListener('click',e=>{
@@ -142,8 +149,8 @@ if(old){
  fl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){go(at+ +b.dataset.v);arm()}});
  /* la souris est sur la bannière : on laisse le temps de lire */
  if(matchMedia('(hover:hover) and (pointer:fine)').matches){const p=v=>()=>{touching=v};for(const z of [h,fl]){z.addEventListener('mouseenter',p(true));z.addEventListener('mouseleave',p(false))}}
- addEventListener('resize',()=>go(at,false));
- mark();arm();
+ document.addEventListener('visibilitychange',()=>{t0=null;touching=false;ranger()});
+ ranger();mark();arm();
 }
 
 /* ---------- décors : petits objets en 3D qui flottent ---------- */

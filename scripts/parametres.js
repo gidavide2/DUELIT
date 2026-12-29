@@ -8,10 +8,10 @@ let turned=null,last='';
 const appli=()=>{try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(e){return false}};
 const shown=f=>{if(!f||!f.getClientRects().length)return false;for(let p=f;p&&p!==document.body;p=p.parentElement){const c=getComputedStyle(p);if(c.display==='none'||c.visibility==='hidden'||(p.classList.contains('screen')&&!p.classList.contains('active')))return false}return true};
 /* seuls ces jeux se jouent couchés */
-const wide=f=>{try{const d=f.contentDocument;if(f.id==='dunoFrame')return !!d.querySelector('#game.on');if(f.id==='poolFrame')return d.body.classList.contains('play')||d.documentElement.classList.contains('play');if(f.id==='motoFrame')return d.body.classList.contains('play')}catch(e){}return false};
+const wide=f=>{try{const d=f.contentDocument;if(f.id==='dunoFrame')return !!d.querySelector('#game.on');if(f.id==='poolFrame')return d.body.classList.contains('play')||d.documentElement.classList.contains('play');if(f.id==='motoFrame')return d.body.classList.contains('play');if(f.id==='kartFrame')return d.body.classList.contains('play')&&d.documentElement.classList.contains('couche')}catch(e){}return false};
 /* Moto Zigzag se joue toujours couché : téléphone debout, l'image est tournée d'un quart de tour */
 const debout=matchMedia('(orientation: portrait) and (pointer: coarse) and (max-width: 640px)');
-const couche=()=>{if(!debout.matches)return null;const f=document.getElementById('motoFrame');return shown(f)&&wide(f)?f:null};
+const couche=()=>{if(!debout.matches)return null;return ['motoFrame','kartFrame'].map(i=>document.getElementById(i)).find(f=>shown(f)&&wide(f))||null};
 function turn(){
  let f=null,up=false;
  if(mq.matches&&!appli()){f=FRAMES.map(id=>document.getElementById(id)).find(shown)||null;

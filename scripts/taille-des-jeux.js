@@ -24,6 +24,21 @@ addEventListener('touchstart',e=>{d0=e.touches.length===2&&e.target.closest&&e.t
 addEventListener('touchmove',e=>{if(!d0||e.touches.length!==2)return;const k=dist(e.touches)/d0;if(k<.8){set('out');d0=0}else if(k>1.25){set('in');d0=0}},{passive:true});
 let z='in';try{z=localStorage.getItem(KEY)||'in'}catch(e){}set(z);
 
+/* ---------- iPhone, jeu posé sur l'écran d'accueil : au lancement, l'iPhone annonce un écran trop petit.
+   Tout est décalé d'un doigt : toucher « Profil » appuyait sur « Amis ». On fait remesurer l'écran, et en attendant on rend l'appui au bon bouton. ---------- */
+(()=>{
+ const pose=navigator.standalone===true;if(!pose)return;
+ const manque=()=>{const a=screen.orientation&&screen.orientation.angle||window.orientation||0,h=Math.abs(a)%180===90?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height),e=h-document.documentElement.clientHeight;return innerWidth<innerHeight&&e>12&&e<120?e:0};
+ const vp=document.querySelector('meta[name=viewport]'),bon=vp&&vp.content;
+ const remesurer=()=>{if(!vp||!manque())return;vp.content=bon.replace('viewport-fit=cover','viewport-fit=auto');requestAnimationFrame(()=>requestAnimationFrame(()=>{vp.content=bon}))};
+ [60,700,1600,2600,4500].forEach(t=>setTimeout(remesurer,t));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(remesurer,250)});
+ addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('#duelitPartyFab'),m=manque();if(!f||!m||!e.isTrusted)return;
+  const nav=document.getElementById('bottomNav'),y=e.clientY+m;if(!nav)return;const r=nav.getBoundingClientRect();if(y<r.top)return;
+  const b=[...nav.querySelectorAll('button')].find(b=>{const q=b.getBoundingClientRect();return e.clientX>=q.left&&e.clientX<=q.right});if(b){e.preventDefault();e.stopImmediatePropagation();b.click()}},true);
+})();
+/* changer de page ferme toujours la fenêtre des salons */
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#bottomNav button'))try{const o=document.getElementById('duelitPartyOverlay');if(o&&o.classList.contains('open'))closeDuelitParty()}catch(_){}} ,true);
+
 /* ---------- bouton « Amis » et salon ---------- */
 const fab=$('#duelitPartyFab');
 if(fab)fab.innerHTML='<span class="orb"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#4307b4"><circle cx="12" cy="11" r="5.4"/><path d="M2.5 27c0-6 4.2-9.4 9.5-9.4s9.5 3.4 9.5 9.4z"/></g><g fill="#ff0aa8" stroke="#fff3" stroke-width="1"><circle cx="22" cy="12.5" r="4.5"/><path d="M15.5 27c.2-5.200 3-8 6.800-8s7.200 2.800 7.200 8z"/></g></svg></span><b>Amis</b>';
