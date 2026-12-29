@@ -43,7 +43,7 @@ const GAMES=[
  ['duno','DUNO','Joue tes cartes et débarrasse-toi de ta main.',()=>openUnoSetup()],
 ];
 /* la couleur de chaque bandeau reprend celle de son image (valeurs fixes : sur iPhone, une image pas encore décodée se lisait comme du noir) */
-const TINT={"qui": "rgb(110,20,190)", "pref": "rgb(120,22,120)", "mag": "rgb(24,96,190)", "bowl": "rgb(92,20,160)", "foot": "rgb(33,146,24)", "kart": "rgb(196,32,84)", "moto": "rgb(18,92,190)", "quiz": "rgb(120,40,210)", "intrus": "rgb(12,110,130)", "logo": "rgb(170,36,130)", "dunk": "rgb(31,80,210)", "shoot": "rgb(206,66,24)", "head": "rgb(181,15,87)", "soli": "rgb(0,137,76)", "who": "rgb(0,103,218)", "sea": "rgb(0,93,160)", "pool": "rgb(5,125,85)", "go": "rgb(134,62,48)", "auction": "rgb(112,48,155)", "connect": "rgb(0,79,151)", "ludo": "rgb(69,66,135)", "moulin": "rgb(62,105,133)", "ttt": "rgb(144,78,39)", "chess": "rgb(94,51,145)", "checkers": "rgb(45,113,99)", "dots": "rgb(44,114,121)", "werewolf": "rgb(0,53,126)", "impostor": "rgb(134,0,70)", "undercover": "rgb(15,104,146)", "skip": "rgb(170,98,12)", "duno": "rgb(111,7,142)"};
+const TINT={"auction": "rgb(92,44,180)", "connect": "rgb(0,58,190)", "pref": "rgb(190,0,30)", "qui": "rgb(84,78,205)", "mag": "rgb(70,82,124)", "bowl": "rgb(44,20,110)", "sea": "rgb(24,100,135)", "who": "rgb(10,66,170)", "soli": "rgb(30,118,62)", "head": "rgb(160,28,98)", "kart": "rgb(62,112,166)", "moto": "rgb(58,94,138)", "quiz": "rgb(78,46,145)", "intrus": "rgb(56,120,185)", "logo": "rgb(78,60,160)", "dunk": "rgb(48,92,215)", "shoot": "rgb(196,60,36)", "foot": "rgb(38,140,48)", "pool": "rgb(24,130,82)", "go": "rgb(166,54,28)", "ludo": "rgb(24,122,58)", "moulin": "rgb(182,60,24)", "ttt": "rgb(24,112,88)", "chess": "rgb(100,32,150)", "checkers": "rgb(196,24,22)", "dots": "rgb(16,118,104)", "werewolf": "rgb(8,30,104)", "impostor": "rgb(190,4,34)", "undercover": "rgb(30,112,126)", "skip": "rgb(176,100,20)", "duno": "rgb(22,112,74)"};
 
 /* ---------- bandeau : des objets de chaque jeu qui bougent dans la partie libre ---------- */
 const svg=b=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+b+'<\/svg>');
@@ -99,14 +99,19 @@ Object.assign(MORE,{
  foot:[foot,palet('#ff6a78','#a00a1e','#fff0f0'),coupe,palet('#5fa8ff','#0a3aa8','#eef4ff')]
 });
 const FACES=MORE.who;
+/* chaque objet bouge comme dans la vraie vie : une boule roule, un ballon rebondit, une pièce tourne, une carte tombe… */
+const GESTES={connect:'roule roule brille',ttt:'saute roule brille',chess:'saute saute saute',checkers:'roule roule saute',dots:'saute glisse tourne',moulin:'roule roule helice',auction:'piece marteau brille',werewolf:'lune brille vent',impostor:'loupe chapeau saute',undercover:'balance balance rebond',skip:'carte carte brille',duno:'carte carte carte',ludo:'saute rebond saute',go:'roule roule roule',pool:'roule roule roule queue',sea:'bateau balance boum',pref:'saute saute boum',qui:'saute doigt boum',mag:'piece saute boum',bowl:'quille roule boum',who:'balance saute balance saute',soli:'carte',head:'saute carte',kart:'casque roue drapeau eclair casque',moto:'casque roue saute drapeau eclair',quiz:'saute buzz brille buzz buzz',intrus:'saute',logo:'saute balance',dunk:'rebond aile panier brille',shoot:'rebond panier sonne brille',foot:'rebond glisse saute glisse'};
+const geste=(k,i)=>{const g=(GESTES[k]||'saute balance roule').split(' ');return 'g-'+g[i%g.length]};
 const floaters=k=>{const set=MORE[k]||F.bit[k];if(!set)return'';
- return '<div class="fl" aria-hidden="true">'+Array.from({length:10},(_,i)=>{const src=set[i%set.length];return `<img alt="" draggable="false" class="f${i}${src.startsWith('images/')&&k==='who'?' face':''}" src="${src.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">`}).join('')+'<\/div>'};
+ return '<div class="fl" aria-hidden="true">'+Array.from({length:10},(_,i)=>{const src=set[i%set.length];return `<img alt="" draggable="false" class="f${i} ${geste(k,i%set.length)}${src.startsWith('images/')&&k==='who'?' face':''}" src="${src.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">`}).join('')+'<\/div>'};
 const old=$('homeGameCarousel');
 if(old){
  const h=document.createElement('section');h.id='dlHero';h.setAttribute('aria-label','Jeux DUELIT à découvrir');
  h.innerHTML='<div class="trk">'+GAMES.map(([k,t,d],i)=>`<article style="--t:${TINT[k]}">${floaters(k)}<div class="pic"><img alt="" draggable="false" src="${PIC(k)}"><\/div><div class="txt"><h2>${t}<\/h2><p>${d}<\/p><button type="button" data-i="${i}">JOUER →<\/button><\/div><\/article>`).join('')+
-  '<\/div><button class="ar l" type="button" aria-label="Jeu précédent">‹<\/button><button class="ar r" type="button" aria-label="Jeu suivant">›<\/button><div class="pts">'+GAMES.map((g,i)=>`<button type="button" data-d="${i}" aria-label="${g[1]}"><\/button>`).join('')+'<\/div>';
- old.after(h);old.style.setProperty('display','none','important');
+  '<\/div><div class="pts">'+GAMES.map((g,i)=>`<button type="button" data-d="${i}" aria-label="${g[1]}"><\/button>`).join('')+'<\/div>';
+ /* ordinateur : deux boutons toujours visibles, sous l'image à gauche */
+ const fl=document.createElement('div');fl.id='dlFleches';fl.innerHTML='<button type="button" data-v="-1" aria-label="Jeu précédent">‹</button><button type="button" data-v="1" aria-label="Jeu suivant">›</button>';
+ old.after(h);h.after(fl);old.style.setProperty('display','none','important');
  const trk=h.querySelector('.trk'),dots=[...h.querySelectorAll('.pts button')],n=GAMES.length;
  let at=0,timer=0,touching=false;
  const arts=[...trk.children],mark=()=>{dots.forEach((d,i)=>d.classList.toggle('on',i===at));arts.forEach((a,i)=>a.classList.toggle('on',i===at))};
@@ -122,9 +127,12 @@ if(old){
   const b=e.target.closest('button');
   if(b?.dataset.i!==undefined)return GAMES[+b.dataset.i][3]();
   if(b?.dataset.d!==undefined){go(+b.dataset.d);return arm()}
-  if(b?.classList.contains('ar')){go(at+(b.classList.contains('r')?1:-1));return arm()}
+  
   const s=e.target.closest('.pic');if(s)GAMES[at][3]();
  });
+ fl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){go(at+ +b.dataset.v);arm()}});
+ /* la souris est sur la bannière : on laisse le temps de lire */
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){const p=v=>()=>{touching=v};for(const z of [h,fl]){z.addEventListener('mouseenter',p(true));z.addEventListener('mouseleave',p(false))}}
  addEventListener('resize',()=>go(at,false));
  mark();arm();
 }
@@ -132,7 +140,7 @@ if(old){
 /* ---------- décors : petits objets en 3D qui flottent ---------- */
 const PLACE=[[3,9,58,0],[84,6,44,1],[89,30,62,2],[-3,38,48,1],[2,68,66,2],[86,63,46,0],[10,88,42,0],[78,85,70,1],[46,93,36,2]];
 const make=k=>{const d=document.createElement('div');d.className='dl-amb';d.dataset.g=k;d.setAttribute('aria-hidden','true');
- d.innerHTML=(k==='connect'?'<u><\/u><s><\/s>':'')+PLACE.map(([x,y,w,j],i)=>`<img alt="" src="${F.bit[k][j]}" style="left:${x}%;top:${y}%;width:${w}px;animation-duration:${6+(i*7)%5}s;animation-delay:-${i*1.3}s">`).join('');return d};
+ d.innerHTML=(k==='connect'?'<u><\/u><s><\/s>':'')+PLACE.map(([x,y,w,j],i)=>`<img alt="" class="${geste(k,j)}" src="${F.bit[k][j]}" style="left:${x}%;top:${y}%;width:${w}px;animation-duration:${6+(i*7)%5}s;animation-delay:-${i*1.3}s">`).join('');return d};
 const SCREENS={connectFour:'connect',connectFourGame:'connect',ticTacToe:'ttt',ticTacToeGame:'ttt',game:'auction',onlineGame:'auction',onlineResults:'auction',results:'auction'};
 const db=()=>{const t=(document.querySelector('#duelitBoardPanel')?.dataset.kind||window.dbKind||'');return t};
 let kind='chess';

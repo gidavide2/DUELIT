@@ -1,4 +1,5 @@
-/* DUELIT : sans compte, on peut finir 2 parties ; ensuite il faut s'inscrire (gratuit) pour continuer. */
+/* DUELIT : sans compte, une invitation à s'inscrire apparaît toutes les 2 parties. On peut toujours choisir « Plus tard » :
+   Apple (règle 5.1.1) interdit d'obliger à créer un compte pour des jeux qui marchent sans compte. */
 (()=>{
 'use strict';
 const MAX=2,CLE='duelit-essai',$=s=>document.querySelector(s);
@@ -18,8 +19,8 @@ function partie(){
  if(membre()||Date.now()-dernier<4000)return;dernier=Date.now();compte=true;const n=lire()+1;ecrire(n);
  clearTimeout(attente);
  /* on laisse d'abord le temps de voir le résultat */
- if(n>=MAX)attente=setTimeout(()=>{if(fini())montrer()},8000);
- else attente=setTimeout(()=>{if(!membre()&&window.dlVolts&&dlVolts.toast)dlVolts.toast('🎮',t('Il te reste 1 partie sans compte.'))},3500);
+ if(n>=MAX)attente=setTimeout(()=>{if(fini()&&!enJeu())montrer()},8000);
+ else attente=setTimeout(()=>{if(!membre()&&window.dlVolts&&dlVolts.toast)dlVolts.toast('🎁',t('Avec un compte, tu gardes ton niveau et tes objets.'))},3500);
 }
 const t=s=>{try{return window.dlI18n?dlI18n.t(s):s}catch(e){return s}};
 const rang0=window.dlRank;window.dlRank=function(){try{partie()}catch(e){}return rang0&&rang0.apply(this,arguments)};
@@ -28,11 +29,11 @@ let secondes=0;
 setInterval(()=>{const j=enJeu();if(j&&!document.hidden)secondes++;if(!j){if(ouvert&&secondes>180&&!compte)partie();secondes=0;compte=false}ouvert=j},1000);
 
 /* ---------- la fenêtre ---------- */
-function montrer(){
+function montrer(suite){
  if($('#dlEssai')||!fini())return;clearTimeout(attente);
  const d=document.createElement('div');d.id='dlEssai';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
- d.innerHTML='<div class="in"><b class="gros" aria-hidden="true">🎉</b><h2>Tu as joué tes 2 parties !</h2><p>Crée ton compte pour continuer. C’est gratuit et ça prend quelques secondes.</p><div class="li"><p><b><img class="vj" src="images/application/volt.webp" alt=""></b><span>200 Volts offerts</span></p><p><b>🌍</b><span>Joue en ligne avec tes amis</span></p><p><b>🏆</b><span>Garde ton niveau et tes objets</span></p></div><button type="button" class="ok">Créer mon compte</button><button type="button" class="lien" data-co>J’ai déjà un compte</button><button type="button" class="lien" data-x>Retour à l’accueil</button></div>';
- d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;d.remove();quitter();if('x' in b.dataset)return navigateTo('home');navigateTo('profile');if(!('co' in b.dataset)&&window.dlDoigt)setTimeout(()=>dlDoigt('#authSocialMethods button','Touche ici pour t’inscrire. C’est le plus rapide !'),700)});
+ d.innerHTML='<div class="in"><b class="gros" aria-hidden="true">🎉</b><h2>Tu as joué tes 2 parties !</h2><p>Crée ton compte : c’est gratuit et ça prend quelques secondes.</p><div class="li"><p><b><img class="vj" src="images/application/volt.webp" alt=""></b><span>200 Volts offerts</span></p><p><b>🌍</b><span>Joue en ligne avec tes amis</span></p><p><b>🏆</b><span>Garde ton niveau et tes objets</span></p></div><button type="button" class="ok">Créer mon compte</button><button type="button" class="lien" data-co>J’ai déjà un compte</button><button type="button" class="lien" data-x>Plus tard, je continue sans compte</button></div>';
+ d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;d.remove();if('x' in b.dataset){ecrire(0);if(typeof suite==='function')suite();return}quitter();navigateTo('profile');if(!('co' in b.dataset)&&window.dlDoigt)setTimeout(()=>dlDoigt('#authSocialMethods button','Touche ici pour t’inscrire. C’est le plus rapide !'),700)});
  document.body.append(d);d.querySelector('.ok').focus({preventScroll:true});
 }
 function quitter(){
@@ -41,10 +42,10 @@ function quitter(){
 }
 
 /* ---------- ouvrir un jeu quand les 2 parties sont finies ---------- */
-const voir0=window.showScreen;window.showScreen=function(id){if(!LIBRES.has(id)&&LIBRES.has(ecran())&&fini())return montrer();return voir0.apply(this,arguments)};
+const voir0=window.showScreen;window.showScreen=function(id){if(!LIBRES.has(id)&&LIBRES.has(ecran())&&fini()){const a=arguments;return montrer(()=>voir0.apply(this,a))}return voir0.apply(this,arguments)};
 const jeu0=window.dlJeu;if(jeu0)window.dlJeu=function(cadre){const f=document.getElementById(cadre);if(fini()&&f&&!f.closest('.screen.active'))return;return jeu0.apply(this,arguments)};
-for(const k of Object.keys(window))if(/^open[A-Z]/.test(k)&&typeof window[k]==='function'&&!/^open(DuelitParty|ProfileLogin)$/.test(k)){const f=window[k];window[k]=function(){if(fini()&&!enJeu())return montrer();return f.apply(this,arguments)}}
-const rep0=window.dlResume;if(rep0)window.dlResume=function(){if(fini()&&!enJeu())return montrer();return rep0.apply(this,arguments)};
+for(const k of Object.keys(window))if(/^open[A-Z]/.test(k)&&typeof window[k]==='function'&&!/^open(DuelitParty|ProfileLogin)$/.test(k)){const f=window[k];window[k]=function(){if(fini()&&!enJeu()){const a=arguments;return montrer(()=>f.apply(this,a))}return f.apply(this,arguments)}}
+const rep0=window.dlResume;if(rep0)window.dlResume=function(){if(fini()&&!enJeu()){const a=arguments;return montrer(()=>rep0.apply(this,a))}return rep0.apply(this,arguments)};
 /* le compte vient d'être créé pendant que la fenêtre est ouverte */
 setInterval(()=>{if($('#dlEssai')&&membre())$('#dlEssai').remove()},1500);
 window.dlEssai={get reste(){return membre()?Infinity:Math.max(0,MAX-lire())}};

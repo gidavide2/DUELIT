@@ -101,3 +101,8 @@ body.dark-mode .ttt-cell{box-shadow:0 2px 0 #ffffff18 inset,0 6px 0 #120e22,0 12
 #unoGame .uno-deck{background:radial-gradient(ellipse 36% 26% at 50% 50%,#ffcf4d 98%,transparent),linear-gradient(150deg,#331d7b,#130939)!important;color:#2b1a00;text-shadow:none;font-size:10px;box-shadow:3px 3px 0 #d6cdf3,6px 6px 0 #a297cc,0 14px 18px -6px #000b}
 @keyframes dlDeal{from{opacity:0;transform:translateY(16px) rotate(-5deg)}}
 @media (prefers-reduced-motion:reduce){.tile.dl-tile:after,.cta:after,.db-action:after{display:none}.dl-art *,.uno-card,.ttt-cell{animation:none!important}}
+
+/* les images de la barre du bas */
+.nav-ic{display:block;width:28px;height:28px;opacity:.85;transition:opacity .2s,transform .2s}.nav-button.active .nav-ic,.nav-button:hover .nav-ic{opacity:1}.nav-button.active .nav-ic{animation:navIc .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes navIc{0%{transform:scale(.7) rotate(-12deg)}60%{transform:scale(1.18) rotate(6deg)}100%{transform:none}}
+@media(min-width:900px){.nav-ic{width:32px;height:32px}}

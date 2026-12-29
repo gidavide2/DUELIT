@@ -1,82 +1,48 @@
-/* ===== DUELIT : la visite guidée, juste après l'inscription : un doigt montre où toucher ===== */
+/* ===== DUELIT : la petite visite pour ceux qui découvrent le jeu ===== */
 (()=>{
 'use strict';
-const $=s=>document.querySelector(s);
-const visible=e=>{if(!e)return null;const r=e.getBoundingClientRect();return r.width>4&&r.height>4&&getComputedStyle(e).visibility!=='hidden'?r:null};
-/* où : ce que le doigt montre ; clic : il faut toucher pour continuer ; page : l'écran où l'étape commence */
-const ETAPES=[
- {page:'home',ou:'.dl-zoom-btn',clic:1,t:'Touche ici pour voir plus ou moins de jeux.'},
- {page:'home',ou:'#themeToggle',clic:1,t:'Touche ici pour changer entre clair et sombre.'},
- {page:'home',ou:'.dl-card .pic,.dl-card',t:'Pour jouer, touche l’image d’un jeu.'},
- {ou:'#bottomNav [data-screen=discover]',clic:1,t:'Tous les jeux sont ici. Touche !'},
- {ou:'#bottomNav [data-shop]',clic:1,t:'Maintenant, la boutique.'},
- {ou:'#dlShop .solde',t:'Voici tes Volts : 200 offerts ! Tu en gagnes en jouant en ligne.'},
- {ou:'#bottomNav [data-screen=profile]',clic:1,t:'Va voir ton profil.'},
- {ou:'#profile .pf-moi button',t:'Ici, tu changes de personnage.'},
- {ou:'#profile .pf-act:not(.pf-moi) button',t:'Ici, tu ajoutes tes amis pour jouer avec eux.'},
- {ou:'#profile [data-a=settings]',t:'Ici, tu règles la langue, le son et le logo.'},
- {ou:'#bottomNav [data-screen=home]',clic:1,t:'C’est fini ! Touche ici et choisis ton premier jeu.'}];
-
-/* ---------- le doigt : quatre voiles autour de l'endroit à toucher, un cercle, un doigt et une bulle ---------- */
-function calque(){const d=document.createElement('div');d.id='dlGuide';d.innerHTML='<s></s><s></s><s></s><s></s><u></u><em aria-hidden="true"></em><div class="bu" role="status"></div>';document.body.append(d);return d}
-function placer(d,cible){
- const r=visible(cible);if(!r)return false;const W=innerWidth,H=innerHeight,m=7,x=Math.max(0,r.left-m),y=Math.max(0,r.top-m),X=Math.min(W,r.right+m),Y=Math.min(H,r.bottom+m),v=d.querySelectorAll('s'),p=(e,a,b,c,f)=>{e.style.cssText=`left:${a}px;top:${b}px;width:${Math.max(0,c)}px;height:${Math.max(0,f)}px`};
- p(v[0],0,0,W,y);p(v[1],0,Y,W,H-Y);p(v[2],0,y,x,Y-y);p(v[3],X,y,W-X,Y-y);p(d.querySelector('u'),x,y,X-x,Y-y);
- const bas=(y+Y)/2<H*.5,cx=Math.max(34,Math.min(W-34,(x+X)/2)),e=d.querySelector('em'),b=d.querySelector('.bu');e.textContent=bas?'👆':'👇';e.className=bas?'h':'b';e.style.left=cx+'px';e.style.top=(bas?Y+4:y-70)+'px';
- const w=Math.min(340,W-28);b.style.width=w+'px';b.style.left=Math.max(14,Math.min(W-w-14,cx-w/2))+'px';const h=b.offsetHeight;b.style.top=(bas?Math.min(H-h-10,Y+76):Math.max(10,y-78-h))+'px';d.classList.add('ok');return true;
-}
-let actif=null;
-function arreter(){if(!actif)return;clearInterval(actif.i);document.removeEventListener('click',actif.c,true);removeEventListener('keydown',actif.k,true);actif.d.remove();actif=null}
-
-/* un seul doigt, par exemple sur le bouton d'inscription ; il part dès que l'on touche l'écran */
-window.dlDoigt=(ou,texte)=>{
- arreter();const c=$(ou);if(!visible(c))return;c.scrollIntoView({block:'center'});const d=calque();d.className='seul';d.querySelector('.bu').innerHTML='<p></p>';d.querySelector('p').textContent=texte;
- actif={d,i:setInterval(()=>{if(!placer(d,c))arreter()},120),c:()=>setTimeout(arreter,0),k:()=>arreter()};document.addEventListener('click',actif.c,true);addEventListener('keydown',actif.k,true);placer(d,c);
-};
-
-/* ---------- la visite ---------- */
-function visite(){
- arreter();if($('#dlTuto'))return;const nom=(()=>{try{return onlineProfile&&onlineProfile.display_name||''}catch(e){return ''}})();
- const d=document.createElement('div');d.id='dlTuto';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
- d.innerHTML='<div class="in"><b class="gros" aria-hidden="true">👋</b><h2><span>Bienvenue</span> <i translate="no"></i></h2><p>Suis le doigt : je te montre le jeu.</p><p class="tps">⏱️ <span>Ça prend seulement 30 secondes.</span></p><button type="button" class="ok">C’est parti !</button><button type="button" class="lien">Passer</button></div>';
- d.querySelector('i').textContent=nom?nom+' !':'!';d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;d.remove();if(b.classList.contains('ok'))suivre(0)});document.body.append(d);d.querySelector('.ok').focus({preventScroll:true});
-}
-function suivre(n){
- arreter();if(n>=ETAPES.length)return bravo();const E=ETAPES[n];
- if(E.page&&!$('#'+E.page+'.active'))navigateTo(E.page);
- const d=calque();d.querySelector('.bu').innerHTML=`<div class="ba"><i style="width:${(n+1)/ETAPES.length*100}%"></i></div><p>${E.t}</p><div class="pi"><button type="button" class="pa">Passer</button><button type="button" class="su"><span>Suivant</span></button></div>`;
- let cible=null,vide=0,bouge=false;
- const suite=()=>{const k=n+1;arreter();setTimeout(()=>{if(!actif)suivre(k)},E.clic?450:80)};
- const pas=()=>{const l=E.ou.split(',').map($).find(visible);if(!l){d.classList.remove('ok');if(++vide>25)suite();return}
-  if(cible!==l){cible=l;bouge=false}if(!bouge){bouge=true;const r=l.getBoundingClientRect();if(!l.closest('#bottomNav')&&(r.top<70||r.bottom>innerHeight-110))l.scrollIntoView({block:'center'})}placer(d,l)};
- actif={d,i:setInterval(pas,100),k:e=>{if(e.key==='Escape')arreter()},c:e=>{
-  if(e.target.closest('.pa')){e.preventDefault();e.stopPropagation();return arreter()}
-  /* le gros bouton fait la même chose que toucher l'endroit montré */
-  if(e.target.closest('.su')){e.preventDefault();e.stopPropagation();if(E.clic&&cible){const c=cible;suite();c.click()}else suite();return}
-  if(cible&&cible.contains(e.target)&&E.clic)return suite();
-  e.preventDefault();e.stopPropagation()}};
- document.addEventListener('click',actif.c,true);addEventListener('keydown',actif.k,true);pas();
-}
-function bravo(){try{dlVolts.toast('🎉',window.dlI18n?dlI18n.t('Bravo, tu connais le jeu. Amuse-toi bien !'):'Bravo, tu connais le jeu. Amuse-toi bien !')}catch(e){}}
-window.dlTuto=visite;
-
+const CLE='duelit-tuto',vu=()=>{try{return localStorage.getItem(CLE)}catch(e){return '1'}},garde=()=>{try{localStorage.setItem(CLE,'1')}catch(e){}};
+const tuiles=(n,k)=>`<span class="ec" style="--n:${n}">${Array.from({length:k},(_,i)=>`<i style="background:${['#ff4d8d','#2f9bff','#ffb31f','#12c97a','#9b5cff','#ff7a3a','#19c5d8','#ff5252','#5b7cff'][i%9]}"></i>`).join('')}</span>`;
+const zoom=()=>document.documentElement.dataset.dlzoom==='out'?'out':'in',logo=()=>document.documentElement.dataset.ic||'duelit';
+const choix=(nom,l,cur)=>`<div class="ch" data-nom="${nom}">${l.map(([v,im,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===cur}">${im}<span>${t}</span></button>`).join('')}</div>`;
+const PAGES=[
+ ()=>`<div class="gros" aria-hidden="true">👋</div><h2>Bienvenue sur DUELIT !</h2><p>Voici ce que tu peux régler. Ça prend une minute, et tu peux tout changer plus tard.</p>`,
+ ()=>`<h2>Plus ou moins de jeux à l’écran</h2><p>Choisis ce que tu préfères. Tu peux aussi pincer l’accueil avec deux doigts.</p>${choix('zoom',[['in',tuiles(2,4),'Grands'],['out',tuiles(3,9),'Petits']],zoom())}`,
+ ()=>{const s=document.getElementById('themeSelect'),l=s?[...s.options].filter(o=>/^(light|dark|auto|system)$/.test(o.value)):[];const O=l.length?l.map(o=>[o.value,o.value==='light'?'☀️':o.value==='dark'?'🌙':'🌗',o.textContent]):[['light','☀️','Clair'],['dark','🌙','Sombre']];return `<h2>Clair ou sombre ?</h2><p>Touche un mode : l’écran change tout de suite. Le bouton est aussi en haut de l’accueil.</p>${choix('theme',O.map(([a,b,c])=>[a,`<b class="em">${b}</b>`,c]),s&&s.value)}`},
+ ()=>{const L=['iconChoiceDuelit','iconChoiceOriginal','iconChoiceTexte'].map(id=>document.getElementById(id));return `<h2>Choisis ton logo</h2><p>C’est le logo affiché dans le jeu. Celui du téléphone se change dans les paramètres.</p>${choix('logo',[['duelit','DUELIT'],['original','Original'],['texte','Texte']].map(([v,t],i)=>{const im=L[i]&&L[i].querySelector('img');return [v,im?`<img alt="" src="${im.getAttribute('src')}">`:'<b class="em">⚡</b>',(L[i]&&(L[i].querySelector('strong,b,span')||{}).textContent||t).trim()]}),logo())}`},
+ ()=>`<h2>Pendant une partie</h2><div class="li"><p><b>⚙️</b><span>Ce bouton règle la musique et les bruits.</span></p><p><b>🌍</b><span>« En ligne » : joue avec un ami grâce à un code, ou au hasard.</span></p><p><b>🤖</b><span>Seul ? Joue contre le robot.</span></p></div>`,
+ ()=>`<h2>Ton profil et la boutique</h2><div class="li"><p><b>😎</b><span>Dans « Profil », choisis ton personnage et ajoute tes amis.</span></p><p><b>⚡</b><span>Gagne des Volts en jouant en ligne et dépense-les dans la boutique.</span></p><p><b>🔧</b><span>Dans « Paramètres » : la langue, la qualité des images, le son et cette visite.</span></p></div>`];
+let ouvert=null;
+function ouvrir(){
+ if(ouvert)return;let i=0;const d=ouvert=document.createElement('div');d.id='dlTuto';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ const fini=()=>{garde();removeEventListener('keydown',esc);d.remove();ouvert=null},esc=e=>{if(e.key==='Escape')fini()};
+ const dessine=()=>{d.innerHTML=`<div class="in"><div class="pas" aria-hidden="true">${PAGES.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><div class="pg">${PAGES[i]()}</div><div class="bas">${i?'<button type="button" class="av" data-p="-1">Retour</button>':'<button type="button" class="av" data-fin>Passer</button>'}<button type="button" class="ok" ${i<PAGES.length-1?'data-p="1"':'data-fin'}>${i<PAGES.length-1?'Suivant':'C’est parti !'}</button></div></div>`};
+ d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('fin' in b.dataset)return fini();if(b.dataset.p){i+=+b.dataset.p;return dessine()}
+  const c=b.closest('.ch');if(!c)return;const v=b.dataset.v;
+  if(c.dataset.nom==='zoom')document.querySelector(`.dl-zoom-set [data-z="${v}"]`)?.click();
+  if(c.dataset.nom==='theme'){const s=document.getElementById('themeSelect');if(s)s.value=v;window.applyTheme&&applyTheme(v)}
+  if(c.dataset.nom==='logo')window.selectAppIcon&&selectAppIcon(v);
+  c.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ addEventListener('keydown',esc);dessine();document.body.append(d)}
+window.dlTuto=ouvrir;
 document.head.insertAdjacentHTML('beforeend',`<style>
-#dlTuto,#dlEssai{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;padding:18px;background:#05011dd9;overflow:auto;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-:is(#dlTuto,#dlEssai) .in{width:min(400px,100%);box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:24px 20px 16px;border-radius:30px;background:linear-gradient(170deg,#5a1fd6,#150744);border:3px solid #ffd36b;box-shadow:0 24px 60px #000c;text-align:center;animation:dltu .35s cubic-bezier(.3,1.4,.5,1)}@keyframes dltu{from{transform:translateY(24px) scale(.94);opacity:0}}
-:is(#dlTuto,#dlEssai) .gros{font-size:66px;line-height:1}:is(#dlTuto,#dlEssai) h2{margin:0;font-size:25px;line-height:1.2;font-weight:900;color:#fff;-webkit-text-fill-color:#fff}:is(#dlTuto,#dlEssai) h2 i{font-style:normal}:is(#dlTuto,#dlEssai) p{margin:0;font-size:16px;line-height:1.45;font-weight:700;color:#eae1ff;-webkit-text-fill-color:#eae1ff}
-#dlTuto .tps{padding:11px;border-radius:18px;background:#ffd36b;font-weight:900}#dlTuto .tps,#dlTuto .tps span{color:#2a1400;-webkit-text-fill-color:#2a1400}
-:is(#dlTuto,#dlEssai) button{font:900 17px system-ui,sans-serif;border:0;cursor:pointer}:is(#dlTuto,#dlEssai) .ok{margin-top:4px;padding:17px;border-radius:24px;background:linear-gradient(180deg,#ffe27a,#ffab1f);color:#3a1200;-webkit-text-fill-color:#3a1200;box-shadow:0 5px 0 #c26700}:is(#dlTuto,#dlEssai) .lien{padding:9px;background:none;font-size:15px;color:#d9ccff;-webkit-text-fill-color:#d9ccff}
-#dlEssai .li{display:grid;gap:8px}#dlEssai .li p{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:center;padding:9px 12px;border-radius:16px;background:#ffffff1a;text-align:left}#dlEssai .li b{font-size:25px;text-align:center}
-#dlGuide{position:fixed;inset:0;z-index:2147483500;pointer-events:none;opacity:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}#dlGuide.ok{opacity:1}
-#dlGuide s{position:absolute;background:#05011dbd;pointer-events:auto}#dlGuide.seul s{background:#05011d8c;pointer-events:none}
-#dlGuide u{position:absolute;box-sizing:border-box;border:4px solid #ffd36b;border-radius:18px;box-shadow:0 0 0 3px #ffd36b55,0 0 26px #ffd36b;animation:dlgc 1.1s ease-in-out infinite}@keyframes dlgc{50%{box-shadow:0 0 0 11px #ffd36b22,0 0 34px #ffd36b}}
-#dlGuide em{position:absolute;width:60px;margin-left:-30px;text-align:center;font-style:normal;font-size:54px;line-height:66px;filter:drop-shadow(0 5px 5px #000a)}#dlGuide em.h{animation:dlgh .75s ease-in-out infinite alternate}#dlGuide em.b{animation:dlgb .75s ease-in-out infinite alternate}@keyframes dlgh{to{transform:translateY(13px)}}@keyframes dlgb{to{transform:translateY(-13px)}}
-#dlGuide .bu{position:absolute;box-sizing:border-box;padding:14px 14px 12px;border-radius:24px;background:#fff;box-shadow:0 14px 34px #000a;pointer-events:auto}#dlGuide .bu p{margin:0;text-align:center;font-size:18px;line-height:1.35;font-weight:900;color:#22094f;-webkit-text-fill-color:#22094f}
-#dlGuide .ba{height:7px;margin-bottom:11px;border-radius:5px;background:#e6dcff;overflow:hidden}#dlGuide .ba i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#8842ff,#ff4d9d)}
-#dlGuide .pi{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}#dlGuide .pi button{border:0;cursor:pointer;font:800 15px system-ui,sans-serif}#dlGuide .pa{padding:10px 8px;background:none;color:#6b5b91;-webkit-text-fill-color:#6b5b91}#dlGuide .su{padding:12px 20px;border-radius:18px;background:linear-gradient(180deg,#ffe27a,#ffab1f);color:#3a1200;-webkit-text-fill-color:#3a1200;box-shadow:0 4px 0 #c26700}
-@media(prefers-reduced-motion:reduce){#dlGuide em,#dlGuide u,#dlTuto .in,#dlEssai .in{animation:none!important}}
+#dlTuto{position:fixed;inset:0;z-index:2147480000;display:grid;place-items:center;padding:18px;background:#05011dcc;overflow:auto}
+#dlTuto .in{width:min(430px,100%);display:flex;flex-direction:column;gap:14px;padding:20px 18px 18px;border-radius:28px;background:linear-gradient(170deg,#3b16a8,#150744);border:2px solid #ffd36b;box-shadow:0 24px 60px #000c;color:#fff;font-weight:700;text-align:center;animation:dltu .3s cubic-bezier(.3,1.4,.5,1)}@keyframes dltu{from{transform:translateY(24px) scale(.96);opacity:0}}
+#dlTuto .pas{display:flex;gap:6px}#dlTuto .pas i{flex:1;height:6px;border-radius:4px;background:#ffffff33}#dlTuto .pas .on{background:#ffd36b}
+#dlTuto .pg{min-height:270px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+#dlTuto h2{margin:0;font-size:23px;line-height:1.2;color:#fff;-webkit-text-fill-color:#fff}#dlTuto p{margin:0;font-size:15px;line-height:1.45;color:#e6dcff;-webkit-text-fill-color:#e6dcff}#dlTuto .gros{font-size:74px;line-height:1}
+#dlTuto .ch{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:6px}
+#dlTuto .ch button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:9px;min-height:126px;padding:12px 6px;border-radius:20px;border:3px solid #ffffff30;background:#ffffff14;color:#fff;-webkit-text-fill-color:#fff;font:inherit;font-weight:850;font-size:14px;cursor:pointer}
+#dlTuto .ch button[aria-pressed=true]{border-color:#ffd36b;background:#ffd36b2e}#dlTuto .ch img{width:70px;height:70px;object-fit:contain;border-radius:16px}#dlTuto .em{font-size:46px;line-height:70px}
+#dlTuto .ec{width:62px;height:78px;padding:6px;border-radius:12px;background:#0a0326;border:2px solid #ffffff55;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;align-content:start}#dlTuto .ec i{aspect-ratio:1;border-radius:5px}
+#dlTuto .li{display:grid;gap:10px;text-align:left}#dlTuto .li p{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:10px;border-radius:16px;background:#ffffff14}#dlTuto .li b{font-size:28px;text-align:center}
+#dlTuto .bas{display:grid;grid-template-columns:auto 1fr;gap:10px}#dlTuto .bas button{border:0;border-radius:20px;padding:15px 20px;font:inherit;font-weight:900;font-size:16px;cursor:pointer}#dlTuto .av{background:#ffffff22;color:#fff;-webkit-text-fill-color:#fff}#dlTuto .ok{background:linear-gradient(180deg,#ffe27a,#ffab1f);color:#3a1200;-webkit-text-fill-color:#3a1200;box-shadow:0 4px 0 #c26700}
+@media(max-height:560px){#dlTuto .pg{min-height:0}#dlTuto .gros{font-size:44px}}
 </style>`);
 /* dans les paramètres : revoir la visite */
-const carte=$('#settings .content-card');
-if(carte){const r=document.createElement('div');r.className='setting-row';r.innerHTML='<div><strong>Visite du jeu</strong><small>Revois les explications du début.</small></div><button type="button" class="st-login dl-revoir">Revoir la visite</button>';r.querySelector('button').onclick=visite;const a=$('.dl-zoom-set');(a?a.closest('.setting-row'):carte.lastElementChild).after(r)}
+const carte=document.querySelector('#settings .content-card');
+if(carte){const r=document.createElement('div');r.className='setting-row';r.innerHTML='<div><strong>Visite du jeu</strong><small>Revois les explications du début.</small></div><button type="button" class="st-login dl-revoir">Revoir la visite</button>';r.querySelector('button').onclick=ouvrir;const a=document.querySelector('.dl-zoom-set');(a?a.closest('.setting-row'):carte.lastElementChild).after(r)}
+/* une seule fois, quand l'accueil est prêt et que rien d'autre n'est ouvert */
+if(!vu()){let calme=0;const t=setInterval(()=>{if(vu())return clearInterval(t);const libre=(!window.dlLoad||!dlLoad.on)&&document.querySelector('#home.active')&&![...document.querySelectorAll('#dlBienvenue,#dlFen,[role=dialog]')].some(x=>x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden')&&!document.hidden;let att=false;try{att=!!duelProfileAuthenticated&&!(onlineProfile&&onlineProfile.username)}catch(e){}
+ calme=libre&&!att?calme+1:0;if(calme>4){clearInterval(t);ouvrir()}},400)}
 })();

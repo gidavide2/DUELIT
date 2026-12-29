@@ -2,8 +2,8 @@
 #cfgBg{display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(170deg,var(--g1),var(--g2) 50%,var(--g3));z-index:-1}
 #cfgBg i{position:absolute;width:90vmax;height:90vmax;border-radius:50%;background:radial-gradient(circle,var(--k),transparent 62%);animation:cfgAur 15s ease-in-out infinite alternate}
 #cfgBg i:nth-child(1){left:-45vmax;top:-45vmax;--k:#ff4fa066}#cfgBg i:nth-child(2){right:-50vmax;top:-5vmax;--k:#7a55ff66;animation-duration:21s}#cfgBg i:nth-child(3){left:-35vmax;bottom:-50vmax;--k:var(--acc2);animation-duration:18s}
-#cfgBg b{position:absolute;bottom:-40px;font-size:30px;font-weight:400;opacity:.16;animation:cfgRise 22s linear infinite}
-@keyframes cfgAur{to{transform:translate(20vmax,12vmax) scale(1.25)}}@keyframes cfgRise{to{transform:translateY(-115vh) rotate(340deg)}}
+#cfgBg b{position:absolute;bottom:-40px;font-size:30px;font-weight:400;opacity:.34;animation:cfgRise 22s ease-in-out infinite}
+@keyframes cfgAur{to{transform:translate(20vmax,12vmax) scale(1.25)}}@keyframes cfgRise{0%{transform:translate(0,0) rotate(-14deg)}10%{transform:translate(28px,-12vh) rotate(13deg)}20%{transform:translate(2px,-24vh) rotate(-15deg)}30%{transform:translate(-26px,-35vh) rotate(9deg)}40%{transform:translate(4px,-47vh) rotate(16deg)}50%{transform:translate(30px,-58vh) rotate(-10deg)}60%{transform:translate(0,-70vh) rotate(-16deg)}70%{transform:translate(-28px,-81vh) rotate(12deg)}80%{transform:translate(2px,-93vh) rotate(14deg)}90%{transform:translate(26px,-104vh) rotate(-12deg)}100%{transform:translate(0,-115vh) rotate(-14deg)}}
 body.kitcfg{background:var(--g2)!important;isolation:isolate}
 body.kitcfg #cfgBg{display:block}
 body.kitcfg .bottom-nav,body.kitcfg #duelitPartyFab{display:none!important}

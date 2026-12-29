@@ -25,9 +25,9 @@ body[data-gk] :is(#connectFour,#ticTacToe,#setup)>:is(.eyebrow,.section-sub,.pag
 body[data-gk] :is(#connectFour,#ticTacToe,#setup)>.eyebrow,body[data-gk] #duelitBoardPanel>div:first-child .eyebrow{color:var(--gk)!important;-webkit-text-fill-color:var(--gk)!important}
 body[data-gk] :is(.cfg-banner){display:none!important}
 #gk-fx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-#gk-fx b{position:absolute;bottom:-50px;font-weight:400;opacity:.28;color:#fff;animation:gkUp linear infinite}
+#gk-fx b{position:absolute;bottom:-50px;font-weight:400;opacity:.4;color:#fff;animation:gkUp linear infinite}
 body[data-gk] #duelitBoardPanel{position:relative;z-index:1}
-@keyframes gkUp{to{transform:translateY(-115vh) rotate(300deg)}}
+@keyframes gkUp{0%{transform:translate(0,0) rotate(-14deg)}10%{transform:translate(28px,-12vh) rotate(13deg)}20%{transform:translate(2px,-24vh) rotate(-15deg)}30%{transform:translate(-26px,-35vh) rotate(9deg)}40%{transform:translate(4px,-47vh) rotate(16deg)}50%{transform:translate(30px,-58vh) rotate(-10deg)}60%{transform:translate(0,-70vh) rotate(-16deg)}70%{transform:translate(-28px,-81vh) rotate(12deg)}80%{transform:translate(2px,-93vh) rotate(14deg)}90%{transform:translate(26px,-104vh) rotate(-12deg)}100%{transform:translate(0,-115vh) rotate(-14deg)}}
 .gk-hero{position:relative;height:196px;margin:12px 0 16px;border-radius:30px;overflow:hidden;border:3px solid var(--gk);box-shadow:0 8px 0 var(--gkd),0 20px 28px -8px #000a;transform:rotate(-1deg);animation:gkIn .5s cubic-bezier(.2,1.4,.4,1)}
 .gk-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 52%;animation:gkZoom 9s ease-in-out infinite alternate}
 .gk-hero span{position:absolute;left:12px;bottom:12px;max-width:85%;padding:8px 15px;border-radius:30px;background:var(--gk);color:var(--gkt);font-weight:900;font-size:14px;box-shadow:0 4px 0 var(--gkd)}

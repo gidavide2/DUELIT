@@ -5,8 +5,8 @@ html.q-moyenne #dlFest .gar i,html.q-moyenne .dl-card .pic::after,html.q-moyenne
 html.q-moyenne .dl-card .pic::after,html.q-moyenne .tile.dl-tile::after{display:none!important}
 /* qualité basse : accueil sans mouvement ni flou */
 html.q-basse *,html.q-basse *::before,html.q-basse *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html.q-basse #dlFest>canvas,html.q-basse .dl-card .pic::after,html.q-basse .tile.dl-tile::after,html.q-basse #dlHero .fl,html.q-basse .dl-amb{display:none!important}
-html.q-basse #dlFest *,html.q-basse #dlHero *,html.q-basse .dl-card,html.q-basse .dl-card *,html.q-basse .dl-tile,html.q-basse .dl-tile *{animation:none!important}
+html.q-basse #dlFest>canvas,html.q-basse .dl-card .pic::after,html.q-basse .tile.dl-tile::after,html.q-basse .dl-amb{display:none!important}
+html.q-basse #dlFest *,html.q-basse #dlHero .pic *,html.q-basse #dlHero .fl::before,html.q-basse .dl-card,html.q-basse .dl-card *,html.q-basse .dl-tile,html.q-basse .dl-tile *{animation:none!important}
 html.q-basse :is(.dl-art,.game-tile,.tile,.khero) img{filter:none!important}
 .st-q .qi{font-size:30px;line-height:46px}
 html.q-basse body nav:not(#_):not(#_){background:#fff!important}

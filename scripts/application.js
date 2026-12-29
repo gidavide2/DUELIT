@@ -1809,6 +1809,9 @@ function setAuthMode(mode){
   document.getElementById('onlineEmail').placeholder=signup?'ton@email.com':'E-mail ou @pseudo';
   document.getElementById('onlinePassword').placeholder=signup?'8 caractères minimum':'Ton mot de passe';
   document.getElementById('onlinePassword').autocomplete=signup?'new-password':'current-password';
+  /* les boutons du haut disent la même chose que l'onglet choisi */
+  const b=document.querySelectorAll('#authSocialMethods button'),L=signup?['S’inscrire avec Google','S’inscrire avec Apple','S’inscrire avec un e-mail']:['Continuer avec Google','Continuer avec Apple','Continuer avec un e-mail'];b.forEach((x,i)=>{if(L[i])x.textContent=L[i]});
+  const h=document.getElementById('authSocialHint');if(h)h.textContent=signup?'Le plus rapide : rien à écrire, touche juste un bouton.':'Première visite ? Ton compte est créé automatiquement.';
   onlineMessage('onlineAuthMessage','');
 }
 /* Dans l’application (Capacitor), DuelitNative ouvre la connexion dans une fenêtre sécurisée puis revient au jeu. */
@@ -1987,7 +1990,7 @@ async function onlineSignIn(){
     await onlineRefreshAuth();
   }catch(e){console.error('DUELIT signin error:',e);onlineMessage('onlineAuthMessage',onlineError(e));}
 }
-async function onlineSignOut(alreadyConfirmed=false){try{if(!alreadyConfirmed&&!window.confirm(accountText('confirm')))return;await initializeDuelSupabase();if(onlineChannel){await duelSupabase.removeChannel(onlineChannel);onlineChannel=null}onlineRoom=null;onlinePlayer=null;const {error}=await duelSupabase.auth.signOut({scope:"local"});if(error)throw error;duelProfileAuthenticated=false;onlineProfile=null;await onlineRefreshAuth();updateSettingsAccount();onlineMessage("onlineAuthMessage",accountText('done'));}catch(e){onlineMessage("onlineAuthMessage",onlineError(e));console.error("DUELIT signout:",e)}}
+async function onlineSignOut(alreadyConfirmed=false){try{if(!alreadyConfirmed&&!window.confirm(accountText('confirm')))return;await initializeDuelSupabase();if(onlineChannel){await duelSupabase.removeChannel(onlineChannel);onlineChannel=null}onlineRoom=null;onlinePlayer=null;const {error}=await duelSupabase.auth.signOut({scope:"local"});if(error)throw error;duelProfileAuthenticated=false;onlineProfile=null;await onlineRefreshAuth();updateSettingsAccount();onlineMessage("onlineAuthMessage",accountText('done'));navigateTo('home');try{dlVolts.toast('👋',accountText('done'))}catch(e2){}}catch(e){onlineMessage("onlineAuthMessage",onlineError(e));console.error("DUELIT signout:",e)}}
 function onlineNickname(){return (onlineProfile?.display_name||document.getElementById('onlineNickname')?.value||'Joueur').trim().slice(0,30)||'Joueur'}
 function onlineSelectedItems(few){const catalog=itemCatalog[selectedTheme]||[];return (window.dlDraw?(c,n)=>dlDraw(selectedTheme,catalog,n,2):(c,n)=>shuffleArray(catalog).slice(0,n))(catalog,few||Math.min(30,Number(document.getElementById("itemCount").value)||10)).map(x=>({icon:x[0],name:x[1]}))}
 function onlineSettings(){const budget=Number(document.getElementById("budget").value),manual=limitMode==="manual",duration=Number(document.getElementById("gameDuration").value);return {starting_budget:budget,item_limit_mode:manual?"manual":"unlimited",...(manual?{item_limit:Number(document.getElementById("itemLimit").value)}:{}),game_timer_enabled:!!timerEnabled,...(timerEnabled?{game_duration_minutes:duration}:{}),turn_timer_seconds:30}}

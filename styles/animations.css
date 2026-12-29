@@ -11,9 +11,6 @@
 #dlHero .pts{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px}
 #dlHero .pts button{width:7px;height:7px;min-width:0;padding:0;border:0;border-radius:9px;background:#ffffff70;transition:width .25s}
 #dlHero .pts button.on{width:20px;background:#fff}
-#dlHero .ar{display:none;position:absolute;bottom:8px;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid #fff8;background:#150f2a99;color:#fff;font-size:19px;line-height:1;cursor:pointer}
-#dlHero .ar.r{right:8px}#dlHero .ar.l{right:44px}
-@media (pointer:fine){#dlHero:hover .ar{display:block}}
 @media (min-width:700px){#dlHero article{height:230px}#dlHero .pic{flex-basis:300px;height:230px}#dlHero .txt{padding-left:32px;gap:10px}#dlHero p{font-size:15px}}
 @media (prefers-reduced-motion:no-preference){#dlHero .pic img{animation:fxBreathe 6s ease-in-out infinite alternate}}
 @keyframes fxBreathe{to{transform:scale(1.06)}}
@@ -51,7 +48,7 @@ html body:has(#connectFourGame.active) #dl-bg{display:none!important}
 #dlHero .fl img{position:absolute;width:var(--w);height:var(--w);left:var(--x);top:var(--y);object-fit:contain;filter:drop-shadow(0 5px 4px #0007);animation:hbFloat var(--s,3s) ease-in-out var(--d,0s) infinite alternate paused}
 #dlHero .fl img.face{border-radius:50%;border:2px solid #ffd96a}
 #dlHero article.on .fl img,#dlHero article.on .fl::before{animation-play-state:running}
-#dlHero .fl .f0{--w:40px;--x:39%;--y:96px}
+#dlHero .fl .f0{--d:-.3s;--w:40px;--x:39%;--y:96px}
 #dlHero .fl .f1{--w:25px;--x:48%;--y:8px;--s:2.3s;--d:-1s}
 #dlHero .fl .f2{--w:27px;--x:30%;--y:131px;--s:2.7s;--d:-2s}
 #dlHero .fl .f3{--w:19px;--x:27%;--y:5px;--s:3.4s;--d:-.5s;opacity:.85}
@@ -226,3 +223,41 @@ body.dark-mode #dlFind h1{color:#f4f0ff!important}
 html body :is(#home,#discover,#ideas,#profile).screen.active,html body :is(#home,#discover,#ideas,#profile) .discover-category{animation:none!important}
 @keyframes dlRise{from{}to{}}
 @keyframes dlSide{from{}to{}}
+
+/* ---------- les objets bougent comme dans la vraie vie ---------- */
+#dlHero .fl img,#dlHero article.on .fl img{animation:none;filter:none}
+.g-roule{--g:gRoule;--gs:3.4s}.g-rebond{--g:gRebond;--gs:1.15s}.g-saute{--g:gSaute;--gs:1.9s}.g-piece{--g:gPiece;--gs:2.2s}.g-carte{--g:gCarte;--gs:4.2s}.g-marteau{--g:gMarteau;--gs:1.7s}.g-brille{--g:gBrille;--gs:1.8s}.g-boum{--g:gBoum;--gs:1.6s}.g-bateau{--g:gBateau;--gs:4.4s}.g-aile{--g:gAile;--gs:.9s}.g-panier,.g-balance{--g:gBalance;--gs:2.4s}.g-helice,.g-tourne{--g:gHelice;--gs:4s}.g-roue{--g:gRoue;--gs:2.6s}.g-drapeau,.g-vent{--g:gVent;--gs:1.7s}.g-eclair{--g:gEclair;--gs:1.9s}.g-casque{--g:gCasque;--gs:2.1s}.g-quille{--g:gQuille;--gs:3s}.g-loupe{--g:gLoupe;--gs:3.6s}.g-chapeau{--g:gChapeau;--gs:2.8s}.g-lune{--g:gLune;--gs:5s}.g-doigt{--g:gDoigt;--gs:1.3s}.g-buzz{--g:gBuzz;--gs:1.8s}.g-sonne{--g:gSonne;--gs:1.6s}.g-queue{--g:gQueue;--gs:2.6s}.g-glisse{--g:gGlisse;--gs:3s}
+#dlHero article.on .fl img{animation:var(--g,gSaute) var(--gs,2s) var(--d,0s) infinite}
+#dlHero .fl .g-roule,#dlHero .fl .g-glisse,#dlHero .fl .g-roue{--u:26px}@media(min-width:700px){#dlHero .fl .g-roule,#dlHero .fl .g-glisse,#dlHero .fl .g-roue{--u:52px}}
+.dl-amb img[class]{--u:30px;animation-name:var(--g,fxFloat)!important;animation-duration:calc(var(--gs,2s)*1.7)!important;animation-timing-function:ease-in-out}
+@keyframes gRoule{0%,100%{transform:translateX(calc(var(--u,30px)*-1)) rotate(-200deg);animation-timing-function:cubic-bezier(.45,.05,.55,.95)}50%{transform:translateX(var(--u,30px)) rotate(200deg);animation-timing-function:cubic-bezier(.45,.05,.55,.95)}}
+@keyframes gGlisse{0%,100%{transform:translateX(calc(var(--u,30px)*-1))}12%{transform:translateX(calc(var(--u,30px)*-1.15))}40%{transform:translateX(var(--u,30px));animation-timing-function:cubic-bezier(.1,.8,.3,1)}60%{transform:translateX(var(--u,30px))}}
+@keyframes gRebond{0%,100%{transform:translateY(-34px) scale(.98,1.03) rotate(0);animation-timing-function:cubic-bezier(.55,0,.9,.6)}46%{transform:translateY(8px) scale(.97,1.05) rotate(70deg)}52%{transform:translateY(12px) scale(1.18,.80) rotate(78deg)}58%{transform:translateY(8px) scale(.97,1.05) rotate(86deg);animation-timing-function:cubic-bezier(.1,.4,.45,1)}}
+@keyframes gSaute{0%,54%,100%{transform:none}8%{transform:scale(1.13,.85) translateY(4px);animation-timing-function:cubic-bezier(.1,.6,.4,1)}26%{transform:translateY(-22px) scale(.95,1.08) rotate(9deg);animation-timing-function:cubic-bezier(.6,0,.9,.5)}42%{transform:translateY(3px) scale(1.12,.87)}48%{transform:translateY(-3px) scale(.98,1.03)}70%{transform:rotate(-7deg)}82%{transform:rotate(5deg)}}
+@keyframes gPiece{0%{transform:perspective(300px) translateY(4px) rotateY(0)}50%{transform:perspective(300px) translateY(-14px) rotateY(360deg)}100%{transform:perspective(300px) translateY(4px) rotateY(720deg)}}
+@keyframes gCarte{0%,100%{transform:perspective(320px) translate(-9px,-15px) rotate(-14deg) rotateY(-34deg)}25%{transform:perspective(320px) translate(11px,-3px) rotate(12deg) rotateY(28deg) rotateX(18deg)}50%{transform:perspective(320px) translate(-7px,11px) rotate(-9deg) rotateY(-24deg) rotateX(-14deg)}75%{transform:perspective(320px) translate(9px,-4px) rotate(13deg) rotateY(34deg)}}
+@keyframes gMarteau{0%,18%,100%{transform:rotate(-38deg);animation-timing-function:cubic-bezier(.7,0,1,.6)}38%{transform:rotate(24deg) translateY(3px)}44%{transform:rotate(12deg)}50%{transform:rotate(22deg) translateY(2px)}58%{transform:rotate(18deg);animation-timing-function:ease-in-out}}
+@keyframes gBrille{0%,100%{transform:scale(.72) rotate(-14deg);opacity:.55}30%{transform:scale(1.2) rotate(8deg);opacity:1}45%{transform:scale(.94) rotate(3deg);opacity:.9}65%{transform:scale(1.08) rotate(16deg);opacity:1}}
+@keyframes gBoum{0%,64%,100%{transform:scale(.55) rotate(-20deg);opacity:.35}12%{transform:scale(1.3) rotate(10deg);opacity:1}22%{transform:scale(1.02) rotate(4deg);opacity:1}40%{transform:scale(1.1) rotate(9deg);opacity:.9}}
+@keyframes gBateau{0%,100%{transform:translate(-14px,3px) rotate(-9deg)}25%{transform:translate(-3px,-6px) rotate(6deg)}50%{transform:translate(14px,4px) rotate(9deg)}75%{transform:translate(4px,-5px) rotate(-6deg)}}
+@keyframes gAile{0%,100%{transform:rotate(-20deg) scaleY(1.1)}45%{transform:rotate(24deg) scaleY(.55) translateY(-9px)}}
+@keyframes gBalance{0%,100%{transform:rotate(-17deg)}50%{transform:rotate(17deg) translateY(-3px)}0%,50%,100%{animation-timing-function:cubic-bezier(.45,0,.55,1)}}
+@keyframes gHelice{to{transform:rotate(360deg)}}
+@keyframes gRoue{0%{transform:translateX(calc(var(--u,30px)*-1)) rotate(0)}70%{transform:translateX(var(--u,30px)) rotate(720deg)}78%{transform:translateX(var(--u,30px)) rotate(690deg)}100%{transform:translateX(calc(var(--u,30px)*-1)) rotate(0)}}
+@keyframes gVent{0%,100%{transform:skewY(-7deg) rotate(-5deg)}35%{transform:skewY(8deg) scaleX(.93) rotate(5deg)}65%{transform:skewY(-4deg) scaleX(1.04) rotate(2deg)}}
+@keyframes gEclair{0%,40%,100%{transform:scale(.92);opacity:.55}8%{transform:scale(1.28) rotate(-6deg);opacity:1}14%{transform:scale(1);opacity:.35}20%{transform:scale(1.2) rotate(5deg);opacity:1}30%{opacity:.8}}
+@keyframes gCasque{0%,100%{transform:rotate(-7deg)}20%{transform:rotate(10deg) translateY(-4px)}35%{transform:rotate(4deg)}55%{transform:translateX(5px) rotate(-11deg)}75%{transform:rotate(3deg) translateY(-3px)}}
+@keyframes gQuille{0%,18%,100%{transform:none}28%{transform:rotate(-13deg)}38%{transform:rotate(16deg)}47%{transform:rotate(-19deg);animation-timing-function:cubic-bezier(.6,0,1,.7)}60%{transform:rotate(80deg) translateY(6px)}64%{transform:rotate(72deg) translateY(4px)}68%,82%{transform:rotate(80deg) translateY(6px)}94%{transform:rotate(-6deg)}}
+@keyframes gLoupe{0%,100%{transform:translate(-13px,-5px) rotate(-12deg) scale(1)}25%{transform:translate(8px,-13px) rotate(6deg) scale(1.12)}50%{transform:translate(14px,6px) rotate(14deg) scale(1)}75%{transform:translate(-6px,12px) rotate(-4deg) scale(1.12)}}
+@keyframes gChapeau{0%,55%,100%{transform:none}14%{transform:translateY(-20px) rotate(-22deg)}26%{transform:translateY(-22px) rotate(12deg)}40%{transform:translateY(3px) scale(1.08,.9)}47%{transform:translateY(-3px)}}
+@keyframes gLune{0%,100%{transform:translateY(5px) rotate(-8deg) scale(1)}50%{transform:translateY(-9px) rotate(9deg) scale(1.08)}}
+@keyframes gDoigt{0%,100%{transform:translate(-5px,7px) rotate(-6deg)}40%{transform:translate(6px,-12px) rotate(4deg);animation-timing-function:cubic-bezier(.2,.8,.3,1)}55%{transform:translate(3px,-6px)}68%{transform:translate(6px,-11px)}}
+@keyframes gBuzz{0%,50%,100%{transform:none}10%{transform:scale(1.14,.72) translateY(7px)}18%{transform:scale(.95,1.09) translateY(-4px)}26%{transform:scale(1.03,.97)}34%{transform:none}}
+@keyframes gSonne{0%,46%,100%{transform:none}4%,16%,28%{transform:rotate(-15deg) translateY(-5px)}10%,22%,34%{transform:rotate(15deg) translateY(-5px)}40%{transform:rotate(-5deg)}}
+@keyframes gQueue{0%,100%{transform:translate(-9px,9px)}30%{transform:translate(-13px,13px)}44%{transform:translate(12px,-12px);animation-timing-function:cubic-bezier(.2,.8,.3,1)}60%{transform:translate(8px,-8px)}}
+/* téléphone : des objets plus grands, pour bien les voir bouger */
+@media(max-width:699px){#dlHero .fl .f0{--w:46px;--x:36%;--y:92px}#dlHero .fl .f1{--w:32px;--x:47%;--y:14px}#dlHero .fl .f2{--w:32px;--x:27%;--y:126px}#dlHero .fl .f3{--w:24px;--x:26%;--y:12px;--d:-.7s}#dlHero .fl .f4{--w:26px;--x:7%;--y:136px}#dlHero .fl .f5{--w:26px;--x:52%;--y:132px}}
+/* les deux boutons sous la bannière (ordinateur) */
+#dlFleches{display:none;gap:8px;margin:-6px 0 14px}#dlFleches button{width:38px;height:38px;border-radius:50%;border:1px solid #825dff77;background:#825dff33;color:inherit;font-size:22px;font-weight:900;line-height:1;cursor:pointer;transition:transform .15s,background .15s}#dlFleches button:hover{background:#825dff77;transform:scale(1.08)}#dlFleches button:active{transform:scale(.92)}
+@media(hover:hover) and (pointer:fine){#dlFleches{display:flex}}
+html.dl-app #dlFleches button{border-color:var(--bo);background:var(--surface-card);color:var(--text-main)}
