@@ -20,6 +20,13 @@ const GAMES=[
  ['who','Qui est-ce ?','Pose des questions et trouve le personnage mystère.',()=>openWho()],
  ['soli','Solitaire','Range les quatre couleurs, de l’as au roi.',()=>openSoli()],
  ['head','Qui suis-je ?','Le mot est sur ton front : fais-le deviner.',()=>openHead()],
+ ['gribouille','Gribouille','Dessine le mot, les autres le devinent !',()=>openGribouille()],
+ ['bombe','Bombamots','Trouve un mot avant que la bombe explose !',()=>openBombe()],
+ ['bac','Alphabac','Une lettre, des catégories : sois le plus rapide !',()=>openBac()],
+ ['golf','Mini Golf','Vise, dose ta force et rentre la balle en peu de coups.',()=>openGolf()],
+ ['hockey','Air Hockey','Renvoie le palet à toute vitesse et marque !',()=>openHockey()],
+ ['flechettes','Dans le Mille','Vise le centre et lâche au bon moment !',()=>openFlechettes()],
+ ['memo','Mémo Flip','Retourne les cartes et retrouve les paires !',()=>openMemo()],
  ['kart','Turbo Kart','Fonce, dérape et finis premier !',()=>openKart()],
  ['moto','Moto Zigzag','Double les voitures de tout près et roule le plus vite possible !',()=>openMoto()],
  ['quiz','Quizoo','Réponds juste et vite : le plus rapide marque le plus de points.',()=>openQuiz()],
@@ -43,7 +50,7 @@ const GAMES=[
  ['duno','DUNO','Joue tes cartes et débarrasse-toi de ta main.',()=>openUnoSetup()],
 ];
 /* la couleur de chaque bandeau reprend celle de son image (valeurs fixes : sur iPhone, une image pas encore décodée se lisait comme du noir) */
-const TINT={"auction": "rgb(92,44,180)", "connect": "rgb(0,58,190)", "pref": "rgb(190,0,30)", "qui": "rgb(84,78,205)", "mag": "rgb(70,82,124)", "bowl": "rgb(44,20,110)", "sea": "rgb(24,100,135)", "who": "rgb(10,66,170)", "soli": "rgb(30,118,62)", "head": "rgb(160,28,98)", "kart": "rgb(62,112,166)", "moto": "rgb(58,94,138)", "quiz": "rgb(78,46,145)", "intrus": "rgb(56,120,185)", "logo": "rgb(78,60,160)", "dunk": "rgb(48,92,215)", "shoot": "rgb(196,60,36)", "foot": "rgb(38,140,48)", "pool": "rgb(24,130,82)", "go": "rgb(166,54,28)", "ludo": "rgb(24,122,58)", "moulin": "rgb(182,60,24)", "ttt": "rgb(24,112,88)", "chess": "rgb(100,32,150)", "checkers": "rgb(196,24,22)", "dots": "rgb(16,118,104)", "werewolf": "rgb(8,30,104)", "impostor": "rgb(190,4,34)", "undercover": "rgb(30,112,126)", "skip": "rgb(176,100,20)", "duno": "rgb(22,112,74)"};
+const TINT={"auction": "rgb(92,44,180)", "connect": "rgb(0,58,190)", "pref": "rgb(190,0,30)", "qui": "rgb(84,78,205)", "mag": "rgb(70,82,124)", "bowl": "rgb(44,20,110)", "sea": "rgb(24,100,135)", "who": "rgb(10,66,170)", "soli": "rgb(30,118,62)", "head": "rgb(160,28,98)", "gribouille": "rgb(205,122,8)", "bombe": "rgb(196,44,16)", "bac": "rgb(78,34,178)", "golf": "rgb(22,122,62)", "hockey": "rgb(34,30,98)", "flechettes": "rgb(172,22,40)", "memo": "rgb(12,112,126)", "kart": "rgb(62,112,166)", "moto": "rgb(58,94,138)", "quiz": "rgb(78,46,145)", "intrus": "rgb(56,120,185)", "logo": "rgb(78,60,160)", "dunk": "rgb(48,92,215)", "shoot": "rgb(196,60,36)", "foot": "rgb(38,140,48)", "pool": "rgb(24,130,82)", "go": "rgb(166,54,28)", "ludo": "rgb(24,122,58)", "moulin": "rgb(182,60,24)", "ttt": "rgb(24,112,88)", "chess": "rgb(100,32,150)", "checkers": "rgb(196,24,22)", "dots": "rgb(16,118,104)", "werewolf": "rgb(8,30,104)", "impostor": "rgb(190,4,34)", "undercover": "rgb(30,112,126)", "skip": "rgb(176,100,20)", "duno": "rgb(22,112,74)"};
 
 /* ---------- bandeau : des objets de chaque jeu qui bougent dans la partie libre ---------- */
 const svg=b=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+b+'<\/svg>');
@@ -98,9 +105,11 @@ Object.assign(MORE,{
  shoot:[basket,panier,chrono,'images/decor/etoile.webp'],
  foot:[foot,palet('#ff6a78','#a00a1e','#fff0f0'),coupe,palet('#5fa8ff','#0a3aa8','#eef4ff')]
 });
+/* les 7 jeux de décembre : leurs vrais objets en relief */
+Object.assign(MORE,{gribouille:['images/objets/crayon.webp','images/objets/crayon-bleu.webp'],bombe:['images/objets/bombe.webp','images/objets/cube-a.webp','images/objets/cube-b.webp','images/objets/cube-z.webp'],bac:['images/objets/cube-a.webp','images/objets/cube-b.webp','images/objets/cube-z.webp','images/objets/crayon.webp'],golf:['images/objets/balle.webp','images/objets/drapeau.webp'],hockey:['images/objets/palet.webp','images/objets/maillet.webp'],flechettes:['images/objets/fleche-rouge.webp','images/objets/cible.webp','images/objets/fleche-bleue.webp'],memo:['images/objets/carte.webp','images/objets/carte-face.webp']});
 const FACES=MORE.who;
 /* chaque objet bouge comme dans la vraie vie : une boule roule, un ballon rebondit, une pièce tourne, une carte tombe… */
-const GESTES={connect:'roule roule brille',ttt:'saute roule brille',chess:'saute saute saute',checkers:'roule roule saute',dots:'saute glisse tourne',moulin:'roule roule helice',auction:'piece marteau brille',werewolf:'lune brille vent',impostor:'loupe chapeau saute',undercover:'balance balance rebond',skip:'carte carte brille',duno:'carte carte carte',ludo:'saute rebond saute',go:'roule roule roule',pool:'roule roule roule queue',sea:'bateau balance boum',pref:'saute saute boum',qui:'saute doigt boum',mag:'piece saute boum',bowl:'quille roule boum',who:'balance saute balance saute',soli:'carte',head:'saute carte',kart:'casque roue drapeau eclair casque',moto:'casque roue saute drapeau eclair',quiz:'saute buzz brille buzz buzz',intrus:'saute',logo:'saute balance',dunk:'rebond aile panier brille',shoot:'rebond panier sonne brille',foot:'rebond glisse saute glisse'};
+const GESTES={gribouille:'balance glisse',bombe:'saute roule saute roule',bac:'saute roule saute balance',golf:'roule drapeau',hockey:'glisse balance',flechettes:'glisse balance glisse',memo:'carte carte',connect:'roule roule brille',ttt:'saute roule brille',chess:'saute saute saute',checkers:'roule roule saute',dots:'saute glisse tourne',moulin:'roule roule helice',auction:'piece marteau brille',werewolf:'lune brille vent',impostor:'loupe chapeau saute',undercover:'balance balance rebond',skip:'carte carte brille',duno:'carte carte carte',ludo:'saute rebond saute',go:'roule roule roule',pool:'roule roule roule queue',sea:'bateau balance boum',pref:'saute saute boum',qui:'saute doigt boum',mag:'piece saute boum',bowl:'quille roule boum',who:'balance saute balance saute',soli:'carte',head:'saute carte',kart:'casque roue drapeau eclair casque',moto:'casque roue saute drapeau eclair',quiz:'saute buzz brille buzz buzz',intrus:'saute',logo:'saute balance',dunk:'rebond aile panier brille',shoot:'rebond panier sonne brille',foot:'rebond glisse saute glisse'};
 const geste=(k,i)=>{const g=(GESTES[k]||'saute balance roule').split(' ');return 'g-'+g[i%g.length]};
 const floaters=k=>{const set=MORE[k]||F.bit[k];if(!set)return'';
  return '<div class="fl" aria-hidden="true">'+Array.from({length:10},(_,i)=>{const src=set[i%set.length];return `<img alt="" draggable="false" class="f${i} ${geste(k,i%set.length)}${src.startsWith('images/')&&k==='who'?' face':''}" src="${src.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">`}).join('')+'<\/div>'};
@@ -269,6 +278,13 @@ const G=[
  ['who','mind','Qui est-ce ?',()=>openWho(),'qui est ce who am i wer bin ich quien soy deviner personnage'],
  ['soli','mind','Solitaire',()=>openSoli(),'solitaire klondike cartes patience cards karten cartas'],
  ['head','friends','Qui suis-je ?',()=>openHead(),'qui suis je who am i wer bin ich quien soy front mot charade deviner'],
+ ['gribouille','mind','Gribouille',()=>openGribouille(),'gribouille dessin dessiner deviner mot crayon draw drawing guess sketch zeichnen raten dibujar adivinar zeechnen rode'],
+ ['bombe','mind','Bombamots',()=>openBombe(),'bombamots bombe mots syllabe lettres vite explose word bomb wort bombe palabra bomba wuert'],
+ ['bac','mind','Alphabac',()=>openBac(),'alphabac petit bac baccalaureat lettre prenom pays animal stadt land fluss scattergories tutti frutti stad land floss'],
+ ['golf','mind','Mini Golf',()=>openGolf(),'mini golf minigolf balle trou parcours put hole ball loch hoyo lach'],
+ ['hockey','mind','Air Hockey',()=>openHockey(),'air hockey palet table glace puck mallet tisch disco disque'],
+ ['flechettes','mind','Dans le Mille',()=>openFlechettes(),'dans le mille flechettes cible darts dart dartscheibe pfeile dardos diana 301 501 fleche'],
+ ['memo','mind','Mémo Flip',()=>openMemo(),'memo flip memoire paires cartes retourner memory pairs gedachtnis paare parejas memoria erennerung'],
  ['kart','mind','Turbo Kart',()=>openKart(),'turbo kart duel kart course voiture karting race racing auto rennen carrera coche circuit bolide sport'],
  ['moto','mind','Moto Zigzag',()=>openMoto(),'moto zigzag duel moto course motard route trafic voiture vitesse motorbike motorcycle traffic rider road motorrad verkehr moto carretera trafico motorrad strooss sport'],
  ['quiz','friends','Quizoo',()=>openQuiz(),'quizoo duel quiz questions culture generale drapeaux capitales pays histoire science trivia flags capitals countries allgemeinwissen fahnen hauptstadte preguntas banderas capitales froen fändelen heeptstied'],

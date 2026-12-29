@@ -4,7 +4,7 @@
 const $=s=>document.querySelector(s),T=s=>{try{return window.dlI18n?dlI18n.t(s):s}catch(e){return s}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const connecte=()=>{try{return !!(duelProfileAuthenticated&&onlineProfile&&onlineProfile.username)}catch(e){return false}};
-const NOMS={auction:'Enchères',c4:'Duel 4',ttt:'Morpion',chess:'Échecs',checkers:'Dames',dots:'Points et carrés',skipolit:'SkiPolit',duno:'DUNO',imposteur:'Imposteur',undercover:'Undercover',loup:'Loup-Garou',moulin:'Moulin',ludo:'Ludo',go:'Go',pool:'Duel Pool',sea:'Bataille navale',bowl:'Bowling',mag:'Magnat',qui:'Qui entre nous ?',pref:'Tu préfères ?',who:'Qui est-ce ?',foot:'Mini Foot',kart:'Turbo Kart',moto:'Moto Zigzag',quiz:'Quizoo',intrus:'Lynxo',logo:'Logo Flash',dunk:'Sky Dunk',shoot:'Swish'};
+const NOMS={auction:'Enchères',c4:'Duel 4',ttt:'Morpion',chess:'Échecs',checkers:'Dames',dots:'Points et carrés',skipolit:'SkiPolit',duno:'DUNO',imposteur:'Imposteur',undercover:'Undercover',loup:'Loup-Garou',moulin:'Moulin',ludo:'Ludo',go:'Go',pool:'Duel Pool',sea:'Bataille navale',bowl:'Bowling',mag:'Magnat',qui:'Qui entre nous ?',pref:'Tu préfères ?',who:'Qui est-ce ?',foot:'Mini Foot',gribouille:'Gribouille',bombe:'Bombamots',bac:'Alphabac',golf:'Mini Golf',hockey:'Air Hockey',flechettes:'Dans le Mille',memo:'Mémo Flip',kart:'Turbo Kart',moto:'Moto Zigzag',quiz:'Quizoo',intrus:'Lynxo',logo:'Logo Flash',dunk:'Sky Dunk',shoot:'Swish'};
 const ART={c4:'connect',skipolit:'skip'};
 const vignette=k=>{const a=window.dlArt||{};return a[ART[k]||k]||(()=>{try{return homeFeaturedGames.find(g=>g.key===(ART[k]||k)).image}catch(e){return ''}})()};
 const visage=av=>{const l=(window.dlMoi&&dlMoi.tous)||[];return l[+av]||l[0]||''};

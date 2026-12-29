@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),root=document.documentElement;
 /* ---------- téléphone couché ---------- */
 const mq=matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 600px)');
-const FRAMES=['quiFrame','prefFrame','magFrame','bowlFrame','dunoFrame','footFrame','kartFrame','motoFrame','quizFrame','intrusFrame','logoFrame','dunkFrame','shootFrame','goFrame','headFrame','imposteurFrame','loupFrame','ludoFrame','moulinFrame','poolFrame','seaFrame','skipolitFrame','soliFrame','undercoverFrame','whoFrame'];
+const FRAMES=['quiFrame','prefFrame','magFrame','bowlFrame','dunoFrame','footFrame','gribouilleFrame','bombeFrame','bacFrame','golfFrame','hockeyFrame','flechettesFrame','memoFrame','kartFrame','motoFrame','quizFrame','intrusFrame','logoFrame','dunkFrame','shootFrame','goFrame','headFrame','imposteurFrame','loupFrame','ludoFrame','moulinFrame','poolFrame','seaFrame','skipolitFrame','soliFrame','undercoverFrame','whoFrame'];
 let turned=null,last='';
 /* dans l'application Android ou iPhone, l'écran est bloqué à la verticale : jamais de message ni de rotation ici */
 const appli=()=>{try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(e){return false}};

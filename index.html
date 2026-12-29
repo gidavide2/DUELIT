@@ -124,6 +124,13 @@ html[data-ic="texte"] :is(.splash-logo,.logo){background-image:url(images/applic
         <button class="tile dl-tile game-logo" type="button" onclick="openLogo()" data-search="duel logo logos marque image memoire observation trouver le bon logo faux vrai guess the logo brand memory quiz finde das richtige logo marke adivina el logo marca memoria"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/duel-logo.webp"></span><span class="dl-copy"><small>SOIRÉE</small><strong translate="no">Logo Flash</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-dunk" type="button" onclick="openDunk()" data-search="duel dunk basket basketball ballon anneau panier voler flappy fly hoop korb canasta kuerf sport"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/duel-dunk.webp"></span><span class="dl-copy"><small>SPORT</small><strong translate="no">Sky Dunk</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-shoot" type="button" onclick="openShoot()" data-search="duel shoot basket basketball panier tir viser lancer korb canasta kuerf sport"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/duel-shoot.webp"></span><span class="dl-copy"><small>SPORT</small><strong translate="no">Swish</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
+        <button class="tile dl-tile game-gribouille" type="button" onclick="openGribouille()" data-search="gribouille dessin dessiner deviner mot crayon draw drawing guess sketch zeichnen raten dibujar adivinar zeechnen rode"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/gribouille.webp"></span><span class="dl-copy"><small>SOIRÉE</small><strong translate="no">Gribouille</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
+        <button class="tile dl-tile game-bombe" type="button" onclick="openBombe()" data-search="bombamots bombe mots syllabe lettres vite explose word bomb wort bombe palabra bomba wuert"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/bombamots.webp"></span><span class="dl-copy"><small>SOIRÉE</small><strong translate="no">Bombamots</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
+        <button class="tile dl-tile game-bac" type="button" onclick="openBac()" data-search="alphabac petit bac baccalaureat lettre prenom pays animal stadt land fluss scattergories tutti frutti stad land floss"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/alphabac.webp"></span><span class="dl-copy"><small>SOIRÉE</small><strong translate="no">Alphabac</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
+        <button class="tile dl-tile game-golf" type="button" onclick="openGolf()" data-search="mini golf minigolf balle trou parcours put hole ball loch hoyo lach"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/mini-golf.webp"></span><span class="dl-copy"><small>SPORT</small><strong translate="no">Mini Golf</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
+        <button class="tile dl-tile game-hockey" type="button" onclick="openHockey()" data-search="air hockey palet table glace puck mallet tisch disco disque"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/air-hockey.webp"></span><span class="dl-copy"><small>SPORT</small><strong translate="no">Air Hockey</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
+        <button class="tile dl-tile game-flechettes" type="button" onclick="openFlechettes()" data-search="dans le mille flechettes cible darts dart dartscheibe pfeile dardos diana 301 501 fleche"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/flechettes.webp"></span><span class="dl-copy"><small>SPORT</small><strong translate="no">Dans le Mille</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
+        <button class="tile dl-tile game-memo" type="button" onclick="openMemo()" data-search="memo flip memoire paires cartes retourner memory pairs gedachtnis paare parejas memoria erennerung"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/memo-flip.webp"></span><span class="dl-copy"><small>RÉFLEXION</small><strong translate="no">Mémo Flip</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-kart" type="button" onclick="openKart()" data-search="duel kart course voiture karting race racing auto rennen carrera coche circuit bolide sport"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/duel-kart.webp"></span><span class="dl-copy"><small>SPORT</small><strong translate="no">Turbo Kart</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-foot" type="button" onclick="openFoot()" data-search="mini foot football soccer fussball futbol palets ballon but sport"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/mini-foot.webp"></span><span class="dl-copy"><small>SPORT</small><strong>Mini Foot</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-head" type="button" onclick="openHead()" data-search="qui suis je who am i wer bin ich quien soy front mot charade deviner"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/qui-suis-je.jpg"></span><span class="dl-copy"><small>SOIRÉE</small><strong>Qui suis-je ?</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
@@ -345,6 +352,13 @@ html[data-ic="texte"] :is(.splash-logo,.logo){background-image:url(images/applic
   <section id="logoScreen" class="screen"><iframe id="logoFrame" title="Logo Flash" allow="autoplay; gyroscope; accelerometer"></iframe></section>
   <section id="dunkScreen" class="screen"><iframe id="dunkFrame" title="Sky Dunk" allow="autoplay"></iframe></section>
   <section id="shootScreen" class="screen"><iframe id="shootFrame" title="Swish" allow="autoplay"></iframe></section>
+  <section id="gribouilleScreen" class="screen"><iframe id="gribouilleFrame" title="Gribouille" allow="autoplay"></iframe></section>
+  <section id="bombeScreen" class="screen"><iframe id="bombeFrame" title="Bombamots" allow="autoplay"></iframe></section>
+  <section id="bacScreen" class="screen"><iframe id="bacFrame" title="Alphabac" allow="autoplay"></iframe></section>
+  <section id="golfScreen" class="screen"><iframe id="golfFrame" title="Mini Golf" allow="autoplay"></iframe></section>
+  <section id="hockeyScreen" class="screen"><iframe id="hockeyFrame" title="Air Hockey" allow="autoplay"></iframe></section>
+  <section id="flechettesScreen" class="screen"><iframe id="flechettesFrame" title="Dans le Mille" allow="autoplay"></iframe></section>
+  <section id="memoScreen" class="screen"><iframe id="memoFrame" title="Mémo Flip" allow="autoplay"></iframe></section>
   <section id="kartScreen" class="screen"><iframe id="kartFrame" title="Turbo Kart" allow="autoplay"></iframe></section>
   <section id="footScreen" class="screen"><iframe id="footFrame" title="Mini Foot" allow="autoplay"></iframe></section>
   <section id="skipBo" class="screen skipbo-screen"><iframe id="skipolitFrame" title="SkiPolit"></iframe></section>
@@ -963,6 +977,69 @@ addEventListener("message",e=>{const f=document.getElementById("intrusFrame");if
 #intrusScreen.screen.active{position:fixed;inset:0;z-index:5000;display:block;margin:0;padding:0;max-width:none!important;animation:none;background:#170b3f}
 #intrusFrame{width:100%;height:100%;border:0;display:block}
 body:has(#intrusScreen.active) #duelitPartyFab,body:has(#intrusScreen.active) .bottom-nav{display:none!important}
+</style>
+<script id="gribouille-host">
+window.openGribouille=function(){showScreen("gribouilleScreen");dlJeu("gribouilleFrame","gribouille")};
+addEventListener("message",e=>{const f=document.getElementById("gribouilleFrame");if(e.data==="gribouille:exit"&&e.source===f.contentWindow){f.removeAttribute("srcdoc");navigateTo("discover")}});
+</script>
+<style id="gribouille-host-css">
+#gribouilleScreen.screen.active{position:fixed;inset:0;z-index:5000;display:block;margin:0;padding:0;max-width:none!important;animation:none;background:#170b3f}
+#gribouilleFrame{width:100%;height:100%;border:0;display:block}
+body:has(#gribouilleScreen.active) #duelitPartyFab,body:has(#gribouilleScreen.active) .bottom-nav{display:none!important}
+</style>
+<script id="bombe-host">
+window.openBombe=function(){showScreen("bombeScreen");dlJeu("bombeFrame","bombamots")};
+addEventListener("message",e=>{const f=document.getElementById("bombeFrame");if(e.data==="bombe:exit"&&e.source===f.contentWindow){f.removeAttribute("srcdoc");navigateTo("discover")}});
+</script>
+<style id="bombe-host-css">
+#bombeScreen.screen.active{position:fixed;inset:0;z-index:5000;display:block;margin:0;padding:0;max-width:none!important;animation:none;background:#170b3f}
+#bombeFrame{width:100%;height:100%;border:0;display:block}
+body:has(#bombeScreen.active) #duelitPartyFab,body:has(#bombeScreen.active) .bottom-nav{display:none!important}
+</style>
+<script id="bac-host">
+window.openBac=function(){showScreen("bacScreen");dlJeu("bacFrame","alphabac")};
+addEventListener("message",e=>{const f=document.getElementById("bacFrame");if(e.data==="bac:exit"&&e.source===f.contentWindow){f.removeAttribute("srcdoc");navigateTo("discover")}});
+</script>
+<style id="bac-host-css">
+#bacScreen.screen.active{position:fixed;inset:0;z-index:5000;display:block;margin:0;padding:0;max-width:none!important;animation:none;background:#170b3f}
+#bacFrame{width:100%;height:100%;border:0;display:block}
+body:has(#bacScreen.active) #duelitPartyFab,body:has(#bacScreen.active) .bottom-nav{display:none!important}
+</style>
+<script id="golf-host">
+window.openGolf=function(){showScreen("golfScreen");dlJeu("golfFrame","mini-golf")};
+addEventListener("message",e=>{const f=document.getElementById("golfFrame");if(e.data==="golf:exit"&&e.source===f.contentWindow){f.removeAttribute("srcdoc");navigateTo("discover")}});
+</script>
+<style id="golf-host-css">
+#golfScreen.screen.active{position:fixed;inset:0;z-index:5000;display:block;margin:0;padding:0;max-width:none!important;animation:none;background:#170b3f}
+#golfFrame{width:100%;height:100%;border:0;display:block}
+body:has(#golfScreen.active) #duelitPartyFab,body:has(#golfScreen.active) .bottom-nav{display:none!important}
+</style>
+<script id="hockey-host">
+window.openHockey=function(){showScreen("hockeyScreen");dlJeu("hockeyFrame","air-hockey")};
+addEventListener("message",e=>{const f=document.getElementById("hockeyFrame");if(e.data==="hockey:exit"&&e.source===f.contentWindow){f.removeAttribute("srcdoc");navigateTo("discover")}});
+</script>
+<style id="hockey-host-css">
+#hockeyScreen.screen.active{position:fixed;inset:0;z-index:5000;display:block;margin:0;padding:0;max-width:none!important;animation:none;background:#170b3f}
+#hockeyFrame{width:100%;height:100%;border:0;display:block}
+body:has(#hockeyScreen.active) #duelitPartyFab,body:has(#hockeyScreen.active) .bottom-nav{display:none!important}
+</style>
+<script id="flechettes-host">
+window.openFlechettes=function(){showScreen("flechettesScreen");dlJeu("flechettesFrame","flechettes")};
+addEventListener("message",e=>{const f=document.getElementById("flechettesFrame");if(e.data==="flechettes:exit"&&e.source===f.contentWindow){f.removeAttribute("srcdoc");navigateTo("discover")}});
+</script>
+<style id="flechettes-host-css">
+#flechettesScreen.screen.active{position:fixed;inset:0;z-index:5000;display:block;margin:0;padding:0;max-width:none!important;animation:none;background:#170b3f}
+#flechettesFrame{width:100%;height:100%;border:0;display:block}
+body:has(#flechettesScreen.active) #duelitPartyFab,body:has(#flechettesScreen.active) .bottom-nav{display:none!important}
+</style>
+<script id="memo-host">
+window.openMemo=function(){showScreen("memoScreen");dlJeu("memoFrame","memo-flip")};
+addEventListener("message",e=>{const f=document.getElementById("memoFrame");if(e.data==="memo:exit"&&e.source===f.contentWindow){f.removeAttribute("srcdoc");navigateTo("discover")}});
+</script>
+<style id="memo-host-css">
+#memoScreen.screen.active{position:fixed;inset:0;z-index:5000;display:block;margin:0;padding:0;max-width:none!important;animation:none;background:#170b3f}
+#memoFrame{width:100%;height:100%;border:0;display:block}
+body:has(#memoScreen.active) #duelitPartyFab,body:has(#memoScreen.active) .bottom-nav{display:none!important}
 </style>
 <script id="logo-host">
 window.openLogo=function(){showScreen("logoScreen");dlJeu("logoFrame","duel-logo")};
