@@ -3,8 +3,8 @@ html.dl-rot,html.dl-rot body{overflow:hidden!important}
 html.dl-rot [data-dlflat]{transform:none!important;animation:none!important;filter:none!important;perspective:none!important;contain:none!important;will-change:auto!important}
 html.dl-rot nav,html.dl-rot .bottom-nav{display:none!important}
 html.dl-p90 #dlGear,html.dl-m90 #dlGear{z-index:9100!important}
-html.dl-p90 #dlGear{left:8px!important;bottom:8px!important;right:auto!important;top:auto!important;transform:rotate(90deg)!important}
-html.dl-m90 #dlGear{right:8px!important;top:8px!important;left:auto!important;bottom:auto!important;transform:rotate(-90deg)!important}
+html.dl-p90 #dlGear{right:max(10px,env(safe-area-inset-right))!important;bottom:8px!important;left:auto!important;top:auto!important;transform:rotate(90deg)!important}
+html.dl-m90 #dlGear{left:max(10px,env(safe-area-inset-left))!important;top:8px!important;right:auto!important;bottom:auto!important;transform:rotate(-90deg)!important}
 /* ---------- paramètres ---------- */
 html body #settings .st-hidden{display:none!important}
 html body #settings>.eyebrow:not(#_){display:none!important}

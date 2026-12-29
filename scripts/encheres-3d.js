@@ -293,8 +293,44 @@ window.DAudio={get music(){return A.music},get sfx(){return A.sfx},songs:SONGS,s
 
 /* bouton ⚙ des jeux qui n'ont pas le leur */
 const gear=document.createElement('button');gear.id='dlGear';gear.type='button';gear.textContent='⚙️';gear.setAttribute('aria-label','Paramètres du jeu');gear.hidden=true;document.body.append(gear);
-gear.onclick=()=>panel();
-const POS={get poolFrame(){return innerHeight>innerWidth*1.02?'left:6px;bottom:6px':'right:6px;bottom:4px'},seaFrame:'right:10px;bottom:8px',bowlFrame:'right:10px;bottom:12px',get prefFrame(){return innerWidth<700?'right:8px;top:calc(max(7px,env(safe-area-inset-top)) + 60px)':'right:12px;top:calc(max(7px,env(safe-area-inset-top)) + 12px)'},get quiFrame(){return innerWidth<700?'right:8px;top:calc(max(7px,env(safe-area-inset-top)) + 60px)':'right:12px;top:calc(max(7px,env(safe-area-inset-top)) + 12px)'},get magFrame(){return innerWidth<700?'right:8px;top:calc(max(7px,env(safe-area-inset-top)) + 56px)':'right:12px;top:calc(max(7px,env(safe-area-inset-top)) + 72px)'},whoFrame:'right:10px;bottom:8px',soliFrame:'right:10px;bottom:8px',headFrame:'right:10px;bottom:8px',footFrame:'right:10px;bottom:8px',gribouilleFrame:'right:10px;bottom:8px',bombeFrame:'right:10px;bottom:8px',bacFrame:'right:10px;bottom:8px',golfFrame:'right:10px;bottom:8px',hockeyFrame:'right:10px;bottom:8px',flechettesFrame:'right:10px;bottom:8px',memoFrame:'right:10px;bottom:8px',kartFrame:'right:62px;top:calc(max(10px,env(safe-area-inset-top)) + 108px)',get motoFrame(){return innerHeight<560?'right:max(10px,env(safe-area-inset-right));top:10px':'right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 250px)'},quizFrame:'right:10px;bottom:8px',intrusFrame:'right:10px;bottom:8px',logoFrame:'right:10px;bottom:8px',dunkFrame:'right:10px;bottom:8px',shootFrame:'right:10px;bottom:8px',goFrame:'right:12px;top:12px',ticTacToeGame:'right:12px;bottom:14px',connectFourGame:'right:12px;bottom:14px',game:'right:12px;top:12px',onlineGame:'right:12px;top:12px',results:'right:12px;top:12px',dbPlay:'right:12px;bottom:14px',imposteurFrame:'left:12px;top:12px',undercoverFrame:'left:12px;top:12px',loupFrame:'right:64px;top:12px',moulinFrame:'right:12px;top:12px',ludoFrame:'right:12px;top:10px'};
+/* toujours en haut à droite ; H = au niveau de l'en-tête du jeu */
+const H=(n=2,r=10)=>`right:max(${r}px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + ${n}px)`,HAUT=H(),mince=()=>innerWidth<=760;
+const POS={get poolFrame(){return innerHeight>innerWidth*1.02?'right:6px;bottom:8px':H(-1)},get headFrame(){return innerHeight>innerWidth*1.02?'right:8px;bottom:8px':HAUT},get connectFourGame(){return mince()?H(26):HAUT},get dbPlay(){return mince()?H(14,12):HAUT},get kartFrame(){return HAUT},loupFrame:'right:64px;top:12px',goFrame:'right:12px;top:12px',ludoFrame:'right:12px;top:10px',moulinFrame:'right:12px;top:12px',game:'right:12px;top:12px',onlineGame:'right:12px;top:12px',results:'right:12px;top:12px'};
+for(const k of ['prefFrame','quiFrame','magFrame','whoFrame','seaFrame','soliFrame','footFrame','bowlFrame','motoFrame','quizFrame','intrusFrame','logoFrame','dunkFrame','shootFrame','gribouilleFrame','bombeFrame','bacFrame','golfFrame','hockeyFrame','flechettesFrame','memoFrame','imposteurFrame','undercoverFrame','ticTacToeGame'])POS[k]=HAUT;
+/* chaque jeu laisse la place du bouton dans son en-tête */
+const PLACE=(()=>{const o={},m=s=>`@media(max-width:760px){${s}}`,q='html.dl-roue ',t=m(q+'.tete{padding-right:58px!important}'+q+'.tete .sc{flex-wrap:nowrap!important;gap:4px!important;min-width:0}'+q+'.tete .j{min-width:0;padding-right:9px!important;gap:5px!important}'+q+'.tete .j span{min-width:0;overflow:hidden;text-overflow:ellipsis}'),h=m(q+'.hud{padding-right:56px!important}');
+ for(const k of ['quizFrame','intrusFrame','logoFrame','dunkFrame','shootFrame','gribouilleFrame','bombeFrame','bacFrame','golfFrame','hockeyFrame','flechettesFrame','memoFrame','motoFrame'])o[k]=t;
+ for(const k of ['prefFrame','quiFrame','bowlFrame','footFrame'])o[k]=h;
+ for(const k of ['whoFrame','seaFrame','soliFrame'])o[k]=m(q+'.hud{padding-right:44px!important}'+(k==='soliFrame'?'':q+'.hud .logo{display:none!important}'));
+ o.footFrame+=m(q+'.hud{gap:5px!important}'+q+'.mid{padding:3px 5px 4px!important;min-width:0}'+q+'.mid small{font-size:9px!important}'+q+'.face,'+q+'.face>img:first-child{width:36px!important;height:36px!important}'+q+'.pp{gap:5px!important}');
+ o.motoFrame+=q+'.jauges{top:calc(max(10px,env(safe-area-inset-top)) + 58px)!important}';
+ o.magFrame=q+'.hud{padding-right:58px!important}';
+ o.poolFrame=q+'.hud{padding-right:48px!important}';
+ o.kartFrame=q+'.mini{margin-right:52px!important}';
+ o.imposteurFrame=o.undercoverFrame=q+'.top{flex-direction:row-reverse!important}';
+ return o})();
+{const c=document.createElement('style');c.textContent='@media(max-width:760px){.c4-game-top{padding-right:34px!important}#duelitBoardPanel:has(#dbPlay:not([hidden]))>div:has(>button.db-controls){padding-right:46px!important}}';document.head.append(c)}
+/* ---------- le clavier de la personne ---------- */
+const CL='duelit-clavier';let clAuto='';
+const clavierVu=(q,y)=>q==='a'?'azerty':y==='z'?'qwertz':q==='q'?'qwerty':'';
+const clNote=v=>{if(!v||v===clAuto)return;clAuto=v;try{localStorage.setItem(CL+'-vu',v)}catch(e){}clRefaire()};
+const clLire=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}};
+const clRefaire=()=>{for(const k of ['bombeFrame','gribouilleFrame'])try{document.getElementById(k).contentWindow.dlClavierRefaire?.()}catch(e){}};
+/* d'après la langue du téléphone : le web ne dit pas quel clavier est affiché */
+const clLangue=()=>{for(const l of navigator.languages||[navigator.language||'']){const [a,b='']=String(l).split('-'),r=b.toUpperCase();if(/^(de|lb|cs|sk|sl|hr|hu)$/.test(a)||r==='CH'||r==='LU')return'qwertz';if(a==='fr')return r==='CA'?'qwerty':'azerty';if(a==='nl'&&r==='BE')return'azerty';if(a)return'qwerty'}return'qwerty'};
+clAuto=clLire(CL+'-vu');
+const clLu=()=>{try{navigator.keyboard?.getLayoutMap?.().then(m=>clNote(clavierVu(m.get('KeyQ'),m.get('KeyY'))),()=>{})}catch(e){}};clLu();addEventListener('focus',clLu);
+/* une vraie touche appuyée suffit pour reconnaître le clavier */
+const clTouche=e=>{if(e.ctrlKey||e.metaKey||e.altKey||!e.key||e.key.length!==1)return;const k=e.key.toLowerCase();
+ if(e.code==='KeyQ'&&k==='a'||e.code==='KeyA'&&k==='q'||e.code==='KeyW'&&k==='z'||e.code==='KeyZ'&&k==='w'||e.code==='Semicolon'&&k==='m')clNote('azerty');
+ else if(e.code==='KeyY'&&k==='z'||e.code==='KeyZ'&&k==='y')clNote('qwertz');
+ else if(e.code==='KeyY'&&k==='y'&&clVal()==='qwertz'||e.code==='KeyZ'&&k==='z'||(e.code==='KeyQ'&&k==='q'||e.code==='KeyA'&&k==='a'||e.code==='KeyW'&&k==='w')&&clVal()==='azerty')clNote(e.code==='KeyY'||e.code==='KeyZ'?'qwerty':clLangue()==='qwertz'?'qwertz':'qwerty')};
+addEventListener('keydown',clTouche,true);
+const clVal=()=>{const v=clLire(CL);return v&&v!=='auto'?v:clAuto||clLangue()};
+window.dlClavier={type:clVal};
+const clPlus=()=>[{label:'Clavier',items:[['auto','Auto'],['azerty','AZERTY'],['qwertz','QWERTZ'],['qwerty','QWERTY']].map(([id,text])=>({id,text,on:(clLire(CL)||'auto')===id}))}];
+const clChoix=v=>{try{localStorage.setItem(CL,v)}catch(e){}clRefaire()};
+gear.onclick=()=>{const g=inGame();g==='bombeFrame'||g==='gribouilleFrame'?panel(clPlus,clChoix):panel()};
 function tick(){
  let g=inGame();
  /* sur les écrans de réglages, le bouton gênerait */
@@ -317,11 +353,12 @@ function tick(){
  if(g==='loupFrame'){const d=document.getElementById(g).contentDocument;if(!d?.querySelector('.ring')||[...d.querySelectorAll('.dnet')].some(x=>x.getClientRects().length))g=''}
  const p=POS[g];
  gear.hidden=!p||!!sheet;
+ for(const id in PLACE){const r=document.getElementById(id)?.contentDocument?.documentElement;if(!r)continue;const on=id===g;if(on&&!r.querySelector('#dlPlace')){const c=r.ownerDocument.createElement('style');c.id='dlPlace';c.textContent=PLACE[id];r.ownerDocument.head.append(c)}if(r.classList.contains('dl-roue')!==on){r.classList.toggle('dl-roue',on);try{r.ownerDocument.defaultView.dispatchEvent(new Event('resize'))}catch(e){}}}
  document.body.classList.toggle('dl-ingame',!!inGame());
  if(p&&gear.dataset.at!==g+p){gear.dataset.at=g+p;gear.style.cssText=p.replace(/(top|bottom):(\d+)px/,(m,s,n)=>`${s}:calc(${n}px + env(safe-area-inset-${s}))`)}
  sync();
  /* un toucher dans un jeu isolé doit aussi débloquer le son */
- for(const id of FRAMES){const d=document.getElementById(id)?.contentDocument;if(d&&!d.dlSnd){d.dlSnd=true;d.addEventListener('pointerdown',unlock,true)}}
+ for(const id of FRAMES){const d=document.getElementById(id)?.contentDocument;if(d&&!d.dlSnd){d.dlSnd=true;d.addEventListener('pointerdown',unlock,true);d.addEventListener('keydown',clTouche,true)}}
 }
 addEventListener('pointerdown',unlock,true);document.addEventListener('visibilitychange',sync);setInterval(tick,350);
 
