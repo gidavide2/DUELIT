@@ -194,7 +194,7 @@ async function accueillir(){
    const {data,error}=await duelSupabase.rpc('duelit_save_profile',{p_display_name:name,p_username:user,p_avatar_url:null});if(error)throw error;
    b.pret=true;onlineProfile=data&&data.username?data:{display_name:name,username:user,avatar_url:null};
    await choisir(av);try{await window.onlineRefreshAuth()}catch(e){}
-   d.remove();bienvenue=null;try{updateSettingsAccount();renderProfile()}catch(e){}suivre();info(T('Ton profil est prêt. Amuse-toi bien !'));
+   d.remove();bienvenue=null;try{updateSettingsAccount();renderProfile()}catch(e){}suivre();/* nouveau compte : la visite guidée commence */if(window.dlTuto)setTimeout(dlTuto,350);else info(T('Ton profil est prêt. Amuse-toi bien !'));
   }catch(e){
    console.warn('DUELIT bienvenue:',e);b.pret=false;
    let p=false;try{p=await pris(user)}catch(x){}
