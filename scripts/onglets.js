@@ -65,7 +65,40 @@ function ranger(d,r,go,items,pg){
   if(cur.length&&!show(new Set(cur.concat(u)))&&u.some(i=>!items[i].hidden&&items[i].textContent.trim()))pages.push(u.slice());else cur.push(...u)}
  return {pages,lv:1,pg};
 }
+/* ⭐ Classique : un seul bouton remet toutes les vraies règles */
+const $i=id=>document.getElementById(id),val=(id,v)=>{const e=$i(id);if(!e||e.value===v)return;e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))};
+const montre=id=>{const e=$i(id);return !!e&&e.style.display!=='none'};
+const CLQ={
+ c4:{ou:r=>r.querySelector('.c4-mode-picker'),ok:()=>$i('c4Target').value==='4',mettre:()=>val('c4Target','4')},
+ db:{ou:r=>r.querySelector('.db-mode-picker'),ok:()=>(!montre('dbVariantWrap')||$i('dbVariant').value==='standard')&&(!montre('dbSizeWrap')||$i('dbSize').value==='5')&&(!montre('dbMandatoryWrap')||$i('dbMandatoryCapture').checked),
+  mettre(){val('dbVariant','standard');val('dbSize','5');const m=$i('dbMandatoryCapture');if(montre('dbMandatoryWrap')&&!m.checked)m.click()}},
+ ttt:{ou:r=>$i('tttModeCards'),ok:()=>true,mettre(){}},
+ bid:{ou:r=>$i('localModeCard').parentElement,
+  ok:()=>$i('budget').value==='50'&&$i('manualChoice').classList.contains('selected')&&$i('itemLimit').value==='5'&&$i('timerOnChoice').classList.contains('selected')&&$i('gameDuration').value==='10'&&$i('itemCount').value==='10',
+  mettre(){window.setLimitMode('manual');window.setTimerMode(true);for(const [k,v] of [['budget','50'],['itemLimit','5'],['gameDuration','10'],['itemCount','10']]){const e=$i(k);if(e.value!==v){e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}}}}
+};
+const pareil=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const trier=o=>o&&typeof o==='object'&&!Array.isArray(o)?Object.fromEntries(Object.keys(o).sort().map(k=>[k,o[k]])):o;
+const jeuOk=()=>{const c=window.dlClassique,p=c.P(),v=c.val();return Object.keys(v).every(k=>pareil(trier(p[k]),trier(v[k])))};
+function classique(ou,ok,mettre){
+ if(!ou||!ou.parentElement)return;let b=ou.nextElementSibling;
+ if(!b||!b.classList.contains('dl-clq')){
+  ou.parentElement.querySelectorAll(':scope>.dl-clq').forEach(x=>x.remove());
+  b=document.createElement('button');b.type='button';b.className='dl-clq';b.dataset.dlp='0';
+  b.innerHTML='<i translate="no">⭐</i><span><strong>Classique</strong><small>Toutes les vraies règles en un clic</small></span><em translate="no" aria-hidden="true">✓</em>';ou.after(b);
+  b.addEventListener('click',e=>{e.stopPropagation();if(b.getAttribute('aria-pressed')!=='true')b.__m();apply()});
+ }
+ b.__m=mettre;const v=String(!!ok());if(b.getAttribute('aria-pressed')!==v)b.setAttribute('aria-pressed',v);
+}
+function poserClassique(){
+ if(window.dlClassique){
+  let a=document.querySelector('.box:has([data-act=mode]),.modes,.lob .panel>div:has([data-set=mode]),.menu>.field:has([data-set=mode])');
+  if(!a){const f=document.querySelector('.scroll>.box');a=f&&f.previousElementSibling;if(a&&a.classList.contains('dl-clq'))a=a.previousElementSibling}
+  if(a)classique(a,jeuOk,()=>{const c=window.dlClassique;Object.assign(c.P(),c.val());c.maj()});return}
+ for(const d of DEF){const c=CLQ[d.id],r=c&&document.querySelector(d.root);if(r&&seen(r))classique(c.ou(r),c.ok,c.mettre)}
+}
 function apply(){
+ try{poserClassique()}catch(e){console.warn('DUELIT classique:',e)}
  document.querySelectorAll('.foot>.tabs').forEach(tl=>{if(tl.querySelector('[data-home]'))return;tl.insertAdjacentHTML('afterbegin',HOME);tl.firstElementChild.addEventListener('click',ev=>{ev.stopPropagation();goHome('foot')})});
  const live=new Set();
  for(const d of DEF){
@@ -75,7 +108,7 @@ function apply(){
   const items=d.items(r).filter(e=>e!==go&&!e.classList.contains('dl-tabbar'));
  
   if(!seen(bar||r)&&!seen(r)){tab[d.id]=0;continue}
-  const pg=items.map(e=>d.page(e,r));
+  const pg=items.map(e=>e.dataset.dlp?+e.dataset.dlp:d.page(e,r));
   if(d.labels)items.forEach((e,i)=>{if(e.matches('.field-label')&&items[i+1])pg[i]=pg[i+1];if(e.matches('.dl-chips')&&i)pg[i]=pg[i-1]});
   const typing=/^(INPUT|TEXTAREA)$/.test(document.activeElement&&document.activeElement.tagName)&&!/checkbox|radio|button/.test(document.activeElement.type);
   // on ne remesure que si l'écran a changé (sinon les animations repartiraient)
@@ -113,6 +146,17 @@ function apply(){
  }
 }
 const css=document.createElement('style');css.id='dl-tabs-css';css.textContent=`
+html body .dl-clq:not(#_):not(#_):not(#_):not(#_){grid-column:1/-1;display:flex;align-items:center;gap:12px;width:100%;max-width:100%;min-height:58px;margin:0 0 12px;padding:8px 14px;box-sizing:border-box;border:0;border-radius:18px;background:linear-gradient(#ffffff24,#ffffff12)!important;box-shadow:inset 0 0 0 2px #ffd85c99,0 6px 14px -8px #000a!important;color:#fff;backdrop-filter:none!important;font:inherit;text-align:left;cursor:pointer;text-transform:none;letter-spacing:0;flex:none}
+html body .dl-clq:not(#_):not(#_):not(#_):not(#_) i{flex:none;font-size:26px;line-height:1;font-style:normal}
+html body .dl-clq:not(#_):not(#_):not(#_):not(#_) span{flex:1;min-width:0;display:block;color:inherit;font-size:inherit}
+html body .dl-clq:not(#_):not(#_):not(#_):not(#_) strong{display:block;font-weight:900;font-size:18px;line-height:1.15;color:inherit;-webkit-text-fill-color:currentColor}
+html body .dl-clq:not(#_):not(#_):not(#_):not(#_) small{display:block;font-weight:700;font-size:13px;line-height:1.25;color:inherit;opacity:.92;margin-top:2px}
+html body .dl-clq:not(#_):not(#_):not(#_):not(#_) em{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor;font:900 17px/1 system-ui,sans-serif;color:transparent;opacity:.7}
+html body .dl-clq[aria-pressed=true]:not(#_):not(#_):not(#_):not(#_){background:linear-gradient(#ffe07a,#ffb92e)!important;color:#3a2000!important;box-shadow:0 4px 0 #0004,inset 0 2px 0 #fff8!important}
+html body .dl-clq[aria-pressed=true]:not(#_):not(#_):not(#_):not(#_) :is(span,strong,small){color:#3a2000!important;-webkit-text-fill-color:#3a2000!important;text-shadow:none!important}
+html body .dl-clq[aria-pressed=true]:not(#_):not(#_):not(#_):not(#_) em{background:#3a2000;color:#ffe07a;opacity:1;box-shadow:none}
+@media (min-width:900px) and (orientation:landscape){html body .scroll>.dl-clq:not(#_):not(#_):not(#_):not(#_):not(#_){grid-column:2;margin-bottom:14px}}
+html body [data-dlfit="2"] .dl-clq:not(#_):not(#_):not(#_):not(#_){min-height:46px;padding-block:4px;margin-bottom:6px}
 @media not all and (min-width:900px) and (min-height:500px) and (min-aspect-ratio:5/4){
 html body [data-dlfit="1"] :is(.khero,.gk-hero,.hero):not(#_):not(#_){height:112px!important;min-height:0!important;max-height:112px!important;aspect-ratio:auto!important;overflow:hidden}
 html body [data-dlfit="2"] :is(.khero,.gk-hero,.hero):not(#_):not(#_){height:66px!important;min-height:0!important;max-height:66px!important;aspect-ratio:auto!important;overflow:hidden}

@@ -1477,6 +1477,8 @@ function replayGame(){
   setTimerMode(timerEnabled);
   renderPlayers();
   showScreen("setup");
+  /* « Rejouer » relance tout de suite, avec les mêmes réglages */
+  startGame();
 }
 
 /* IDEES ANONYMES */
@@ -1994,7 +1996,7 @@ async function onlineSignOut(alreadyConfirmed=false){try{if(!alreadyConfirmed&&!
 function onlineNickname(){return (onlineProfile?.display_name||document.getElementById('onlineNickname')?.value||'Joueur').trim().slice(0,30)||'Joueur'}
 function onlineSelectedItems(few){const catalog=itemCatalog[selectedTheme]||[];return (window.dlDraw?(c,n)=>dlDraw(selectedTheme,catalog,n,2):(c,n)=>shuffleArray(catalog).slice(0,n))(catalog,few||Math.min(30,Number(document.getElementById("itemCount").value)||10)).map(x=>({icon:x[0],name:x[1]}))}
 function onlineSettings(){const budget=Number(document.getElementById("budget").value),manual=limitMode==="manual",duration=Number(document.getElementById("gameDuration").value);return {starting_budget:budget,item_limit_mode:manual?"manual":"unlimited",...(manual?{item_limit:Number(document.getElementById("itemLimit").value)}:{}),game_timer_enabled:!!timerEnabled,...(timerEnabled?{game_duration_minutes:duration}:{}),turn_timer_seconds:30}}
-async function onlineCreateRoom(classic){
+async function onlineCreateRoom(classic,memes){
   const button=document.querySelector('#onlineRoomActions [data-cree]');
   onlineMessage("onlineRoomMessage","");
   try{
@@ -2003,12 +2005,12 @@ async function onlineCreateRoom(classic){
     if(!onlineProfile?.username)throw new Error('Termine d’abord la création de ton profil de joueur.');
     if(onlineRoom)await onlineLeaveLobby();
     if(button){button.disabled=true;button.dataset.originalText=button.textContent;button.textContent='Création du salon…'}
-    const quick=classic===true,settings=quick?{starting_budget:50,item_limit_mode:'manual',item_limit:5,game_timer_enabled:true,game_duration_minutes:10,turn_timer_seconds:30}:onlineSettings(),items=onlineSelectedItems(quick?10:0);
+    const quick=classic===true,settings=quick?{starting_budget:50,item_limit_mode:'manual',item_limit:5,game_timer_enabled:true,game_duration_minutes:10,turn_timer_seconds:30}:memes||onlineSettings(),items=onlineSelectedItems(quick?10:memes&&memes.n||0);if(memes)delete settings.n;
     if(!Number.isInteger(settings.starting_budget)||settings.starting_budget<1)throw new Error("Choisis un budget supérieur à 0 €.");
     if(!items.length)throw new Error("Aucun objet disponible pour cet univers.");
     const {data,error}=await duelSupabase.rpc("duelit_online_create_room",{p_game_key:selectedTheme,p_nickname:onlineNickname(),p_settings:settings,p_items:items});
     if(error)throw error;if(!data?.room_id||!data?.room_code||!data?.player_id)throw new Error('Le serveur n’a pas renvoyé les informations du salon. Vérifie la configuration du multijoueur.');
-    onlineRoom={id:data.room_id,code:String(data.room_code).toUpperCase()};onlinePlayer={id:data.player_id};await onlineOpenLobby();
+    onlineRoom={id:data.room_id,code:String(data.room_code).toUpperCase(),regles:{...settings,n:items.length}};onlinePlayer={id:data.player_id};await onlineOpenLobby();
   }catch(e){const message=onlineError(e);onlineMessage("onlineRoomMessage",message);console.error('DUELIT create room:',e);}
   finally{if(button){button.disabled=false;button.textContent=button.dataset.originalText||'CRÉER UN SALON'}}
 }
@@ -2095,10 +2097,54 @@ async function onlineLeaveLobby(){
   try{if(c)await duelSupabase.removeChannel(c)}catch(e){}
   if(r)try{const {error}=await duelSupabase.rpc("duelit_online_quitter",{p_room:String(r.id)});if(error)throw error}catch(e){console.warn("DUELIT quitter:",e)}
 }
-async function onlineFinish(again){await onlineLeaveLobby();onlinePlayed='';showScreen(again?"online":"home")}
+/* « Rejouer » en ligne : un salon neuf se crée tout seul, les autres y entrent sans rien taper et la partie démarre.
+   Les téléphones encore sur l'écran de fin se parlent par un canal à part. */
+let onlineRev=null;
+function onlineRevFermer(){const r=onlineRev;onlineRev=null;if(!r)return;r.t.forEach(clearInterval);try{duelSupabase.removeChannel(r.ch)}catch(e){}}
+function onlineRevBouton(t,off){const b=document.querySelector('#onlineResults [data-rejouer]');if(b){b.disabled=!!off;b.textContent=t}}
+function onlineRevOuvrir(){
+  if(!onlineRoom||onlineRev&&onlineRev.id===onlineRoom.id)return;onlineRevFermer();onlineRevBouton('REJOUER',false);
+  const live=onlineRoom.live||{},moi=String(onlinePlayer&&onlinePlayer.id||Math.random()),r=onlineRev={id:onlineRoom.id,moi,hote:!!(onlinePlayer&&live.host_user_id&&onlinePlayer.user_id===live.host_user_id),regles:onlineRoom.regles||null,la:new Map(),etat:'',t:[]};
+  const dire=(k,x)=>r.ch.send({type:'broadcast',event:'m',payload:{k,u:moi,h:r.hote,...x}});r.dire=dire;
+  r.ch=duelSupabase.channel('duelit-revanche:'+onlineRoom.id,{config:{broadcast:{self:false}}}).on('broadcast',{event:'m'},async({payload:m})=>{
+    if(onlineRev!==r||!m||typeof m.u!=='string')return;
+    if(m.k==='la'){r.la.set(m.u,{t:Date.now(),h:!!m.h});return}
+    if(m.k==='part'){r.la.delete(m.u);return}
+    if(m.k==='veux'){if(!r.etat&&r.hote)onlineRevCreer(r);return}
+    if(m.k==='prep'&&m.u!==moi){if(r.etat==='cree'&&!(m.h&&!r.hote||m.h===r.hote&&m.u<moi))return;r.etat='attend';onlineRevBouton('Un instant…',true);return}
+    if(m.k==='code'&&r.etat!=='entre'&&r.etat!=='cree'&&/^[A-Z0-9]{6,8}$/.test(m.c||'')){r.etat='entre';onlineRevBouton('Un instant…',true);
+      document.getElementById('onlineRoomCode').value=m.c;const g=m.g;onlinePlayed='';await onlineJoinRoom();if(onlineRoom&&onlineRoom.code===m.c)onlineRoom.regles=g||null;else{r.etat='';onlineRevBouton('REJOUER',false)}}
+  });r.ch.subscribe(s=>{if(s==='SUBSCRIBED')dire('la')});
+  r.t.push(setInterval(()=>{const n=Date.now();for(const [k,v] of r.la)if(n-v.t>7000)r.la.delete(k);if(r.etat!=='entre')dire('la')},2000));
+}
+async function onlineRevCreer(r){
+  if(r.etat)return;r.etat='cree';onlineRevBouton('Un instant…',true);r.dire('prep');
+  await new Promise(f=>setTimeout(f,500));if(onlineRev!==r||r.etat!=='cree')return;
+  const autres=Math.max(1,r.la.size),g=r.regles;onlinePlayed='';
+  await onlineCreateRoom(!g,g?{...g}:null);
+  if(!onlineRoom||onlineRoom.id===r.id||!onlineRoom.code){r.etat='';onlineRevBouton('REJOUER',false);onlineRevFermer();showScreen('online');return}
+  const R=onlineRoom,t0=Date.now(),dit=()=>r.dire('code',{c:R.code,g:R.regles});dit();
+  r.t.push(setInterval(async()=>{
+    if(onlineRoom!==R)return onlineRevFermer();
+    if(document.getElementById('onlineGame').classList.contains('active'))return onlineRevFermer();
+    dit();if(r.go)return;let n=0;try{const {data}=await duelSupabase.from('duelit_online_players').select('id').eq('room_id',R.id);n=(data||[]).length}catch(e){}
+    if(n>autres||n>1&&Date.now()-t0>7000){r.go=true;await onlineStartGame();r.go=false}
+    /* plus personne en face : on montre le salon, avec son code */
+    else if(n<2&&Date.now()-t0>14000){onlineRevFermer();showScreen('online')}
+  },900));
+}
+async function onlineRejouer(){
+  const r=onlineRev;if(!r)return onlineFinish(true);if(r.etat)return;
+  const hoteLa=[...r.la.values()].some(v=>v.h);
+  if(r.hote||!hoteLa)return onlineRevCreer(r);
+  onlineRevBouton('Un instant…',true);r.dire('veux');
+  /* l'hôte ne répond pas : je crée le salon moi-même */
+  setTimeout(()=>{if(onlineRev===r&&!r.etat)onlineRevCreer(r)},3000);
+}
+async function onlineFinish(again){if(onlineRev){try{onlineRev.dire('part')}catch(e){}onlineRevFermer()}await onlineLeaveLobby();onlinePlayed='';showScreen(again?"online":"home")}
 function onlineLeaveGame(){if(onlineRoom&&onlineRoom.live&&onlineRoom.live.status==="finished")return onlineFinish(false);onlineLeaveLobby();navigateTo("discover")}
 /* changer d’écran par n’importe quel bouton quitte aussi le salon */
-{const f=window.showScreen;window.showScreen=function(id){const p=document.querySelector(".screen.active")?.id,S=["online","onlineGame","onlineResults"];const r=f.apply(this,arguments);if(onlineRoom&&S.includes(p)&&!S.includes(id))onlineLeaveLobby();return r}}
+{const f=window.showScreen;window.showScreen=function(id){const p=document.querySelector(".screen.active")?.id,S=["online","onlineGame","onlineResults"];const r=f.apply(this,arguments);if(id==='onlineResults')onlineRevOuvrir();else if(id==='onlineGame'||!S.includes(id))onlineRevFermer();if(onlineRoom&&S.includes(p)&&!S.includes(id))onlineLeaveLobby();return r}}
 // L’écouteur Auth est installé après le chargement asynchrone de Supabase.
 
 
