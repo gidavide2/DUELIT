@@ -536,7 +536,7 @@ setInterval(()=>{if(online==='host'&&G&&!G.fini&&J().plateau&&dlBoard.salon.pret
 setInterval(()=>{if(!G||!J().plateau||!G.l)return;const c=$('dbBoard').children;G.l.forEach(i=>c[i]&&c[i].classList.add('dl-dernier'))},150);
 /* avec un compte, le nom est celui du compte */
 setInterval(()=>{const i=document.querySelector('body>.dnet [name=nick]');if(i&&i.getClientRects().length&&!i.readOnly)try{if(duelProfileAuthenticated&&onlineProfile&&onlineProfile.display_name){i.value=dlMoi.nom();i.readOnly=true}}catch(e){}},300);
-const bouton=k=>`<button type="button" class="cta full-width dl-salon" onclick="dlSalonJeu('${k}')"><span>Créer ou rejoindre un salon</span> 🌍</button><p class="dl-salonp">Joue avec un ami par code, ou avec un joueur au hasard.</p>`;
+const bouton=k=>`<button type="button" class="cta full-width dl-salonb" onclick="dlSalonJeu('${k}')"><span>Créer ou rejoindre un salon</span> 🌍</button><p class="dl-salonp">Joue avec un ami par code, ou avec un joueur au hasard.</p>`;
 for(const [id,k] of [['tttOnlinePanel','ttt'],['c4OnlinePanel','c4'],['dbOnlinePanel','']]){const p=$(id);if(!p)continue;[...p.children].forEach(x=>x.classList.add('dl-vieux'));p.insertAdjacentHTML('afterbegin',bouton(k))}
 for(const [f,id,k] of [['startTicTacToe','tttMode','ttt'],['startConnectFour','c4Mode','c4']]){const f0=window[f];window[f]=function(){return $(id).value==='online'?dlSalonJeu(k):f0.apply(this,arguments)}}
 window.createC4OnlineRoom=async()=>{openConnectFour();chooseConnectFourMode('online');dlSalonJeu('c4')};

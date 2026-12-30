@@ -15,7 +15,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const vieux=lire('duelit-net-profile',{})||{};
 const moi=Object.assign({name:String(vieux.name||''),av:vieux.av<8?vieux.av|0:0},lire('duelit-moi',{}));
 if(!(moi.av>=0&&moi.av<TOUS.length))moi.av=0;
-const garder=()=>ecrire('duelit-moi',{name:moi.name,av:moi.av});
+const garder=()=>ecrire('duelit-moi',{name:moi.name,av:moi.av,...(moi.att?{att:moi.att}:{})});
 const compte=()=>{try{return !!(duelProfileAuthenticated&&onlineProfile&&onlineProfile.display_name)}catch(e){return false}};
 const nom=()=>compte()?onlineProfile.display_name.trim().slice(0,MAX).trim():moi.name;
 
@@ -80,7 +80,15 @@ window.dlChoix=(actuel,fait,qui)=>{
 };
 async function choisir(k){
  moi.av=k;garder();peindre();
- try{if(compte()){const {error}=await duelSupabase.auth.updateUser({data:{av:k}});if(error)throw error}}catch(e){console.warn('DUELIT personnage:',e)}
+ const p=lire('duelit-net-profile',{})||{};p.av=k;ecrire('duelit-net-profile',p);
+ try{const {data:{session}}=await duelSupabase.auth.getSession();if(session){moi.att=session.user.id;garder();await envoyerAv()}}catch(e){console.warn('DUELIT personnage:',e)}
+}
+/* le personnage choisi part sur le compte ; si la connexion coupe, il repart plus tard : tout le monde doit voir le même */
+let envoi=null;
+async function envoyerAv(){
+ if(envoi)return envoi;
+ envoi=(async()=>{for(let n=0;n<3&&moi.att;n++){const k=moi.av,{error}=await duelSupabase.auth.updateUser({data:{av:k}});if(error)throw error;if(moi.av===k){delete moi.att;garder()}}})();
+ try{await envoi}finally{envoi=null}
 }
 
 /* ---------- la page Profil ---------- */
@@ -138,11 +146,16 @@ async function suivre(){
  if(!compte()){vu='';CASES.concat('playerName0').forEach(id=>{const i=document.getElementById(id);if(i)i.readOnly=false});return peindre()}
  moi.name=nom();garder();cases();peindre();
  try{
-  const {data:{session}}=await duelSupabase.auth.getSession();if(!session||vu===session.user.id)return;vu=session.user.id;
-  const {data}=await duelSupabase.auth.getUser(),av=data&&data.user&&data.user.user_metadata&&data.user.user_metadata.av;
+  const {data:{session}}=await duelSupabase.auth.getSession();if(!session)return;
+  if(moi.att===session.user.id){vu=session.user.id;return await envoyerAv()}
+  if(moi.att){delete moi.att;garder()}
+  if(vu===session.user.id)return;vu=session.user.id;
+  const {data}=await duelSupabase.auth.getUser(),av=data&&data.user&&data.user.user_metadata&&data.user.user_metadata.av;if(moi.att)return;
   if(Number.isInteger(av)&&av>=0&&av<TOUS.length){moi.av=av;garder();peindre()}
  }catch(e){}
 }
+/* de retour dans DUELIT : le personnage a peut-être changé sur un autre appareil */
+let revu=Date.now();document.addEventListener('visibilitychange',()=>{if(document.hidden||!compte()||Date.now()-revu<20000)return;revu=Date.now();vu='';suivre()});addEventListener('online',()=>{if(moi.att)suivre()});
 /* ---------- nouveau compte : le nom, puis le pseudo, puis le personnage, avant de jouer ---------- */
 const slug=t=>String(t).normalize('NFD').replace(/[^\w ]/g,'').toLowerCase().replace(/[ _]+/g,'_').replace(/^_|_$/g,'').slice(0,20);
 let bienvenue=null;

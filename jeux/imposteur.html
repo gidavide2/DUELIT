@@ -212,7 +212,7 @@ function chezHote(R,m){
   if(m.k==='lobby'&&m.h!==myId&&(m.ch||0)>(R.ch||0))return ceder(R);
   const p=R.players.find(x=>x.id===m.id);
   if(m.k==='hello'){
-   if(p){p.seen=Date.now();p.on=true;if(R.started&&auto[p.id])takeover(p.id,false);changed();if(R.started&&cfg.onRejoin)cfg.onRejoin(p.id);return}
+   if(p){p.seen=Date.now();p.on=true;if(!R.started&&Number.isInteger(m.av))p.av=m.av;if(R.started&&auto[p.id])takeover(p.id,false);changed();if(R.started&&cfg.onRejoin)cfg.onRejoin(p.id);return}
    if(R.started)return R.link.send({k:'no',to:m.id,why:'La partie a déjà commencé.'});
    if(R.players.length>=(cfg.max))return R.link.send({k:'no',to:m.id,why:'Le salon est complet.'});
    let name=String(m.name||'Invité').slice(0,16),n=2;const base=name;while(R.players.some(x=>x.name===name))name=base+' '+n++;
