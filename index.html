@@ -122,7 +122,7 @@ html[data-ic="texte"] :is(.splash-logo,.logo){background-image:url(images/applic
     <p class="discover-search-hint">Recherche un jeu par son nom, même avec quelques fautes de frappe.</p>
 
     <section class="discover-category" data-discover-category="intelligence">
-      <div class="discover-category-heading"><div><div class="eyebrow">✦ RÉFLEXION & STRATÉGIE</div><h3>Jeux d’intelligence</h3><p>Anticipe les coups et mets ta stratégie à l’épreuve.</p></div><span class="category-count">14 JEUX</span></div>
+      <div class="discover-category-heading"><div><div class="eyebrow">✦ RÉFLEXION & STRATÉGIE</div><h3>Jeux d’intelligence</h3><p>Anticipe les coups et mets ta stratégie à l’épreuve.</p></div><span class="category-count">17 JEUX</span></div>
       <div class="cards discover-cards">
         <button class="tile game-tile game-connect illustrated-game-tile" type="button" onclick="openConnectFour()" data-search="puissance 4 puissance quatre connect four aligner jetons strategie"><span class="connect-card-art" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class="red"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="yellow"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="red"></i><i class=""></i><i class="yellow"></i><i class=""></i><i class=""></i><i class="red"></i><i class="yellow"></i><i class="yellow"></i><i class="yellow"></i><i class="red"></i><i class="yellow"></i><i class=""></i><i class="red"></i><i class="red"></i><i class="yellow"></i><i class="yellow"></i><i class="red"></i><i class="red"></i><i class=""></i><i class="yellow"></i><i class="red"></i><i class="red"></i><i class="yellow"></i><i class="yellow"></i><i class="red"></i></span><span class="game-card-copy"><small data-duelit-i18n="strategyTag">JEU DE STRATÉGIE</small><strong data-duelit-i18n="connectTitle">Duel 4</strong><span class="soon-label ttt-ready-label" data-duelit-i18n="available">DISPONIBLE</span></span></button>
         <button class="tile game-tile game-tictactoe illustrated-game-tile" type="button" onclick="openTicTacToe()" data-search="tic tac toe morpion xo x o croix rond"><span class="ttt-card-art" aria-hidden="true"><i>×</i><i>○</i><i></i><i></i><i>×</i><i></i><i>○</i><i></i><i>×</i></span><span class="game-card-copy"><small>JEU DE LOGIQUE</small><strong id="discoverTttName">Morpion</strong><span class="soon-label ttt-ready-label" data-ttt="available">DISPONIBLE</span></span></button>
@@ -146,6 +146,9 @@ html[data-ic="texte"] :is(.splash-logo,.logo){background-image:url(images/applic
         <button class="tile dl-tile game-hockey" type="button" onclick="openHockey()" data-search="air hockey palet table glace puck mallet tisch disco disque"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/air-hockey.webp"></span><span class="dl-copy"><small>SPORT</small><strong translate="no">Air Hockey</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-flechettes" type="button" onclick="openFlechettes()" data-search="dans le mille flechettes cible darts dart dartscheibe pfeile dardos diana 301 501 fleche"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/flechettes.webp"></span><span class="dl-copy"><small>SPORT</small><strong translate="no">Dans le Mille</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-memo" type="button" onclick="openMemo()" data-search="memo flip memoire paires cartes retourner memory pairs gedachtnis paare parejas memoria erennerung"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/memo-flip.webp"></span><span class="dl-copy"><small>RÉFLEXION</small><strong translate="no">Mémo Flip</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
+        <button class="tile dl-tile game-reversi" type="button" onclick="openReversi()" data-search="reversi pions retourner plateau strategie classique board game stones brettspiel steine tablero fichas"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/reversi.webp"></span><span class="dl-copy"><small>CLASSIQUE</small><strong translate="no">Reversi</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
+        <button class="tile dl-tile game-yams" type="button" onclick="openYams()" data-search="yams des de poker brelan full suite chance dice wurfel dados wierfel"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/yams.webp"></span><span class="dl-copy"><small>DÉS</small><strong translate="no">Yams</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
+        <button class="tile dl-tile game-domino" type="button" onclick="openDomino()" data-search="domino dominos plateau classique pioche numeros tiles dominosteine fichas"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/dominos.webp"></span><span class="dl-copy"><small>CLASSIQUE</small><strong translate="no">Dominos</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-kart" type="button" onclick="openKart()" data-search="duel kart course voiture karting race racing auto rennen carrera coche circuit bolide sport"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/duel-kart.webp"></span><span class="dl-copy"><small>SPORT</small><strong translate="no">Turbo Kart</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-foot" type="button" onclick="openFoot()" data-search="mini foot football soccer fussball futbol palets ballon but sport"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/mini-foot.webp"></span><span class="dl-copy"><small>SPORT</small><strong>Mini Foot</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
         <button class="tile dl-tile game-head" type="button" onclick="openHead()" data-search="qui suis je who am i wer bin ich quien soy front mot charade deviner"><span class="dl-art" aria-hidden="true"><img alt="" src="images/vignettes/qui-suis-je.jpg"></span><span class="dl-copy"><small>SOIRÉE</small><strong>Qui suis-je ?</strong><span class="soon-label ttt-ready-label">DISPONIBLE</span></span></button>
@@ -313,7 +316,7 @@ html[data-ic="texte"] :is(.splash-logo,.logo){background-image:url(images/applic
     <div class="c4-game-top"><button class="back" type="button" onclick="returnToConnectFourSetup()" aria-label="Configuration">⚙️ Configuration</button><span id="c4OnlineCode" class="back" hidden></span><button id="c4OnlineCopy" class="back" type="button" onclick="copyC4OnlineCode()" hidden>Copier le code</button><button class="back" type="button" onclick="leaveC4OnlineGame();releaseGameOrientation();navigateTo('discover')">✕ Quitter</button></div>
     <div class="eyebrow">✦ DUELIT MINI-GAMES</div><h2 class="page-title" data-duelit-i18n="connectTitle">Duel 4</h2>
     <div class="ttt-score c4-score"><div><span class="ttt-score-symbol" id="c4P1Symbol">🔴</span><strong id="c4P1">Joueur 1</strong><small id="c4S1">0</small></div><div class="ttt-turn" id="c4Status" aria-live="polite">Au tour de 🔴</div><div><span class="ttt-score-symbol" id="c4P2Symbol">🟡</span><strong id="c4P2">Joueur 2</strong><small id="c4S2">0</small></div></div>
-    <div id="c4Board" class="c4-board" aria-label="Plateau Duel 4"></div><div class="dl-c4-feet" aria-hidden="true"><i></i><b></b><i></i></div>
+    <div id="c4Board" class="c4-board" aria-label="Plateau Duel 4"></div><div class="dl-c4-feet" aria-hidden="true"><i></i><b></b><i></i><em translate="no">DUELIT</em></div>
     <div id="c4ResultOverlay" class="c4-result-overlay" role="status" aria-live="assertive" aria-hidden="true"><div class="c4-result-card"><div class="c4-result-icon" id="c4ResultIcon">🏆</div><strong id="c4ResultTitle">Joueur 1 gagne !</strong><small id="c4ResultSub">Nouvelle manche dans 3 secondes…</small></div></div>
   </section>
 
@@ -374,6 +377,9 @@ html[data-ic="texte"] :is(.splash-logo,.logo){background-image:url(images/applic
   <section id="hockeyScreen" class="screen"><iframe id="hockeyFrame" title="Air Hockey" allow="autoplay"></iframe></section>
   <section id="flechettesScreen" class="screen"><iframe id="flechettesFrame" title="Dans le Mille" allow="autoplay"></iframe></section>
   <section id="memoScreen" class="screen"><iframe id="memoFrame" title="Mémo Flip" allow="autoplay"></iframe></section>
+  <section id="reversiScreen" class="screen"><iframe id="reversiFrame" title="Reversi" allow="autoplay"></iframe></section>
+  <section id="yamsScreen" class="screen"><iframe id="yamsFrame" title="Yams" allow="autoplay"></iframe></section>
+  <section id="dominoScreen" class="screen"><iframe id="dominoFrame" title="Dominos" allow="autoplay"></iframe></section>
   <section id="kartScreen" class="screen"><iframe id="kartFrame" title="Turbo Kart" allow="autoplay"></iframe></section>
   <section id="footScreen" class="screen"><iframe id="footFrame" title="Mini Foot" allow="autoplay"></iframe></section>
   <section id="skipBo" class="screen skipbo-screen"><iframe id="skipolitFrame" title="SkiPolit"></iframe></section>
@@ -1050,6 +1056,33 @@ addEventListener("message",e=>{const f=document.getElementById("memoFrame");if(e
 #memoFrame{width:100%;height:100%;border:0;display:block}
 body:has(#memoScreen.active) #duelitPartyFab,body:has(#memoScreen.active) .bottom-nav{display:none!important}
 </style>
+<script id="reversi-host">
+window.openReversi=function(){showScreen("reversiScreen");dlJeu("reversiFrame","reversi")};
+addEventListener("message",e=>{const f=document.getElementById("reversiFrame");if(e.data==="reversi:exit"&&e.source===f.contentWindow){f.removeAttribute("srcdoc");navigateTo("discover")}});
+</script>
+<style id="reversi-host-css">
+#reversiScreen.screen.active{position:fixed;inset:0;z-index:5000;display:block;margin:0;padding:0;max-width:none!important;animation:none;background:#170b3f}
+#reversiFrame{width:100%;height:100%;border:0;display:block}
+body:has(#reversiScreen.active) #duelitPartyFab,body:has(#reversiScreen.active) .bottom-nav{display:none!important}
+</style>
+<script id="yams-host">
+window.openYams=function(){showScreen("yamsScreen");dlJeu("yamsFrame","yams")};
+addEventListener("message",e=>{const f=document.getElementById("yamsFrame");if(e.data==="yams:exit"&&e.source===f.contentWindow){f.removeAttribute("srcdoc");navigateTo("discover")}});
+</script>
+<style id="yams-host-css">
+#yamsScreen.screen.active{position:fixed;inset:0;z-index:5000;display:block;margin:0;padding:0;max-width:none!important;animation:none;background:#170b3f}
+#yamsFrame{width:100%;height:100%;border:0;display:block}
+body:has(#yamsScreen.active) #duelitPartyFab,body:has(#yamsScreen.active) .bottom-nav{display:none!important}
+</style>
+<script id="domino-host">
+window.openDomino=function(){showScreen("dominoScreen");dlJeu("dominoFrame","dominos")};
+addEventListener("message",e=>{const f=document.getElementById("dominoFrame");if(e.data==="domino:exit"&&e.source===f.contentWindow){f.removeAttribute("srcdoc");navigateTo("discover")}});
+</script>
+<style id="domino-host-css">
+#dominoScreen.screen.active{position:fixed;inset:0;z-index:5000;display:block;margin:0;padding:0;max-width:none!important;animation:none;background:#170b3f}
+#dominoFrame{width:100%;height:100%;border:0;display:block}
+body:has(#dominoScreen.active) #duelitPartyFab,body:has(#dominoScreen.active) .bottom-nav{display:none!important}
+</style>
 <script id="logo-host">
 window.openLogo=function(){showScreen("logoScreen");dlJeu("logoFrame","duel-logo")};
 addEventListener("message",e=>{const f=document.getElementById("logoFrame");if(e.data==="logo:exit"&&e.source===f.contentWindow){f.removeAttribute("srcdoc");navigateTo("discover")}});
@@ -1102,7 +1135,7 @@ html body .dl-resume-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #00
 <script type="application/json" id="dl3-garden" data-src="modeles-3d/jardin.json"></script>
 <script type="application/json" id="dl3-island" data-src="modeles-3d/ile.json"></script>
 <script type="application/json" id="dl3-outfit" data-src="modeles-3d/tenue.json"></script>
-<script src="scripts/objets-chambre.js"></script><script src="scripts/objets-ile.js"></script><script id="dl-3d" src="scripts/moteur-3d.js"></script>
+<script src="scripts/objets-chambre.js"></script><script src="scripts/objets-nouveaux.js"></script><script src="scripts/objets-ile.js"></script><script id="dl-3d" src="scripts/moteur-3d.js"></script>
 <script id="dl-lay" src="scripts/creations-photo.js"></script>
 <script id="dl-bid" src="scripts/encheres.js"></script>
 <style>#game .players-box,#onlineGame .players-box{display:none!important}</style><script id="dl-turn" src="scripts/encheres-tour.js"></script>

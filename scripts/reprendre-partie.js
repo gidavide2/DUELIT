@@ -64,7 +64,7 @@ const R={
   renderAuction();scheduleBotTurn();
  }
 };
-const OPEN={skip:()=>openSkipBo(),duno:()=>openUnoSetup(),imposteur:()=>openImposteur(),undercover:()=>openUndercover(),loup:()=>openLoup(),moulin:()=>openMoulin(),ludo:()=>openLudo(),go:()=>openGo(),pool:()=>openPool(),sea:()=>openSea(),bowl:()=>openBowl(),mag:()=>openMag(),qui:()=>openQui(),pref:()=>openPref(),who:()=>openWho(),soli:()=>openSoli(),head:()=>openHead(),foot:()=>openFoot(),gribouille:()=>openGribouille(),bombe:()=>openBombe(),bac:()=>openBac(),golf:()=>openGolf(),hockey:()=>openHockey(),flechettes:()=>openFlechettes(),memo:()=>openMemo(),kart:()=>openKart(),moto:()=>openMoto(),quiz:()=>openQuiz(),intrus:()=>openIntrus(),logo:()=>openLogo(),dunk:()=>openDunk(),shoot:()=>openShoot()};
+const OPEN={skip:()=>openSkipBo(),duno:()=>openUnoSetup(),imposteur:()=>openImposteur(),undercover:()=>openUndercover(),loup:()=>openLoup(),moulin:()=>openMoulin(),ludo:()=>openLudo(),go:()=>openGo(),pool:()=>openPool(),sea:()=>openSea(),bowl:()=>openBowl(),mag:()=>openMag(),qui:()=>openQui(),pref:()=>openPref(),who:()=>openWho(),soli:()=>openSoli(),head:()=>openHead(),foot:()=>openFoot(),gribouille:()=>openGribouille(),bombe:()=>openBombe(),bac:()=>openBac(),golf:()=>openGolf(),hockey:()=>openHockey(),flechettes:()=>openFlechettes(),memo:()=>openMemo(),reversi:()=>openReversi(),yams:()=>openYams(),domino:()=>openDomino(),kart:()=>openKart(),moto:()=>openMoto(),quiz:()=>openQuiz(),intrus:()=>openIntrus(),logo:()=>openLogo(),dunk:()=>openDunk(),shoot:()=>openShoot()};
 window.dlResume=g=>{
  if(OPEN[g]){window.dlAutoResume=g;OPEN[g]();return}
  const sv=read(g);if(!sv)return;

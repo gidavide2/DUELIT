@@ -193,7 +193,7 @@ body.play .players .pl.on::after{content:"";position:absolute;left:50%;bottom:-1
 .fly .cube.big .face:nth-child(1){transform:rotateY(0deg) translateZ(calc(var(--s)*.485))!important}.fly .cube.big .face:nth-child(2){transform:rotateX(90deg) translateZ(calc(var(--s)*.485))!important}.fly .cube.big .face:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s)*.485))!important}.fly .cube.big .face:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)*.485))!important}.fly .cube.big .face:nth-child(5){transform:rotateX(-90deg) translateZ(calc(var(--s)*.485))!important}.fly .cube.big .face:nth-child(6){transform:rotateY(180deg) translateZ(calc(var(--s)*.485))!important}
 .cube.dez,.fly .cube.dez.big{background:url(images/ludo/de-2d.svg) 0 0/600% 100% no-repeat;transform-style:flat!important}
 .die .cube.dez{width:62px;height:62px}.die{perspective:none}.fly{perspective:none}.fly .jump{transform-style:flat}
-.fly.hit .jump{filter:none}.fly.hit .cube.big{animation:dezp .3s ease-out}@keyframes dezp{50%{scale:1.25}}</style></head>
+.fly.hit .jump{filter:none}.fly.hit .cube.big{animation:dezp .3s ease-out}@keyframes dezp{50%{scale:1.25}}</style><style id="dl-marque">.plate::after{content:'DUELIT';position:absolute;pointer-events:none;font:italic 900 14px/1 system-ui,sans-serif;letter-spacing:.14em;text-indent:.14em;white-space:nowrap;left:50%;transform:translateX(-50%);bottom:-21px;color:#fff;opacity:.6}</style></head>
 <body>
 <div id="app"></div>
 <script>window.dlR=(g,pl,w)=>{try{const h=pl.filter(p=>!p.bot).map(p=>p.name);parent.postMessage({dlRes:{g,p:h,w}},'*')}catch(e){}};</script><script>
